@@ -1,0 +1,97 @@
+{
+  "scope": "Each retained held-out mouth image or grouped eye pair evaluated exactly once using native C P8.",
+  "thresholds_selected_on": "validation ROIs only",
+  "thresholds": [
+    0.5465576404544137,
+    0.7089244068148073
+  ],
+  "metrics": {
+    "eye": {
+      "validation": {
+        "tp": 18,
+        "tn": 24,
+        "fp": 0,
+        "fn": 8,
+        "accuracy": 0.84,
+        "positive_f1": 0.8181818181818182,
+        "macro_f1": 0.8376623376623377,
+        "threshold": 0.5465576404544137,
+        "n_unique_rois": 50
+      },
+      "test": {
+        "tp": 70,
+        "tn": 37,
+        "fp": 1,
+        "fn": 0,
+        "accuracy": 0.9907407407407407,
+        "positive_f1": 0.9929078014184397,
+        "macro_f1": 0.9897872340425532,
+        "threshold": 0.5465576404544137,
+        "n_unique_rois": 108
+      }
+    },
+    "mouth": {
+      "validation": {
+        "tp": 58,
+        "tn": 33,
+        "fp": 29,
+        "fn": 6,
+        "accuracy": 0.7222222222222222,
+        "positive_f1": 0.7682119205298014,
+        "macro_f1": 0.7108386335322274,
+        "threshold": 0.7089244068148073,
+        "n_unique_rois": 126
+      },
+      "test": {
+        "tp": 35,
+        "tn": 39,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "positive_f1": 1.0,
+        "macro_f1": 1.0,
+        "threshold": 0.7089244068148073,
+        "n_unique_rois": 74
+      }
+    }
+  },
+  "mouth_coverage": {
+    "count": 769,
+    "counts": {
+      "CLOSED": 409,
+      "OPEN": 294,
+      "UNCERTAIN": 66
+    },
+    "corrected_binary_labels": 56,
+    "retained_coverage": 0.9141742522756827,
+    "partitions": {
+      "train": {
+        "CLOSED": 308,
+        "OPEN": 195,
+        "UNCERTAIN": 65
+      },
+      "validation": {
+        "CLOSED": 62,
+        "OPEN": 64
+      },
+      "test": {
+        "CLOSED": 39,
+        "OPEN": 35,
+        "UNCERTAIN": 1
+      }
+    }
+  },
+  "mouth_review_sha256": "456015d60a9139f9def5fae70e131ff31c8caf7d4d889cf2296118e1be03aca1",
+  "qcfg_sha256": "a31ec8c50e98454f924f12be946edbb20cf27802de8c2a234bb75af5de731671",
+  "physical_board": "NOT_RUN",
+  "generalization_certified": false,
+  "caveats": [
+    "Labels are a frozen AI visual review, not independent human adjudication.",
+    "Directory subject IDs are disjoint, but real identities are unverified.",
+    "Test sources have previously been examined during development."
+  ],
+  "quality_gate": {
+    "minimum_accuracy_and_macro_f1_per_head_on_both_splits": 0.8,
+    "status": "FAIL"
+  }
+}

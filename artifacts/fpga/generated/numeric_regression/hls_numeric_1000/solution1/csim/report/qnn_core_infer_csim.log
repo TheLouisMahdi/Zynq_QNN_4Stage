@@ -1,0 +1,32 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../numeric_regression.cpp in debug mode
+   Compiling ../../../../../../hls/qnn_core.cpp in debug mode
+   Generating csim.exe
+config a progress: 100/1000
+config a progress: 200/1000
+config a progress: 300/1000
+config a progress: 400/1000
+config a progress: 500/1000
+config a progress: 600/1000
+config a progress: 700/1000
+config a progress: 800/1000
+config a progress: 900/1000
+config a progress: 1000/1000
+config a result: full_mismatch=0 conv1_mismatch=0 work_cycles_min=1401088 work_cycles_max=1401088
+config a: PASS full=1000 conv1=100
+config b progress: 100/1000
+config b progress: 200/1000
+config b progress: 300/1000
+config b progress: 400/1000
+config b progress: 500/1000
+config b progress: 600/1000
+config b progress: 700/1000
+config b progress: 800/1000
+config b progress: 900/1000
+config b progress: 1000/1000
+config b result: full_mismatch=0 conv1_mismatch=0 work_cycles_min=1401088 work_cycles_max=1401088
+config b: PASS full=1000 conv1=100
+NUMERIC REGRESSION: PASS (1000 full-model + 100 Conv1 per config)
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

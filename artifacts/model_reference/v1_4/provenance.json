@@ -1,0 +1,62 @@
+{
+  "source": "D:\\project\\projet\\project v1.4\\ps",
+  "source_modified": false,
+  "old_fpga_copied": false,
+  "files": [
+    {
+      "path": "calibration.py",
+      "source_sha256": "f6033482c4f3b45e4f07ea0edfbf03fac4da20c2653f80cc5c795491a9cc75a7",
+      "copy_sha256": "f6033482c4f3b45e4f07ea0edfbf03fac4da20c2653f80cc5c795491a9cc75a7"
+    },
+    {
+      "path": "config.py",
+      "source_sha256": "ba0ef2e3bdf2962adf29b27db776ffbf2e339f15c7001d30aa6f40b9224095b5",
+      "copy_sha256": "ba0ef2e3bdf2962adf29b27db776ffbf2e339f15c7001d30aa6f40b9224095b5"
+    },
+    {
+      "path": "core_types.py",
+      "source_sha256": "304ab2c40cccafbc170aab03bdf8f90c3d61d6fd127ef45f5d13c1fbe8b0b755",
+      "copy_sha256": "304ab2c40cccafbc170aab03bdf8f90c3d61d6fd127ef45f5d13c1fbe8b0b755"
+    },
+    {
+      "path": "fatigue.py",
+      "source_sha256": "5e92dfd121453494c5d6fcc166af3de535e0c6be6a1fb0760739ba93f30f2690",
+      "copy_sha256": "5e92dfd121453494c5d6fcc166af3de535e0c6be6a1fb0760739ba93f30f2690"
+    },
+    {
+      "path": "inference.py",
+      "source_sha256": "f665ff358ae554245016bf7a62714cc75c094e33a3f9366e013878f0637ca144",
+      "copy_sha256": "f665ff358ae554245016bf7a62714cc75c094e33a3f9366e013878f0637ca144"
+    },
+    {
+      "path": "vision.py",
+      "source_sha256": "3f8d33ab57486cd87b637c747292d2f2fa2e1cbded4f0a9454518898650d0288",
+      "copy_sha256": "3f8d33ab57486cd87b637c747292d2f2fa2e1cbded4f0a9454518898650d0288"
+    },
+    {
+      "path": "models/eye_model.tflite",
+      "source_sha256": "93e9008afbcd9e40fa7ce1e29b33c4b2419792eed23122e813add0ab36e4b4c2",
+      "copy_sha256": "93e9008afbcd9e40fa7ce1e29b33c4b2419792eed23122e813add0ab36e4b4c2"
+    },
+    {
+      "path": "models/eye_thresholds.json",
+      "source_sha256": "90fba0724270589c74727c52423b4958343c173f43b08b23b78bfb7df7c5ffeb",
+      "copy_sha256": "90fba0724270589c74727c52423b4958343c173f43b08b23b78bfb7df7c5ffeb"
+    },
+    {
+      "path": "models/model_manifest.json",
+      "source_sha256": "d8670029412074752741ce4f0d784d1d35d72ec4d93d095d3be5740be01ba316",
+      "copy_sha256": "d8670029412074752741ce4f0d784d1d35d72ec4d93d095d3be5740be01ba316"
+    },
+    {
+      "path": "models/mouth_model.tflite",
+      "source_sha256": "1c0724f0b18d3da098a6b81db72938b79f9c682765af47eb6e108c7f53ef364c",
+      "copy_sha256": "1c0724f0b18d3da098a6b81db72938b79f9c682765af47eb6e108c7f53ef364c"
+    },
+    {
+      "path": "models/mouth_thresholds.json",
+      "source_sha256": "a715932095f8f32ef7b1d4aca9eeb7718f687142cf68fcdde83716fbc8a366aa",
+      "copy_sha256": "a715932095f8f32ef7b1d4aca9eeb7718f687142cf68fcdde83716fbc8a366aa"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "offline preparation only",
+  "project_acceptance": "BLOCKED",
+  "run_id": "2e3c0be1-84fd-4e82-bdf4-7133636012d1",
+  "regression_steps": 19,
+  "host_tests": 60,
+  "real_arm_elf": "PASS",
+  "rtl_stream_watchdog": "PASS",
+  "frozen_unchanged": 9,
+  "package_files": 306,
+  "package_sha256": "dca76841471026ce4ed4337b201ea56367ea68ff9c5ecc9970f597227b396d79",
+  "zip_hash_mismatches": 0,
+  "known_rtl_inference_ms": 60.35879,
+  "target_job_ms": 50
+}

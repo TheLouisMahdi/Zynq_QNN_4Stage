@@ -1,0 +1,171 @@
+{
+  "model_id": "tiny-fatigue-cnn",
+  "model_version": "test-a",
+  "classes": [
+    "alert",
+    "low_vigilant",
+    "drowsy"
+  ],
+  "input": {
+    "shape": [
+      64,
+      64,
+      3
+    ],
+    "dtype": "uint8",
+    "pixel_format": "RGB",
+    "layout": "HWC",
+    "quantized_dtype": "int8",
+    "mapping": "round(((u8/255)*2-1)*127)"
+  },
+  "numeric_contract": {
+    "weights": "int8_symmetric",
+    "activations": "int8_symmetric",
+    "bias": "int32",
+    "accumulator": "int32",
+    "zero_point": 0,
+    "rounding": "nearest_ties_away_from_zero"
+  },
+  "layers": [
+    {
+      "name": "conv1",
+      "op": "conv2d",
+      "weight_shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "weight": {
+        "offset": 0,
+        "size": 432
+      },
+      "bias": {
+        "offset": 432,
+        "size": 64
+      },
+      "quant": {
+        "input_scale": 0.007874015748031496,
+        "weight_scale": 0.0015146694784089335,
+        "output_scale": 0.015625,
+        "multiplier": 12806,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "conv2",
+      "op": "conv2d",
+      "weight_shape": [
+        32,
+        3,
+        3,
+        16
+      ],
+      "weight": {
+        "offset": 496,
+        "size": 4608
+      },
+      "bias": {
+        "offset": 5104,
+        "size": 128
+      },
+      "quant": {
+        "input_scale": 0.015625,
+        "weight_scale": 0.0006560683250427246,
+        "output_scale": 0.015625,
+        "multiplier": 11007,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "conv3",
+      "op": "conv2d",
+      "weight_shape": [
+        64,
+        3,
+        3,
+        32
+      ],
+      "weight": {
+        "offset": 5232,
+        "size": 18432
+      },
+      "bias": {
+        "offset": 23664,
+        "size": 256
+      },
+      "quant": {
+        "input_scale": 0.015625,
+        "weight_scale": 0.00046397921607250304,
+        "output_scale": 0.015625,
+        "multiplier": 7784,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "gap",
+      "op": "gap"
+    },
+    {
+      "name": "fc",
+      "op": "fc",
+      "weight_shape": [
+        3,
+        64
+      ],
+      "weight": {
+        "offset": 23920,
+        "size": 192
+      },
+      "bias": {
+        "offset": 24112,
+        "size": 12
+      },
+      "quant": {
+        "input_scale": 0.015625,
+        "weight_scale": 0.000983325045878493,
+        "output_scale": 0.03125,
+        "multiplier": 8249,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OC",
+      "padding": "none"
+    }
+  ],
+  "weights_file": "weights.bin",
+  "weights_sha256": "5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6",
+  "accelerator_compatibility": {
+    "protocol": 1,
+    "model_family": "tiny_cnn_v1"
+  }
+}

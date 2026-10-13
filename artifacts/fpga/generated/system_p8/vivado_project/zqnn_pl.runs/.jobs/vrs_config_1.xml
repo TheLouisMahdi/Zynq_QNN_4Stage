@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<Runs Version="1" Minor="0">
+	<Run Id="zqnn_system_qnn_accel_0_0_synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/zqnn_system_qnn_accel_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="zqnn_system_rst_ps7_100M_0_synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/zqnn_system_rst_ps7_100M_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="zqnn_system_axi_dma_0_0_synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/zqnn_system_axi_dma_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="zqnn_system_processing_system7_0_0_synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/zqnn_system_processing_system7_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="zqnn_system_auto_pc_0_synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/zqnn_system_auto_pc_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="zqnn_system_xbar_0_synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/zqnn_system_xbar_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="zqnn_system_dma_hp0_0_synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/zqnn_system_dma_hp0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="synth_1" LaunchDir="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8/vivado_project/zqnn_pl.runs/synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado">
+		<Parent Id="zqnn_system_qnn_accel_0_0_synth_1"/>
+		<Parent Id="zqnn_system_rst_ps7_100M_0_synth_1"/>
+		<Parent Id="zqnn_system_axi_dma_0_0_synth_1"/>
+		<Parent Id="zqnn_system_processing_system7_0_0_synth_1"/>
+		<Parent Id="zqnn_system_auto_pc_0_synth_1"/>
+		<Parent Id="zqnn_system_xbar_0_synth_1"/>
+		<Parent Id="zqnn_system_dma_hp0_0_synth_1"/>
+	</Run>
+	<Parameters>
+		<Parameter Name="runs.monitorLSFJobs" Val="true" Type="bool"/>
+		<Parameter Name="runs.enableClusterConf" Val="true" Type="bool"/>
+		<Parameter Name="general.shortenLongPath" Val="true" Type="bool"/>
+	</Parameters>
+	<ProductInfo Name="vivado"/>
+</Runs>
+

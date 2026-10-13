@@ -1,0 +1,6 @@
+18:37:35 DEBUG : Logs will be stored at 'D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/IDE.log'.
+18:37:39 INFO  : Registering command handlers for Vitis TCF services
+18:37:41 INFO  : Platform repository initialization has completed.
+18:37:41 INFO  : Successfully done query RDI_DATADIR 
+18:37:42 INFO  : plnx-install-location is set to ''
+18:38:04 INFO  : Platform 'zqnn_system' is added to custom repositories.

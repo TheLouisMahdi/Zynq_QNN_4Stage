@@ -1,0 +1,68 @@
+{
+  "model_batches": [
+    {
+      "model": "artifacts\\model_reference\\pretrained_mouth_vsdlm\\vsdlm_l.onnx",
+      "batch_vs_single_max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "model": "artifacts\\model_reference\\pretrained_mouth_vsdlm\\vsdlm_p.onnx",
+      "batch_vs_single_max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "model": "artifacts\\model_reference\\pretrained_mouth_vsdlm\\vsdlm_s.onnx",
+      "batch_vs_single_max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "model": "artifacts\\model_reference\\pretrained_mouth_hippoyd\\out_epoch_80_full\\yawn_model_80.onnx",
+      "batch_vs_single_max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "model": "artifacts\\model_reference\\pretrained_mouth_hippoyd\\out_epoch_80_lite\\yawn_model_80.onnx",
+      "batch_vs_single_max_abs_difference": 0.0,
+      "passed": true
+    }
+  ],
+  "downloaded_source_and_weight_hashes_verified": true,
+  "frozen_9_artifacts": [
+    {
+      "path": "code/03_fpga_pl/hls/qnn_core.cpp",
+      "unchanged": true
+    },
+    {
+      "path": "code/03_fpga_pl/hls/qnn_core.hpp",
+      "unchanged": true
+    },
+    {
+      "path": "code/03_fpga_pl/hls/qnn_accel.cpp",
+      "unchanged": true
+    },
+    {
+      "path": "code/03_fpga_pl/hls/qnn_accel.hpp",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/fpga/generated/system_p8_idx32/reports/timing_summary.rpt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/fpga/generated/system_p8_idx32/reports/utilization_impl.rpt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/fpga/generated/system_p8_idx32/reports/drc.rpt",
+      "unchanged": true
+    }
+  ]
+}

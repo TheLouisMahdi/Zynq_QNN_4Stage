@@ -1,0 +1,10 @@
+{
+  "files_at_scan": 12954,
+  "folders_at_scan": 2142,
+  "authored_or_input_files_documented": 156,
+  "source_modified_by_inventory": false,
+  "classification": "authored semantic descriptions; generated/vendor by path and extension",
+  "guide": "docs/guides/project_deployment_walkthrough_fa.txt",
+  "hardware_execution": "NOT_RUN",
+  "legacy_models_on_current_accelerator": "INCOMPATIBLE_NOT_INTEGRATED"
+}

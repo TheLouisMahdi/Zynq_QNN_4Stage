@@ -1,0 +1,523 @@
+﻿ZYNQ QNN SOFTWARE AND MODEL READINESS REPORT
+===============================================================================
+Project              : Zynq_QNN_Build_4Stage
+Date                 : 2026-09-28
+Software Status      : PASS
+Hardware Integrity   : 03_fpga_pl modified: NO
+Purpose              : Final software/model readiness baseline before physical
+                       board bring-up and Host <-> ARM <-> FPGA integration.
+
+===============================================================================
+1. FILES CHANGED
+===============================================================================
+
+01_host/app/host_app.py
+- Added release metadata loading.
+- Added QCFG validation.
+- Added correlated result handling.
+- Improved UI state and safe lifecycle behavior.
+
+01_host/app/host_protocol.py
+- Added deterministic send timeout handling.
+- Improved reconnect cleanup.
+
+01_host/app/host_storage.py
+- Expanded measurement metadata.
+- Improved reliable flush behavior.
+
+01_host/app/vision_pipeline.py
+- Improved detector/camera/ROI failure handling.
+
+01_host/config/project_config.json
+- Updated paths to active shared release/model artifacts.
+
+01_host/model/model_pipeline.py
+- Enforced ARM-compatible 1/32 output-logit scale.
+
+02_arm_ps/src/network_protocol.c
+- Prevented stale TX responses from crossing reconnect boundaries.
+
+02_arm_ps/src/main.c
+- Updated result path to return logits, probabilities, and class ID.
+
+04_system/config/release_config.json
+- Corrected frozen hardware baseline to QNN_PAR_MAC=8.
+
+04_system/config/artifact_hashes.json
+- Updated release-config hash.
+
+04_system/final/architecture_summary.txt
+04_system/final/limitations.txt
+- Aligned documentation with the frozen hardware baseline and actual remaining work.
+
+Targeted protocol, dashboard, storage, export, and system-contract tests were also
+extended as part of the software finalization pass.
+
+
+===============================================================================
+2. TESTS RUN
+===============================================================================
+
++------------------------------------------------------+---------+-------------+
+| Test                                                 | Result  | Count       |
++------------------------------------------------------+---------+-------------+
+| Host protocol                                        | PASS    | 8 tests     |
+| Vision / ROI                                         | PASS    | 5 tests     |
+| Golden INT8                                          | PASS    | 4 tests     |
+| Model export                                         | PASS    | 3 tests     |
+| Dashboard / storage / metrics / dataset              | PASS    | 9 tests     |
+| System contracts / traceability / reporting          | PASS    | 12 tests    |
+| ARM C build with -Wall -Wextra -Werror               | PASS    | Build PASS  |
+| HostClient <-> ARM C TCP stub integration            | PASS    | Integration |
+| Changed Python modules py_compile                    | PASS    | Compile PASS |
++------------------------------------------------------+---------+-------------+
+
+Note:
+The initial command:
+
+    python -m unittest tests.test_protocol -v
+
+failed because the tests directory is not a Python package.
+
+The corrected unittest discovery command passed.
+
+Total verified Python/system tests:
+
+    41 tests PASS
+
+
+===============================================================================
+3. CURRENT AI MODEL
+===============================================================================
+
+Model class:
+    TinyFatigueCNN
+
+Framework:
+    PyTorch
+
+Input:
+    Shape                : 64 x 64 x 3
+    Host dtype           : uint8
+    Pixel format         : RGB
+    Host layout          : HWC
+    Training layout      : NCHW
+    Training transform   : x / 127.5 - 1
+
+Architecture:
+
+    64x64x3
+       |
+       v
+    Conv 3x3, 16
+       |
+      ReLU
+       |
+    MaxPool
+       |
+       v
+    Conv 3x3, 32
+       |
+      ReLU
+       |
+    MaxPool
+       |
+       v
+    Conv 3x3, 64
+       |
+      ReLU
+       |
+    MaxPool
+       |
+       v
+    Global Average Pooling
+       |
+       v
+    Fully Connected 64 -> 3
+
+Tensor shape progression:
+
+    3 x 64 x 64
+        ->
+    16 x 64 x 64
+        ->
+    16 x 32 x 32
+        ->
+    32 x 32 x 32
+        ->
+    32 x 16 x 16
+        ->
+    64 x 16 x 16
+        ->
+    64 x 8 x 8
+        ->
+    64
+        ->
+    3
+
+Output classes:
+
+    0 : alert
+    1 : low_vigilant
+    2 : drowsy
+
+Trainable parameters:
+
+    23,779
+
+MACs per inference:
+
+    11,206,848 MACs
+
+If one MAC is counted as two operations:
+
+    ~22.414 MOp / inference
+
+
+===============================================================================
+4. NUMERIC / QUANTIZATION CONTRACT
+===============================================================================
+
+Weights:
+    INT8 symmetric
+
+Activations:
+    INT8 symmetric
+
+Bias:
+    INT32
+
+Accumulator:
+    INT32
+
+Rounding:
+    Nearest, ties away from zero
+
+Saturation:
+    Explicit clamp
+
+Input quantization mapping:
+
+    round(((u8 / 255) * 2 - 1) * 127)
+
+Output-logit deployment scale:
+
+    1 / 32
+
+The software export path was aligned to the ARM/frozen-hardware deployment
+contract.
+
+
+===============================================================================
+5. TRAINING DEFAULTS
+===============================================================================
+
+Optimizer:
+    Adam
+
+Learning rate:
+    1e-3
+
+Loss:
+    Weighted Cross-Entropy
+
+Batch size:
+    64
+
+Epochs:
+    30
+
+Early stopping patience:
+    7
+
+Checkpoint selection:
+    Best Validation Macro-F1
+
+Dataset split strategy:
+    Five subject-disjoint folds
+
+Leakage prevention:
+    Explicit subject leakage checks
+
+
+===============================================================================
+6. MODEL EXPORT PIPELINE
+===============================================================================
+
+The model/export flow supports:
+
+    PyTorch TinyFatigueCNN
+        ->
+    Quantization / calibration
+        ->
+    weights.bin
+        ->
+    model_manifest.json
+        ->
+    QCFG
+        ->
+    ARM / FPGA deployment
+
+Primary artifacts:
+
+    weights.bin
+    model_manifest.json
+    config_v1.qcfg
+
+
+===============================================================================
+7. ACTIVE MODEL STATUS
+===============================================================================
+
+Current active model:
+
+    Demo / bring-up model
+
+Model version:
+
+    test-a
+
+This model is suitable for:
+    - software verification
+    - protocol verification
+    - bit-exact verification
+    - board bring-up
+    - integration testing
+
+It is NOT yet the final scientifically qualified fatigue model.
+
+
+===============================================================================
+8. ACTIVE ARTIFACT HASHES
+===============================================================================
+
+model_manifest.json SHA256:
+
+    cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869
+
+weights.bin SHA256:
+
+    5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6
+
+config_v1.qcfg SHA256:
+
+    353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999
+
+QCFG:
+    Format version       : 1
+    Size                 : 24,284 bytes
+    CRC                  : Valid
+
+
+===============================================================================
+9. FINAL TRAINED MODEL METRICS
+===============================================================================
+
+FINAL TRAINED MODEL METRICS: NOT AVAILABLE
+
+The following metrics are not currently available and were not inferred:
+
+    Accuracy
+    Macro-F1
+    Per-class recall
+    Confusion matrix
+    Float-vs-INT8 accuracy delta
+
+These metrics must be produced only after the final subject-independent model is
+trained and evaluated.
+
+
+===============================================================================
+10. SOFTWARE READINESS
+===============================================================================
+
+SOFTWARE READINESS:
+
+    PASS
+
+The software stack is ready for physical board bring-up.
+
+Verified readiness includes:
+
+    - host camera/ROI path
+    - Python protocol path
+    - ARM protocol compatibility
+    - reconnect handling
+    - timeout behavior
+    - model/export contract compatibility
+    - release metadata
+    - QCFG validation
+    - result correlation
+    - storage/logging
+    - software integration tests
+    - ARM build validation
+
+
+===============================================================================
+11. REMAINING BOARD-ONLY TASKS
+===============================================================================
+
+The following tasks require the physical Zynq board:
+
+1. Boot/link the ARM application against the frozen XSA/BSP.
+
+2. Exercise real Ethernet communication:
+       Host
+         <->
+       ARM
+
+3. Exercise:
+       configuration
+       inference
+       stop
+       reconnect
+
+4. Run physical DMA polling loopback.
+
+5. Run physical DMA interrupt loopback.
+
+6. Run bit-exact FPGA inference using a known fixed ROI.
+
+7. Compare physical FPGA logits against the Golden INT8 model.
+
+8. Measure:
+       FPGA latency p50
+       FPGA latency p95
+       FPGA latency p99
+       inference/s
+       end-to-end latency
+       ARM CPU load
+       PS-only vs PS+PL speedup
+       power
+       energy/inference
+       temperature
+
+9. Complete 60-minute board soak/recovery testing.
+
+
+===============================================================================
+12. REMAINING MODEL-QUALITY TASKS
+===============================================================================
+
+The final AI-model release still requires:
+
+1. Train the final subject-independent fatigue dataset.
+
+2. Evaluate on held-out subjects.
+
+3. Record:
+       Accuracy
+       Macro-F1
+       per-class precision/recall/F1
+       confusion matrix
+
+4. Compare:
+       Float model
+       INT8 Golden model
+
+5. Export a new versioned artifact set:
+       weights.bin
+       model_manifest.json
+       QCFG
+
+6. Record SHA256 hashes of the final release artifacts.
+
+7. Replace the current demo/bring-up model only after complete evidence is
+   available.
+
+
+===============================================================================
+13. HARDWARE INTEGRITY
+===============================================================================
+
+03_fpga_pl modified:
+
+    NO
+
+The frozen P8 idx32 hardware baseline was not modified during software
+finalization.
+
+All nine recorded frozen source/artifact/report hashes were verified against the
+hardware freeze report.
+
+Hardware baseline remains:
+
+    XC7Z020-2CLG400I
+    QNN_PAR_MAC = 8
+    100 MHz
+    AXI4-Stream 64-bit
+    AXI DMA Simple Mode
+    INT8 weights / activations
+    INT32 accumulators
+    runtime-loadable QCFG
+    P8 idx32 frozen implementation
+
+
+===============================================================================
+14. FINAL SOFTWARE FREEZE SUMMARY
+===============================================================================
+
+Hardware:
+    FROZEN / UNCHANGED
+
+Software:
+    PASS / BOARD-READY
+
+Host Python:
+    PASS
+
+ARM software:
+    PASS
+
+Host <-> ARM stub integration:
+    PASS
+
+Current model:
+    Demo / bring-up
+
+Final trained-model scientific metrics:
+    NOT AVAILABLE
+
+Next engineering stage:
+
+    PHYSICAL BOARD BRING-UP
+
+Recommended order:
+
+    Frozen BIT/XSA
+        ->
+    Build/verify Vitis platform + BSP
+        ->
+    Build ARM application
+        ->
+    Boot Zynq
+        ->
+    Host <-> ARM Ethernet
+        ->
+    LOAD_CONFIG
+        ->
+    DMA physical loopback
+        ->
+    Fixed ROI
+        ->
+    FPGA logits vs Golden
+        ->
+    Real camera inference
+        ->
+    Latency / FPS / CPU / Power
+        ->
+    60-minute soak
+
+
+===============================================================================
+FINAL STATUS
+===============================================================================
+
+    SOFTWARE READINESS : PASS
+    HARDWARE INTEGRITY : PASS
+    03_fpga_pl CHANGED : NO
+    BOARD BRING-UP      : READY
+    FINAL MODEL METRICS : PENDING
+
+END OF REPORT
+===============================================================================

@@ -1,0 +1,22 @@
+requirement_id,requirement,status,evidence
+REQ-PROTO,Host/ARM protocol/header/enum/endian compatibility,PASS,logs/contracts.log
+REQ-TRACE,session/frame/job/config/timestamp traceability,PASS,logs/traceability.log
+REQ-NUM,Required Golden integer mismatch count = 0,PASS,logs/stage3_test.log
+REQ-TWO-CFG,Two weight/config sets without resynthesis,PASS,logs/stage3_test.log
+REQ-HLS,HLS component C-sim incl. TLAST fault,BLOCKED,fault_injection_results.csv
+REQ-XSA,Final bitstream/XSA generated,PASS,artifacts/fpga/generated/system_p8_idx32
+REQ-ARM-ELF,Production REAL ARM executable matches current source/XSA,PASS,artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/build_manifest.json
+REQ-TIMING,100 MHz post-route WNS >= 0,PASS,reports/timing_summary.txt
+REQ-RESOURCE,LUT/FF/BRAM/DSP within budgets,PASS,reports/resource_utilization.txt
+REQ-REAL-FPGA,Real FPGA inference through Stage2 production backend,BLOCKED,reports/performance_summary.csv
+REQ-FPGA-LAT,FPGA job p95 <= 50 ms,BLOCKED,reports/performance_summary.csv
+REQ-E2E-RATE,>=15 valid inference/s full live path,BLOCKED,reports/performance_summary.csv
+REQ-E2E-LAT,E2E p95 <= 200 ms,BLOCKED,reports/performance_summary.csv
+REQ-STOP,STOP ack p95 <=100 ms; graceful <=2 s,BLOCKED,reports/performance_summary.csv
+REQ-INVALID,No INVALID/STALE/ERROR displayed as valid,PASS,logs/stage1.log
+REQ-HISTORY,Persistent SQLite history keyed by official session/frame,PASS,logs/traceability.log
+REQ-RTL-WATCHDOG,Short stream stalls are bounded by supervisor; external reset restores RTL,PASS,rtl_stream_watchdog/result.json
+REQ-FAULT,Fault injection suite,BLOCKED,reports/fault_injection_results.csv
+REQ-SOAK,60-minute physical stable run,BLOCKED,reports/soak_summary.json
+REQ-APP,Subject-independent active-model INT8 Macro-F1 >=0.75,BLOCKED,reports/application_metrics.json
+REQ-POWER,ARM-only baseline / FPGA speedup / available power method,BLOCKED,reports/power_summary.csv

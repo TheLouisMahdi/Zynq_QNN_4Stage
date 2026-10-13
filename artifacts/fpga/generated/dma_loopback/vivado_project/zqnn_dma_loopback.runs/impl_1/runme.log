@@ -1,0 +1,1024 @@
+
+*** Running vivado
+    with args -log zqnn_dma_loopback_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source zqnn_dma_loopback_wrapper.tcl -notrace
+
+
+ECHO is off.
+ECHO is off.
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source zqnn_dma_loopback_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 463.480 ; gain = 184.469
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2023.2/data/ip'.
+Command: link_design -top zqnn_dma_loopback_wrapper -part xc7z020clg400-2
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0.dcp' for cell 'zqnn_dma_loopback_i/axi_dma_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axis_loopback_fifo_0/zqnn_dma_loopback_axis_loopback_fifo_0.dcp' for cell 'zqnn_dma_loopback_i/axis_loopback_fifo'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/zqnn_dma_loopback_dma_hp0_0.dcp' for cell 'zqnn_dma_loopback_i/dma_hp0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_processing_system7_0_0/zqnn_dma_loopback_processing_system7_0_0.dcp' for cell 'zqnn_dma_loopback_i/processing_system7_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_rst_ps7_100M_0/zqnn_dma_loopback_rst_ps7_100M_0.dcp' for cell 'zqnn_dma_loopback_i/rst_ps7_100M'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_auto_pc_0/zqnn_dma_loopback_auto_pc_0.dcp' for cell 'zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc'
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.365 . Memory (MB): peak = 970.230 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 235 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_processing_system7_0_0/zqnn_dma_loopback_processing_system7_0_0.xdc] for cell 'zqnn_dma_loopback_i/processing_system7_0/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_processing_system7_0_0/zqnn_dma_loopback_processing_system7_0_0.xdc] for cell 'zqnn_dma_loopback_i/processing_system7_0/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_rst_ps7_100M_0/zqnn_dma_loopback_rst_ps7_100M_0_board.xdc] for cell 'zqnn_dma_loopback_i/rst_ps7_100M/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_rst_ps7_100M_0/zqnn_dma_loopback_rst_ps7_100M_0_board.xdc] for cell 'zqnn_dma_loopback_i/rst_ps7_100M/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_rst_ps7_100M_0/zqnn_dma_loopback_rst_ps7_100M_0.xdc] for cell 'zqnn_dma_loopback_i/rst_ps7_100M/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_rst_ps7_100M_0/zqnn_dma_loopback_rst_ps7_100M_0.xdc] for cell 'zqnn_dma_loopback_i/rst_ps7_100M/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0.xdc] for cell 'zqnn_dma_loopback_i/axi_dma_0/U0'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0.xdc:56]
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0.xdc:61]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0.xdc] for cell 'zqnn_dma_loopback_i/axi_dma_0/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_1/bd_edad_psr_aclk_0_board.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_1/bd_edad_psr_aclk_0_board.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_1/bd_edad_psr_aclk_0.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_1/bd_edad_psr_aclk_0.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_ar_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:63]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:73]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:76]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:79]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:94]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:97]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:100]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:104]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:107]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:110]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:113]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:119]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:122]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:125]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:128]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:134]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:137]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:140]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:143]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:146]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:149]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:152]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:155]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:161]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:164]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:167]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:171]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:174]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc:178]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_11/bd_edad_sarn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_ar_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_r_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:63]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:73]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:76]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:79]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:94]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:97]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:100]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:104]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:107]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:110]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:113]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:119]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:122]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:125]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:128]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:134]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:137]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:140]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:143]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:146]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:149]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:152]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:155]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:158]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:161]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:164]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:167]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:171]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:174]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc:178]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_12/bd_edad_srn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_r_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_aw_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:63]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:73]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:76]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:79]
+INFO: [Common 17-14] Message 'Vivado 12-180' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:94]
+INFO: [Common 17-14] Message 'Vivado_Tcl 4-921' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc:94]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_17/bd_edad_sawn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_aw_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_18/bd_edad_swn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_w_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_18/bd_edad_swn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_w_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_19/bd_edad_sbn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_b_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_19/bd_edad_sbn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_b_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_21/bd_edad_m00arn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_ar_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_21/bd_edad_m00arn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_ar_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_22/bd_edad_m00rn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_r_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_22/bd_edad_m00rn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_r_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_23/bd_edad_m00awn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_23/bd_edad_m00awn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_24/bd_edad_m00wn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_w_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_24/bd_edad_m00wn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_w_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_25/bd_edad_m00bn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_b_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/bd_0/ip/ip_25/bd_edad_m00bn_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_b_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/smartconnect.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/smartconnect.xdc:1]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_dma_hp0_0/smartconnect.xdc] for cell 'zqnn_dma_loopback_i/dma_hp0/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/axi_dma_0/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.gen/sources_1/bd/zqnn_dma_loopback/ip/zqnn_dma_loopback_axi_dma_0_0/zqnn_dma_loopback_axi_dma_0_0_clocks.xdc] for cell 'zqnn_dma_loopback_i/axi_dma_0/U0'
+INFO: [Project 1-1714] 46 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-1687] 445 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1746.168 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 118 instances were transformed.
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 1 instance 
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 111 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 6 instances
+
+The system cannot find the path specified.
+20 Infos, 102 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:22 ; elapsed = 00:00:25 . Memory (MB): peak = 1746.168 ; gain = 1238.422
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1746.168 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 19358992a
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.732 . Memory (MB): peak = 1746.168 ; gain = 0.000
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 19358992a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.184 . Memory (MB): peak = 2082.754 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 19358992a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.196 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Phase 1 Initialization | Checksum: 19358992a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.199 . Memory (MB): peak = 2082.754 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 19358992a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.530 . Memory (MB): peak = 2082.754 ; gain = 0.000
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 19358992a
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.591 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Phase 2 Timer Update And Timing Data Collection | Checksum: 19358992a
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.594 . Memory (MB): peak = 2082.754 ; gain = 0.000
+
+Phase 3 Retarget
+INFO: [Opt 31-1566] Pulled 3 inverters resulting in an inversion of 34 pins
+INFO: [Opt 31-138] Pushed 14 inverter(s) to 89 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 1c70155da
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.866 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Retarget | Checksum: 1c70155da
+INFO: [Opt 31-389] Phase Retarget created 39 cells and removed 123 cells
+INFO: [Opt 31-1021] In phase Retarget, 40 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 120ecb194
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.981 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Constant propagation | Checksum: 120ecb194
+INFO: [Opt 31-389] Phase Constant propagation created 20 cells and removed 208 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 40 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 12c6fa2a8
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Sweep | Checksum: 12c6fa2a8
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 285 cells
+INFO: [Opt 31-1021] In phase Sweep, 51 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-194] Inserted BUFG zqnn_dma_loopback_i/processing_system7_0/inst/FCLK_CLK0_BUFG_inst to drive 6460 load(s) on clock net zqnn_dma_loopback_i/processing_system7_0/inst/FCLK_CLK0_BUFG
+INFO: [Opt 31-193] Inserted 1 BUFG(s) on clock nets
+Phase 6 BUFG optimization | Checksum: 1888bf507
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2082.754 ; gain = 0.000
+BUFG optimization | Checksum: 1888bf507
+INFO: [Opt 31-662] Phase BUFG optimization created 1 cells of which 1 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][10]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][11]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][12]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][13]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][14]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][15]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][16]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][17]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][18]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][19]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][1]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][20]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][21]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][22]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][23]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][24]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][25]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][26]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][27]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][28]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][29]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][2]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][30]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][31]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][9]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][8]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][3]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][4]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][5]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][6]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][7]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][0]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][10]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][11]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][12]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][1]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][2]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][3]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][4]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][5]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][6]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][7]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][8]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][9]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][0]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][10]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][11]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][12]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][13]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][14]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][15]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][16]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][17]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][18]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][19]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][1]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][2]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][3]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][8]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][9]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_fifo_0/memory_reg[3][0]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_fifo_0/memory_reg[3][1]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[10].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[15].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[16].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[1].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[2].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[3].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[4].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[5].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[6].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[7].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[8].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[9].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_w_cmd_fifo.w_cmd_fifo/gen_srls[1].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_w_cmd_fifo.w_cmd_fifo/gen_srls[2].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst/inst_si_handler/gen_m_axis_arb_fifo.inst_axis_arb_fifo/gen_srls[1].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[0].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[4].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[5].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[6].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[7].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][11]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][13]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][14]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][19]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][20]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][21]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][22]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][23]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][24]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][25]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][26]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][27]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][28]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][29]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][30]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][31]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][32]_srl4 due to none static srl address bits
+INFO: [Common 17-14] Message 'Opt 31-1131' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 1888bf507
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Shift Register Optimization | Checksum: 1888bf507
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 18f873d7f
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Post Processing Netlist | Checksum: 18f873d7f
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 40 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 135e22738
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.754 ; gain = 0.000
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 135e22738
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Phase 9 Finalization | Checksum: 135e22738
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.754 ; gain = 0.000
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              39  |             123  |                                             40  |
+|  Constant propagation         |              20  |             208  |                                             40  |
+|  Sweep                        |               0  |             285  |                                             51  |
+|  BUFG optimization            |               1  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             40  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 135e22738
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.754 ; gain = 0.000
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 2082.754 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 6 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 3 WE to EN ports
+Number of BRAM Ports augmented: 12 newly gated: 4 Total Ports: 12
+Ending PowerOpt Patch Enables Task | Checksum: 14a5a77ea
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.087 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Ending Power Optimization Task | Checksum: 14a5a77ea
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2254.668 ; gain = 171.914
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 14a5a77ea
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 909de21a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.043 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+51 Infos, 202 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:12 . Memory (MB): peak = 2254.668 ; gain = 508.500
+INFO: [runtcl-4] Executing : report_drc -file zqnn_dma_loopback_wrapper_drc_opted.rpt -pb zqnn_dma_loopback_wrapper_drc_opted.pb -rpx zqnn_dma_loopback_wrapper_drc_opted.rpx
+Command: report_drc -file zqnn_dma_loopback_wrapper_drc_opted.rpt -pb zqnn_dma_loopback_wrapper_drc_opted.pb -rpx zqnn_dma_loopback_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.runs/impl_1/zqnn_dma_loopback_wrapper_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.030 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.061 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.029 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.171 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.runs/impl_1/zqnn_dma_loopback_wrapper_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 64f2dda2
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.105 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: ab4a6b2e
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: f072ca20
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:06 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: f072ca20
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:06 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: f072ca20
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:06 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 16df75060
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 142233e20
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 142233e20
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 2.4 Global Placement Core
+
+Phase 2.4.1 UpdateTiming Before Physical Synthesis
+Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: 10baa3861
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 2.4.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 370 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 129 nets or LUTs. Breaked 0 LUT, combined 129 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            129  |                   129  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            129  |                   129  |           0  |           4  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.4.2 Physical Synthesis In Placer | Checksum: 5161156c
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:15 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 2.4 Global Placement Core | Checksum: 982cb8c9
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:15 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 2 Global Placement | Checksum: 982cb8c9
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:15 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 11fd5ddb5
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:16 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 42562b3e
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:18 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: d998211d
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:18 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 927b57d5
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:18 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 3.5 Small Shape Detail Placement
+Phase 3.5 Small Shape Detail Placement | Checksum: f837a639
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:22 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 3.6 Re-assign LUT pins
+Phase 3.6 Re-assign LUT pins | Checksum: 105f31253
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:22 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 3.7 Pipeline Register Optimization
+Phase 3.7 Pipeline Register Optimization | Checksum: e4b295ca
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:22 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: e4b295ca
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:23 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 157b619ad
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=3.754 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1347903c6
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.667 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 1347903c6
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.893 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 157b619ad
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=3.754. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 125c83cfe
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 4.1 Post Commit Optimization | Checksum: 125c83cfe
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 125c83cfe
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                2x2|
+|___________|___________________|___________________|
+|      South|                1x1|                2x2|
+|___________|___________________|___________________|
+|       East|                1x1|                1x1|
+|___________|___________________|___________________|
+|       West|                1x1|                2x2|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 125c83cfe
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 4.3 Placer Reporting | Checksum: 125c83cfe
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2254.668 ; gain = 0.000
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: deb5d09c
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Ending Placer Task | Checksum: c1bb92ec
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:27 . Memory (MB): peak = 2254.668 ; gain = 0.000
+86 Infos, 202 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:00:36 ; elapsed = 00:00:29 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [runtcl-4] Executing : report_io -file zqnn_dma_loopback_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.066 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [runtcl-4] Executing : report_utilization -file zqnn_dma_loopback_wrapper_utilization_placed.rpt -pb zqnn_dma_loopback_wrapper_utilization_placed.pb
+INFO: [runtcl-4] Executing : report_control_sets -verbose -file zqnn_dma_loopback_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.040 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.068 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.841 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.056 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.998 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.runs/impl_1/zqnn_dma_loopback_wrapper_placed.dcp' has been generated.
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. Skipping all physical synthesis optimizations.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+95 Infos, 202 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.061 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.883 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.058 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 2254.668 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 2254.668 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.runs/impl_1/zqnn_dma_loopback_wrapper_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 6fa65cd5 ConstDB: 0 ShapeSum: 52153617 RouteDB: 0
+Post Restoration Checksum: NetGraph: 5f703625 | NumContArr: 525998b9 | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 2371bc418
+
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:28 . Memory (MB): peak = 2344.559 ; gain = 89.891
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 2371bc418
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:28 . Memory (MB): peak = 2344.559 ; gain = 89.891
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 2371bc418
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:28 . Memory (MB): peak = 2344.559 ; gain = 89.891
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 2e4542e6b
+
+Time (s): cpu = 00:00:38 ; elapsed = 00:00:32 . Memory (MB): peak = 2389.926 ; gain = 135.258
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.789  | TNS=0.000  | WHS=-0.367 | THS=-722.192|
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 8482
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 8482
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 2a1ec5fb8
+
+Time (s): cpu = 00:00:40 ; elapsed = 00:00:34 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 3 Initial Routing
+
+Phase 3.1 Global Routing
+Phase 3.1 Global Routing | Checksum: 2a1ec5fb8
+
+Time (s): cpu = 00:00:40 ; elapsed = 00:00:34 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 3.2 Initial Net Routing
+Phase 3.2 Initial Net Routing | Checksum: 2cab5ddf0
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:35 . Memory (MB): peak = 2403.730 ; gain = 149.062
+Phase 3 Initial Routing | Checksum: 2cab5ddf0
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:35 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 4 Rip-up And Reroute
+
+Phase 4.1 Global Iteration 0
+ Number of Nodes with overlaps = 477
+ Number of Nodes with overlaps = 9
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.744  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 4.1 Global Iteration 0 | Checksum: 21acdcb3a
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:38 . Memory (MB): peak = 2403.730 ; gain = 149.062
+Phase 4 Rip-up And Reroute | Checksum: 21acdcb3a
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:38 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 5 Delay and Skew Optimization
+
+Phase 5.1 Delay CleanUp
+
+Phase 5.1.1 Update Timing
+Phase 5.1.1 Update Timing | Checksum: 1bc2736f0
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:38 . Memory (MB): peak = 2403.730 ; gain = 149.062
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.840  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Delay CleanUp | Checksum: 1bc2736f0
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:38 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 5.2 Clock Skew Optimization
+Phase 5.2 Clock Skew Optimization | Checksum: 1bc2736f0
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:38 . Memory (MB): peak = 2403.730 ; gain = 149.062
+Phase 5 Delay and Skew Optimization | Checksum: 1bc2736f0
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:38 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 6 Post Hold Fix
+
+Phase 6.1 Hold Fix Iter
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 1d1913fbc
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:39 . Memory (MB): peak = 2403.730 ; gain = 149.062
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.840  | TNS=0.000  | WHS=0.016  | THS=0.000  |
+
+Phase 6.1 Hold Fix Iter | Checksum: 14f810026
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:39 . Memory (MB): peak = 2403.730 ; gain = 149.062
+Phase 6 Post Hold Fix | Checksum: 14f810026
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:39 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 7 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 1.41462 %
+  Global Horizontal Routing Utilization  = 1.87263 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 7 Route finalize | Checksum: 14f810026
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:39 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 8 Verifying routed nets
+
+ Verification completed successfully
+Phase 8 Verifying routed nets | Checksum: 14f810026
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:39 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 9 Depositing Routes
+Phase 9 Depositing Routes | Checksum: 17a7f75e6
+
+Time (s): cpu = 00:00:53 ; elapsed = 00:00:39 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Phase 10 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=3.840  | TNS=0.000  | WHS=0.016  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 10 Post Router Timing | Checksum: 17a7f75e6
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:40 . Memory (MB): peak = 2403.730 ; gain = 149.062
+INFO: [Route 35-16] Router Completed Successfully
+
+Phase 11 Post-Route Event Processing
+Phase 11 Post-Route Event Processing | Checksum: 15c3d9506
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:40 . Memory (MB): peak = 2403.730 ; gain = 149.062
+Ending Routing Task | Checksum: 15c3d9506
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:40 . Memory (MB): peak = 2403.730 ; gain = 149.062
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+110 Infos, 202 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:00:56 ; elapsed = 00:00:42 . Memory (MB): peak = 2403.730 ; gain = 149.062
+INFO: [runtcl-4] Executing : report_drc -file zqnn_dma_loopback_wrapper_drc_routed.rpt -pb zqnn_dma_loopback_wrapper_drc_routed.pb -rpx zqnn_dma_loopback_wrapper_drc_routed.rpx
+Command: report_drc -file zqnn_dma_loopback_wrapper_drc_routed.rpt -pb zqnn_dma_loopback_wrapper_drc_routed.pb -rpx zqnn_dma_loopback_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.runs/impl_1/zqnn_dma_loopback_wrapper_drc_routed.rpt.
+report_drc completed successfully
+INFO: [runtcl-4] Executing : report_methodology -file zqnn_dma_loopback_wrapper_methodology_drc_routed.rpt -pb zqnn_dma_loopback_wrapper_methodology_drc_routed.pb -rpx zqnn_dma_loopback_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file zqnn_dma_loopback_wrapper_methodology_drc_routed.rpt -pb zqnn_dma_loopback_wrapper_methodology_drc_routed.pb -rpx zqnn_dma_loopback_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.runs/impl_1/zqnn_dma_loopback_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [runtcl-4] Executing : report_power -file zqnn_dma_loopback_wrapper_power_routed.rpt -pb zqnn_dma_loopback_wrapper_power_summary_routed.pb -rpx zqnn_dma_loopback_wrapper_power_routed.rpx
+Command: report_power -file zqnn_dma_loopback_wrapper_power_routed.rpt -pb zqnn_dma_loopback_wrapper_power_summary_routed.pb -rpx zqnn_dma_loopback_wrapper_power_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+120 Infos, 203 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [runtcl-4] Executing : report_route_status -file zqnn_dma_loopback_wrapper_route_status.rpt -pb zqnn_dma_loopback_wrapper_route_status.pb
+INFO: [runtcl-4] Executing : report_timing_summary -max_paths 10 -report_unconstrained -file zqnn_dma_loopback_wrapper_timing_summary_routed.rpt -pb zqnn_dma_loopback_wrapper_timing_summary_routed.pb -rpx zqnn_dma_loopback_wrapper_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [runtcl-4] Executing : report_incremental_reuse -file zqnn_dma_loopback_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [runtcl-4] Executing : report_clock_utilization -file zqnn_dma_loopback_wrapper_clock_utilization_routed.rpt
+INFO: [runtcl-4] Executing : report_bus_skew -warn_on_violation -file zqnn_dma_loopback_wrapper_bus_skew_routed.rpt -pb zqnn_dma_loopback_wrapper_bus_skew_routed.pb -rpx zqnn_dma_loopback_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 2423.262 ; gain = 12.875
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.721 . Memory (MB): peak = 2436.148 ; gain = 21.828
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2436.148 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.138 . Memory (MB): peak = 2436.148 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.013 . Memory (MB): peak = 2436.148 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2436.148 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.894 . Memory (MB): peak = 2436.148 ; gain = 25.762
+INFO: [Common 17-1381] The checkpoint 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vivado_project/zqnn_dma_loopback.runs/impl_1/zqnn_dma_loopback_wrapper_routed.dcp' has been generated.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_w_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_w_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/s01_nodes/s01_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[1].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_w_node/inst/inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[1].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_b_node/inst/inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to distributed. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/dma_hp0/inst/m00_nodes/m00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst block.
+INFO: [Memdata 28-208] The XPM instance: <zqnn_dma_loopback_i/axis_loopback_fifo/inst/gen_fifo.xpm_fifo_axis_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst> is part of IP: <zqnn_dma_loopback_i/axis_loopback_fifo>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+INFO: [Memdata 28-167] Found XPM memory block zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_XD_FIFO/NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to auto. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_XD_FIFO/NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst block.
+INFO: [Memdata 28-208] The XPM instance: <zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst> is part of IP: <zqnn_dma_loopback_i/axi_dma_0>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+INFO: [Memdata 28-208] The XPM instance: <zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/GEN_INCLUDE_MM2S_SF.I_RD_SF/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst> is part of IP: <zqnn_dma_loopback_i/axi_dma_0>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+Command: write_bitstream -force zqnn_dma_loopback_wrapper.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [DRC REQP-165] writefirst: Synchronous clocking is detected for BRAM (zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/GEN_INCLUDE_MM2S_SF.I_RD_SF/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_1) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [DRC REQP-165] writefirst: Synchronous clocking is detected for BRAM (zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_1) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [DRC REQP-181] writefirst: Synchronous clocking is detected for BRAM (zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/GEN_INCLUDE_MM2S_SF.I_RD_SF/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [DRC REQP-181] writefirst: Synchronous clocking is detected for BRAM (zqnn_dma_loopback_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 4 Advisories
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./zqnn_dma_loopback_wrapper.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Project 1-1876] WebTalk data collection is mandatory when using a ULT device. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+36 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:19 ; elapsed = 00:00:16 . Memory (MB): peak = 2882.078 ; gain = 445.930
+INFO: [Common 17-206] Exiting Vivado at Fri Sep 25 16:50:42 2026...

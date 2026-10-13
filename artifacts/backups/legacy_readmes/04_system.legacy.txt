@@ -1,0 +1,15 @@
+Zynq QNN Project — Stage 4 System Integration
+=============================================
+
+This folder freezes cross-stage contracts, runs release regression, collects
+hardware evidence, and packages the final reproducible demo. It does not claim
+hardware measurements that have not been produced on the AX7Z020B.
+
+Quick software/stub release regression:
+    python tests/run_release.py
+
+Hardware evidence collection after Vivado/board runs:
+    python final/collect_hardware_evidence.py
+    python final/finalize_reports.py
+
+See final/FINAL_RUN_INSTRUCTIONS.txt for the full board flow.

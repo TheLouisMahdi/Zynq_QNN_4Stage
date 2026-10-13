@@ -1,0 +1,15 @@
+camera unavailable | PASS | camera unavailable
+malformed visual payload | PASS | Host visual structural validation
+invalid magic | PASS | Host parser rejects bad magic
+invalid version | PASS | Host parser rejects non-1.0 protocol
+invalid length | PASS | Host parser enforces 32768 max payload
+payload CRC | PASS | Host parser rejects CRC mismatch
+invalid result display | PASS | Dashboard clears valid fields on ERROR
+storage failure | PASS | SQLite initialization failure detected
+queue full | PASS | Stage2 test_queue_full
+DMA timeout | PASS | Stage2 accelerator timeout path
+result/job mismatch | PASS | Stage2 unknown completion injection
+stop during in-flight job | PASS | Stage2 stop/drain regression
+TCP disconnect/reconnect | PASS | Stage2 connection state regression
+invalid accelerator config | PASS | Stage3 CRC/atomic config replacement regression
+incorrect TLAST | BLOCKED | Fault test is implemented in qnn_accel_tb.cpp; Vitis HLS unavailable in this environment

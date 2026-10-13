@@ -1,0 +1,10 @@
+{
+  "bundle": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\model_bundles\\eye_mouth_v9_calibrated_8bbf714e3275cfa4",
+  "zip": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\deployment\\eye_mouth_calibrated\\eye_mouth_calibrated_candidate.zip",
+  "zip_sha256": "c9c1592e344678c477b14648e657e8d8c193b439db8239e62626fbae23777709",
+  "qcfg_version": 9,
+  "qcfg_sha256": "8bbf714e3275cfa4c96d85c40a9c3ab5812d4701148faa797a00d10e730bae51",
+  "activated": false,
+  "live_pipeline_ready": false,
+  "requires_neutral_calibration": true
+}

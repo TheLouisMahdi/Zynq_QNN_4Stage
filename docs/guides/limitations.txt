@@ -1,0 +1,12 @@
+REMAINING LIMITATIONS AFTER SOFTWARE FINALIZATION
+=================================================
+1. The frozen P8 idx32 bitstream/XSA is verified off-board, but the production
+   XAxidma/XQnn_accel/XScuGic backend still requires execution on the AX7Z020B.
+2. DMA polling/IRQ loopback and on-board bit-exact inference require the board.
+3. FPGA latency, live-camera throughput/E2E latency, STOP timing, ARM CPU load,
+   PS-only versus PS+PL speedup, power/energy and thermal measurements require
+   the physical board.
+4. The required 60-minute physical soak has not been executed.
+5. UTA-RLDD subject-independent final trained-model evaluation is not present;
+   final Accuracy, Macro-F1, per-class recall, confusion matrix and Float/INT8
+   deltas remain a model-quality task. No values are fabricated.

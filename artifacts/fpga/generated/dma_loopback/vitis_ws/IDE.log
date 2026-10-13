@@ -1,0 +1,17 @@
+16:58:32 DEBUG : Logs will be stored at 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vitis_ws/IDE.log'.
+16:58:34 INFO  : Registering command handlers for Vitis TCF services
+16:58:36 INFO  : Platform repository initialization has completed.
+16:58:36 INFO  : Successfully done query RDI_DATADIR 
+16:58:37 INFO  : plnx-install-location is set to ''
+16:59:10 INFO  : Platform 'zqnn_dma_loopback' is added to custom repositories.
+16:59:50 INFO  : Checking for BSP changes to sync application flags for project 'dma_loopback'...
+16:59:53 ERROR : xsct server communication channel has closed unexpectedly.
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:186) ~[?:?]
+	at java.net.SocketInputStream.read(SocketInputStream.java:140) ~[?:?]
+	at java.io.BufferedInputStream.read1(BufferedInputStream.java:290) ~[?:?]
+	at java.io.BufferedInputStream.read(BufferedInputStream.java:351) ~[?:?]
+	at java.io.FilterInputStream.read(FilterInputStream.java:107) ~[?:?]
+	at org.eclipse.tcf.core.ChannelTCP.get(ChannelTCP.java:186) ~[org.eclipse.tcf.core_1.7.0.202310091710.jar:?]
+	at org.eclipse.tcf.core.StreamChannel.read(StreamChannel.java:85) ~[org.eclipse.tcf.core_1.7.0.202310091710.jar:?]
+	at org.eclipse.tcf.core.AbstractChannel$1.run(AbstractChannel.java:329) ~[org.eclipse.tcf.core_1.7.0.202310091710.jar:?]

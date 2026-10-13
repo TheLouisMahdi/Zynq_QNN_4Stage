@@ -1,0 +1,9 @@
+ECHO is off.
+ECHO is off.
+no targets found with "name =~ "APU*"". available targets: none
+    while executing
+"error "no targets found with \"$params(filter)\". available targets:$target_list""
+    (procedure "targets" line 177)
+    invoked from within
+"targets -set -nocase -filter {name =~ "APU*"}"
+    (file "D:\Zynq_QNN_Build_4Stage\code\04_system\final\run_final_system_jtag.tcl" line 14)

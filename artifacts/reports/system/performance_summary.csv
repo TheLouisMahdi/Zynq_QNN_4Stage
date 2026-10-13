@@ -1,0 +1,7 @@
+metric,scope,value,unit,must,target,status,evidence
+valid_inference_rate,synthetic_stage2_stub_tcp,364.892,inference/s,15,30,PASS_SYNTHETIC,Local TCP + ARM stub; not FPGA acceptance
+e2e_p95,synthetic_stage2_stub_tcp,3.959,ms,200,120,PASS_SYNTHETIC,Host queue -> C stub -> temporal -> Host
+stop_ack,synthetic_stage2_stub_tcp,1.459,ms,100,,PASS_SYNTHETIC,No in-flight job at stop
+fpga_job_p95,physical_fpga,,ms,50,30,BLOCKED,Requires real FPGA measurement
+valid_inference_rate,physical_end_to_end,,inference/s,15,30,BLOCKED,Requires live camera + board
+e2e_p95,physical_end_to_end,,ms,200,120,BLOCKED,Requires live camera + board

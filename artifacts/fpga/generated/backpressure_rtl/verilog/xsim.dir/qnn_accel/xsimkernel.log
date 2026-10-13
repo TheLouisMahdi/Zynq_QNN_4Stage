@@ -1,0 +1,7 @@
+Running: xsim.dir/qnn_accel/xsimk.exe -simmode gui -wdb qnn_accel.wdb -simrunnum 0 -socket 20601
+Design successfully loaded
+Design Loading Memory Usage: 15748 KB (Peak: 15748 KB)
+Design Loading CPU Usage: 15 ms
+Simulation completed
+Simulation Memory Usage: 198804 KB (Peak: 198804 KB)
+Simulation CPU Usage: 3137030 ms

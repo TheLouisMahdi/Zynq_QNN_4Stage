@@ -1,0 +1,25 @@
+{
+  "error_event": {
+    "validity": "VALID",
+    "score": 70.0,
+    "session_id": 4,
+    "error": "ACCEL_TIMEOUT"
+  },
+  "no_new_frames_after_time_advance": {
+    "validity": "VALID",
+    "score": 70.0
+  },
+  "unanswered_start_after_time_advance": {
+    "request_id": 13,
+    "second_start_allowed": false
+  },
+  "timing_parser": {
+    "actual_wns_ns": 0.209,
+    "parsed_wns_ns": 0.0,
+    "parsed_after_negative_wns_injection": 0.0
+  },
+  "gui_frame_rate_ceiling": {
+    "refresh_ms": 100,
+    "theoretical_frames_per_second": 10.0
+  }
+}

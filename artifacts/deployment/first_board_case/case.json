@@ -1,0 +1,23 @@
+{
+  "config_version": 1,
+  "model_purpose": "active bundle numeric validation; model quality requires independent evaluation",
+  "input": {
+    "shape": [
+      64,
+      64,
+      3
+    ],
+    "dtype": "uint8",
+    "layout": "HWC",
+    "pixel_format": "RGB"
+  },
+  "logits": [
+    1,
+    4,
+    -1
+  ],
+  "config_path": "code\\04_system\\config\\config_v1.qcfg",
+  "qcfg_sha256": "353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999",
+  "roi_sha256": "8dec5fb0de8a0b457c0cf7be559e4ef488e9cf39d5ddb0ff7464b23372ab21fa",
+  "manifest_sha256": "cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869"
+}

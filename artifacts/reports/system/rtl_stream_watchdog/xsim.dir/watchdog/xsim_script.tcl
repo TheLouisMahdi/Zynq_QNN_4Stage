@@ -1,0 +1,1 @@
+xsim {watchdog} -autoloadwcfg -runall

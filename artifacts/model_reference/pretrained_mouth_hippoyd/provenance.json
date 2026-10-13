@@ -1,0 +1,44 @@
+{
+  "retrieved": "2026-10-13",
+  "source_commit": "da2c40be8017c43a7b7b6c029e2df30cf7d54932",
+  "source": "https://github.com/iglaweb/HippoYD",
+  "status": "reference_candidate_not_deployed",
+  "files": [
+    {
+      "path": "out_epoch_80_lite/yawn_model_80.onnx",
+      "url": "https://raw.githubusercontent.com/iglaweb/HippoYD/da2c40be8017c43a7b7b6c029e2df30cf7d54932/out_epoch_80_lite/yawn_model_80.onnx",
+      "bytes": 1757572,
+      "sha256": "bab15edad5ab74d5219f1eaf016b55c46d51160e8e1736ac0b30acf539f059ca"
+    },
+    {
+      "path": "out_epoch_80_full/yawn_model_80.onnx",
+      "url": "https://raw.githubusercontent.com/iglaweb/HippoYD/da2c40be8017c43a7b7b6c029e2df30cf7d54932/out_epoch_80_full/yawn_model_80.onnx",
+      "bytes": 9815081,
+      "sha256": "7e66017cee679103b2ce7334a68acf6132bfb55c05136c1330dcfe99e028be55"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/iglaweb/HippoYD/da2c40be8017c43a7b7b6c029e2df30cf7d54932/README.md",
+      "bytes": 6005,
+      "sha256": "dfcdcd1a87c9a20fe5e457178a26c87bd813fb522feb9ff89b64f572e4074adf"
+    },
+    {
+      "path": "src/model_config.py",
+      "url": "https://raw.githubusercontent.com/iglaweb/HippoYD/da2c40be8017c43a7b7b6c029e2df30cf7d54932/src/model_config.py",
+      "bytes": 140,
+      "sha256": "5cd24bd6033e5acdbde5b87f6923911ea86da6d4acf74e6d7b8e5044079025ef"
+    },
+    {
+      "path": "src/run_yawn_inference_onnx_onnxruntime.py",
+      "url": "https://raw.githubusercontent.com/iglaweb/HippoYD/da2c40be8017c43a7b7b6c029e2df30cf7d54932/src/run_yawn_inference_onnx_onnxruntime.py",
+      "bytes": 3483,
+      "sha256": "5c55bb47061fa46f96fc18ce6bb576a1b2c05beed4e01220f0dcaf042d9bfb96"
+    },
+    {
+      "path": "src/train_dnn_model.py",
+      "url": "https://raw.githubusercontent.com/iglaweb/HippoYD/da2c40be8017c43a7b7b6c029e2df30cf7d54932/src/train_dnn_model.py",
+      "bytes": 16892,
+      "sha256": "7d39700e9f733edbd3fcc762740cf94350d57f228986df98e6be19bcf476b619"
+    }
+  ]
+}

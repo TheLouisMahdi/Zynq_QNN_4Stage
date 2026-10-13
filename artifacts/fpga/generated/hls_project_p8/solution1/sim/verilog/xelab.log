@@ -1,0 +1,225 @@
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.apatb_qnn_accel_top glbl -Oenable_linking_all_libraries -prj qnn_accel.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_16 -L floating_point_v7_0_21 --lib ieee_proposed=./ieee_proposed -s qnn_accel 
+Multi-threading is on. Using 10 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/AESL_axi_s_m_axis.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_m_axis
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/AESL_axi_s_s_axis.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_s_axis
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/AESL_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_qnn_accel_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_a_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_a_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_b_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_b_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_conv_relu_pool.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_conv_relu_pool
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_conv_relu_pool_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_conv_relu_pool_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_conv_relu_pool_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_conv_relu_pool_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_conv_relu_pool_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_conv_relu_pool_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_desc_matches.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_desc_matches
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_gap_one.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_gap_one
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_input_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_input_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_state_12_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_state_12_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_state_24_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_state_24_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_state_conv1_b_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_state_conv1_b_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_state_conv2_b_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_state_conv2_b_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_state_conv3_b_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_state_conv3_b_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_state_fc_w_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_state_fc_w_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_g_state_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_g_state_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_idx3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_idx3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_mac_muladd_8s_8s_32s_32_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_mac_muladd_8s_8s_32s_32_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module qnn_accel_mac_muladd_8s_8s_32s_32_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_mul_32ns_34ns_65_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_mul_32ns_34ns_65_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_mul_32s_32s_64_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_mul_32s_32s_64_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_mux_4_2_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_mux_4_2_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_p_ZL12g_config_buf_0_RAM_2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_p_ZL12g_config_buf_0_RAM_2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_accel_Pipeline_VITIS_LOOP_131_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_accel_Pipeline_VITIS_LOOP_131_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_accel_Pipeline_VITIS_LOOP_235_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_accel_Pipeline_VITIS_LOOP_235_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_accel_Pipeline_VITIS_LOOP_243_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_accel_Pipeline_VITIS_LOOP_243_3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_5.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_7.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_7
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_9.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_9
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_20_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_20_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_13.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_13
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_14.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_14
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_15.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_59_15
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_80_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_qnn_core_load_config_Pipeline_VITIS_LOOP_80_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_read_bytes.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_read_bytes
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_read_bytes_7.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_read_bytes_7
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_read_desc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_read_desc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_regslice_both
+INFO: [VRFC 10-311] analyzing module qnn_accel_regslice_both_w1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_requantize.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_requantize
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_sparsemux_23_4_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_sparsemux_23_4_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_sparsemux_25_4_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_sparsemux_25_4_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_sparsemux_33_4_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_sparsemux_33_4_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_sparsemux_7_2_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_sparsemux_7_2_32_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_sparsemux_9_2_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_sparsemux_9_2_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_sparsemux_9_2_8_1_1_x.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_sparsemux_9_2_8_1_1_x
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_urem_32s_5ns_4_36_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_urem_32s_5ns_4_36_1_divider
+INFO: [VRFC 10-311] analyzing module qnn_accel_urem_32s_5ns_4_36_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_write_bytes.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_write_bytes
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/qnn_accel_write_bytes_6.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module qnn_accel_write_bytes_6
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p8/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.qnn_accel_g_input_RAM_2P_BRAM_1R...
+Compiling module xil_defaultlib.qnn_accel_p_ZL12g_config_buf_0_R...
+Compiling module xil_defaultlib.qnn_accel_g_state_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.qnn_accel_g_state_conv1_b_RAM_AU...
+Compiling module xil_defaultlib.qnn_accel_g_state_12_RAM_AUTO_1R...
+Compiling module xil_defaultlib.qnn_accel_g_state_conv2_b_RAM_AU...
+Compiling module xil_defaultlib.qnn_accel_g_state_24_RAM_AUTO_1R...
+Compiling module xil_defaultlib.qnn_accel_g_state_conv3_b_RAM_AU...
+Compiling module xil_defaultlib.qnn_accel_g_state_fc_w_RAM_AUTO_...
+Compiling module xil_defaultlib.qnn_accel_a_RAM_2P_BRAM_1R1W
+Compiling module xil_defaultlib.qnn_accel_b_RAM_2P_BRAM_1R1W
+Compiling module xil_defaultlib.qnn_accel_read_bytes_7
+Compiling module xil_defaultlib.qnn_accel_sparsemux_9_2_8_1_1(di...
+Compiling module xil_defaultlib.qnn_accel_mac_muladd_8s_8s_32s_3...
+Compiling module xil_defaultlib.qnn_accel_mac_muladd_8s_8s_32s_3...
+Compiling module xil_defaultlib.qnn_accel_flow_control_loop_pipe...
+Compiling module xil_defaultlib.qnn_accel_conv_relu_pool_Pipelin...
+Compiling module xil_defaultlib.qnn_accel_conv_relu_pool
+Compiling module xil_defaultlib.qnn_accel_mul_32ns_34ns_65_1_1(N...
+Compiling module xil_defaultlib.qnn_accel_urem_32s_5ns_4_36_1_di...
+Compiling module xil_defaultlib.qnn_accel_urem_32s_5ns_4_36_1(NU...
+Compiling module xil_defaultlib.qnn_accel_sparsemux_23_4_8_1_1(d...
+Compiling module xil_defaultlib.qnn_accel_conv_relu_pool_1_Pipel...
+Compiling module xil_defaultlib.qnn_accel_conv_relu_pool_1
+Compiling module xil_defaultlib.qnn_accel_conv_relu_pool_2_Pipel...
+Compiling module xil_defaultlib.qnn_accel_conv_relu_pool_2
+Compiling module xil_defaultlib.qnn_accel_idx3
+Compiling module xil_defaultlib.qnn_accel_gap_one
+Compiling module xil_defaultlib.qnn_accel_qnn_accel_Pipeline_VIT...
+Compiling module xil_defaultlib.qnn_accel_mux_4_2_8_1_1(ID=1,din...
+Compiling module xil_defaultlib.qnn_accel_sparsemux_33_4_8_1_1(d...
+Compiling module xil_defaultlib.qnn_accel_qnn_accel_Pipeline_VIT...
+Compiling module xil_defaultlib.qnn_accel_sparsemux_7_2_32_1_1(d...
+Compiling module xil_defaultlib.qnn_accel_qnn_accel_Pipeline_VIT...
+Compiling module xil_defaultlib.qnn_accel_sparsemux_25_4_8_1_1(d...
+Compiling module xil_defaultlib.qnn_accel_write_bytes_6
+Compiling module xil_defaultlib.qnn_accel_read_bytes
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_sparsemux_9_2_8_1_1_x(...
+Compiling module xil_defaultlib.qnn_accel_read_desc
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_desc_matches
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config_P...
+Compiling module xil_defaultlib.qnn_accel_qnn_core_load_config
+Compiling module xil_defaultlib.qnn_accel_write_bytes
+Compiling module xil_defaultlib.qnn_accel_mul_32s_32s_64_1_1(NUM...
+Compiling module xil_defaultlib.qnn_accel_requantize
+Compiling module xil_defaultlib.qnn_accel_control_s_axi
+Compiling module xil_defaultlib.qnn_accel_regslice_both(DataWidt...
+Compiling module xil_defaultlib.qnn_accel_regslice_both(DataWidt...
+Compiling module xil_defaultlib.qnn_accel_regslice_both(DataWidt...
+Compiling module xil_defaultlib.qnn_accel
+Compiling module xil_defaultlib.fifo(DEPTH=3036,WIDTH=64)
+Compiling module xil_defaultlib.fifo(DEPTH=3036)
+Compiling module xil_defaultlib.fifo(DEPTH=3036,WIDTH=1)
+Compiling module xil_defaultlib.AESL_axi_s_s_axis
+Compiling module xil_defaultlib.fifo(DEPTH=1536,WIDTH=64)
+Compiling module xil_defaultlib.fifo(DEPTH=1536)
+Compiling module xil_defaultlib.fifo(DEPTH=1536,WIDTH=1)
+Compiling module xil_defaultlib.AESL_axi_s_m_axis
+Compiling module xil_defaultlib.AESL_axi_slave_control
+Compiling module xil_defaultlib.AESL_deadlock_idx0_monitor
+Compiling module xil_defaultlib.AESL_deadlock_kernel_monitor_top...
+Compiling module xil_defaultlib.nodf_module_intf
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=36)
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=5)
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=18)
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=4)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=4)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=32)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_qnn_accel_top
+Compiling module work.glbl
+Built simulation snapshot qnn_accel

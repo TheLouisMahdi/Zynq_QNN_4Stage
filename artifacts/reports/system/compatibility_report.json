@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "cross_folder_fixes": [
+    {
+      "file": "01_host/app/host_protocol.py",
+      "change": "Adopt ARM official session_id on START_ACCEPTED; clear on STOP_COMPLETED; reject non-1.0 protocol versions.",
+      "reason": "Final session authority and protocol-version compatibility."
+    },
+    {
+      "file": "01_host/app/host_app.py",
+      "change": "Open/close SQLite sessions using official ARM session_id; send frames only while a session is active.",
+      "reason": "End-to-end traceability and no pre-START frame noise."
+    },
+    {
+      "file": "01_host/config/project_config.json",
+      "change": "max_payload_bytes 1048576 -> 32768.",
+      "reason": "One bounded payload limit fits both 12,320-byte visual samples and 24,284-byte QCFG uploads."
+    },
+    {
+      "file": "01_host/tests/test_protocol.py",
+      "change": "Mock START_ACCEPTED now carries a nonzero authoritative session_id.",
+      "reason": "Regression coverage for final session contract."
+    },
+    {
+      "file": "02_arm_ps/include/app_config.h",
+      "change": "Disable Stage1 provisional-session alias compatibility.",
+      "reason": "Host now consumes the authoritative ARM session_id."
+    },
+    {
+      "file": "02_arm_ps/src/accelerator_runtime.c",
+      "change": "Complete the production XAxidma/XQnn_accel/XScuGic config, inference, IRQ, timeout and reset path.",
+      "reason": "Remove the final software placeholder in the real PS-to-PL path."
+    },
+    {
+      "file": "02_arm_ps/src/main.c",
+      "change": "Accept binary QCFG through CONFIG_SET before START and retain host-test fault hooks.",
+      "reason": "Make runtime model loading and fault verification explicit."
+    },
+    {
+      "file": "02_arm_ps/tests_or_stubs/test_stage2.c",
+      "change": "Add queue-full, in-flight STOP, job-mismatch and disconnect/reconnect regressions.",
+      "reason": "Stage4 fault/recovery acceptance."
+    },
+    {
+      "file": "03_fpga_pl/hls/qnn_accel_tb.cpp",
+      "change": "Add malformed TLAST fault injection expecting QNN_STATUS_STREAM_ERROR.",
+      "reason": "Stage4 stream fault acceptance."
+    }
+  ],
+  "verified_by": [
+    "Stage1 17 unit tests",
+    "Stage2 C regression + Stage1 TCP interop",
+    "Stage3 two-config Golden regression",
+    "Stage4 contract + traceability tests"
+  ]
+}

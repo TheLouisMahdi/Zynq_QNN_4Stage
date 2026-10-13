@@ -1,0 +1,12 @@
+{
+  "status": "PASS_SMOKE",
+  "scope": "synthetic_stage2_stub_tcp",
+  "required_seconds": 3600,
+  "requested_seconds": 5.0,
+  "measured_seconds": 5.0597202999997535,
+  "frames": 1831,
+  "valid": 1831,
+  "correlation_mismatch": 0,
+  "errors": [],
+  "physical_board_status": "BLOCKED"
+}

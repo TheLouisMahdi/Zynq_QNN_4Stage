@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="dma_loopback" location="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vitis_ws/dma_loopback" platform="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/vitis_ws/zqnn_dma_loopback/export/zqnn_dma_loopback/zqnn_dma_loopback.xpfm" platformUID="xilinx:::0.0(custom)" systemProject="dma_loopback_system" sysConfig="zqnn_dma_loopback" runtime="cpp" cpu="standalone_domain" cpuInstance="ps7_cortexa9_0" os="standalone" mssSignature="7ece34c5167ccaceb12bf73a00286541">
+  <configuration name="Debug" id="xilinx.gnu.armv7.exe.debug.978521471" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.armv7.exe.release.143526059" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>

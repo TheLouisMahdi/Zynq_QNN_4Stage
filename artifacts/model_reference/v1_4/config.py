@@ -1,0 +1,444 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+APP_VERSION = '1.4.1'
+
+# Platform selection
+_DEFAULT_PLATFORM = "LAPTOP" if os.name == "nt" else "BOARD"
+PLATFORM_MODE = os.getenv("FATIGUE_PLATFORM", _DEFAULT_PLATFORM).strip().upper()
+LANDMARK_BACKEND = os.getenv("FATIGUE_LANDMARK_BACKEND", "MEDIAPIPE").strip().upper()
+FEATURE_BACKEND = os.getenv(
+    "FATIGUE_FEATURE_BACKEND",
+    "PL" if PLATFORM_MODE == "BOARD" else "PYTHON_GOLDEN",
+).strip().upper()
+
+# PL register contract
+PL_UIO_DEVICE = os.getenv("FATIGUE_UIO_DEVICE", "/dev/uio0")
+PL_MAP_SIZE = 0x4000
+PL_CONTROL_OFFSET = 0x0000
+PL_STATUS_OFFSET = 0x0004
+PL_INPUT_OFFSET = 0x1000
+PL_OUTPUT_OFFSET = 0x2000
+PL_START_MASK = 0x00000001
+PL_DONE_MASK = 0x00000002
+PL_TIMEOUT_SEC = 0.25
+
+def _parse_video_source(value: str):
+    """Return an integer camera index or a stream URL/path."""
+    text = str(value).strip()
+    if text.lstrip("+-").isdigit():
+        return int(text)
+    return text
+
+
+VIDEO_SOURCE = _parse_video_source(
+    os.getenv("FATIGUE_VIDEO_SOURCE", "0")
+)
+FRAME_WIDTH = int(os.getenv("FATIGUE_FRAME_WIDTH", "1280" if isinstance(VIDEO_SOURCE, str) else "640"))
+FRAME_HEIGHT = int(os.getenv("FATIGUE_FRAME_HEIGHT", "720" if isinstance(VIDEO_SOURCE, str) else "480"))
+CAMERA_TARGET_FPS = float(os.getenv("FATIGUE_CAMERA_FPS", "30"))
+CAMERA_BUFFER_SIZE = int(os.getenv("FATIGUE_CAMERA_BUFFER", "1"))
+CAMERA_READ_RETRY_SEC = 0.005
+CAMERA_AUTOSIZE_WINDOW = os.getenv("FATIGUE_CAMERA_AUTOSIZE", "1").strip() not in {"0", "false", "False"}
+VISION_PROCESS_MAX_WIDTH = int(os.getenv('FATIGUE_VISION_PROCESS_MAX_WIDTH', '640'))
+MAX_NUM_FACES = 1
+REFINE_LANDMARKS = True
+MIN_FACE_DETECTION_CONFIDENCE = 0.65
+MIN_FACE_TRACKING_CONFIDENCE = 0.7
+DRAW_FACE_MESH = True
+DRAW_FACE_CONTOURS = False
+DRAW_FACE_IRISES = True
+DRAW_FACE_TESSELLATION = DRAW_FACE_MESH
+FACE_MESH_COLOR = (255, 190, 40)
+FACE_CONTOUR_COLOR = (255, 255, 255)
+FACE_IRIS_COLOR = (0, 235, 255)
+FACE_MESH_ALPHA = 0.58
+FACE_MESH_THICKNESS = 1
+FACE_MESH_GLOW_ENABLED = True
+FACE_MESH_GLOW_ALPHA = 0.22
+FACE_MESH_GLOW_THICKNESS = 2
+FACE_MESH_GLOW_BLUR_KERNEL = 5
+FACE_CONTOUR_ALPHA = 0.72
+FACE_CONTOUR_THICKNESS = 1
+FACE_IRIS_ALPHA = 0.92
+FACE_IRIS_THICKNESS = 1
+AUTO_CALIBRATION_MIN_VALID_SEC = 8.0
+AUTO_CALIBRATION_MIN_OPEN_SAMPLES = 150
+AUTO_CALIBRATION_MIN_BLINKS = 3
+AUTO_CALIBRATION_SAMPLE_CAPACITY = 1200
+OPEN_BASELINE_PERCENTILE = 75.0
+CLOSED_BASELINE_PERCENTILE = 50.0
+CLOSED_BASELINE_FALLBACK_RATIO = 0.45
+ONLINE_EYE_BASELINE_ALPHA = 0.001
+ONLINE_MOUTH_BASELINE_ALPHA = 0.001
+ONLINE_ADAPTATION_MIN_QUALITY = 0.85
+OPEN_SAMPLE_CLOSURE_DEGREE_MAX = 0.2
+OPEN_BASELINE_MAX_RELATIVE_MAD = 0.12
+EAR_VALID_MIN = 0.0
+EAR_VALID_MAX = 0.7
+EAR_ABSOLUTE_FALLBACK = 0.2
+EYE_CLOSED_DEGREE = 0.8
+EYE_OPEN_DEGREE = 0.35
+EYE_DEGREE_SMOOTH_WINDOW = 3
+BLINK_BILATERAL_SYNC_SEC = 0.14
+
+DETECTION_PROFILE = os.getenv('FATIGUE_DETECTION_PROFILE', 'STRICT_YAWN').strip().upper()
+if DETECTION_PROFILE not in {'BALANCED', 'STRICT_YAWN', 'SENSITIVE_BLINK'}:
+    DETECTION_PROFILE = 'STRICT_YAWN'
+
+_BLINK_PROFILE = {
+    'BALANCED': (0.50, 0.64, 0.82, 0.36, 2, 0.10, 0.12, 0.025, 0.50, 0.34),
+    'STRICT_YAWN': (0.50, 0.64, 0.82, 0.36, 2, 0.10, 0.12, 0.025, 0.50, 0.34),
+    'SENSITIVE_BLINK': (0.46, 0.58, 0.76, 0.34, 2, 0.08, 0.14, 0.018, 0.55, 0.40),
+}[DETECTION_PROFILE]
+
+BLINK_START_DEGREE = float(os.getenv('FATIGUE_BLINK_START_DEGREE', str(_BLINK_PROFILE[0])))
+BLINK_MIN_PEAK_DEGREE = float(os.getenv('FATIGUE_BLINK_MIN_PEAK_DEGREE', str(_BLINK_PROFILE[1])))
+BLINK_SINGLE_FRAME_PEAK_DEGREE = float(os.getenv('FATIGUE_BLINK_SINGLE_FRAME_PEAK_DEGREE', str(_BLINK_PROFILE[2])))
+BLINK_REOPEN_DEGREE = float(os.getenv('FATIGUE_BLINK_REOPEN_DEGREE', str(_BLINK_PROFILE[3])))
+BLINK_MIN_CLOSED_FRAMES = int(os.getenv('FATIGUE_BLINK_MIN_CLOSED_FRAMES', str(_BLINK_PROFILE[4])))
+BLINK_REFRACTORY_SEC = float(os.getenv('FATIGUE_BLINK_REFRACTORY_SEC', str(_BLINK_PROFILE[5])))
+BLINK_MAX_GAP_SEC = float(os.getenv('FATIGUE_BLINK_MAX_GAP_SEC', str(_BLINK_PROFILE[6])))
+BLINK_MIN_DURATION_SEC = float(os.getenv('FATIGUE_BLINK_MIN_DURATION_SEC', str(_BLINK_PROFILE[7])))
+BLINK_MAX_DURATION_SEC = float(os.getenv('FATIGUE_BLINK_MAX_DURATION_SEC', str(_BLINK_PROFILE[8])))
+BLINK_MAX_PEAK_ASYMMETRY = float(os.getenv('FATIGUE_BLINK_MAX_PEAK_ASYMMETRY', str(_BLINK_PROFILE[9])))
+PROLONGED_CLOSURE_MIN_SEC = 0.7
+IMMEDIATE_CLOSURE_WARNING_SEC = 1.5
+VISION_MICROSLEEP_WARNING_SEC = 3.0
+WINK_MIN_DURATION_SEC = 0.18
+WINK_MAX_DURATION_SEC = 1.0
+SINGLE_EYE_OCCLUSION_WARNING_SEC = 2.0
+PERCLOS_WINDOW_SEC = 60.0
+PERCLOS_MIN_VALID_OBSERVATION_SEC = 20.0
+PERCLOS_MAX_SAMPLE_GAP_SEC = 0.25
+PERCLOS_WARNING_MIN = 0.1
+PERCLOS_HIGH_MIN = 0.15
+PERCLOS_CRITICAL_MIN = 0.25
+PERCLOS_BASELINE_WARNING_DELTA = 0.05
+PERCLOS_BASELINE_HIGH_DELTA = 0.1
+PERCLOS_BASELINE_CRITICAL_DELTA = 0.15
+FULL_CONFIDENCE_YAW_DEG = 25.0
+FULL_CONFIDENCE_PITCH_DEG = 20.0
+FULL_CONFIDENCE_ROLL_DEG = 20.0
+MAX_VALID_YAW_DEG = 40.0
+MAX_VALID_PITCH_DEG = 30.0
+MAX_VALID_ROLL_DEG = 35.0
+MIN_INTEROCULAR_DISTANCE_PX = 24.0
+MIN_FACE_BBOX_WIDTH_PX = 80.0
+MIN_FACE_BBOX_HEIGHT_PX = 90.0
+MIN_INTEROCULAR_DISTANCE_RATIO = 0.04
+MIN_FACE_BBOX_WIDTH_RATIO = 0.12
+MIN_FACE_BBOX_HEIGHT_RATIO = 0.18
+POSE_HOLD_LAST_VALID_SEC = 0.4
+ROI_MIN_BLUR_VARIANCE = 18.0
+ROI_MIN_CONTRAST_STD = 12.0
+ROI_MIN_MEAN_INTENSITY = 30.0
+ROI_MAX_MEAN_INTENSITY = 225.0
+ROI_MAX_DARK_FRACTION = 0.45
+ROI_MAX_BRIGHT_FRACTION = 0.45
+ROI_DARK_PIXEL_THRESHOLD = 8
+ROI_BRIGHT_PIXEL_THRESHOLD = 247
+MIN_OBSERVATION_QUALITY_SCORE = 0.6
+MIN_STATE_OBSERVATION_QUALITY_SCORE = float(os.getenv('FATIGUE_MIN_STATE_QUALITY', '0.42'))
+MAR_VALID_MIN = 0.0
+MAR_VALID_MAX = 1.5
+MAR_BASELINE_MIN = 0.01
+MAR_BASELINE_MAX = 0.2
+CENTER_MAR_BASELINE_MIN = 0.005
+CENTER_MAR_BASELINE_MAX = 0.25
+CENTER_MAR_BASELINE_MIN_SAMPLES = 45
+CENTER_MAR_EFFECTIVE_ABS_FLOOR = float(os.getenv('FATIGUE_CENTER_MAR_EFFECTIVE_FLOOR', '0.012'))
+CENTER_MAR_EFFECTIVE_RATIO_FLOOR = float(os.getenv('FATIGUE_CENTER_MAR_RATIO_FLOOR', '0.45'))
+MOUTH_SIGNAL_SMOOTH_WINDOW = 5
+SPEECH_MOUTH_OPEN_RATIO = 1.55
+SPEECH_MOUTH_CLOSE_RATIO = 1.25
+SPEECH_MOUTH_OPEN_ABS_MIN = 0.045
+SPEECH_TRANSITION_WINDOW_SEC = 2.5
+SPEECH_MIN_TRANSITIONS = 4
+SPEECH_RECENT_WINDOW_SEC = 1.25
+SPEECH_RECENT_TRANSITIONS_BLOCK = 3
+
+_YAWN_PROFILE = {
+    'BALANCED': (2.55, 2.10, 1.40, 0.40, 0.45, 0.075, 0.055, 0.035, 0.030, 3.15, 1.45, 2.10, 6.50, 2.65, 0.50, 0.45, 2, 0.35, 0.40, 4.0, 0.60, 0.25, 4, 3.70),
+    'STRICT_YAWN': (2.75, 2.30, 1.35, 0.50, 0.50, 0.085, 0.065, 0.045, 0.038, 3.40, 1.70, 2.40, 6.50, 2.90, 0.55, 0.55, 1, 0.25, 0.45, 4.5, 0.68, 0.30, 3, 4.00),
+    'SENSITIVE_BLINK': (2.55, 2.10, 1.40, 0.40, 0.45, 0.075, 0.055, 0.035, 0.030, 3.15, 1.45, 2.10, 6.50, 2.65, 0.50, 0.45, 2, 0.35, 0.40, 4.0, 0.60, 0.25, 4, 3.70),
+}[DETECTION_PROFILE]
+
+YAWN_OPEN_RATIO = float(os.getenv('FATIGUE_YAWN_OPEN_RATIO', str(_YAWN_PROFILE[0])))
+YAWN_SECONDARY_RATIO_MIN = float(os.getenv('FATIGUE_YAWN_CENTER_RATIO_MIN', str(_YAWN_PROFILE[1])))
+YAWN_END_RATIO = float(os.getenv('FATIGUE_YAWN_END_RATIO', str(_YAWN_PROFILE[2])))
+YAWN_START_HOLD_SEC = float(os.getenv('FATIGUE_YAWN_START_HOLD_SEC', str(_YAWN_PROFILE[3])))
+YAWN_REARM_CLOSE_HOLD_SEC = float(os.getenv('FATIGUE_YAWN_REARM_CLOSE_HOLD_SEC', str(_YAWN_PROFILE[4])))
+YAWN_DISPLAY_HOLD_SEC = 1.50
+YAWN_OPEN_ABS_MIN = float(os.getenv('FATIGUE_YAWN_OPEN_ABS_MIN', str(_YAWN_PROFILE[5])))
+YAWN_CENTER_OPEN_ABS_MIN = float(os.getenv('FATIGUE_YAWN_CENTER_OPEN_ABS_MIN', str(_YAWN_PROFILE[6])))
+YAWN_MAR_DELTA_MIN = float(os.getenv('FATIGUE_YAWN_MAR_DELTA_MIN', str(_YAWN_PROFILE[7])))
+YAWN_CENTER_DELTA_MIN = float(os.getenv('FATIGUE_YAWN_CENTER_DELTA_MIN', str(_YAWN_PROFILE[8])))
+YAWN_END_ABS_MAX = 0.05
+YAWN_STRONG_RATIO = float(os.getenv('FATIGUE_YAWN_STRONG_RATIO', str(_YAWN_PROFILE[9])))
+YAWN_MIN_DURATION_SEC = float(os.getenv('FATIGUE_YAWN_MIN_DURATION_SEC', str(_YAWN_PROFILE[10])))
+YAWN_MIN_DURATION_WHILE_TALKING_SEC = float(os.getenv('FATIGUE_YAWN_MIN_DURATION_TALKING_SEC', str(_YAWN_PROFILE[11])))
+YAWN_MAX_DURATION_SEC = float(os.getenv('FATIGUE_YAWN_MAX_DURATION_SEC', str(_YAWN_PROFILE[12])))
+YAWN_MIN_TOP_MEAN_RATIO = float(os.getenv('FATIGUE_YAWN_MIN_TOP_MEAN_RATIO', str(_YAWN_PROFILE[13])))
+YAWN_MIN_HIGH_FRACTION = float(os.getenv('FATIGUE_YAWN_MIN_HIGH_FRACTION', str(_YAWN_PROFILE[14])))
+YAWN_MIN_PEAK_HOLD_SEC = float(os.getenv('FATIGUE_YAWN_MIN_PEAK_HOLD_SEC', str(_YAWN_PROFILE[15])))
+YAWN_MAX_TRANSITIONS_DURING_EVENT = int(os.getenv('FATIGUE_YAWN_MAX_TRANSITIONS', str(_YAWN_PROFILE[16])))
+YAWN_MAX_TALK_FRACTION = float(os.getenv('FATIGUE_YAWN_MAX_TALK_FRACTION', str(_YAWN_PROFILE[17])))
+YAWN_CLOSE_GRACE_SEC = float(os.getenv('FATIGUE_YAWN_CLOSE_GRACE_SEC', str(_YAWN_PROFILE[18])))
+YAWN_COOLDOWN_SEC = float(os.getenv('FATIGUE_YAWN_COOLDOWN_SEC', str(_YAWN_PROFILE[19])))
+YAWN_MIN_CHANNEL_AGREEMENT = float(os.getenv('FATIGUE_YAWN_MIN_CHANNEL_AGREEMENT', str(_YAWN_PROFILE[20])))
+YAWN_MIN_PLATEAU_FRACTION = float(os.getenv('FATIGUE_YAWN_MIN_PLATEAU_FRACTION', str(_YAWN_PROFILE[21])))
+YAWN_MAX_DIRECTION_CHANGES = int(os.getenv('FATIGUE_YAWN_MAX_DIRECTION_CHANGES', str(_YAWN_PROFILE[22])))
+YAWN_SPEECH_OVERRIDE_RATIO = float(os.getenv('FATIGUE_YAWN_SPEECH_OVERRIDE_RATIO', str(_YAWN_PROFILE[23])))
+YAWN_RECENT_WINDOW_SEC = 120.0
+YAWN_CLOSE_RATIO = YAWN_END_RATIO
+YAWN_MIN_AVERAGE_RATIO = YAWN_MIN_TOP_MEAN_RATIO
+FATIGUE_WEIGHT_PERCLOS = 0.55
+FATIGUE_WEIGHT_PROLONGED_CLOSURES = 0.2
+FATIGUE_WEIGHT_YAWNS = 0.15
+FATIGUE_WEIGHT_BLINK_DURATION = 0.1
+PROLONGED_CLOSURE_RECENT_WINDOW_SEC = 60.0
+BLINK_DURATION_WINDOW_SEC = 60.0
+BLINK_DURATION_RISK_START_SEC = 0.3
+BLINK_DURATION_RISK_HIGH_SEC = 0.7
+FATIGUE_TREND_RISE_TAU_SEC = 10.0
+FATIGUE_TREND_FALL_TAU_SEC = 20.0
+DROWSY_SCORE_THRESHOLD = 35.0
+FATIGUE_SCORE_THRESHOLD = 65.0
+CRITICAL_SCORE_THRESHOLD = 85.0
+FPGA_IMAGE_SIZE = 32
+FPGA_PIXEL_BITS = 8
+FPGA_INPUT_PIXELS = FPGA_IMAGE_SIZE * FPGA_IMAGE_SIZE
+ROI_NAMES = ('left_eye', 'right_eye', 'mouth')
+CANONICAL_FACE_SIZE = 256
+CANONICAL_LEFT_EYE_CENTER = (0.32, 0.38)
+CANONICAL_RIGHT_EYE_CENTER = (0.68, 0.38)
+CANONICAL_MOUTH_CENTER = (0.5, 0.7)
+CANONICAL_ROI_BOXES = {'left_eye': (0.14, 0.25, 0.48, 0.52), 'right_eye': (0.52, 0.25, 0.86, 0.52), 'mouth': (0.24, 0.56, 0.76, 0.86)}
+RUN_GOLDEN_EVERY_FRAME = PLATFORM_MODE == 'LAPTOP'
+BOARD_NAME = 'ALINX AX7Z020B'
+FPGA_FAMILY = 'Zynq-7000'
+FPGA_PART = 'xc7z020clg400-2'
+PYTHON_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = PYTHON_DIR.parent
+FPGA_PROJECT_DIR = PROJECT_ROOT / 'FPGAp'
+FPGA_RTL_DIR = FPGA_PROJECT_DIR / 'rtl'
+FPGA_TB_DIR = FPGA_PROJECT_DIR / 'tb'
+FPGA_MEM_DIR = FPGA_PROJECT_DIR / 'mem'
+FPGA_VIVADO_DIR = FPGA_PROJECT_DIR / 'vivado'
+FPGA_REPORTS_DIR = FPGA_PROJECT_DIR / 'reports'
+FPGA_ROI_DIR = PYTHON_DIR / 'fpga_rois'
+LOG_DIR = PROJECT_ROOT / 'logs'
+PROFILE_DIR = PYTHON_DIR / 'profiles'
+MODEL_DIR = PYTHON_DIR / 'models'
+CALIBRATION_PROFILE_NAME = 'default_driver'
+AUTO_LOAD_CALIBRATION_PROFILE = True
+AUTO_SAVE_CALIBRATION_PROFILE = True
+CALIBRATION_ALLOW_CAMERA_MISMATCH = False
+CALIBRATION_PROFILE_SAVE_INTERVAL_SEC = 10.0
+CALIBRATION_SYNC_INTERVAL_SEC = 1.0
+AI_INFERENCE_BACKEND = os.getenv('FATIGUE_AI_BACKEND', 'NONE').strip().upper()
+if AI_INFERENCE_BACKEND not in {'NONE', 'MOUTH_TFLITE', 'TFLITE'}:
+    AI_INFERENCE_BACKEND = 'NONE'
+TFLITE_USE_DEFAULT_DELEGATES = os.getenv(
+    'FATIGUE_TFLITE_USE_DEFAULT_DELEGATES',
+    '0',
+).strip().lower() in {'1', 'true', 'yes', 'on'}
+TFLITE_NUM_THREADS = max(1, int(os.getenv('FATIGUE_TFLITE_NUM_THREADS', '1')))
+
+FEATURE_EXTRACTION_INTERVAL_SEC = float(os.getenv(
+    'FATIGUE_FEATURE_INTERVAL_SEC',
+    '1.0' if FEATURE_BACKEND == 'PYTHON_GOLDEN' else '0.0',
+))
+EYE_TFLITE_MODEL_PATH = MODEL_DIR / 'eye_model.tflite'
+MOUTH_TFLITE_MODEL_PATH = MODEL_DIR / 'mouth_model.tflite'
+EYE_AI_THRESHOLD_PATH = MODEL_DIR / 'eye_thresholds.json'
+MOUTH_AI_THRESHOLD_PATH = MODEL_DIR / 'mouth_thresholds.json'
+MOUTH_AI_INPUT_SIZE = int(os.getenv('FATIGUE_MOUTH_AI_INPUT_SIZE', '96'))
+MOUTH_AI_MIN_ROI_QUALITY = float(os.getenv('FATIGUE_MOUTH_AI_MIN_ROI_QUALITY', '0.30'))
+AI_INFERENCE_INTERVAL_SEC = float(os.getenv(
+    'FATIGUE_AI_INTERVAL_SEC',
+    '0.05' if PLATFORM_MODE == 'LAPTOP' else '0.10',
+))
+ENABLE_AI_TEMPORAL_MONITOR = True
+FATIGUE_DECISION_MODE = 'AI_FIRST_HYBRID'
+EYE_SUPPORTED_OUTPUT_COUNTS = (2, 5)
+MOUTH_SUPPORTED_OUTPUT_COUNTS = (2, 6)
+MOUTH_AI_CLASS_NAMES = (
+    'CLOSED',
+    'NORMAL_OPEN',
+    'TALKING',
+    'YAWNING',
+    'OCCLUDED',
+    'UNCERTAIN',
+)
+
+
+def _load_eye_ai_thresholds() -> dict[str, float]:
+    defaults = {
+        'open_confirm_min': 0.65,
+        'partial_confirm_min': 0.45,
+        'closed_confirm_min': 0.70,
+        'occluded_reject_min': 0.55,
+        'uncertain_reject_min': 0.55,
+        'minimum_confidence': 0.45,
+        'minimum_margin': 0.10,
+    }
+    try:
+        payload = json.loads(EYE_AI_THRESHOLD_PATH.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return defaults
+    if not isinstance(payload, dict):
+        return defaults
+    source = payload.get('runtime_thresholds', payload)
+    if not isinstance(source, dict):
+        return defaults
+    result = dict(defaults)
+    for key in defaults:
+        try:
+            value = float(source[key])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        if value == value and abs(value) != float('inf'):
+            result[key] = value
+    return result
+
+
+_EYE_AI_THRESHOLDS = _load_eye_ai_thresholds()
+EYE_AI_OPEN_CONFIRM_MIN = float(os.getenv(
+    'FATIGUE_EYE_AI_OPEN_MIN',
+    str(max(0.60, _EYE_AI_THRESHOLDS['open_confirm_min'])),
+))
+EYE_AI_CLOSED_CONFIRM_MIN = float(os.getenv(
+    'FATIGUE_EYE_AI_CLOSED_MIN',
+    str(max(0.60, _EYE_AI_THRESHOLDS['closed_confirm_min'])),
+))
+EYE_AI_OCCLUDED_REJECT_MIN = float(os.getenv('FATIGUE_EYE_AI_OCCLUDED_MIN', str(_EYE_AI_THRESHOLDS['occluded_reject_min'])))
+EYE_AI_UNCERTAIN_REJECT_MIN = float(os.getenv('FATIGUE_EYE_AI_UNCERTAIN_MIN', str(_EYE_AI_THRESHOLDS['uncertain_reject_min'])))
+EYE_AI_MIN_CONFIDENCE = float(os.getenv(
+    'FATIGUE_EYE_AI_MIN_CONFIDENCE',
+    str(max(0.50, _EYE_AI_THRESHOLDS['minimum_confidence'])),
+))
+# A valid AI result is the primary signal. EAR remains a calibrated fail-safe
+# when the model is missing, uncertain, occluded, or below its confidence gate.
+EYE_AI_BLEND = float(os.getenv('FATIGUE_EYE_AI_BLEND', '0.85'))
+
+
+def _load_mouth_ai_thresholds() -> dict[str, float]:
+    defaults = {
+        'yawn_candidate_min': 0.35,
+        'yawn_confirm_min': 0.68,
+        'yawn_peak_min': 0.82,
+        'talk_reject_min': 0.58,
+        'occluded_reject_min': 0.55,
+        'uncertain_reject_min': 0.58,
+        'minimum_confidence': 0.42,
+        'minimum_event_coverage': 0.45,
+        'geometry_override_ratio': 4.20,
+    }
+    try:
+        payload = json.loads(MOUTH_AI_THRESHOLD_PATH.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return defaults
+    if not isinstance(payload, dict):
+        return defaults
+    source = payload.get('runtime_thresholds', payload)
+    if not isinstance(source, dict):
+        return defaults
+    result = dict(defaults)
+    for key in defaults:
+        try:
+            value = float(source[key])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        if value == value and abs(value) != float('inf'):
+            result[key] = value
+    return result
+
+
+_MOUTH_AI_THRESHOLDS = _load_mouth_ai_thresholds()
+MOUTH_AI_YAWN_CANDIDATE_MIN = float(os.getenv(
+    'FATIGUE_MOUTH_AI_YAWN_CANDIDATE_MIN',
+    str(_MOUTH_AI_THRESHOLDS['yawn_candidate_min']),
+))
+MOUTH_AI_YAWN_CONFIRM_MIN = float(os.getenv(
+    'FATIGUE_MOUTH_AI_YAWN_CONFIRM_MIN',
+    str(_MOUTH_AI_THRESHOLDS['yawn_confirm_min']),
+))
+MOUTH_AI_YAWN_PEAK_MIN = float(os.getenv(
+    'FATIGUE_MOUTH_AI_YAWN_PEAK_MIN',
+    str(_MOUTH_AI_THRESHOLDS['yawn_peak_min']),
+))
+MOUTH_AI_TALK_REJECT_MIN = float(os.getenv(
+    'FATIGUE_MOUTH_AI_TALK_REJECT_MIN',
+    str(_MOUTH_AI_THRESHOLDS['talk_reject_min']),
+))
+MOUTH_AI_OCCLUDED_REJECT_MIN = float(os.getenv(
+    'FATIGUE_MOUTH_AI_OCCLUDED_REJECT_MIN',
+    str(_MOUTH_AI_THRESHOLDS['occluded_reject_min']),
+))
+MOUTH_AI_UNCERTAIN_REJECT_MIN = float(os.getenv(
+    'FATIGUE_MOUTH_AI_UNCERTAIN_REJECT_MIN',
+    str(_MOUTH_AI_THRESHOLDS['uncertain_reject_min']),
+))
+MOUTH_AI_MIN_CONFIDENCE = float(os.getenv(
+    'FATIGUE_MOUTH_AI_MIN_CONFIDENCE',
+    str(_MOUTH_AI_THRESHOLDS['minimum_confidence']),
+))
+MOUTH_AI_MIN_EVENT_COVERAGE = float(os.getenv(
+    'FATIGUE_MOUTH_AI_MIN_EVENT_COVERAGE',
+    str(_MOUTH_AI_THRESHOLDS['minimum_event_coverage']),
+))
+MOUTH_AI_GEOMETRY_OVERRIDE_RATIO = float(os.getenv(
+    'FATIGUE_MOUTH_AI_GEOMETRY_OVERRIDE_RATIO',
+    str(_MOUTH_AI_THRESHOLDS['geometry_override_ratio']),
+))
+MOUTH_AI_YAWN_EXIT_MIN = float(os.getenv(
+    'FATIGUE_MOUTH_AI_YAWN_EXIT_MIN',
+    str(max(0.20, min(MOUTH_AI_YAWN_CANDIDATE_MIN * 0.70, 0.45))),
+))
+MOUTH_AI_MIN_OPEN_RATIO = float(os.getenv('FATIGUE_MOUTH_AI_MIN_OPEN_RATIO', '1.35'))
+LOG_INTERVAL_SEC = 5.0
+OUTPUT_CSV = LOG_DIR / 'fatigue_log.csv'
+OUTPUT_XLSX = LOG_DIR / 'fatigue_log.xlsx'
+SAVE_ROI_DEBUG_FILES = PLATFORM_MODE == 'LAPTOP'
+SAVE_HEX_DEBUG_FILES = PLATFORM_MODE == 'LAPTOP'
+SAVE_TXT_DEBUG_FILES = PLATFORM_MODE == 'LAPTOP'
+CAPTURE_WAIT_TIMEOUT_SEC = 0.5
+SAVE_QUEUE_SIZE = 2
+STATUS_PRINT_INTERVAL_SEC = 5.0
+UI_WAIT_MS = 1
+DRAW_UI = PLATFORM_MODE == 'LAPTOP'
+UI_CANVAS_WIDTH = 1280
+UI_CANVAS_HEIGHT = 720
+UI_PANEL_WIDTH = 430
+UI_WINDOW_WIDTH = 1280
+UI_WINDOW_HEIGHT = 720
+
+# Laptop UI layout
+UI_SEPARATE_DASHBOARD = (
+    PLATFORM_MODE == "LAPTOP"
+    and os.getenv("FATIGUE_UI_SEPARATE_DASHBOARD", "1").strip().lower()
+    not in {"0", "false", "no", "off"}
+)
+DASHBOARD_WIDTH = 530
+DASHBOARD_HEIGHT = 940
+CAMERA_WINDOW_WIDTH = 960
+CAMERA_WINDOW_HEIGHT = 720
+
+def ensure_runtime_directories() -> None:
+    for directory in (
+        FPGA_MEM_DIR,
+        FPGA_ROI_DIR,
+        FPGA_VIVADO_DIR,
+        FPGA_REPORTS_DIR,
+        LOG_DIR,
+        PROFILE_DIR,
+        MODEL_DIR,
+    ):
+        Path(directory).mkdir(parents=True, exist_ok=True)
+
+ensure_runtime_directories()

@@ -1,0 +1,264 @@
+DEFENSE STUDY GUIDE
+===================
+
+ONE-MINUTE PROJECT EXPLANATION
+------------------------------
+This project moves a small quantized CNN into the programmable logic of a Zynq-7020
+while keeping camera/GUI work on a laptop and control, DMA, recovery and temporal
+decision logic on the ARM. The laptop sends a quality-checked 64x64 RGB face over
+TCP. ARM validates the session and configuration, converts uint8 to INT8, and moves
+the tensor through a 64-bit AXI stream using simple-mode DMA. A P8 HLS accelerator
+runs three Conv/ReLU/Pool stages, GAP and FC3 with runtime-loaded QCFG parameters.
+ARM converts the three logits to probabilities, applies temporal smoothing, and
+returns a correlated result to the GUI and SQLite history. The PL implementation is
+frozen and meets 100 MHz; final board performance/power and final dataset accuracy
+remain to be measured.
+
+
+QUESTIONS AND SOURCE-GROUNDED ANSWERS
+=====================================
+
+Q: Why is the ARM described as 32-bit while CNN weights are INT8?
+A: They describe different things. Cortex-A9 is a 32-bit processor architecture.
+INT8 is the numeric storage/compute format chosen for CNN weights and activations.
+ARM still uses 32-bit registers and C types to orchestrate data and hold biases,
+accumulators, IDs and statuses.
+
+Q: Why is INT32 used for bias and accumulation?
+A: A convolution sums many signed INT8 products. One product fits in roughly 16 bits,
+but the sum across a kernel and channels needs substantially more range. INT32 avoids
+the rapid overflow that an INT8 accumulator would cause and matches Golden/PL.
+
+Q: Why not send normalized float images to the FPGA?
+A: The deployed contract is deterministic RGB uint8 over the network and INT8 inside
+the accelerator. ARM performs one explicit mapping. This reduces traffic/storage and
+keeps the PL arithmetic integer. Float normalization is part of training, not the
+deployed wire tensor.
+
+Q: Why DMA?
+A: Each input is 12,288 bytes and the output is 12 bytes. DMA moves bulk tensors
+between DDR and the stream interface without CPU copying every beat. ARM retains
+control, cache maintenance, timeout and recovery responsibilities.
+
+Q: Why AXI4-Stream for data and AXI4-Lite for control?
+A: Stream fits ordered bulk tensor beats with keep/strb/TLAST. AXI4-Lite fits a small
+register set such as command, lengths, job/config version and status. Separating them
+keeps the control path simple and the data path efficient.
+
+Q: What is QCFG?
+A: It is the runtime model blob. Version 1 is exactly 24,284 bytes for this envelope:
+a 32-byte header, four 32-byte layer descriptors and packed weights/bias data. It
+carries config_version and CRC32. The loader validates the full structure before
+atomically replacing the previous valid configuration.
+
+Q: What does runtime-configurable mean here?
+A: The same bitstream can load different weights, biases, multipliers, shifts and
+config versions. It does not mean arbitrary layer graphs or input sizes. Config A/B/A
+tests demonstrate parameter reload without resynthesis.
+
+Q: What is the CNN topology?
+A: 64x64x3 -> Conv3x3 16/ReLU/2x2 pool -> Conv3x3 32/ReLU/pool -> Conv3x3
+64/ReLU/pool -> global average pool over 8x8 -> fully connected 64-to-3.
+
+Q: What does QNN_PAR_MAC mean?
+A: The number of parallel multiply-accumulate lanes used by the HLS core. P8 means
+eight lanes and P16 means sixteen. It is not the bit width; both are INT8 designs.
+
+Q: Why did P16 fail?
+A: It exceeded the XC7Z020 LUT capacity before placement: about 129% LUT-as-logic and
+131% Slice LUT. Therefore it has no routed timing or bitstream result.
+
+Q: Why did initial P8 fail timing?
+A: It physically fit and routed, but WNS was -0.364 ns at the 10 ns target. The
+critical path included unnecessarily wide 64-bit address arithmetic from size_t on
+the Windows HLS host.
+
+Q: Why did uint32 indexing fix timing?
+A: The largest Conv3 weight index is only 18,431. Expressing the bounded index as
+uint32_t removed a needless 64-bit address multiplier while preserving topology,
+interfaces, parallelism and numeric results. Final WNS became +0.209 ns.
+
+Q: What is the frozen hardware baseline?
+A: P8 idx32 at 100 MHz. The report records +0.209 ns WNS, 41.57% Slice LUT, 18.44%
+registers, 27.50% BRAM tiles and 35.00% DSP, with bitstream and XSA generated.
+
+Q: What is Golden INT8?
+A: An independent NumPy implementation of the exact deployed integer operations:
+input quantization, convolution, requantization, rounding, saturation, pooling, GAP
+and FC. It provides expected logits for software/core/HLS comparison. It is not a
+second deployed inference engine.
+
+Q: What is the rounding rule?
+A: Nearest integer with exact half-way values rounded away from zero, followed by
+explicit saturation. Host Golden and PL implement the same rule.
+
+Q: Why is the output stored as three INT32 values if activations are INT8?
+A: The final values are requantized integer logits carried in 32-bit containers,
+which makes the stream/ARM interface simple and unambiguous. ARM applies scale 1/32
+before softmax.
+
+Q: What is the class order?
+A: 0 alert, 1 low_vigilant, 2 drowsy.
+
+Q: Difference between raw CNN class and temporal state?
+A: The CNN produces per-frame logits/probabilities for three classes. ARM temporal
+logic combines samples over time using fast/slow smoothing, warmup, persistence,
+hysteresis, staleness and quality coverage to produce the application state. A raw
+drowsy maximum does not automatically mean an immediate DROWSY temporal state.
+
+Q: Why temporal smoothing on ARM rather than PL?
+A: It is application policy with timestamps, validity and adjustable thresholds,
+not the reusable CNN datapath. Keeping it on ARM simplifies changing policy without
+resynthesizing the accelerator.
+
+Q: Difference between DEMO and LIVE?
+A: LIVE uses HostClient, TCP, ARM, DMA and FPGA and can generate physical evidence.
+DEMO uses the real ROI path but DemoBackend creates a deterministic simulated result
+locally. DEMO is labelled and must never be presented as FPGA or model accuracy.
+
+Q: Who owns the session ID?
+A: ARM. The host requests START and adopts the official session returned by ARM.
+Host-generated aliases are disabled in the current contract.
+
+Q: How are results correlated?
+A: request_id correlates commands; session_id identifies the ARM-authorized session;
+frame_id identifies the visual sample; ARM job_id identifies its single in-flight
+job; config_version prevents cross-model acceptance; timestamps enable latency and
+staleness checks.
+
+Q: How is stale traffic prevented after reconnect?
+A: HostClient clears session, credits and queued frames when the socket is lost;
+ARM clears connection TX state and leaves/drains the running session. A new START is
+needed for a new official session, and HostRuntime checks session/frame/config on
+incoming results.
+
+Q: What happens under backpressure?
+A: ARM advertises available slots; current maximum is one. Control packets have
+priority and the host retains only the newest unsent video frame, avoiding an
+ever-growing latency queue.
+
+Q: What happens when STOP arrives during a job?
+A: ARM enters STOPPING, stops admitting new frames, drains the in-flight accelerator
+work, sends STOP_ACCEPTED and then STOP_COMPLETED when drained. Acceptance targets
+are <=100 ms acknowledgement and <=2 s graceful completion, still board-only.
+
+Q: How does recovery work?
+A: On accelerator failure main.c enters RECOVERING, drains, performs the internal
+accelerator soft reset and reloads the cached valid configuration. Failure of that
+sequence reaches ERROR. No host-visible network SOFT_RESET message is defined.
+
+Q: Why flush and invalidate caches?
+A: DMA and CPU observe DDR independently of dirty/stale CPU cache lines. ARM flushes
+input/config before MM2S and invalidates output after S2MM so DMA and CPU see the
+same bytes.
+
+Q: Why start S2MM before MM2S?
+A: The receive path is ready before the accelerator can emit output, avoiding lost or
+backpressured output at job start.
+
+Q: Polling or interrupts?
+A: The production runtime initializes DMA and accelerator interrupts and also checks
+completion during polling. A dedicated board loopback tests both polling and IRQ
+modes. Physical completion of either mode remains to be demonstrated on this board.
+
+Q: What does the 64-byte protocol header contain?
+A: Magic/version/header size, message type, flags, payload length, sequence,
+request_id, session_id, frame_id, timestamp_us, config_version and payload CRC32.
+It is big-endian; payload interpretation is message-specific.
+
+Q: Does CRC32 secure the model?
+A: It detects accidental corruption. It is not cryptographic authenticity or access
+control, and the project makes no such claim.
+
+Q: What exactly was verified without a board?
+A: Host unit tests; ARM parser/state/temporal/stub tests; Python HostClient to C server
+interop; protocol/hash/QCFG/traceability contracts; exact portable qnn_core Config
+A/B numerics; recorded HLS C/RTL co-simulation and stream fault behavior; and Vivado
+implementation timing/resources/bitstream. Synthetic TCP performance is software
+integration evidence only.
+
+Q: Is work_cycles FPGA latency?
+A: No. It is a software-maintained algorithmic work counter. CSim time, XSIM wall
+time and simulated time are also not measured FPGA latency.
+
+Q: What remains to be measured on board?
+A: Polling and interrupt DMA loopback; real config load/inference and Golden match;
+FPGA p95 <=50 ms; live valid rate >=15/s; E2E p95 <=200 ms; STOP timing; reconnect/
+recovery; 60-minute live-camera soak; ARM-only baseline; comparable power, energy
+and temperature. Final dataset accuracy is also unavailable but requires data/training,
+not merely the board.
+
+Q: What important source uncertainties should be admitted?
+A: dma_tx_us/dma_rx_us assignment was not found in the production runtime; validate
+the reported FPGA latency boundary on board. HLS error_flags is currently zero and
+status carries failure. There is no network SOFT_RESET. Historical freeze prose names
+2023.2, and the active toolchain metadata now also names 2023.2; earlier readiness
+prose named 2023.1/HLS 2023.1.1. State the exact tool builds for the cited result.
+
+
+STATE-MACHINE FLASH CARDS
+=========================
+
+Host: disconnected -> connected -> config pending/accepted -> start pending ->
+RUNNING -> stop pending/drain -> stopped. Disconnect clears session/frames/credits.
+
+ARM: BOOT -> INITIALIZING -> IDLE -> READY -> STARTING -> RUNNING -> STOPPING ->
+READY. Runtime faults may enter RECOVERING then READY/usable state or ERROR;
+disconnect while running enters DEGRADED/drain.
+
+Accelerator: SOFT_RESET makes unconfigured; LOAD_CONFIG validates/activates QCFG;
+INFER requires configured + matching version + exact stream; LOOPBACK validates and
+echoes bytes; bad command/stream/config returns status.
+
+GUI: startup chooses LIVE or DEMO. LIVE state follows HostRuntime; DEMO image/webcam
+stays local and visibly simulated.
+
+
+NUMBERS TO REMEMBER
+===================
+
+Input                 64 x 64 x 3 RGB/HWC = 12,288 bytes
+Network               192.168.1.10:5000, protocol 1.0
+Header/max payload    64 bytes / 32,768 bytes
+Heartbeat/dead        1 s / 3 s
+PL clock/stream       100 MHz / 64 bits
+Concurrency           one in-flight job, one accelerator buffer
+DMA timeout           50 ms
+Model                 23,779 parameters, approximately 11,206,848 MACs
+QCFG                   format 1, 24,284 bytes, 4 descriptors, CRC32
+Numeric                INT8 W/A, INT32 bias/accumulator, logit scale 1/32
+P8 final timing        WNS +0.209 ns, WHS +0.033 ns
+P8 resources           LUT 41.57%, registers 18.44%, BRAM 27.50%, DSP 35.00%
+Acceptance targets     FPGA p95 50 ms; live 15/s; E2E p95 200 ms;
+                       STOP ack 100 ms, completion 2 s; soak 60 min
+
+
+DEFENSE DO-NOT-OVERCLAIM LIST
+==============================
+
+- Do not call DEMO output FPGA inference.
+- Do not call Config A/B final fatigue models.
+- Do not call synthetic localhost latency board latency.
+- Do not call work_cycles or XSIM time FPGA latency.
+- Do not claim final accuracy/Macro-F1 without final dataset evidence.
+- Do not claim physical throughput, power, thermals or soak yet.
+- Do not call the accelerator a fully programmable NPU.
+- Do not call CRC32 cryptographic verification.
+- Do not claim P16 timing; P16 never reached placement/routing.
+- Do not hide the tool-version provenance difference; cite the exact evidence used.
+
+
+FINAL DEFENSE CHECKLIST
+=======================
+
+[ ] Draw the host/PS/DMA/PL block diagram from memory.
+[ ] Explain LIVE flow and DEMO flow without mixing them.
+[ ] Explain all correlation IDs and reconnect protection.
+[ ] Explain QCFG validation and atomic replacement.
+[ ] Derive why INT32 accumulation is needed.
+[ ] Explain the three layer shapes and GAP/FC output.
+[ ] Tell the P16 -> P8 -> P8-idx32 story with exact timing/resource values.
+[ ] Separate source facts, implementation measurements, simulation and board-only work.
+[ ] State the current limitations before the examiner has to ask.
+[ ] Point to the physical benchmark, DMA test and evidence recorder for next steps.
+

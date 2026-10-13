@@ -1,0 +1,61 @@
+{
+  "network": {
+    "board_ip": "192.168.1.10",
+    "port": 5000,
+    "connect_timeout_s": 5.0,
+    "command_timeout_s": 2.0,
+    "heartbeat_s": 1.0,
+    "missed_heartbeats_dead": 3,
+    "max_payload_bytes": 32768,
+    "reconnect_backoff_s": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      5.0
+    ]
+  },
+  "camera": {
+    "source": 0,
+    "index": 0,
+    "width": 640,
+    "height": 480,
+    "target_fps": 30,
+    "roi_width": 64,
+    "roi_height": 64,
+    "roi_channels": 3,
+    "face_margin": 0.2,
+    "queue_depth": 1,
+    "reconnect_after_failures": 20,
+    "reconnect_delay_s": 0.5,
+    "open_timeout_ms": 3000,
+    "read_timeout_ms": 1000
+  },
+  "vision_quality": {
+    "reject_invalid": true,
+    "min_blur_variance": 18.0,
+    "min_contrast_std": 12.0,
+    "min_mean_intensity": 30.0,
+    "max_mean_intensity": 225.0,
+    "max_dark_fraction": 0.45,
+    "max_bright_fraction": 0.45,
+    "dark_pixel_threshold": 8,
+    "bright_pixel_threshold": 247,
+    "min_score": 0.45
+  },
+  "ui": {
+    "refresh_ms": 100,
+    "trend_points": 120,
+    "history_limit": 500
+  },
+  "storage": {
+    "path": "../../artifacts/runtime/host_history.sqlite3",
+    "queue_depth": 1024
+  },
+  "temporal_display": {
+    "stale_after_ms": 500
+  },
+  "release_config": "../04_system/config/release_config.json",
+  "model_manifest": "../04_system/config/model_manifest.json",
+  "accelerator_config": "../04_system/config/config_v1.qcfg"
+}

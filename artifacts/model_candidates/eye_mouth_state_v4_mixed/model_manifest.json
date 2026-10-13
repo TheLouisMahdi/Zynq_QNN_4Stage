@@ -1,0 +1,238 @@
+{
+  "model_id": "tiny-eye-mouth-state",
+  "model_version": "eye-mouth-trained-v6",
+  "classes": [
+    "eye_closed",
+    "mouth_open",
+    "reserved"
+  ],
+  "input": {
+    "shape": [
+      64,
+      64,
+      3
+    ],
+    "dtype": "uint8",
+    "pixel_format": "RGB",
+    "layout": "HWC",
+    "quantized_dtype": "int8",
+    "mapping": "round(((u8/255)*2-1)*127)"
+  },
+  "numeric_contract": {
+    "weights": "int8_symmetric",
+    "activations": "int8_symmetric",
+    "bias": "int32",
+    "accumulator": "int32",
+    "zero_point": 0,
+    "rounding": "nearest_ties_away_from_zero"
+  },
+  "layers": [
+    {
+      "name": "conv1",
+      "op": "conv2d",
+      "weight_shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "weight": {
+        "offset": 0,
+        "size": 432
+      },
+      "bias": {
+        "offset": 432,
+        "size": 64
+      },
+      "quant": {
+        "input_scale": 0.007874015748031496,
+        "weight_scale": 0.006832456964207446,
+        "output_scale": 0.022950157736230336,
+        "multiplier": 39329,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "conv2",
+      "op": "conv2d",
+      "weight_shape": [
+        32,
+        3,
+        3,
+        16
+      ],
+      "weight": {
+        "offset": 496,
+        "size": 4608
+      },
+      "bias": {
+        "offset": 5104,
+        "size": 128
+      },
+      "quant": {
+        "input_scale": 0.022950157736230336,
+        "weight_scale": 0.008479410269128995,
+        "output_scale": 0.14839532083226387,
+        "multiplier": 22001,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "conv3",
+      "op": "conv2d",
+      "weight_shape": [
+        64,
+        3,
+        3,
+        32
+      ],
+      "weight": {
+        "offset": 5232,
+        "size": 18432
+      },
+      "bias": {
+        "offset": 23664,
+        "size": 256
+      },
+      "quant": {
+        "input_scale": 0.14839532083226387,
+        "weight_scale": 0.007381888825123704,
+        "output_scale": 0.24858765926511286,
+        "multiplier": 73931,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "gap",
+      "op": "gap"
+    },
+    {
+      "name": "fc",
+      "op": "fc",
+      "weight_shape": [
+        3,
+        64
+      ],
+      "weight": {
+        "offset": 23920,
+        "size": 192
+      },
+      "bias": {
+        "offset": 24112,
+        "size": 12
+      },
+      "quant": {
+        "input_scale": 0.24858765926511286,
+        "weight_scale": 0.007735647554472675,
+        "output_scale": 0.03125,
+        "multiplier": 1032396,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OC",
+      "padding": "none"
+    }
+  ],
+  "weights_file": "weights.bin",
+  "weights_sha256": "71bfe9caa20ebf23ce3cc08b00be20798733be68f6f451fb2abd896a3eccabdf",
+  "accelerator_compatibility": {
+    "protocol": 1,
+    "model_family": "tiny_cnn_v1"
+  },
+  "calibration": {
+    "method": "train-percentile-with-qat",
+    "percentile": 99.9,
+    "dataset_calibrated": true,
+    "source_partition": "train",
+    "batches": 32,
+    "samples": 4096,
+    "activation_values_retained": [
+      249984,
+      249984,
+      249984,
+      12288
+    ],
+    "sampling": "seeded per-batch random subsets with bounded priority reservoir",
+    "sampling_seed": 0
+  },
+  "task": "eye_mouth_state_v1",
+  "output_interpretation": "independent_sigmoid_logit_scale_1_over_32",
+  "heads": [
+    {
+      "name": "eye_closed",
+      "logit_index": 0,
+      "positive_state": "closed",
+      "threshold": 0.5250000000000001
+    },
+    {
+      "name": "mouth_open",
+      "logit_index": 1,
+      "positive_state": "open",
+      "threshold": 0.5
+    }
+  ],
+  "reserved_output": {
+    "index": 2,
+    "weights_and_bias_zero": true
+  },
+  "runtime_preprocessing": {
+    "layout": "independent_eye_raw_mouth_clahe_planes_v4",
+    "eye_crop_resize": [
+      32,
+      32
+    ],
+    "mouth_output_size": [
+      64,
+      64
+    ],
+    "channel_order": "RGB",
+    "channel_meaning": {
+      "R": "eye_pair_gray",
+      "G": "mouth_gray",
+      "B": "zero"
+    },
+    "normalization": "raw eyes; CLAHE2.0 mouth, central crop x10:90%, y15:85%",
+    "full_face_input_compatible": false
+  },
+  "deployment": {
+    "activated": false,
+    "requires_stage2_arm_host_changes": true
+  },
+  "training": {
+    "checkpoint": "qat_best.pt",
+    "split_manifest_sha256": "2ebb6f9e6e1964b20af79d5d480daeb0783aaf11554b5025583691c252a60241",
+    "label_source": "existing directory labels; no new manual semantic review",
+    "evaluation_scope": "compositions of held-out source ROIs; not live-video/full-face evaluation",
+    "seed": 20261013,
+    "independent_subnetwork_weight_masks": true
+  }
+}

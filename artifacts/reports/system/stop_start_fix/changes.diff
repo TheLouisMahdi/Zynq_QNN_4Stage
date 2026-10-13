@@ -1,0 +1,588 @@
+--- before/code/02_arm_ps/src/main.c
++++ after/code/02_arm_ps/src/main.c
+@@ -74,6 +74,8 @@
+     uint64_t session_counter;
+     uint64_t last_start_request_id;
+     uint64_t last_stop_request_id;
++    uint64_t last_stop_session_id;
++    uint16_t last_stop_response;
+     uint32_t active_config_version;
+     uint32_t inflight_count;
+     zqnn_accel_runtime_t accel;
+@@ -241,17 +243,31 @@
+ static void finish_stop_if_ready(uint64_t now_us) {
+     char json[160];
+     if (!g_app.stop_pending || g_app.inflight_count || !zqnn_accel_drained(&g_app.accel)) return;
++    if (!zqnn_accel_finish_drain(&g_app.accel)) {
++        g_app.stop_pending = false;
++        g_app.admission_enabled = false;
++        g_app.diag.critical_fault = true;
++        g_app.state = SYS_ERROR;
++        g_app.last_stop_response = ZQNN_MSG_STOP_FAILED;
++        (void)zqnn_net_queue_json(ZQNN_MSG_STOP_FAILED, 0, g_app.last_stop_request_id,
++                                  g_app.last_stop_session_id, 0, g_app.active_config_version,
++                                  now_us, "{\"state\":\"ERROR\",\"reason\":\"ACCEL_NOT_READY\"}");
++        send_state(now_us);
++        send_flow(now_us);
++        return;
++    }
+     g_app.stop_pending = false;
+     g_app.admission_enabled = false;
++    g_app.last_stop_response = ZQNN_MSG_STOP_COMPLETED;
+     g_app.state = SYS_IDLE;
+     snprintf(json, sizeof(json), "{\"state\":\"IDLE\",\"session_id\":%llu}",
+-             (unsigned long long)g_app.official_session_id);
++             (unsigned long long)g_app.last_stop_session_id);
+     (void)zqnn_net_queue_json(ZQNN_MSG_STOP_COMPLETED, 0, g_app.last_stop_request_id,
+-                              g_app.official_session_id, 0, g_app.active_config_version, now_us, json);
++                              g_app.last_stop_session_id, 0, g_app.active_config_version, now_us, json);
+     g_app.official_session_id = 0;
+     g_app.peer_session_tag = 0;
+     g_app.last_frame_id = 0;
+-    if (g_app.network_connected && zqnn_accel_query_status(&g_app.accel) != ZQNN_ACCEL_FAULT)
++    if (g_app.network_connected && g_app.accel.config_loaded)
+         g_app.state = SYS_READY;
+     send_state(now_us);
+     send_flow(now_us);
+@@ -374,7 +390,9 @@
+ static void handle_start(const zqnn_message_t *msg, uint64_t now_us) {
+     uint32_t requested_config = 0;
+     char json[224];
+-    if (msg->header.request_id && msg->header.request_id == g_app.last_start_request_id && g_app.official_session_id) {
++    if (msg->header.request_id && msg->header.request_id == g_app.last_start_request_id &&
++        g_app.official_session_id && g_app.state == SYS_RUNNING && g_app.admission_enabled &&
++        !g_app.accel.draining && zqnn_accel_query_status(&g_app.accel) != ZQNN_ACCEL_FAULT) {
+         snprintf(json, sizeof(json),
+                  "{\"state\":\"%s\",\"session_id\":%llu,\"config_version\":%lu}",
+                  state_name(g_app.state), (unsigned long long)g_app.official_session_id,
+@@ -386,6 +404,9 @@
+     if (!zqnn_json_get_u32(msg->payload, msg->header.payload_length, "config_version", &requested_config))
+         requested_config = msg->header.config_version ? msg->header.config_version : g_app.active_config_version;
+     if (g_app.state != SYS_READY || !g_app.network_connected || !g_app.accel.config_loaded ||
++        g_app.accel.draining || g_app.inflight_count || !zqnn_accel_drained(&g_app.accel) ||
++        zqnn_accel_query_status(&g_app.accel) != ZQNN_ACCEL_IDLE ||
++        g_app.accel.config_version != g_app.active_config_version ||
+         requested_config != g_app.active_config_version) {
+         snprintf(json, sizeof(json), "{\"state\":\"%s\",\"reason\":\"START_PRECONDITION\"}", state_name(g_app.state));
+         (void)zqnn_net_queue_json(ZQNN_MSG_START_REJECTED, 0, msg->header.request_id, 0, 0,
+@@ -414,11 +435,22 @@
+ 
+ static void handle_stop(const zqnn_message_t *msg, uint64_t now_us) {
+     char json[192];
+-    if (msg->header.request_id && msg->header.request_id == g_app.last_stop_request_id) {
+-        snprintf(json, sizeof(json), "{\"state\":\"%s\"}", state_name(g_app.state));
+-        (void)zqnn_net_queue_json(g_app.stop_pending ? ZQNN_MSG_STOP_ACCEPTED : ZQNN_MSG_STOP_COMPLETED,
+-                                  0, msg->header.request_id, g_app.official_session_id, 0,
++    if (msg->header.request_id && msg->header.request_id == g_app.last_stop_request_id &&
++        g_app.last_stop_response && (!msg->header.session_id ||
++                                    msg->header.session_id == g_app.last_stop_session_id)) {
++        const char *reply_state = g_app.last_stop_response == ZQNN_MSG_STOP_COMPLETED ? "IDLE" :
++                                  g_app.last_stop_response == ZQNN_MSG_STOP_FAILED ? "ERROR" : "STOPPING";
++        snprintf(json, sizeof(json), "{\"state\":\"%s\",\"session_id\":%llu}", reply_state,
++                 (unsigned long long)g_app.last_stop_session_id);
++        (void)zqnn_net_queue_json(g_app.last_stop_response,
++                                  0, msg->header.request_id, g_app.last_stop_session_id, 0,
+                                   g_app.active_config_version, now_us, json);
++        return;
++    }
++    if (msg->header.session_id && msg->header.session_id != g_app.official_session_id) {
++        (void)zqnn_net_queue_json(ZQNN_MSG_STOP_FAILED, 0, msg->header.request_id,
++                                  msg->header.session_id, 0, g_app.active_config_version, now_us,
++                                  "{\"reason\":\"SESSION_MISMATCH\"}");
+         return;
+     }
+     if (g_app.state != SYS_RUNNING && g_app.state != SYS_DEGRADED) {
+@@ -428,6 +460,8 @@
+         return;
+     }
+     g_app.last_stop_request_id = msg->header.request_id;
++    g_app.last_stop_session_id = g_app.official_session_id;
++    g_app.last_stop_response = ZQNN_MSG_STOP_ACCEPTED;
+     g_app.admission_enabled = false;
+     g_app.stop_pending = true;
+     g_app.state = SYS_STOPPING;
+@@ -518,9 +552,14 @@
+         return;
+     }
+     g_app.admission_enabled = false;
+-    if (g_app.state == SYS_RUNNING || g_app.state == SYS_STARTING || g_app.state == SYS_STOPPING) {
++    if (g_app.state == SYS_RUNNING || g_app.state == SYS_STARTING ||
++        g_app.state == SYS_STOPPING || g_app.state == SYS_DEGRADED) {
+         g_app.state = SYS_DEGRADED;
+         g_app.stop_pending = true;
++        /* Disconnect drains are not acknowledgements of an earlier STOP request. */
++        g_app.last_stop_request_id = 0;
++        g_app.last_stop_session_id = g_app.official_session_id;
++        g_app.last_stop_response = ZQNN_MSG_STOP_ACCEPTED;
+         zqnn_accel_drain(&g_app.accel);
+     } else if (g_app.state != SYS_ERROR) {
+         g_app.state = SYS_IDLE;
+@@ -568,6 +607,9 @@
+         if (g_app.state == SYS_RUNNING) {
+             g_app.state = SYS_DEGRADED;
+             g_app.stop_pending = true;
++            g_app.last_stop_request_id = 0;
++            g_app.last_stop_session_id = g_app.official_session_id;
++            g_app.last_stop_response = ZQNN_MSG_STOP_ACCEPTED;
+             zqnn_accel_drain(&g_app.accel);
+         }
+ #ifdef ZQNN_PLATFORM_VITIS
+@@ -603,6 +645,7 @@
+ uint64_t zqnn_test_session_id(void) { return g_app.official_session_id; }
+ uint32_t zqnn_test_inflight(void) { return g_app.inflight_count; }
+ uint32_t zqnn_test_job_mismatch(void) { return g_app.diag.job_mismatch; }
++zqnn_accel_runtime_t *zqnn_test_accel_runtime(void) { return &g_app.accel; }
+ void zqnn_test_inject_unknown_completion(uint64_t job_id, uint64_t now_us) {
+     zqnn_accel_completion_t c;
+     memset(&c, 0, sizeof(c));
+--- before/code/02_arm_ps/src/accelerator_runtime.c
++++ after/code/02_arm_ps/src/accelerator_runtime.c
+@@ -371,6 +371,12 @@
+     return rt && !any_in_use(rt);
+ }
+ 
++bool zqnn_accel_finish_drain(zqnn_accel_runtime_t *rt) {
++    if (!rt || rt->state != ZQNN_ACCEL_IDLE || any_in_use(rt)) return false;
++    rt->draining = false;
++    return true;
++}
++
+ bool zqnn_accel_soft_reset(zqnn_accel_runtime_t *rt) {
+     unsigned i;
+     if (!rt) return false;
+--- before/code/02_arm_ps/include/accelerator_runtime.h
++++ after/code/02_arm_ps/include/accelerator_runtime.h
+@@ -82,6 +82,8 @@
+                                 zqnn_accel_completion_t *completion);
+ void zqnn_accel_drain(zqnn_accel_runtime_t *rt);
+ bool zqnn_accel_drained(const zqnn_accel_runtime_t *rt);
++/* Resume admission after a healthy drain; completed results must be consumed first. */
++bool zqnn_accel_finish_drain(zqnn_accel_runtime_t *rt);
+ bool zqnn_accel_soft_reset(zqnn_accel_runtime_t *rt);
+ uint32_t zqnn_accel_available_slots(const zqnn_accel_runtime_t *rt);
+ zqnn_accel_state_t zqnn_accel_query_status(const zqnn_accel_runtime_t *rt);
+--- before/code/02_arm_ps/tests_or_stubs/test_stage2.c
++++ after/code/02_arm_ps/tests_or_stubs/test_stage2.c
+@@ -8,6 +8,7 @@
+ #include <string.h>
+ 
+ void zqnn_test_init(uint64_t now_us);
++void zqnn_test_set_time(uint64_t now_us);
+ void zqnn_test_connect(bool connected);
+ void zqnn_test_step(uint64_t now_us);
+ const char *zqnn_test_state(void);
+@@ -16,6 +17,7 @@
+ uint32_t zqnn_test_job_mismatch(void);
+ void zqnn_test_inject_unknown_completion(uint64_t job_id, uint64_t now_us);
+ void zqnn_test_temporal_fast_mode(void);
++zqnn_accel_runtime_t *zqnn_test_accel_runtime(void);
+ 
+ static void be16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)(v >> 8); p[1] = (uint8_t)v; }
+ static void be32(uint8_t *p, uint32_t v) {
+@@ -191,7 +193,7 @@
+     assert(zqnn_net_feed(visual, n));
+     assert(drain_type(ZQNN_MSG_FRAME_REJECTED, NULL) == 1);
+ 
+-    n = make_packet(small, sizeof(small), ZQNN_MSG_STOP_REQUEST, 22, peer_session, 0, 1,
++    n = make_packet(small, sizeof(small), ZQNN_MSG_STOP_REQUEST, 22, official, 0, 1,
+                     (const uint8_t *)"{}", 2);
+     assert(zqnn_net_feed(small, n));
+     assert(drain_type(ZQNN_MSG_STOP_COMPLETED, &h) == 1);
+@@ -256,6 +258,268 @@
+     free(visual);
+ }
+ 
++static void assert_result_and_stop(uint64_t session, uint64_t request_id) {
++    uint8_t packet[ZQNN_TX_PACKET_BYTES];
++    size_t bytes;
++    unsigned results = 0, stops = 0;
++    while (zqnn_net_pop_tx(packet, sizeof(packet), &bytes)) {
++        zqnn_header_t h;
++        assert(zqnn_header_decode(packet, &h));
++        if (h.message_type == ZQNN_MSG_APPLICATION_RESULT) {
++            assert(h.session_id == session && h.frame_id == 1 && h.config_version == 1);
++            ++results;
++        } else if (h.message_type == ZQNN_MSG_STOP_COMPLETED) {
++            assert(h.session_id == session && h.request_id == request_id);
++            ++stops;
++        }
++    }
++    assert(results == 1 && stops == 1);
++}
++
++static void test_finish_drain_guards(void) {
++    zqnn_accel_runtime_t rt;
++    zqnn_accel_completion_t completion;
++    int8_t input[ZQNN_INPUT_BYTES] = {0};
++    assert(!zqnn_accel_finish_drain(NULL));
++    memset(&rt, 0, sizeof(rt));
++    rt.draining = true;
++    assert(!zqnn_accel_finish_drain(&rt) && rt.draining);
++    assert(zqnn_accel_init(&rt));
++    assert(zqnn_accel_load_config(&rt, 7, NULL, 0));
++    assert(zqnn_accel_start_job(&rt, 1, input, sizeof(input), 1000) == ZQNN_ACCEL_OK);
++    zqnn_accel_drain(&rt);
++    assert(!zqnn_accel_finish_drain(&rt) && rt.draining);
++    zqnn_accel_poll(&rt, 3000);
++    /* A queued completion still owns a slot; resume must wait for its consumer. */
++    assert(!zqnn_accel_finish_drain(&rt) && rt.draining);
++    assert(zqnn_accel_take_completion(&rt, &completion));
++    assert(zqnn_accel_finish_drain(&rt));
++    assert(!rt.draining && rt.config_loaded && rt.config_version == 7);
++    assert(zqnn_accel_start_job(&rt, 2, input, sizeof(input), 4000) == ZQNN_ACCEL_OK);
++    zqnn_accel_poll(&rt, 6000);
++    assert(zqnn_accel_take_completion(&rt, &completion));
++    zqnn_accel_drain(&rt);
++    rt.state = ZQNN_ACCEL_FAULT;
++    assert(!zqnn_accel_finish_drain(&rt) && rt.draining);
++}
++
++static void test_start_rejects_unready_accelerator(void) {
++    uint8_t packet[256];
++    for (unsigned scenario = 0; scenario < 6; ++scenario) {
++        zqnn_test_init(10000);
++        zqnn_test_connect(true);
++        zqnn_accel_runtime_t *rt = zqnn_test_accel_runtime();
++        switch (scenario) {
++            case 0: rt->draining = true; break;
++            case 1: rt->state = ZQNN_ACCEL_BUSY; break;
++            case 2: rt->state = ZQNN_ACCEL_FAULT; break;
++            case 3: rt->config_loaded = false; break;
++            case 4: rt->config_version = 99; break;
++            case 5: rt->slots[0].state = ZQNN_BUF_PS_RESULT_READY; break;
++        }
++        size_t n = make_packet(packet, sizeof(packet), ZQNN_MSG_START_REQUEST,
++                               50 + scenario, 0, 0, 1,
++                               (const uint8_t *)"{\"config_version\":1}", 20);
++        assert(zqnn_net_feed(packet, n));
++        assert(drain_type(ZQNN_MSG_START_REJECTED, NULL) == 1);
++        assert(zqnn_test_session_id() == 0 && zqnn_test_inflight() == 0);
++    }
++}
++
++static void test_stop_cannot_resume_fault(void) {
++    uint8_t packet[256];
++    zqnn_header_t h;
++    zqnn_test_init(10000);
++    zqnn_test_connect(true);
++    size_t n = make_packet(packet, sizeof(packet), ZQNN_MSG_START_REQUEST,
++                           61, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++    assert(zqnn_net_feed(packet, n));
++    assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1);
++    const uint64_t session = h.session_id;
++    zqnn_test_accel_runtime()->state = ZQNN_ACCEL_FAULT;
++    n = make_packet(packet, sizeof(packet), ZQNN_MSG_STOP_REQUEST,
++                    62, session, 0, 1, (const uint8_t *)"{}", 2);
++    assert(zqnn_net_feed(packet, n));
++    assert(drain_type(ZQNN_MSG_STOP_FAILED, &h) == 1);
++    assert(h.session_id == session && h.request_id == 62);
++    assert(strcmp(zqnn_test_state(), "ERROR") == 0);
++    assert(zqnn_test_accel_runtime()->draining);
++    assert(zqnn_net_feed(packet, n));
++    assert(drain_type(ZQNN_MSG_STOP_FAILED, &h) == 1);
++    assert(h.session_id == session);
++}
++
++static void test_repeated_stop_start(void) {
++    uint8_t small[256];
++    uint8_t visual[ZQNN_HEADER_BYTES + ZQNN_VISUAL_META_BYTES + ZQNN_INPUT_BYTES];
++    uint64_t previous_session = 0;
++    uint64_t now_us = 10000;
++    zqnn_header_t h;
++    zqnn_test_init(now_us);
++    zqnn_test_connect(true);
++    zqnn_test_temporal_fast_mode();
++    for (unsigned cycle = 0; cycle < 100; ++cycle) {
++        const uint64_t start_id = 1000u + cycle * 2u;
++        const uint64_t stop_id = start_id + 1u;
++        zqnn_test_set_time(now_us);
++        size_t n = make_packet(small, sizeof(small), ZQNN_MSG_START_REQUEST,
++                               start_id, 0, 0, 1,
++                               (const uint8_t *)"{\"config_version\":1}", 20);
++        assert(zqnn_net_feed(small, n));
++        assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1);
++        const uint64_t session = h.session_id;
++        assert(session && session != previous_session);
++        /* Repeating START while running must keep the same official session. */
++        assert(zqnn_net_feed(small, n));
++        assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1 && h.session_id == session);
++        if (previous_session) {
++            n = make_packet(small, sizeof(small), ZQNN_MSG_STOP_REQUEST,
++                            start_id - 1u, previous_session, 0, 1, (const uint8_t *)"{}", 2);
++            assert(zqnn_net_feed(small, n));
++            assert(drain_type(ZQNN_MSG_STOP_COMPLETED, &h) == 1);
++            assert(h.session_id == previous_session);
++            n = make_packet(small, sizeof(small), ZQNN_MSG_STOP_REQUEST,
++                            start_id + 90000u, previous_session, 0, 1, (const uint8_t *)"{}", 2);
++            assert(zqnn_net_feed(small, n));
++            assert(drain_type(ZQNN_MSG_STOP_FAILED, &h) == 1);
++            assert(h.session_id == previous_session);
++            assert(zqnn_test_session_id() == session);
++            assert(strcmp(zqnn_test_state(), "RUNNING") == 0);
++        }
++        n = make_visual(visual, 255, session, 1, 1);
++        assert(zqnn_net_feed(visual, n));
++        assert(zqnn_test_inflight() == 1);
++        if (cycle % 2u) {
++            uint8_t retry[256];
++            n = make_packet(small, sizeof(small), ZQNN_MSG_STOP_REQUEST,
++                            stop_id, session, 0, 1, (const uint8_t *)"{}", 2);
++            assert(zqnn_net_feed(small, n));
++            assert(drain_type(ZQNN_MSG_STOP_ACCEPTED, &h) == 1);
++            assert(zqnn_net_feed(small, n));
++            assert(drain_type(ZQNN_MSG_STOP_ACCEPTED, &h) == 1);
++            assert(strcmp(zqnn_test_state(), "STOPPING") == 0);
++            assert(zqnn_test_inflight() == 1);
++            const size_t retry_n = make_packet(retry, sizeof(retry), ZQNN_MSG_START_REQUEST,
++                                               start_id, 0, 0, 1,
++                                               (const uint8_t *)"{\"config_version\":1}", 20);
++            assert(zqnn_net_feed(retry, retry_n));
++            assert(drain_type(ZQNN_MSG_START_REJECTED, NULL) == 1);
++            zqnn_test_step(now_us + 2000);
++            assert_result_and_stop(session, stop_id);
++        } else {
++            zqnn_test_step(now_us + 2000);
++            assert(drain_type(ZQNN_MSG_APPLICATION_RESULT, &h) == 1);
++            assert(h.session_id == session && h.frame_id == 1 && h.config_version == 1);
++            n = make_packet(small, sizeof(small), ZQNN_MSG_STOP_REQUEST,
++                            stop_id, session, 0, 1, (const uint8_t *)"{}", 2);
++            assert(zqnn_net_feed(small, n));
++            assert(drain_type(ZQNN_MSG_STOP_COMPLETED, &h) == 1);
++            assert(h.session_id == session && h.request_id == stop_id);
++        }
++        assert(strcmp(zqnn_test_state(), "READY") == 0);
++        assert(zqnn_test_session_id() == 0 && zqnn_test_inflight() == 0);
++        assert(zqnn_test_accel_runtime()->config_loaded);
++        assert(zqnn_test_accel_runtime()->config_version == 1);
++        assert(!zqnn_test_accel_runtime()->draining);
++        assert(zqnn_net_feed(small, n));
++        assert(drain_type(ZQNN_MSG_STOP_COMPLETED, &h) == 1 && h.session_id == session);
++        previous_session = session;
++        now_us += 10000;
++    }
++    puts("100 STOP/START cycles with valid inference and unchanged config: PASS");
++}
++
++static void test_reconnect_during_job(void) {
++    uint8_t small[256];
++    uint8_t visual[ZQNN_HEADER_BYTES + ZQNN_VISUAL_META_BYTES + ZQNN_INPUT_BYTES];
++    zqnn_header_t h;
++    for (unsigned cycle = 0; cycle < 10; ++cycle) {
++        const uint64_t now_us = 10000;
++        zqnn_test_init(now_us);
++        zqnn_test_connect(true);
++        zqnn_test_temporal_fast_mode();
++        size_t n = make_packet(small, sizeof(small), ZQNN_MSG_START_REQUEST,
++                               71, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++        assert(zqnn_net_feed(small, n));
++        assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1);
++        const uint64_t old_session = h.session_id;
++        n = make_visual(visual, 255, old_session, 1, 1);
++        assert(zqnn_net_feed(visual, n));
++        assert(zqnn_test_inflight() == 1);
++        zqnn_test_connect(false);
++        assert(strcmp(zqnn_test_state(), "DEGRADED") == 0);
++        if (cycle % 2u) {
++            zqnn_test_connect(true);
++            n = make_packet(small, sizeof(small), ZQNN_MSG_START_REQUEST,
++                            72, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++            assert(zqnn_net_feed(small, n));
++            assert(drain_type(ZQNN_MSG_START_REJECTED, NULL) == 1);
++        }
++        zqnn_test_step(now_us + 2000);
++        assert(zqnn_test_inflight() == 0 && zqnn_test_session_id() == 0);
++        assert(!zqnn_test_accel_runtime()->draining);
++        drain_type(ZQNN_MSG_STOP_COMPLETED, NULL);
++        if (!(cycle % 2u)) {
++            assert(strcmp(zqnn_test_state(), "IDLE") == 0);
++            zqnn_test_connect(true);
++        }
++        assert(strcmp(zqnn_test_state(), "READY") == 0);
++        n = make_packet(small, sizeof(small), ZQNN_MSG_START_REQUEST,
++                        72, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++        assert(zqnn_net_feed(small, n));
++        assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1);
++        const uint64_t session = h.session_id;
++        assert(session && session != old_session);
++        n = make_visual(visual, 255, old_session, 2, 1);
++        assert(zqnn_net_feed(visual, n));
++        assert(drain_type(ZQNN_MSG_FRAME_REJECTED, NULL) == 1);
++        n = make_visual(visual, 255, session, 1, 1);
++        assert(zqnn_net_feed(visual, n));
++        assert(zqnn_test_inflight() == 1);
++        zqnn_test_step(now_us + 4000);
++        assert(drain_type(ZQNN_MSG_APPLICATION_RESULT, &h) == 1);
++        assert(h.session_id == session && h.frame_id == 1);
++        assert(zqnn_test_accel_runtime()->config_version == 1);
++    }
++    puts("10 disconnect-during-job/reconnect cases with fresh valid inference: PASS");
++}
++
++static void test_stop_timeout_keeps_session(void) {
++    uint8_t small[256];
++    uint8_t visual[ZQNN_HEADER_BYTES + ZQNN_VISUAL_META_BYTES + ZQNN_INPUT_BYTES];
++    zqnn_header_t h;
++    zqnn_test_init(1000);
++    zqnn_test_connect(true);
++    zqnn_test_temporal_fast_mode();
++    size_t n = make_packet(small, sizeof(small), ZQNN_MSG_START_REQUEST,
++                           81, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++    assert(zqnn_net_feed(small, n));
++    assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1);
++    const uint64_t session = h.session_id;
++    n = make_visual(visual, 255, session, 1, 1);
++    assert(zqnn_net_feed(visual, n));
++    n = make_packet(small, sizeof(small), ZQNN_MSG_STOP_REQUEST,
++                    82, session, 0, 1, (const uint8_t *)"{}", 2);
++    assert(zqnn_net_feed(small, n));
++    assert(drain_type(ZQNN_MSG_STOP_ACCEPTED, NULL) == 1);
++    /* Existing timeout recovery clears the active session before STOP finishes. */
++    zqnn_test_step(100000);
++    assert(drain_type(ZQNN_MSG_STOP_COMPLETED, &h) == 1);
++    assert(h.session_id == session && h.request_id == 82);
++    assert(strcmp(zqnn_test_state(), "READY") == 0);
++    assert(zqnn_test_inflight() == 0 && zqnn_test_session_id() == 0);
++    assert(!zqnn_test_accel_runtime()->draining);
++    n = make_packet(small, sizeof(small), ZQNN_MSG_START_REQUEST,
++                    83, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++    assert(zqnn_net_feed(small, n));
++    assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1);
++    assert(h.session_id && h.session_id != session);
++    n = make_visual(visual, 255, h.session_id, 1, 1);
++    assert(zqnn_net_feed(visual, n));
++    zqnn_test_step(102000);
++    assert(drain_type(ZQNN_MSG_APPLICATION_RESULT, NULL) == 1);
++}
++
+ int main(void) {
+     test_header_and_parser();
+     test_temporal();
+@@ -263,6 +527,12 @@
+     test_queue_full();
+     test_integrated_pipeline();
+     test_stop_inflight_and_mismatch();
++    test_finish_drain_guards();
++    test_start_rejects_unready_accelerator();
++    test_stop_cannot_resume_fault();
++    test_repeated_stop_start();
++    test_reconnect_during_job();
++    test_stop_timeout_keeps_session();
+     puts("Stage 2 host tests: PASS");
+     return 0;
+ }
+--- before/code/02_arm_ps/tests_or_stubs/test_stage1_interop.py
++++ after/code/02_arm_ps/tests_or_stubs/test_stage1_interop.py
+@@ -42,6 +42,7 @@
+         stderr=subprocess.STDOUT,
+         text=True,
+     )
++    client = None
+     try:
+         line = server.stdout.readline().strip()
+         assert line == f"READY {port}", line
+@@ -70,37 +71,43 @@
+         )
+         assert decode_json(configured)["accepted"] is True
+ 
+-        start_request = client.send_json(MessageType.START_REQUEST, {"config_version": 1}, priority=0)
+-        accepted = wait_for(messages, lambda m: m.header.message_type == MessageType.START_ACCEPTED)
+-        official_session = accepted.header.session_id
+-        assert official_session and official_session != peer_session
+-        assert decode_json(accepted)["session_id"] == official_session
+-        assert accepted.header.request_id == start_request
++        pixels = bytes([255]) * (64 * 64 * 3)
++        previous_session = 0
++        for _ in range(10):
++            start_request = client.send_json(MessageType.START_REQUEST, {"config_version": 1}, priority=0)
++            accepted = wait_for(
++                messages, lambda m: m.header.message_type == MessageType.START_ACCEPTED
++                and m.header.request_id == start_request,
++            )
++            official_session = accepted.header.session_id
++            assert official_session and official_session not in (peer_session, previous_session)
++            assert decode_json(accepted)["session_id"] == official_session
+ 
+-        pixels = bytes([255]) * (64 * 64 * 3)
+-        client.queue_visual(
+-            pixels,
+-            frame_id=1,
+-            config_version=1,
+-            width=64,
+-            height=64,
+-            channels=3,
+-        )
+-        result = wait_for(
+-            messages,
+-            lambda m: m.header.frame_id == 1
+-            and m.header.message_type in (MessageType.APPLICATION_RESULT, MessageType.RESULT_INVALID),
+-        )
+-        assert result.header.session_id == official_session
+-        # Default temporal baseline requires warm-up; one frame cannot be final VALID.
+-        assert decode_json(result)["validity"] != "VALID"
++            client.queue_visual(
++                pixels, frame_id=1, config_version=1, width=64, height=64, channels=3,
++            )
++            result = wait_for(
++                messages,
++                lambda m: m.header.session_id == official_session and m.header.frame_id == 1
++                and m.header.message_type in (MessageType.APPLICATION_RESULT, MessageType.RESULT_INVALID),
++            )
++            body = decode_json(result)
++            # Preserve production warm-up: every fresh session first returns its raw inference.
++            assert body["validity"] != "VALID" and body["error"] == "WARMING_UP"
++            assert body["logits"] == [-48, 16, 96]
++            assert result.header.config_version == 1
+ 
+-        stop_request = client.send_json(MessageType.STOP_REQUEST, {}, priority=0)
+-        stopped = wait_for(messages, lambda m: m.header.message_type == MessageType.STOP_COMPLETED)
+-        assert stopped.header.request_id == stop_request
+-        client.close()
+-        print("Stage1 HostClient <-> Stage2 C TCP: PASS")
++            stop_request = client.send_json(MessageType.STOP_REQUEST, {}, priority=0)
++            stopped = wait_for(
++                messages, lambda m: m.header.message_type == MessageType.STOP_COMPLETED
++                and m.header.request_id == stop_request and m.header.session_id == official_session,
++            )
++            assert stopped.header.config_version == 1
++            previous_session = official_session
++        print("Stage1 HostClient <-> Stage2 C TCP: 10 sessions with inference, one CONFIG_SET: PASS")
+     finally:
++        if client is not None:
++            client.close()
+         try:
+             server.wait(timeout=2)
+         except subprocess.TimeoutExpired:
+--- before/docs/guides/project_preparation_plan.txt
++++ after/docs/guides/project_preparation_plan.txt
+@@ -60,11 +60,16 @@
+   code/02_arm_ps/include/accelerator_runtime.h
+   code/02_arm_ps/tests_or_stubs/test_stage2.c
+ 
+-[ ] بعد از STOP کامل، فلگ draining فقط در حالت سالم و تخلیه‌شده آزاد شود.
+-[ ] قطع اتصال و reconnect نیز بتوانند جلسه جدید و inference جدید بسازند.
++[x] بعد از STOP کامل، فلگ draining فقط در حالت سالم و تخلیه‌شده آزاد شود.
++[x] قطع اتصال و reconnect نیز بتوانند جلسه جدید و inference جدید بسازند.
+ [ ] خطای DMA، stream و خروجی نامعتبر سیستم را در RUNNING بی‌کار رها نکند.
+ [ ] recovery یا ERROR صریح داشته باش؛ جلسه، job و credit قبلی پاک شوند.
+ [ ] پاسخ‌های ضروری فرمان‌ها در ازدحام صف گم نشوند یا شکست ارسال ثبت شود.
++
++وضعیت اصلاح اول: انجام شد — ۲۰۲۶/۱۰/۱۲، با تست محلی/STUB.
++۱۰۰ چرخه STOP/START، ۱۰ حالت reconnect و ۱۰ جلسه TCP پاس شدند.
++گزارش: design/reports/stage1_stop_start_completed_2026-10-12.txt
++مرحله ۱ هنوز کامل نیست؛ recovery خطاهای DMA و کنترل صف باقی مانده‌اند.
+ 
+ تست تأیید:
+   START -> inference -> STOP -> START -> inference؛ حداقل ۱۰ چرخه.
+@@ -277,9 +282,9 @@
+ مرحله ۷: [ ] تمام شد | تاریخ: ........ | شاهد: ........................
+ مرحله ۸: [ ] تمام شد | تاریخ: ........ | شاهد: ........................
+ 
+-کار فعلی: مرحله ۱ — پایدار کردن چرخه اجرای ARM
+-مانع فعلی: باگ STOP/START و مسیر بازیابی DMA هنوز در مرحله ۱ باید رفع شوند.
+-اقدام بعدی: آزادکردن draining پس از STOP کامل و تست inference جلسه دوم.
++کار فعلی: مرحله ۱ — اصلاح STOP/START انجام شد؛ recovery DMA باقی است.
++مانع فعلی: مسیر یکپارچه بازیابی خطای DMA، فعال‌سازی مجدد IRQ و کنترل صف باقی است.
++اقدام بعدی: اصلاح خطای شروع RX/TX، FAULT و reset/re-arm DMA همراه reload QCFG.
+ 
+ ترتیب کوتاه:
+ baseline -> ARM پایدار -> Host درست -> اندازه‌گیری درست -> ELF واقعی

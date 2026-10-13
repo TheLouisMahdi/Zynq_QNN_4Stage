@@ -1,0 +1,32 @@
+[
+  {
+    "path": "code/02_arm_ps/src/main.c",
+    "before_sha256": "f9fb011b0a1400a0ca57d17bc880c5ef0f35e045750d1dc1802d17ff400e8677",
+    "after_sha256": "f468b72948e43cd3a990b88cc81095bdd106891e0f4eb31725c73d31f07bf297"
+  },
+  {
+    "path": "code/02_arm_ps/src/accelerator_runtime.c",
+    "before_sha256": "4097a3b18240cc183800945a75fdc778029637a6ed0871475c6360ff1b97adc5",
+    "after_sha256": "95fba2484c5923136bfbfd28ceb81472421d8a16a1e80e58d0666b6d099c7da6"
+  },
+  {
+    "path": "code/02_arm_ps/include/accelerator_runtime.h",
+    "before_sha256": "e7c2734224412cb2ef1a5f9f088d5096354badda7078dba166d0c6f2c0a6129a",
+    "after_sha256": "a5152f0f7b526a175b1d0ba0b3e61b8819862e2cd668e68f645a27eed2c8219a"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/test_stage2.c",
+    "before_sha256": "fba3255ac5899f0c6a6af3da2b280fd7cdda5e1dec1fa392d055ea6fd81cfa4a",
+    "after_sha256": "45b2d26b72bfd2f7c936d54d9fafdfa3d030c40b4c5c5dd1db4aa0e95ac85f17"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/test_stage1_interop.py",
+    "before_sha256": "78d0dce3ed7fe113151ce4fa9880da687437c5dcda39ed2813c3bceacdb84bd0",
+    "after_sha256": "3f82fb0ac63b2c9c46a96c3b909e02016f7d33130ac494db260fdc73c2547541"
+  },
+  {
+    "path": "docs/guides/project_preparation_plan.txt",
+    "before_sha256": "362720a61d514e00e2d2c6c879544898f81e6e8545a893dcfbd3c74a0d3f39d1",
+    "after_sha256": "36f2e69b80261a239d73cb59871bbeeba98c6f3431999dad30217546f30133e4"
+  }
+]

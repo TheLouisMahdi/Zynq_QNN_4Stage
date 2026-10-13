@@ -1,0 +1,23 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Tue Oct 13 00:58:29 2026
+# Process ID: 26392
+# Current directory: D:/Zynq_QNN_Build_4Stage/artifacts/reports/system/rtl_stream_watchdog
+# Command line: xsim.exe -mode tcl -source {xsim.dir/watchdog/xsim_script.tcl}
+# Log file: D:/Zynq_QNN_Build_4Stage/artifacts/reports/system/rtl_stream_watchdog/xsim.log
+# Journal file: D:/Zynq_QNN_Build_4Stage/artifacts/reports/system/rtl_stream_watchdog\xsim.jou
+# Running On: DESKTOP-OP2CLOH, OS: Windows, CPU Frequency: 2994 MHz, CPU Physical cores: 12, Host memory: 25095 MB
+#-----------------------------------------------------------
+source xsim.dir/watchdog/xsim_script.tcl
+# xsim {watchdog} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+NO_INPUT: watchdog observes stalled core
+SHORT_INPUT: watchdog observes stalled core
+RTL_STREAM_WATCHDOG_PASS: starvation requires external reset; fresh loopback succeeds
+$finish called at time : 31645 ns : File "D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/tests/rtl_stream_watchdog.sv" Line 71
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Oct 13 00:58:31 2026...

@@ -1,0 +1,31 @@
+PROJECT PREPARATION PLAN - SIMPLE CURRENT PATH
+
+Current scope: laptop webcam, FPGA inference, ARM communication, JTAG deployment,
+and a visual dashboard. New eye/mouth models are outside today's deployment.
+
+1. Local preparation
+   Keep the existing P8 idx32 bitstream, matching XSA, REAL ARM ELF, and active
+   model/configuration together. Follow run_today.txt for the operator commands.
+   Local software preparation is complete; this does not verify physical hardware.
+
+2. Connect the board
+   Connect power, JTAG, and Ethernet. Set laptop Ethernet to 192.168.1.20/24.
+   Loaded firmware uses 192.168.1.10:5000. Use Vitis 2023.2 JTAG tools.
+
+3. Launch
+   python code/04_system/final/launch_live.py --camera 0 --allow-untrained
+   The launcher programs FPGA/ARM and starts the webcam dashboard automatically.
+
+4. Observe the result
+   Expect the webcam image, face crop, connection state, classifier results,
+   and charts. Missing faces, stale frames, and disconnection must not be shown
+   as valid fresh results. Physical operation remains unverified until connected.
+
+5. Finish the application later
+   Reliable eye/mouth or fatigue detection requires a compatible trained model
+   and matching preprocessing, output decoding, firmware, and dashboard integration.
+   The current test-a model does not provide that application result.
+
+Expected delivery today: a JTAG-loaded FPGA inference demonstration with a laptop
+webcam and visual output. Power loss requires repeating the launcher command.
+Performance and application accuracy cannot be promised from local checks alone.

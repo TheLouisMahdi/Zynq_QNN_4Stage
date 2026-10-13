@@ -1,0 +1,13 @@
+test_dma_and_cache_contract (__main__.ContractTests.test_dma_and_cache_contract) ... ok
+test_hls_interface_and_application_agnostic_pl (__main__.ContractTests.test_hls_interface_and_application_agnostic_pl) ... ok
+test_manifest_weight_hash (__main__.ContractTests.test_manifest_weight_hash) ... ok
+test_model_shape_numeric_contract (__main__.ContractTests.test_model_shape_numeric_contract) ... ok
+test_payload_and_visual_contract (__main__.ContractTests.test_payload_and_visual_contract) ... ok
+test_protocol_header_and_enum_match (__main__.ContractTests.test_protocol_header_and_enum_match) ... ok
+test_qcfg_v1_crc_and_size (__main__.ContractTests.test_qcfg_v1_crc_and_size) ... ok
+test_traceability_fields_exist (__main__.ContractTests.test_traceability_fields_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK

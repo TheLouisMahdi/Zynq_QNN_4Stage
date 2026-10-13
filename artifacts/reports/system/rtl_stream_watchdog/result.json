@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "frozen RTL simulation",
+  "no_input": "STALLED",
+  "short_input": "STALLED",
+  "external_reset_then_loopback": "PASS",
+  "software_recovery": "one bounded PS FCLK_RESET0_N pulse through existing BD; ERROR if reset/reload fails",
+  "physical_validation": "BLOCKED",
+  "rtl_sha256": "69af3a6e045058a1414ae280da952009db3927163dd1e1cab5be40b31b935776"
+}

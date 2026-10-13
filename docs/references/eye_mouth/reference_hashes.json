@@ -1,0 +1,10 @@
+{
+  "MediaPipe_Blendshape_V2_Model_Card.pdf": {
+    "bytes": 2324099,
+    "sha256": "c8e9cf60a39998f4b341740623917590e050d1c97004e2de4568d84e026445ae"
+  },
+  "Soukupova_Cech_2016_Eye_Blink_Detection.pdf": {
+    "bytes": 4852700,
+    "sha256": "c4b51e74c8d9b41b91ee80b756f168187329dae9aff61657ac449a55fed32158"
+  }
+}

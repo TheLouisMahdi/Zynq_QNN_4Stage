@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "source": "validation clip threshold sweep; test kept for final reporting",
+  "validation_tuning_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "tn": 27,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0
+  },
+  "test_clip_yawn_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "tn": 21,
+    "fn": 8,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0
+  },
+  "runtime_thresholds": {
+    "yawn_candidate_min": 0.25,
+    "yawn_confirm_min": 0.4,
+    "yawn_peak_min": 0.55,
+    "talk_reject_min": 0.35,
+    "occluded_reject_min": 0.6,
+    "uncertain_reject_min": 0.6,
+    "minimum_confidence": 0.42,
+    "minimum_event_coverage": 0.45,
+    "geometry_override_ratio": 4.2
+  }
+}

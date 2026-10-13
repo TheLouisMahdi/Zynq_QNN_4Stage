@@ -1,0 +1,87 @@
+[
+  {
+    "path": "code/02_arm_ps/src/accelerator_runtime.c",
+    "before_sha256": "95fba2484c5923136bfbfd28ceb81472421d8a16a1e80e58d0666b6d099c7da6",
+    "after_sha256": "ad3d3a99a0aa8bb8f6538a0b17db5cc95308952be5910665e69094c26d45f29c"
+  },
+  {
+    "path": "code/02_arm_ps/src/main.c",
+    "before_sha256": "f468b72948e43cd3a990b88cc81095bdd106891e0f4eb31725c73d31f07bf297",
+    "after_sha256": "fa904ebf2e78a7600f7de23fffe42a3b9cfc2d5bd30d46b59501892e6c7a500c"
+  },
+  {
+    "path": "code/02_arm_ps/include/accelerator_runtime.h",
+    "before_sha256": "a5152f0f7b526a175b1d0ba0b3e61b8819862e2cd668e68f645a27eed2c8219a",
+    "after_sha256": "18bd7e67163146761c00aec194e556947beb9b4b69c37b8b512c750a3399dbdd"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/test_stage2.c",
+    "before_sha256": "45b2d26b72bfd2f7c936d54d9fafdfa3d030c40b4c5c5dd1db4aa0e95ac85f17",
+    "after_sha256": "eb5e4f3f8aee2dd7d7ba92e03cdd6b24fb069bb0ea85fc9dcc2b089f25e69ea0"
+  },
+  {
+    "path": "code/04_system/tests/run_release.py",
+    "before_sha256": "6d5baf027077e5fcd7ada1cafee605fccfee2fe88995d7d3d262b2193554d8b2",
+    "after_sha256": "d64a4478e82ec3c7ea114ad3792dc35ea5345add2b1796e6e1953d92f476bcbb"
+  },
+  {
+    "path": "docs/guides/project_preparation_plan.txt",
+    "before_sha256": "36f2e69b80261a239d73cb59871bbeeba98c6f3431999dad30217546f30133e4",
+    "after_sha256": "702760cdd8f3781e2f55fcc069c22a0cbaa8f66f26f2342c250157a1ff809986"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/test_runtime_hardware.c",
+    "before_sha256": null,
+    "after_sha256": "2d1b477899430dda9738cfae7c542e02beb3ffc9ad63cf1a54a486c1dc7a44b2"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/mock_drivers.h",
+    "before_sha256": null,
+    "after_sha256": "929301df9d96e56c3e51f64ffeafee473a67b3764d3b01d4e0ef915358e27f3c"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xaxidma.h",
+    "before_sha256": null,
+    "after_sha256": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xil_cache.h",
+    "before_sha256": null,
+    "after_sha256": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xil_exception.h",
+    "before_sha256": null,
+    "after_sha256": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xparameters.h",
+    "before_sha256": null,
+    "after_sha256": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xqnn_accel.h",
+    "before_sha256": null,
+    "after_sha256": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xscugic.h",
+    "before_sha256": null,
+    "after_sha256": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  },
+  {
+    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xtime_l.h",
+    "before_sha256": null,
+    "after_sha256": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  },
+  {
+    "path": "design/reports/stage1_dma_recovery_completed_2026-10-12.txt",
+    "before_sha256": null,
+    "after_sha256": "f415447db8c10a559f6079865d6bd9fb88c2a775358c182cc2b0134fd49dc4aa"
+  },
+  {
+    "path": "README.md",
+    "before_sha256": "9904fd8d5f13e29307be93b29742b32df56e080b9b792cec2fb04858971c452c",
+    "after_sha256": "834178a5913e303a73162557a851c015e19218f7a50c97a6e0306134b8abf0b1"
+  }
+]

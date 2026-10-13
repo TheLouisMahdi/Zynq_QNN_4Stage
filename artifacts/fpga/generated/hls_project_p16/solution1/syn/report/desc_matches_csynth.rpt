@@ -1,0 +1,146 @@
+
+
+================================================================
+== Vitis HLS Report for 'desc_matches'
+================================================================
+* Date:           Fri Sep 25 16:34:03 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        hls_project_p16
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-2
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  3.496 ns|     1.00 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        0|        0|      0 ns|      0 ns|    0|    0|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    268|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|      -|    -|
+|Register         |        -|    -|       -|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|       0|    268|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|       0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-------------------------------------+----------+----+---+----+------------+------------+
+    |            Variable Name            | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-------------------------------------+----------+----+---+----+------------+------------+
+    |and_ln52_1_fu_284_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_2_fu_290_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_3_fu_296_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_4_fu_302_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_5_fu_308_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_6_fu_314_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_7_fu_320_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_8_fu_326_p2                 |       and|   0|  0|   1|           1|           1|
+    |and_ln52_fu_278_p2                   |       and|   0|  0|   1|           1|           1|
+    |ap_return                            |       and|   0|  0|   1|           1|           1|
+    |icmp_ln52_1_fu_218_p2                |      icmp|   0|  0|  16|          16|          16|
+    |icmp_ln52_2_fu_224_p2                |      icmp|   0|  0|  16|          16|          16|
+    |icmp_ln52_3_fu_230_p2                |      icmp|   0|  0|  16|          16|          16|
+    |icmp_ln52_fu_212_p2                  |      icmp|   0|  0|  32|          32|          32|
+    |icmp_ln53_1_fu_242_p2                |      icmp|   0|  0|  16|          16|          16|
+    |icmp_ln53_2_fu_248_p2                |      icmp|   0|  0|  16|          16|          16|
+    |icmp_ln53_fu_236_p2                  |      icmp|   0|  0|  16|          16|          16|
+    |icmp_ln54_1_fu_260_p2                |      icmp|   0|  0|  32|          32|          32|
+    |icmp_ln54_fu_254_p2                  |      icmp|   0|  0|  32|          32|          32|
+    |icmp_ln55_1_fu_272_p2                |      icmp|   0|  0|  32|          32|           6|
+    |icmp_ln55_fu_266_p2                  |      icmp|   0|  0|  32|          32|           7|
+    |flags_cast_cast_cast_cast_fu_180_p3  |    select|   0|  0|   2|           1|           2|
+    +-------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                |          |   0|  0| 268|         267|         217|
+    +-------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    N/A
+
+    * Register: 
+    N/A
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+--------------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  |    Source Object   |    C Type    |
++--------------------+-----+-----+------------+--------------------+--------------+
+|ap_ready            |  out|    1|  ap_ctrl_hs|        desc_matches|  return value|
+|ap_return           |  out|    1|  ap_ctrl_hs|        desc_matches|  return value|
+|d_op_val            |   in|   32|     ap_none|            d_op_val|        scalar|
+|d_in_h_val          |   in|   16|     ap_none|          d_in_h_val|        scalar|
+|d_in_w_val          |   in|   16|     ap_none|          d_in_w_val|        scalar|
+|d_in_c_val          |   in|   16|     ap_none|          d_in_c_val|        scalar|
+|d_out_c_val         |   in|   16|     ap_none|         d_out_c_val|        scalar|
+|d_kernel_val        |   in|   16|     ap_none|        d_kernel_val|        scalar|
+|d_flags_val         |   in|   16|     ap_none|         d_flags_val|        scalar|
+|d_weight_bytes_val  |   in|   32|     ap_none|  d_weight_bytes_val|        scalar|
+|d_bias_count_val    |   in|   32|     ap_none|    d_bias_count_val|        scalar|
+|d_shift_val         |   in|   32|     ap_none|         d_shift_val|        scalar|
+|op                  |   in|    2|     ap_none|                  op|        scalar|
+|h                   |   in|    7|     ap_none|                   h|        scalar|
+|w                   |   in|    7|     ap_none|                   w|        scalar|
+|cin                 |   in|    7|     ap_none|                 cin|        scalar|
+|cout                |   in|    7|     ap_none|                cout|        scalar|
+|kernel              |   in|    2|     ap_none|              kernel|        scalar|
+|flags               |   in|    1|     ap_none|               flags|        scalar|
+|weight_bytes        |   in|   15|     ap_none|        weight_bytes|        scalar|
+|bias_count          |   in|    7|     ap_none|          bias_count|        scalar|
++--------------------+-----+-----+------------+--------------------+--------------+
+

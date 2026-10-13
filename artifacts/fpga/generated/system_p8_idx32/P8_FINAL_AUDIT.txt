@@ -1,0 +1,223 @@
+========================================
+P8 IDX32 FINAL HARDWARE AUDIT
+========================================
+
+=== TIMING ===
+| Command      : report_timing_summary -delay_type max -max_paths 20 -report_unconstrained -file D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8_idx32/reports/timing_summary.rpt
+4. checking unconstrained_internal_endpoints (0)
+4. checking unconstrained_internal_endpoints (0)
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+All user specified timing constraints are met.
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+| Unconstrained Path Table
+
+=== RESOURCE UTILIZATION ===
+| Slice LUTs                 | 22113 |     0 |          0 |     53200 | 41.57 |
+|   LUT as Logic             | 21051 |     0 |          0 |     53200 | 39.57 |
+| Slice Registers            | 19621 |     0 |          0 |    106400 | 18.44 |
+|   Register as Flip Flop    | 19621 |     0 |          0 |    106400 | 18.44 |
+| LUT as Logic                               | 21051 |     0 |          0 |     53200 | 39.57 |
+| Slice Registers                            | 19621 |     0 |          0 |    106400 | 18.44 |
+| Block RAM Tile    | 38.5 |     0 |          0 |       140 | 27.50 |
+|   RAMB36/FIFO*    |   24 |     0 |          0 |       140 | 17.14 |
+|     RAMB36E1 only |   24 |       |            |           |       |
+|   RAMB18          |   29 |     0 |          0 |       280 | 10.36 |
+|     RAMB18E1 only |   29 |       |            |           |       |
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E1 or one FIFO18E1. However, if a FIFO18E1 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E1
+| DSPs           |   77 |     0 |          0 |       220 | 35.00 |
+|   DSP48E1 only |   77 |       |            |           |       |
+| DSP48E1  |    77 |     Block Arithmetic |
+| RAMB18E1 |    29 |         Block Memory |
+| RAMB36E1 |    24 |         Block Memory |
+
+=== DRC ===
+| DPIP-1   | Warning  | Input pipelining       | 80         |
+| DPOP-1   | Warning  | PREG Output pipelining | 44         |
+| DPOP-2   | Warning  | MREG Output pipelining | 52         |
+DPIP-1#1 Warning
+DPIP-1#2 Warning
+DPIP-1#3 Warning
+DPIP-1#4 Warning
+DPIP-1#5 Warning
+DPIP-1#6 Warning
+DPIP-1#7 Warning
+DPIP-1#8 Warning
+DPIP-1#9 Warning
+DPIP-1#10 Warning
+DPIP-1#11 Warning
+DPIP-1#12 Warning
+DPIP-1#13 Warning
+DPIP-1#14 Warning
+DPIP-1#15 Warning
+DPIP-1#16 Warning
+DPIP-1#17 Warning
+DPIP-1#18 Warning
+DPIP-1#19 Warning
+DPIP-1#20 Warning
+DPIP-1#21 Warning
+DPIP-1#22 Warning
+DPIP-1#23 Warning
+DPIP-1#24 Warning
+DPIP-1#25 Warning
+DPIP-1#26 Warning
+DPIP-1#27 Warning
+DPIP-1#28 Warning
+DPIP-1#29 Warning
+DPIP-1#30 Warning
+DPIP-1#31 Warning
+DPIP-1#32 Warning
+DPIP-1#33 Warning
+DPIP-1#34 Warning
+DPIP-1#35 Warning
+DPIP-1#36 Warning
+DPIP-1#37 Warning
+DPIP-1#38 Warning
+DPIP-1#39 Warning
+DPIP-1#40 Warning
+DPIP-1#41 Warning
+DPIP-1#42 Warning
+DPIP-1#43 Warning
+DPIP-1#44 Warning
+DPIP-1#45 Warning
+DPIP-1#46 Warning
+DPIP-1#47 Warning
+DPIP-1#48 Warning
+DPIP-1#49 Warning
+DPIP-1#50 Warning
+DPIP-1#51 Warning
+DPIP-1#52 Warning
+DPIP-1#53 Warning
+DPIP-1#54 Warning
+DPIP-1#55 Warning
+DPIP-1#56 Warning
+DPIP-1#57 Warning
+DPIP-1#58 Warning
+DPIP-1#59 Warning
+DPIP-1#60 Warning
+DPIP-1#61 Warning
+DPIP-1#62 Warning
+DPIP-1#63 Warning
+DPIP-1#64 Warning
+DPIP-1#65 Warning
+DPIP-1#66 Warning
+DPIP-1#67 Warning
+DPIP-1#68 Warning
+DPIP-1#69 Warning
+DPIP-1#70 Warning
+DPIP-1#71 Warning
+DPIP-1#72 Warning
+DPIP-1#73 Warning
+DPIP-1#74 Warning
+DPIP-1#75 Warning
+DPIP-1#76 Warning
+DPIP-1#77 Warning
+DPIP-1#78 Warning
+DPIP-1#79 Warning
+DPIP-1#80 Warning
+DPOP-1#1 Warning
+DPOP-1#2 Warning
+DPOP-1#3 Warning
+DPOP-1#4 Warning
+DPOP-1#5 Warning
+DPOP-1#6 Warning
+DPOP-1#7 Warning
+DPOP-1#8 Warning
+DPOP-1#9 Warning
+DPOP-1#10 Warning
+DPOP-1#11 Warning
+DPOP-1#12 Warning
+DPOP-1#13 Warning
+DPOP-1#14 Warning
+DPOP-1#15 Warning
+DPOP-1#16 Warning
+DPOP-1#17 Warning
+DPOP-1#18 Warning
+DPOP-1#19 Warning
+DPOP-1#20 Warning
+DPOP-1#21 Warning
+DPOP-1#22 Warning
+DPOP-1#23 Warning
+DPOP-1#24 Warning
+DPOP-1#25 Warning
+DPOP-1#26 Warning
+DPOP-1#27 Warning
+DPOP-1#28 Warning
+DPOP-1#29 Warning
+DPOP-1#30 Warning
+DPOP-1#31 Warning
+DPOP-1#32 Warning
+DPOP-1#33 Warning
+DPOP-1#34 Warning
+DPOP-1#35 Warning
+DPOP-1#36 Warning
+DPOP-1#37 Warning
+DPOP-1#38 Warning
+DPOP-1#39 Warning
+DPOP-1#40 Warning
+DPOP-1#41 Warning
+DPOP-1#42 Warning
+DPOP-1#43 Warning
+DPOP-1#44 Warning
+DPOP-2#1 Warning
+DPOP-2#2 Warning
+DPOP-2#3 Warning
+DPOP-2#4 Warning
+DPOP-2#5 Warning
+DPOP-2#6 Warning
+DPOP-2#7 Warning
+DPOP-2#8 Warning
+DPOP-2#9 Warning
+DPOP-2#10 Warning
+DPOP-2#11 Warning
+DPOP-2#12 Warning
+DPOP-2#13 Warning
+DPOP-2#14 Warning
+DPOP-2#15 Warning
+DPOP-2#16 Warning
+DPOP-2#17 Warning
+DPOP-2#18 Warning
+DPOP-2#19 Warning
+DPOP-2#20 Warning
+DPOP-2#21 Warning
+DPOP-2#22 Warning
+DPOP-2#23 Warning
+DPOP-2#24 Warning
+DPOP-2#25 Warning
+DPOP-2#26 Warning
+DPOP-2#27 Warning
+DPOP-2#28 Warning
+DPOP-2#29 Warning
+DPOP-2#30 Warning
+DPOP-2#31 Warning
+DPOP-2#32 Warning
+DPOP-2#33 Warning
+DPOP-2#34 Warning
+DPOP-2#35 Warning
+DPOP-2#36 Warning
+DPOP-2#37 Warning
+DPOP-2#38 Warning
+DPOP-2#39 Warning
+DPOP-2#40 Warning
+DPOP-2#41 Warning
+DPOP-2#42 Warning
+DPOP-2#43 Warning
+DPOP-2#44 Warning
+DPOP-2#45 Warning
+DPOP-2#46 Warning
+DPOP-2#47 Warning
+DPOP-2#48 Warning
+DPOP-2#49 Warning
+DPOP-2#50 Warning
+DPOP-2#51 Warning
+DPOP-2#52 Warning
+
+=== ARTIFACTS ===
+
+Name                     Length LastWriteTime
+----                     ------ -------------
+zqnn_system_wrapper.bit 4045679 28/09/2026 17:49:21
+zqnn_system.xsa         1120505 28/09/2026 17:49:59
+
+

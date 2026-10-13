@@ -1,0 +1,510 @@
+
+*** Running vivado
+    with args -log zqnn_system_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source zqnn_system_wrapper.tcl -notrace
+
+
+ECHO is off.
+ECHO is off.
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source zqnn_system_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 463.516 ; gain = 185.277
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2023.2/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.cache/ip 
+Command: link_design -top zqnn_system_wrapper -part xc7z020clg400-2
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0.dcp' for cell 'zqnn_system_i/axi_dma_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/zqnn_system_dma_hp0_0.dcp' for cell 'zqnn_system_i/dma_hp0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_processing_system7_0_0/zqnn_system_processing_system7_0_0.dcp' for cell 'zqnn_system_i/processing_system7_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_qnn_accel_0_0/zqnn_system_qnn_accel_0_0.dcp' for cell 'zqnn_system_i/qnn_accel_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_rst_ps7_100M_0/zqnn_system_rst_ps7_100M_0.dcp' for cell 'zqnn_system_i/rst_ps7_100M'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_xbar_0/zqnn_system_xbar_0.dcp' for cell 'zqnn_system_i/ps7_0_axi_periph/xbar'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_auto_pc_0/zqnn_system_auto_pc_0.dcp' for cell 'zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc'
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1180.113 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 12654 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_processing_system7_0_0/zqnn_system_processing_system7_0_0.xdc] for cell 'zqnn_system_i/processing_system7_0/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_processing_system7_0_0/zqnn_system_processing_system7_0_0.xdc] for cell 'zqnn_system_i/processing_system7_0/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_rst_ps7_100M_0/zqnn_system_rst_ps7_100M_0_board.xdc] for cell 'zqnn_system_i/rst_ps7_100M/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_rst_ps7_100M_0/zqnn_system_rst_ps7_100M_0_board.xdc] for cell 'zqnn_system_i/rst_ps7_100M/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_rst_ps7_100M_0/zqnn_system_rst_ps7_100M_0.xdc] for cell 'zqnn_system_i/rst_ps7_100M/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_rst_ps7_100M_0/zqnn_system_rst_ps7_100M_0.xdc] for cell 'zqnn_system_i/rst_ps7_100M/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0.xdc] for cell 'zqnn_system_i/axi_dma_0/U0'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0.xdc:56]
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0.xdc:61]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0.xdc] for cell 'zqnn_system_i/axi_dma_0/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_1/bd_1920_psr_aclk_0_board.xdc] for cell 'zqnn_system_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_1/bd_1920_psr_aclk_0_board.xdc] for cell 'zqnn_system_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_1/bd_1920_psr_aclk_0.xdc] for cell 'zqnn_system_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_1/bd_1920_psr_aclk_0.xdc] for cell 'zqnn_system_i/dma_hp0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s00_nodes/s00_ar_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:63]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:73]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:76]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:79]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:94]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:97]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:100]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:104]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:107]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:110]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:113]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:119]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:122]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:125]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:128]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:134]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:137]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:140]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:143]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:146]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:149]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:152]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:155]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:161]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:164]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:167]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:171]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:174]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc:178]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_11/bd_1920_sarn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s00_nodes/s00_ar_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s00_nodes/s00_r_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:63]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:73]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:76]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:79]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:94]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:97]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:100]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:104]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:107]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:110]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:113]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:119]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:122]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:125]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:128]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:134]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:137]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:140]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:143]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:146]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:149]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:152]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:155]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:158]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:161]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:164]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:167]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:171]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:174]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc:178]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_12/bd_1920_srn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s00_nodes/s00_r_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s01_nodes/s01_aw_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:63]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:73]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:76]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:79]
+INFO: [Common 17-14] Message 'Vivado 12-180' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:94]
+INFO: [Common 17-14] Message 'Vivado_Tcl 4-921' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc:94]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_17/bd_1920_sawn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s01_nodes/s01_aw_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_18/bd_1920_swn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s01_nodes/s01_w_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_18/bd_1920_swn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s01_nodes/s01_w_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_19/bd_1920_sbn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s01_nodes/s01_b_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_19/bd_1920_sbn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/s01_nodes/s01_b_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_21/bd_1920_m00arn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_ar_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_21/bd_1920_m00arn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_ar_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_22/bd_1920_m00rn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_r_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_22/bd_1920_m00rn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_r_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_23/bd_1920_m00awn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_23/bd_1920_m00awn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_24/bd_1920_m00wn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_w_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_24/bd_1920_m00wn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_w_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_25/bd_1920_m00bn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_b_node/inst'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/bd_0/ip/ip_25/bd_1920_m00bn_0_clocks.xdc] for cell 'zqnn_system_i/dma_hp0/inst/m00_nodes/m00_b_node/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/smartconnect.xdc] for cell 'zqnn_system_i/dma_hp0/inst'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/smartconnect.xdc:1]
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_dma_hp0_0/smartconnect.xdc] for cell 'zqnn_system_i/dma_hp0/inst'
+Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0_clocks.xdc] for cell 'zqnn_system_i/axi_dma_0/U0'
+Finished Parsing XDC File [d:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.gen/sources_1/bd/zqnn_system/ip/zqnn_system_axi_dma_0_0/zqnn_system_axi_dma_0_0_clocks.xdc] for cell 'zqnn_system_i/axi_dma_0/U0'
+INFO: [Project 1-1714] 44 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-1687] 445 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.040 . Memory (MB): peak = 2157.488 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 342 instances were transformed.
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 161 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 111 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 70 instances
+
+The system cannot find the path specified.
+21 Infos, 103 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:54 ; elapsed = 00:00:53 . Memory (MB): peak = 2157.488 ; gain = 1641.477
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 2157.488 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: b447111e
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 2157.488 ; gain = 0.000
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: b447111e
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.046 . Memory (MB): peak = 2481.320 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: b447111e
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.127 . Memory (MB): peak = 2481.320 ; gain = 0.000
+Phase 1 Initialization | Checksum: b447111e
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.143 . Memory (MB): peak = 2481.320 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: b447111e
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:05 . Memory (MB): peak = 2606.531 ; gain = 125.211
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: b447111e
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:05 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Phase 2 Timer Update And Timing Data Collection | Checksum: b447111e
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:05 . Memory (MB): peak = 2606.531 ; gain = 125.211
+
+Phase 3 Retarget
+INFO: [Opt 31-1566] Pulled 3 inverters resulting in an inversion of 34 pins
+INFO: [Opt 31-138] Pushed 18 inverter(s) to 138 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: ad0a9472
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:08 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Retarget | Checksum: ad0a9472
+INFO: [Opt 31-389] Phase Retarget created 47 cells and removed 136 cells
+INFO: [Opt 31-1021] In phase Retarget, 40 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 138e6b592
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:12 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Constant propagation | Checksum: 138e6b592
+INFO: [Opt 31-389] Phase Constant propagation created 3789 cells and removed 11254 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 40 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 58fe0509
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:15 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Sweep | Checksum: 58fe0509
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 202 cells
+INFO: [Opt 31-1021] In phase Sweep, 51 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-194] Inserted BUFG zqnn_system_i/processing_system7_0/inst/FCLK_CLK0_BUFG_inst to drive 31148 load(s) on clock net zqnn_system_i/processing_system7_0/inst/FCLK_CLK0_BUFG
+INFO: [Opt 31-193] Inserted 1 BUFG(s) on clock nets
+Phase 6 BUFG optimization | Checksum: c35bea72
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:17 . Memory (MB): peak = 2606.531 ; gain = 125.211
+BUFG optimization | Checksum: c35bea72
+INFO: [Opt 31-662] Phase BUFG optimization created 1 cells of which 1 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][10]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][11]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][12]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][13]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][14]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][15]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][16]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][17]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][18]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][19]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][1]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][20]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][21]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][22]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][23]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][24]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][25]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][26]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][27]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][28]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][29]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][2]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][30]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][31]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][32]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][33]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][3]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][4]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][5]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][6]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][7]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][8]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][9]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][0]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][10]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][11]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][12]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][1]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][2]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][3]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][4]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][5]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][6]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][7]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][8]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/transaction_fifo_0/memory_reg[31][9]_srl32 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][0]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][10]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][11]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][12]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][13]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][14]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][15]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][16]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][17]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][18]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][19]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][1]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][2]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][3]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][8]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bid_fifo_0/memory_reg[3][9]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_fifo_0/memory_reg[3][0]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/ps7_0_axi_periph/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.b_channel_0/bresp_fifo_0/memory_reg[3][1]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[10].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[15].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[16].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[1].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[2].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[3].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[4].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[5].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[6].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[7].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[8].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_r_cmd_fifo.r_cmd_fifo/gen_srls[9].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_w_cmd_fifo.w_cmd_fifo/gen_srls[1].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_exit_pipeline/m00_exit/inst/exit_inst/gen_w_cmd_fifo.w_cmd_fifo/gen_srls[2].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/m00_nodes/m00_aw_node/inst/inst_si_handler/gen_m_axis_arb_fifo.inst_axis_arb_fifo/gen_srls[1].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[0].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[4].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[5].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[6].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/dma_hp0/inst/s01_entry_pipeline/s01_si_converter/inst/gen_normal.splitter_inst/gen_no_wsplitter.gen_endpoint_woffset.gen_wbypass_offset_fifo.wbypass_offset_fifo/gen_srls[7].srl_nx1/shift_reg_reg[0]_srl16 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][11]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][13]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][14]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][19]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][20]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][21]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][22]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][23]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][24]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][25]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][26]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][27]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][28]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][29]_srl4 due to none static srl address bits
+WARNING: [Opt 31-1131] Can not pull register out from zqnn_system_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][30]_srl4 due to none static srl address bits
+INFO: [Common 17-14] Message 'Opt 31-1131' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: bbb8724b
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:17 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Shift Register Optimization | Checksum: bbb8724b
+INFO: [Opt 31-389] Phase Shift Register Optimization created 1 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 9106fa30
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:17 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Post Processing Netlist | Checksum: 9106fa30
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 40 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: f6d73cef
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:22 . Memory (MB): peak = 2606.531 ; gain = 125.211
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.284 . Memory (MB): peak = 2606.531 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: f6d73cef
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:23 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Phase 9 Finalization | Checksum: f6d73cef
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:23 . Memory (MB): peak = 2606.531 ; gain = 125.211
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              47  |             136  |                                             40  |
+|  Constant propagation         |            3789  |           11254  |                                             40  |
+|  Sweep                        |               0  |             202  |                                             51  |
+|  BUFG optimization            |               1  |               0  |                                              0  |
+|  Shift Register Optimization  |               1  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             40  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: f6d73cef
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:23 . Memory (MB): peak = 2606.531 ; gain = 125.211
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.101 . Memory (MB): peak = 2606.531 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 61 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 2 WE to EN ports
+Number of BRAM Ports augmented: 15 newly gated: 2 Total Ports: 122
+Ending PowerOpt Patch Enables Task | Checksum: 155069ea8
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.540 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Ending Power Optimization Task | Checksum: 155069ea8
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:23 . Memory (MB): peak = 3183.613 ; gain = 577.082
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 155069ea8
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 3183.613 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.140 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 12a27df1f
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.157 . Memory (MB): peak = 3183.613 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+52 Infos, 203 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:01:27 ; elapsed = 00:00:59 . Memory (MB): peak = 3183.613 ; gain = 1026.125
+INFO: [runtcl-4] Executing : report_drc -file zqnn_system_wrapper_drc_opted.rpt -pb zqnn_system_wrapper_drc_opted.pb -rpx zqnn_system_wrapper_drc_opted.rpx
+Command: report_drc -file zqnn_system_wrapper_drc_opted.rpt -pb zqnn_system_wrapper_drc_opted.pb -rpx zqnn_system_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.runs/impl_1/zqnn_system_wrapper_drc_opted.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 3183.613 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.255 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.319 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.370 . Memory (MB): peak = 3183.613 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system/vivado_project/zqnn_pl.runs/impl_1/zqnn_system_wrapper_opt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:21 ; elapsed = 00:00:14 . Memory (MB): peak = 3183.613 ; gain = 0.000
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+ERROR: [DRC UTLZ-1] Resource utilization: LUT as Logic over-utilized in Top Level Design (This design requires more LUT as Logic cells than are available in the target device. This design requires 68609 of such cell types but only 53200 compatible sites are available in the target device. Please analyze your synthesis results and constraints to ensure the design is mapped to Xilinx primitives as expected. If so, please consider targeting a larger device. Please set tcl parameter "drc.disableLUTOverUtilError" to 1 to change this error to warning.)
+ERROR: [DRC UTLZ-1] Resource utilization: Slice LUTs over-utilized in Top Level Design (This design requires more Slice LUTs cells than are available in the target device. This design requires 69951 of such cell types but only 53200 compatible sites are available in the target device. Please analyze your synthesis results and constraints to ensure the design is mapped to Xilinx primitives as expected. If so, please consider targeting a larger device. Please set tcl parameter "drc.disableLUTOverUtilError" to 1 to change this error to warning.)
+INFO: [Vivado_Tcl 4-198] DRC finished with 2 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+ERROR: [Vivado_Tcl 4-23] Error(s) found during DRC. Placer not run.
+66 Infos, 203 Warnings, 0 Critical Warnings and 3 Errors encountered.
+place_design failed
+ERROR: [Common 17-39] 'place_design' failed due to earlier errors.
+
+INFO: [Common 17-206] Exiting Vivado at Sun Sep 27 16:54:36 2026...

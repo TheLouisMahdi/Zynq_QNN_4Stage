@@ -1,0 +1,37 @@
+CURRENT OFFLINE SYSTEM ARCHITECTURE
+
+Board: ALINX AX7Z020B / XC7Z020. Tools: Vivado/Vitis/Vitis HLS 2023.2.
+Frozen accelerator: P8 idx32, 100 MHz, AXI4-Stream 64-bit, Simple AXI DMA.
+Control: PS M_AXI_GP0 to AXI4-Lite. DDR data path: S_AXI_HP0.
+Numeric format: INT8 weights/activations, INT32 bias/accumulation.
+Input: 64 x 64 x 3 RGB UINT8. Output: three INT32 values.
+Network: Conv16 -> Pool -> Conv32 -> Pool -> Conv64 -> Pool -> GAP -> FC3.
+
+Data flow:
+Laptop webcam -> latest-frame capture -> face ROI and quality checks -> TCP ->
+ARM conversion/cache handling -> DMA -> FPGA inference -> DMA -> ARM result
+processing -> TCP -> laptop dashboard and SQLite storage.
+
+JTAG loads FPGA and bare-metal Cortex-A9 Core 0 firmware. It is not the image
+transport. Loaded firmware uses 192.168.1.10:5000. Laptop Ethernet is 192.168.1.20/24.
+ARM uses a Standalone BSP and lwIP raw TCP with main-loop timer handling.
+
+Camera/ROI workers and storage run separately from dashboard repainting. Latest
+frames replace obsolete queued frames. Session, configuration, and frame IDs
+associate each result with its input. Critical gaps and results older than the
+500 ms freshness deadline invalidate the displayed result.
+
+ARM states: IDLE -> CONFIG -> READY -> RUNNING -> STOPPING -> READY.
+STOP stops admission and drains current work. DMA faults clear jobs and credits,
+reset/reload the accelerator, and require a fresh START after recovery. Failed
+recovery leaves ERROR. A bounded PL reset handles incomplete AXI streams.
+Cache flush/invalidate and aligned DDR buffers surround DMA transfers.
+
+FPGA/DMA latency is measured using XTime; end-to-end latency starts at capture.
+Dashboard repaint rate is not inference throughput. Warm-up is excluded from
+performance measurements. P8 CoSim was approximately 60.36 ms; the 50 ms target
+was not met. The 100 ms watchdog does not make inference faster.
+
+Active test-a weights are untrained. Local software/build checks are available;
+physical JTAG boot, LAN, DMA recovery, performance, and long-run behavior still
+require the actual board. New eye/mouth model integration is outside today's run.

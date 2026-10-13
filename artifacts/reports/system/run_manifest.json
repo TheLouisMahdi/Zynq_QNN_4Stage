@@ -1,0 +1,146 @@
+{
+  "run_id": "022d9d00-59fb-4774-8bdd-1ac57cdb8a0f",
+  "source_sha256": "f71864cdfe9cc880fbc4ab22d75a77debd4566c924722fa7aded2f399559d600",
+  "steps": {
+    "stage1": {
+      "returncode": 0,
+      "seconds": 44.863913299999695,
+      "log": "artifacts/reports/system/logs/stage1.log",
+      "log_sha256": "3f86c56b578d8af2ef0e465c0ef7077156ea018c5ef0ecf5edb5441f4e102e82"
+    },
+    "stage2_build": {
+      "returncode": 0,
+      "seconds": 3.189350000000559,
+      "log": "artifacts/reports/system/logs/stage2_build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage2_test": {
+      "returncode": 0,
+      "seconds": 0.0851978999999119,
+      "log": "artifacts/reports/system/logs/stage2_test.log",
+      "log_sha256": "8fb40b2409aa31d79813c4280d86f6f486cf4b08470c5202c53d1510e9730690"
+    },
+    "runtime_hardware_build": {
+      "returncode": 0,
+      "seconds": 1.0217495999968378,
+      "log": "artifacts/reports/system/logs/runtime_hardware_build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime_hardware_test": {
+      "returncode": 0,
+      "seconds": 0.019081399997958215,
+      "log": "artifacts/reports/system/logs/runtime_hardware_test.log",
+      "log_sha256": "5e0016391ee58eb4017d704c8a4a93aafb1e096ccf9747346103266462200251"
+    },
+    "board_phy_build": {
+      "returncode": 0,
+      "seconds": 0.4172093000015593,
+      "log": "artifacts/reports/system/logs/board_phy_build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "board_phy_test": {
+      "returncode": 0,
+      "seconds": 0.015002000000094995,
+      "log": "artifacts/reports/system/logs/board_phy_test.log",
+      "log_sha256": "e3694f1648fe4150cac8e4119e37db01acddb0c78194034805d188b98601b29b"
+    },
+    "stage2_server_build": {
+      "returncode": 0,
+      "seconds": 2.8149317000024894,
+      "log": "artifacts/reports/system/logs/stage2_server_build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage2_interop": {
+      "returncode": 0,
+      "seconds": 1.6777670000010403,
+      "log": "artifacts/reports/system/logs/stage2_interop.log",
+      "log_sha256": "3c28ec182bccf32ee4f092eff3349d86d7422eb99396e7653c4f35fa44cd5187"
+    },
+    "benchmark_tools": {
+      "returncode": 0,
+      "seconds": 3.039461600001232,
+      "log": "artifacts/reports/system/logs/benchmark_tools.log",
+      "log_sha256": "dfba0e60779f8d9bedd2693621cabe5d213716a5261087b3700afc612ad65581"
+    },
+    "deployment_tools": {
+      "returncode": 0,
+      "seconds": 0.2686840000023949,
+      "log": "artifacts/reports/system/logs/deployment_tools.log",
+      "log_sha256": "cb6c3c2845f1e42102320dfa952a95af340ddacb8314b69df3d9d11fc2ca4476"
+    },
+    "stage3_build": {
+      "returncode": 0,
+      "seconds": 0.9841773000007379,
+      "log": "artifacts/reports/system/logs/stage3_build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage3_test": {
+      "returncode": 0,
+      "seconds": 0.04075620000003255,
+      "log": "artifacts/reports/system/logs/stage3_test.log",
+      "log_sha256": "fc9c3ce692a2d29c6167c9a598d77ccaff67d37beb9c255317760ee400dc9687"
+    },
+    "contracts": {
+      "returncode": 0,
+      "seconds": 0.18409240000255522,
+      "log": "artifacts/reports/system/logs/contracts.log",
+      "log_sha256": "beb40270f27bd2f6c741659ddbd8143324905ee4fe24a666586c3d9e0ca7184c"
+    },
+    "traceability": {
+      "returncode": 0,
+      "seconds": 0.5123516000021482,
+      "log": "artifacts/reports/system/logs/traceability.log",
+      "log_sha256": "dda0b5575b8144c7763ec8c66558f66c0999a40f8d16d56e2d483db418d75e15"
+    },
+    "reporting": {
+      "returncode": 0,
+      "seconds": 0.26781340000161435,
+      "log": "artifacts/reports/system/logs/reporting.log",
+      "log_sha256": "ccdeed50397d60467aa49189c1602a123cebda7c5779e234842581ae9a8410b7"
+    },
+    "faults": {
+      "returncode": 0,
+      "seconds": 0.5131099000027461,
+      "log": "artifacts/reports/system/logs/faults.log",
+      "log_sha256": "75ca1206928ff09580131cc1427430425186cd3d14145b8c73fd4c0432637f1c"
+    },
+    "performance_stub": {
+      "returncode": 0,
+      "seconds": 2.8025471000000834,
+      "log": "artifacts/reports/system/logs/performance_stub.log",
+      "log_sha256": "f58f12a213a84a7e2f1798af1f3f56d7838b9ee622e7e76bc1975beee58b3f68"
+    },
+    "soak_smoke": {
+      "returncode": 0,
+      "seconds": 7.614232200001425,
+      "log": "artifacts/reports/system/logs/soak_smoke.log",
+      "log_sha256": "a10b4a40beb7e962dd0e7b067ec91aa98bb8053d14d7e15038afa89b2bf7c9fd"
+    },
+    "hardware_evidence": {
+      "returncode": 0,
+      "seconds": 0.1617182000009052,
+      "log": "artifacts/reports/system/logs/hardware_evidence.log",
+      "log_sha256": "6a0c4c8b24d153c755ba9f0df6e6943544b938dfe03d01a4845952e29bb7fe20"
+    },
+    "rtl_watchdog": {
+      "returncode": 0,
+      "seconds": 36.566691200001515,
+      "log": "artifacts/reports/system/logs/rtl_watchdog.log",
+      "log_sha256": "c21d53b0f285bf31eed54b201457dfc7e1854008066bb07fa4152393a947368f"
+    },
+    "finalize": {
+      "returncode": 0,
+      "seconds": 0.4992028000015125,
+      "log": "artifacts/reports/system/logs/finalize.log",
+      "log_sha256": "e95406db57938f2e7e9967af1139e51ba7eb81e4876fa822b94603d887a81bac"
+    }
+  },
+  "report_hashes": {
+    "numerical_results.json": "cab80190643f6cc787f4da0715003693ce502d1102ccbdcecb2c3f91502f2656",
+    "fault_injection_results.csv": "88ad454c556114e6eced820f5f32f1e88fdd4b9e91893df4ce49482e8f08e0a7",
+    "soak_summary.json": "a10b4a40beb7e962dd0e7b067ec91aa98bb8053d14d7e15038afa89b2bf7c9fd",
+    "timing_summary.txt": "dc48aaa2dfeac34871b2ef6e50ec0ff25b23594d8f605dde7ba84ce5ffe247da",
+    "resource_utilization.txt": "0b1671f6055956becc4980956a02de5796ed77facd6b9bce1f7b41f330683666"
+  },
+  "status": "PASS"
+}

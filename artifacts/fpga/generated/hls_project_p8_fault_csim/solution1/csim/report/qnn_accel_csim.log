@@ -1,0 +1,10 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../../../../code/03_fpga_pl/hls/qnn_accel_tb.cpp in debug mode
+   Compiling ../../../../../../../code/03_fpga_pl/hls/qnn_accel.cpp in debug mode
+   Compiling ../../../../../../../code/03_fpga_pl/hls/qnn_core.cpp in debug mode
+   Generating csim.exe
+Vitis HLS C simulation: PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 3036
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

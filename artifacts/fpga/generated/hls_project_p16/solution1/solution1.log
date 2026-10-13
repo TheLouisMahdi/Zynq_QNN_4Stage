@@ -1,0 +1,962 @@
+==============================================================
+Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+Tool Version Limit: 2023.10
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+==============================================================
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+INFO: [HLS 200-1510] Running: set_part xc7z020clg400-2 
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-2'
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: set_clock_uncertainty 1.0 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 1ns.
+INFO: [HLS 200-1510] Running: config_export -format ip_catalog -rtl verilog 
+INFO: [HLS 200-1510] Running: csim_design -argv D:/Zynq_QNN_Build_4Stage/03_fpga_pl/tests/vectors 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 5.484 seconds; current allocated memory: 1.078 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.085 seconds; current allocated memory: 93.535 MB.
+INFO: [HLS 200-10] Analyzing design file 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 5.835 seconds; current allocated memory: 97.047 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 3,477 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 8,410 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 7,110 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 6,974 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 6,615 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,964 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,889 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,889 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,889 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,982 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,672 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,665 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 8,243 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 7,452 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 7,406 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 7,395 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_206_1' is marked as complete unroll implied by the pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:206:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_207_2' is marked as complete unroll implied by the pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:207:27)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_164_11' is marked as complete unroll implied by the pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:164:56)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_34_2' is marked as complete unroll implied by the pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:34:26)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_17_2' is marked as complete unroll implied by the pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:17:26)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_206_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:206:23) in function 'gap_one' completely with a factor of 8 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:204:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_207_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:207:27) in function 'gap_one' completely with a factor of 8 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:204:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_143_4' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:143:20) in function 'conv_relu_pool' completely with a factor of 16 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:136:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_151_7' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:151:20) in function 'conv_relu_pool' completely with a factor of 16 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:136:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_164_11' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:164:56) in function 'conv_relu_pool' completely with a factor of 16 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:136:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_176_12' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:176:44) in function 'conv_relu_pool' completely with a factor of 16 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:136:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_186_13' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:186:36) in function 'conv_relu_pool' completely with a factor of 16 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:136:0)
+INFO: [HLS 214-178] Inlining function 'rd32(unsigned char const*)' into 'rdi32(unsigned char const*)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:14:0)
+INFO: [HLS 214-178] Inlining function 'rd32(unsigned char const*)' into 'read_desc(unsigned char const*)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:32:0)
+INFO: [HLS 214-178] Inlining function 'rd16(unsigned char const*)' into 'read_desc(unsigned char const*)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:32:0)
+INFO: [HLS 214-178] Inlining function 'rdi32(unsigned char const*)' into 'read_desc(unsigned char const*)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:32:0)
+INFO: [HLS 214-178] Inlining function 'rdi32(unsigned char const*)' into 'copy_bias(int*, unsigned char const*, unsigned int)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:58:0)
+INFO: [HLS 214-178] Inlining function 'rd16(unsigned char const*)' into 'qnn_core_load_config(qnn_core_state_t*, unsigned char const*, unsigned long, unsigned int)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:63:0)
+INFO: [HLS 214-178] Inlining function 'rd32(unsigned char const*)' into 'qnn_core_load_config(qnn_core_state_t*, unsigned char const*, unsigned long, unsigned int)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:63:0)
+INFO: [HLS 214-178] Inlining function 'qnn_crc32(unsigned char const*, unsigned long)' into 'qnn_core_load_config(qnn_core_state_t*, unsigned char const*, unsigned long, unsigned int)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:63:0)
+INFO: [HLS 214-178] Inlining function 'idx3(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)' into 'input_at(signed char const*, int, int, unsigned int, unsigned int, unsigned int, unsigned int)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:129:0)
+INFO: [HLS 214-178] Inlining function 'round_shift(long long, int)' into 'requantize(int, int, int, int)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:116:0)
+INFO: [HLS 214-178] Inlining function 'input_at(signed char const*, int, int, unsigned int, unsigned int, unsigned int, unsigned int)' into 'conv_relu_pool(signed char const*, unsigned int, unsigned int, unsigned int, signed char const*, int const*, unsigned int, int, int, signed char*, unsigned int*)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:136:0)
+INFO: [HLS 214-178] Inlining function 'idx3(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)' into 'conv_relu_pool(signed char const*, unsigned int, unsigned int, unsigned int, signed char const*, int const*, unsigned int, int, int, signed char*, unsigned int*)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:136:0)
+INFO: [HLS 214-178] Inlining function 'requantize(int, int, int, int)' into 'qnn_core_infer(qnn_core_state_t const*, signed char const*, int*, unsigned int*)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:217:0)
+INFO: [HLS 214-178] Inlining function 'qnn_core_infer(qnn_core_state_t const*, signed char const*, int*, unsigned int*)' into 'qnn_accel(hls::stream<hls::axis<ap_uint<64>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, hls::stream<hls::axis<ap_uint<64>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, unsigned int, unsigned long long, unsigned int, unsigned int, unsigned int, unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int&)' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:56:0)
+INFO: [HLS 214-248] Applying array_partition to 'gap.i': Cyclic partitioning with factor 16 on dimension 1. (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222:12)
+INFO: [HLS 214-248] Applying array_partition to 'logits': Complete partitioning on dimension 1. (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:125:17)
+INFO: [HLS 214-248] Applying array_partition to 'raw': Complete partitioning on dimension 1. (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:129:21)
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_59_1> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:59:22 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_20_1> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:20:22 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_80_1> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:80:22 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< unknown> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:98:114 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< unknown> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:99:115 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< unknown> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:100:116 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< unknown> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:101:104 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_131_1> at D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:131:20 
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_22_2' is marked as complete unroll implied by the pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:22:26)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_22_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:22:26) in function 'qnn_core_load_config' completely with a factor of 8 (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:63:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=4 dim=1' for array 'g_config_buf' due to pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:4:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=8 dim=1' for array 'g_state (.conv1_w)' due to pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:161:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=17 dim=1' for array 'g_state (.conv2_w)' due to pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:161:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=17 dim=1' for array 'g_state (.conv3_w)' due to pipeline pragma (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:161:9)
+INFO: [HLS 214-248] Applying array_partition to '_ZL7g_state.conv3_w': Cyclic partitioning with factor 17 on dimension 1. (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:3:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL7g_state.conv2_w': Cyclic partitioning with factor 17 on dimension 1. (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:3:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL7g_state.conv1_w': Cyclic partitioning with factor 8 on dimension 1. (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:3:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL12g_config_buf': Cyclic partitioning with factor 4 on dimension 1. (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:4:0)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 8.473 seconds; current allocated memory: 99.340 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.001 seconds; current allocated memory: 99.340 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.634 seconds; current allocated memory: 110.727 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [XFORM 203-602] Inlining function 'copy_bias' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:98) automatically.
+INFO: [XFORM 203-602] Inlining function 'copy_bias.3' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:99) automatically.
+INFO: [XFORM 203-602] Inlining function 'copy_bias.4' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:100) automatically.
+INFO: [XFORM 203-602] Inlining function 'copy_bias.5' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:101) automatically.
+WARNING: [SYNCHK 200-23] D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:36: variable-indexed range selection may cause suboptimal QoR.
+INFO: [SYNCHK 200-10] 0 error(s), 1 warning(s).
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.586 seconds; current allocated memory: 118.820 MB.
+INFO: [XFORM 203-502] Unrolling all sub-loops inside loop 'VITIS_LOOP_27_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:27) in function 'write_bytes.6' for pipelining.
+INFO: [XFORM 203-502] Unrolling all sub-loops inside loop 'VITIS_LOOP_27_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:27) in function 'write_bytes' for pipelining.
+INFO: [XFORM 203-502] Unrolling all sub-loops inside loop 'VITIS_LOOP_9_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:9) in function 'read_bytes.7' for pipelining.
+INFO: [XFORM 203-502] Unrolling all sub-loops inside loop 'VITIS_LOOP_9_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:9) in function 'read_bytes' for pipelining.
+WARNING: [XFORM 203-561] Updating loop lower bound from 0 to 4 for loop 'VITIS_LOOP_34_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:29:15) in function 'write_bytes.6'.
+WARNING: [XFORM 203-561] Updating loop upper bound from 536870911 to 2 for loop 'VITIS_LOOP_27_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:27:36) in function 'write_bytes.6'.
+WARNING: [XFORM 203-561] Updating loop lower bound from 0 to 2 for loop 'VITIS_LOOP_27_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:27:36) in function 'write_bytes.6'.
+WARNING: [XFORM 203-561] Updating loop upper bound from 268435456 to 4 for loop 'VITIS_LOOP_140_3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:140:45) in function 'conv_relu_pool.2'.
+WARNING: [XFORM 203-561] Updating loop lower bound from 1 to 4 for loop 'VITIS_LOOP_140_3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:140:45) in function 'conv_relu_pool.2'.
+WARNING: [XFORM 203-561] Updating loop upper bound from 268435456 to 2 for loop 'VITIS_LOOP_140_3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:140:45) in function 'conv_relu_pool.1'.
+WARNING: [XFORM 203-561] Updating loop lower bound from 1 to 2 for loop 'VITIS_LOOP_140_3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:140:45) in function 'conv_relu_pool.1'.
+WARNING: [HLS 200-936] Cannot unroll loop 'VITIS_LOOP_34_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:34) in function 'write_bytes.6': cannot completely unroll a loop with a variable trip count.
+WARNING: [HLS 200-936] Cannot unroll loop 'VITIS_LOOP_34_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:34) in function 'write_bytes': cannot completely unroll a loop with a variable trip count.
+WARNING: [HLS 200-936] Cannot unroll loop 'VITIS_LOOP_17_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:17) in function 'read_bytes.7': cannot completely unroll a loop with a variable trip count.
+WARNING: [HLS 200-936] Cannot unroll loop 'VITIS_LOOP_17_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:17) in function 'read_bytes': cannot completely unroll a loop with a variable trip count.
+INFO: [XFORM 203-102] Partitioning array 'g_state.shift' automatically.
+INFO: [XFORM 203-102] Partitioning array 'g_state.multiplier' automatically.
+INFO: [XFORM 203-102] Automatically partitioning small array 'g_state.fc_b' completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.op' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.in_h' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.in_w' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.in_c' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.out_c' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.kernel' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.flags' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.weight_bytes' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.bias_count' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.multiplier' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'd.shift' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) completely based on array size.
+INFO: [XFORM 203-101] Partitioning array 'g_state.fc_b' in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.op' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.in_h' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.in_w' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.in_c' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.out_c' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.kernel' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.flags' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.weight_bytes' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.bias_count' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.multiplier' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'd.shift' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:79) in dimension 1 completely.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.4' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.5' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.6' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.7' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.8' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.9' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.10' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.11' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.12' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.13' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.14' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'gap.15' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) completely based on array size.
+INFO: [XFORM 203-101] Partitioning array 'gap' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.4' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.5' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.6' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.7' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.8' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.9' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.10' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.11' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.12' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.13' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.14' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'gap.15' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:222) in dimension 1 completely.
+INFO: [XFORM 203-602] Inlining function 'copy_bias' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:98) automatically.
+INFO: [XFORM 203-602] Inlining function 'copy_bias.3' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:99) automatically.
+INFO: [XFORM 203-602] Inlining function 'copy_bias.4' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:100) automatically.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:117:38) to (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:121:5) in function 'requantize'... converting 6 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:116:34) to (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:241:23) in function 'qnn_accel'... converting 9 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:213:5) in function 'gap_one'... converting 4 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:52:5) in function 'desc_matches'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:161:9) to (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:172:41) in function 'conv_relu_pool.2'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:161:9) to (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:172:41) in function 'conv_relu_pool.1'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:161:9) to (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:172:41) in function 'conv_relu_pool'... converting 3 basic blocks.
+INFO: [XFORM 203-602] Inlining function 'copy_bias.5' into 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:101) automatically.
+INFO: [XFORM 203-603] Inlining function 'aesl_mux_load.3i32P0A.i2' into 'qnn_accel' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:242->D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:127).
+INFO: [XFORM 203-11] Balancing expressions in function 'qnn_core_load_config' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:6:22)...3 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'gap_one' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208:5)...125 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'desc_matches' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:52:5)...10 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv_relu_pool.2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:125:54)...6 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv_relu_pool.1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:125:54)...6 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv_relu_pool' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:125:54)...6 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 3.03 seconds; current allocated memory: 151.371 MB.
+INFO: [HLS 200-2060] Failed to convert nested loops 'VITIS_LOOP_241_2'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:241:23) and 'VITIS_LOOP_243_3'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:243:27) in function 'qnn_accel' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_159_9'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) and 'VITIS_LOOP_160_10'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:160:52) in function 'conv_relu_pool.2' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_158_8'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) and 'VITIS_LOOP_159_9'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) in function 'conv_relu_pool.2' into perfectly nested loops.
+INFO: [HLS 200-2060] Failed to convert nested loops 'VITIS_LOOP_148_6'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:148:39) and 'VITIS_LOOP_158_8'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) in function 'conv_relu_pool.2' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_159_9'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) and 'VITIS_LOOP_160_10'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:160:52) in function 'conv_relu_pool.1' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_158_8'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) and 'VITIS_LOOP_159_9'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) in function 'conv_relu_pool.1' into perfectly nested loops.
+INFO: [HLS 200-2060] Failed to convert nested loops 'VITIS_LOOP_148_6'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:148:39) and 'VITIS_LOOP_158_8'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) in function 'conv_relu_pool.1' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_159_9'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) and 'VITIS_LOOP_160_10'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:160:52) in function 'conv_relu_pool' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_158_8'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) and 'VITIS_LOOP_159_9'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) in function 'conv_relu_pool' into perfectly nested loops.
+INFO: [HLS 200-2060] Failed to convert nested loops 'VITIS_LOOP_148_6'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:148:39) and 'VITIS_LOOP_158_8'(D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) in function 'conv_relu_pool' into perfectly nested loops.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_241_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:241:23) in function 'qnn_accel' the outer loop is not a perfect loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_159_9' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) in function 'conv_relu_pool.2'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_158_8' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) in function 'conv_relu_pool.2'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_148_6' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:148:39) in function 'conv_relu_pool.2' the outer loop is not a perfect loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_147_5' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:147:35) in function 'conv_relu_pool.2'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_140_3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:140:31) in function 'conv_relu_pool.2' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_139_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:139:27) in function 'conv_relu_pool.2'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_138_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:138:23) in function 'conv_relu_pool.2'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_159_9' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) in function 'conv_relu_pool.1'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_158_8' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) in function 'conv_relu_pool.1'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_148_6' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:148:39) in function 'conv_relu_pool.1' the outer loop is not a perfect loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_147_5' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:147:35) in function 'conv_relu_pool.1'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_140_3' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:140:31) in function 'conv_relu_pool.1' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_139_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:139:27) in function 'conv_relu_pool.1'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_138_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:138:23) in function 'conv_relu_pool.1'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_159_9' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:159:47) in function 'conv_relu_pool'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_158_8' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:158:43) in function 'conv_relu_pool'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_148_6' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:148:39) in function 'conv_relu_pool' the outer loop is not a perfect loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_147_5' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:147:35) in function 'conv_relu_pool'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_139_2' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:139:27) in function 'conv_relu_pool' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_138_1' (D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:138:23) in function 'conv_relu_pool'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 2.778 seconds; current allocated memory: 434.273 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'qnn_accel' ...
+WARNING: [SYN 201-103] Legalizing function name 'read_bytes.7' to 'read_bytes_7'.
+WARNING: [SYN 201-103] Legalizing function name 'conv_relu_pool.1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' to 'conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+WARNING: [SYN 201-103] Legalizing function name 'conv_relu_pool.1' to 'conv_relu_pool_1'.
+WARNING: [SYN 201-103] Legalizing function name 'conv_relu_pool.2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' to 'conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+WARNING: [SYN 201-103] Legalizing function name 'conv_relu_pool.2' to 'conv_relu_pool_2'.
+WARNING: [SYN 201-103] Legalizing function name 'write_bytes.6' to 'write_bytes_6'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'read_bytes_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [SCHED 204-65] Unable to satisfy pipeline directive for loop 'VITIS_LOOP_9_1': contains subloop(s) that are not unrolled or flattened.
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.671 seconds; current allocated memory: 440.812 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.043 seconds; current allocated memory: 442.129 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_relu_pool_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_15) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_14) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_13) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_12) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_11) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_10) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_8) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_7) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_5) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.592 seconds; current allocated memory: 451.730 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.207 seconds; current allocated memory: 451.969 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'requantize' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.212 seconds; current allocated memory: 452.004 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.036 seconds; current allocated memory: 452.008 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_relu_pool' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.133 seconds; current allocated memory: 452.121 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.094 seconds; current allocated memory: 452.293 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_30) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_29) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_28) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_27) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_26) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_25) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_24) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_23) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_22) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_21) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_20) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_19) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_18) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_17) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_16) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 74, loop 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.061 seconds; current allocated memory: 460.840 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.472 seconds; current allocated memory: 461.113 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_relu_pool_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.425 seconds; current allocated memory: 463.656 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.313 seconds; current allocated memory: 464.164 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_15) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_14) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_13) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_12) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_11) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_10) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_8) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_7) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_5) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln169) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 74, loop 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.106 seconds; current allocated memory: 473.199 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.488 seconds; current allocated memory: 473.230 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_relu_pool_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.433 seconds; current allocated memory: 475.355 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.152 seconds; current allocated memory: 476.629 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'idx3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'idx3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 0, Final II = 1, Depth = 1, function 'idx3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.178 seconds; current allocated memory: 476.867 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.036 seconds; current allocated memory: 477.062 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_one' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'gap_one'.
+WARNING: [HLS 200-885] The II Violation in module 'gap_one' (function 'gap_one'): Unable to schedule 'load' operation 8 bit ('a_load', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208) on array 'a' due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array 'a'.
+WARNING: [HLS 200-885] The II Violation in module 'gap_one' (function 'gap_one'): Unable to schedule 'load' operation 8 bit ('a_load_2', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208) on array 'a' due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array 'a'.
+WARNING: [HLS 200-885] The II Violation in module 'gap_one' (function 'gap_one'): Unable to schedule 'load' operation 8 bit ('a_load_4', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208) on array 'a' due to limited memory ports (II = 3). Please consider using a memory core with more ports or partitioning the array 'a'.
+WARNING: [HLS 200-885] The II Violation in module 'gap_one' (function 'gap_one'): Unable to schedule 'load' operation 8 bit ('a_load_6', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208) on array 'a' due to limited memory ports (II = 4). Please consider using a memory core with more ports or partitioning the array 'a'.
+WARNING: [HLS 200-885] The II Violation in module 'gap_one' (function 'gap_one'): Unable to schedule 'load' operation 8 bit ('a_load_36', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208) on array 'a' due to limited memory ports (II = 19). Please consider using a memory core with more ports or partitioning the array 'a'.
+WARNING: [HLS 200-885] The II Violation in module 'gap_one' (function 'gap_one'): Unable to schedule 'load' operation 8 bit ('a_load_52', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208) on array 'a' due to limited memory ports (II = 27). Please consider using a memory core with more ports or partitioning the array 'a'.
+WARNING: [HLS 200-885] The II Violation in module 'gap_one' (function 'gap_one'): Unable to schedule 'load' operation 8 bit ('a_load_60', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:208) on array 'a' due to limited memory ports (II = 31). Please consider using a memory core with more ports or partitioning the array 'a'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 32, Depth = 34, function 'gap_one'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 6 seconds. CPU system time: 0 seconds. Elapsed time: 6.623 seconds; current allocated memory: 479.590 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.148 seconds; current allocated memory: 480.078 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_accel_Pipeline_VITIS_LOOP_235_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_235_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 32, Depth = 35, loop 'VITIS_LOOP_235_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.282 seconds; current allocated memory: 483.848 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.133 seconds; current allocated memory: 483.852 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_accel_Pipeline_VITIS_LOOP_243_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc_2) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_243_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'VITIS_LOOP_243_3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.213 seconds; current allocated memory: 484.789 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.066 seconds; current allocated memory: 484.789 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_accel_Pipeline_VITIS_LOOP_131_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_131_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'VITIS_LOOP_131_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.097 seconds; current allocated memory: 485.316 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.052 seconds; current allocated memory: 485.316 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'write_bytes_6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [SCHED 204-65] Unable to satisfy pipeline directive for loop 'VITIS_LOOP_27_1': contains subloop(s) that are not unrolled or flattened.
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.083 seconds; current allocated memory: 485.910 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.053 seconds; current allocated memory: 486.004 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'read_bytes' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [SCHED 204-65] Unable to satisfy pipeline directive for loop 'VITIS_LOOP_9_1': contains subloop(s) that are not unrolled or flattened.
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.105 seconds; current allocated memory: 486.453 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.062 seconds; current allocated memory: 486.852 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_VITIS_LOOP_20_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_20_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_20_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 487.340 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.061 seconds; current allocated memory: 487.344 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'read_desc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'read_desc'.
+WARNING: [HLS 200-885] The II Violation in module 'read_desc' (function 'read_desc'): Unable to schedule 'load' operation 8 bit ('p_ZL12g_config_buf_0_load_4', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:6->D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:35) on array 'p_ZL12g_config_buf_0' due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array 'p_ZL12g_config_buf_0'.
+WARNING: [HLS 200-885] The II Violation in module 'read_desc' (function 'read_desc'): Unable to schedule 'load' operation 8 bit ('p_ZL12g_config_buf_0_load_12', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:6->D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:39) on array 'p_ZL12g_config_buf_0' due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array 'p_ZL12g_config_buf_0'.
+WARNING: [HLS 200-885] The II Violation in module 'read_desc' (function 'read_desc'): Unable to schedule 'load' operation 8 bit ('p_ZL12g_config_buf_0_load_20', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:10->D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_core.cpp:42) on array 'p_ZL12g_config_buf_0' due to limited memory ports (II = 3). Please consider using a memory core with more ports or partitioning the array 'p_ZL12g_config_buf_0'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 4, Depth = 6, function 'read_desc'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.593 seconds; current allocated memory: 489.301 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.27 seconds; current allocated memory: 490.129 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_VITIS_LOOP_80_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_80_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 4, Depth = 7, loop 'VITIS_LOOP_80_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.221 seconds; current allocated memory: 491.988 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.095 seconds; current allocated memory: 492.273 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'desc_matches' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.115 seconds; current allocated memory: 492.750 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.053 seconds; current allocated memory: 492.816 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'Loop 1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'Loop 1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.172 seconds; current allocated memory: 493.059 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.057 seconds; current allocated memory: 493.395 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_59_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_59_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 493.801 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.054 seconds; current allocated memory: 493.801 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'Loop 1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'Loop 1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.112 seconds; current allocated memory: 494.672 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.066 seconds; current allocated memory: 494.766 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_59_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_59_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.093 seconds; current allocated memory: 495.059 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.056 seconds; current allocated memory: 495.574 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'Loop 1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'Loop 1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 496.055 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.074 seconds; current allocated memory: 496.055 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_14' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_59_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_59_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.107 seconds; current allocated memory: 496.289 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 496.289 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'Loop 1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'Loop 1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.106 seconds; current allocated memory: 496.309 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.154 seconds; current allocated memory: 496.586 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_15' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_59_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_59_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.083 seconds; current allocated memory: 496.988 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.061 seconds; current allocated memory: 496.988 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_core_load_config' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.142 seconds; current allocated memory: 498.777 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.107 seconds; current allocated memory: 499.676 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'write_bytes' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [SCHED 204-65] Unable to satisfy pipeline directive for loop 'VITIS_LOOP_27_1': contains subloop(s) that are not unrolled or flattened.
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.138 seconds; current allocated memory: 499.957 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.067 seconds; current allocated memory: 500.164 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'qnn_accel' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-871] Estimated clock period (9.512 ns) exceeds the target (target clock period: 10.000 ns, clock uncertainty: 1.000 ns, effective delay budget: 9.000 ns).
+WARNING: [HLS 200-1016] The critical path in module 'qnn_accel' consists of the following:
+	s_axi read operation ('input_bytes_read') on port 'input_bytes' [89]  (1.000 ns)
+	'add' operation 32 bit ('add_ln88', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:88) [459]  (1.896 ns)
+	'icmp' operation 1 bit ('icmp_ln88_1', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:88) [460]  (1.896 ns)
+	'or' operation 1 bit ('or_ln88', D:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls/qnn_accel.cpp:88) [461]  (0.800 ns)
+	blocking operation 3.9205 ns on control path)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.205 seconds; current allocated memory: 502.008 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.244 seconds; current allocated memory: 503.688 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'read_bytes_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'read_bytes_7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.281 seconds; current allocated memory: 505.398 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_relu_pool_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_relu_pool_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' pipeline 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_32s_32_4_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_8_1_1': 16 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_relu_pool_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.349 seconds; current allocated memory: 512.398 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'requantize' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'requantize'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.336 seconds; current allocated memory: 522.453 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_relu_pool' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_relu_pool'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.224 seconds; current allocated memory: 524.773 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' pipeline 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' is 8039 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_32s_32_4_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_2_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_35_5_8_1_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_64s_6ns_5_68_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_relu_pool_1_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.088 seconds; current allocated memory: 542.047 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_relu_pool_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_2_1': 16 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_relu_pool_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.483 seconds; current allocated memory: 560.727 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' pipeline 'VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] RTL name 'sparsemux_35_5_8_1_1' is changed to 'sparsemux_35_5_8_1_1_x' due to conflict.
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10' is 8325 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_32s_32_4_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_2_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_35_5_8_1_1': 15 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_35_5_8_1_1_x': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_64s_6ns_5_68_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_relu_pool_2_Pipeline_VITIS_LOOP_158_8_VITIS_LOOP_159_9_VITIS_LOOP_160_10'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.111 seconds; current allocated memory: 580.641 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_relu_pool_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_2_1': 16 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_relu_pool_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.234 seconds; current allocated memory: 599.266 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'idx3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'idx3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.981 seconds; current allocated memory: 608.871 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_one' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_one' pipeline 'gap_one' pipeline type 'function pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_one'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.295 seconds; current allocated memory: 609.871 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_accel_Pipeline_VITIS_LOOP_235_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_accel_Pipeline_VITIS_LOOP_235_1' pipeline 'VITIS_LOOP_235_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_accel_Pipeline_VITIS_LOOP_235_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.639 seconds; current allocated memory: 617.512 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_accel_Pipeline_VITIS_LOOP_243_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_accel_Pipeline_VITIS_LOOP_243_3' pipeline 'VITIS_LOOP_243_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mux_4_2_8_1_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_33_4_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_accel_Pipeline_VITIS_LOOP_243_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.475 seconds; current allocated memory: 624.910 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_accel_Pipeline_VITIS_LOOP_131_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_accel_Pipeline_VITIS_LOOP_131_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.277 seconds; current allocated memory: 627.695 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'write_bytes_6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_25_4_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'write_bytes_6'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.165 seconds; current allocated memory: 629.840 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'read_bytes' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'read_bytes'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.179 seconds; current allocated memory: 631.453 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_VITIS_LOOP_20_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_VITIS_LOOP_20_1' pipeline 'VITIS_LOOP_20_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_VITIS_LOOP_20_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 0.217 seconds; current allocated memory: 633.926 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'read_desc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'read_desc' pipeline 'read_desc' pipeline type 'function pipeline'
+WARNING: [RTGEN 206-101] RTL name 'sparsemux_9_2_8_1_1' is changed to 'sparsemux_9_2_8_1_1_x' due to conflict.
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_8_1_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_8_1_1_x': 12 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'read_desc'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.317 seconds; current allocated memory: 636.441 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_VITIS_LOOP_80_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_VITIS_LOOP_80_1' pipeline 'VITIS_LOOP_80_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_VITIS_LOOP_80_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.562 seconds; current allocated memory: 644.172 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'desc_matches' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'desc_matches'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.293 seconds; current allocated memory: 649.332 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_3' pipeline 'Loop 1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.171 seconds; current allocated memory: 651.930 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_1' pipeline 'VITIS_LOOP_59_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.146 seconds; current allocated memory: 653.402 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_5' pipeline 'Loop 1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.171 seconds; current allocated memory: 654.840 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_13' pipeline 'VITIS_LOOP_59_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_13'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.267 seconds; current allocated memory: 657.223 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_7' pipeline 'Loop 1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.174 seconds; current allocated memory: 658.703 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_14' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_14' pipeline 'VITIS_LOOP_59_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_14'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.166 seconds; current allocated memory: 659.781 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_9' pipeline 'Loop 1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_9'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.39 seconds; current allocated memory: 661.465 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_15' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_15' pipeline 'VITIS_LOOP_59_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config_Pipeline_VITIS_LOOP_59_15'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.137 seconds; current allocated memory: 662.234 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_core_load_config' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_core_load_config'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.19 seconds; current allocated memory: 662.805 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'write_bytes' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'write_bytes'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.356 seconds; current allocated memory: 668.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'qnn_accel' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/s_axis_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/s_axis_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/s_axis_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/s_axis_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/m_axis_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/m_axis_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/m_axis_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/m_axis_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/command' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/job_id' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/config_version' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/input_bytes' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/output_bytes' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/status' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/error_flags' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/cycle_count' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/active_config_version' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'qnn_accel/hw_version' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'qnn_accel' to 's_axilite & ap_ctrl_hs'.
+WARNING: [RTGEN 206-101] Register 'g_state_configured' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_config_version' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_multiplier_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_shift_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_multiplier_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_shift_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_multiplier_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_shift_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_fc_b_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_fc_b_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_fc_b_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_multiplier_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'g_state_shift_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'work_cycles_arg_index' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'work_cycles_arg_index1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'work_cycles_arg_index2' is power-on initialization.
+INFO: [RTGEN 206-100] Bundling port 'command', 'job_id', 'config_version', 'input_bytes', 'output_bytes', 'status', 'error_flags', 'cycle_count', 'active_config_version', 'hw_version' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_2_1': 16 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'qnn_accel'.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_input_RAM_2P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_p_ZL12g_config_buf_0_RAM_2P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_state_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_state_conv1_b_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_state_16_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_state_conv2_b_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_state_34_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_state_conv3_b_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_g_state_fc_w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_a_RAM_2P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'qnn_accel_b_RAM_2P_BRAM_1R1W' using block RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.928 seconds; current allocated memory: 677.227 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.252 seconds; current allocated memory: 690.320 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.602 seconds; current allocated memory: 710.207 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for qnn_accel.
+INFO: [VLOG 209-307] Generating Verilog RTL for qnn_accel.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 105.12 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 38 seconds. CPU system time: 5 seconds. Elapsed time: 59.111 seconds; current allocated memory: 618.426 MB.
+INFO: [HLS 200-1510] Running: export_design -format ip_catalog -rtl verilog -vendor zqnn.local -library hls -version 1.0 -display_name ZQNN Quantized Accelerator 
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+INFO: [HLS 200-802] Generated output file D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/hls_project_p16/solution1/impl/export.zip
+INFO: [HLS 200-111] Finished Command export_design CPU user time: 6 seconds. CPU system time: 0 seconds. Elapsed time: 19.031 seconds; current allocated memory: 5.480 MB.

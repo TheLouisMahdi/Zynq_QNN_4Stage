@@ -1,0 +1,3 @@
+100 STOP/START cycles with valid inference and unchanged config: PASS
+10 disconnect-during-job/reconnect cases with fresh valid inference: PASS
+Stage 2 host tests: PASS

@@ -1,0 +1,17 @@
+FINAL ARCHITECTURE SUMMARY
+==========================
+Camera -> Host face ROI (64x64 RGB U8) -> persistent TCP/ZQNN v1 -> Cortex-A9
+supervisor -> U8-to-INT8 packing -> AXI DMA Simple Mode -> qnn_accel -> AXI DMA
+-> Cortex-A9 temporal EWMA/hysteresis/persistence -> ZQNN result -> Host dashboard
++ SQLite history.
+
+Ownership is intentionally separated:
+- Host: camera, ROI, UI, history, protocol client.
+- ARM/PS: authoritative session/state, validation, job correlation, DMA orchestration,
+  temporal application logic, recovery.
+- PL: application-agnostic quantized tensor engine, loadable model config/weights.
+
+Control: M_AXI_GP0 -> AXI4-Lite.
+Bulk: DDR -> AXI DMA MM2S -> AXIS64 -> qnn_accel -> AXIS64 -> S2MM -> S_AXI_HP0.
+Frozen baseline: P8 idx32, 100 MHz, PAR_MAC=8, INT8/INT8/INT32,
+runtime-loadable QCFG model parameters.

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": "validation threshold sweep; test reserved for final reporting",
+  "labels": [
+    "OPEN",
+    "PARTIAL",
+    "CLOSED",
+    "OCCLUDED",
+    "UNCERTAIN"
+  ],
+  "runtime_thresholds": {
+    "open_confirm_min": 0.25,
+    "partial_confirm_min": 0.45,
+    "closed_confirm_min": 0.25,
+    "occluded_reject_min": 0.25,
+    "uncertain_reject_min": 0.25,
+    "minimum_confidence": 0.205,
+    "minimum_margin": 0.001
+  }
+}

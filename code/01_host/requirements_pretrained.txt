@@ -1,0 +1,6 @@
+# Optional laptop demonstration; preserves the current MediaPipe/numpy environment.
+onnxruntime==1.18.1
+numpy>=1.26,<2
+protobuf>=3.20.3,<4
+mediapipe==0.10.9
+opencv-python>=4.9,<5

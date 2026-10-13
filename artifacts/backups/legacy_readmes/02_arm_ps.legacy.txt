@@ -1,0 +1,115 @@
+ZYNQ QNN PROJECT — STAGE 2 / ARM-PS
+===================================
+
+Target
+------
+ALINX AX7Z020B / XC7Z020-2CLG400I
+Cortex-A9 Core 0, Standalone/Bare-Metal, Vitis 2023.1, lwIP Raw TCP.
+Laptop is TCP client; ARM is TCP server.
+
+Implemented runtime
+-------------------
+- Exact Stage-1 64-byte ZQNN network header and message IDs.
+- Exact Stage-1 VISUAL_SAMPLE metadata v1 (32-byte metadata + raw RGB bytes).
+- Incremental parser safe for fragmented and coalesced TCP input.
+- CRC32 and bounded payload validation.
+- One-client server, HELLO/heartbeat/flow-control/control-priority behavior.
+- Authoritative ARM supervisor and official session_id generation.
+- START/STOP, deterministic drain, duplicate request handling and recovery states.
+- VisualSample validation, UINT8 RGB -> symmetric INT8 input packing hook.
+- Unique job_id, bounded in-flight table and frame/session/config/job correlation.
+- Explicit accelerator buffer lifecycle and bounded timeout.
+- Binary QCFG upload from Host through CONFIG_SET before START.
+- Production XAxidma/XQnn_accel/XScuGic backend with explicit cache maintenance,
+  S2MM-before-MM2S ordering, interrupt completion, timeout and reset.
+- Compile-time STUB/REAL switch; fake results exist only in host-test STUB builds.
+- Temporal EWMA, hysteresis, persistence, warm-up, trend, confidence/coverage and STALE.
+- Invalid/stale/mismatched inference data cannot update temporal state.
+- Static IPv4 baseline 192.168.1.10:5000.
+
+Source responsibilities
+-----------------------
+include/app_config.h
+    Central compile-time limits, network/model/temporal settings and backend switch.
+
+include/network_protocol.h + src/network_protocol.c
+    Protocol constants, header/meta codec, CRC, stream parser, bounded priority TX
+    queues and Vitis/lwIP Raw TCP server glue.
+
+include/accelerator_runtime.h + src/accelerator_runtime.c
+    SS-09 API, real DMA/IP/IRQ driver, buffer ownership, config loading,
+    job completion/drain/reset/timeout and test-only deterministic stub.
+
+include/temporal.h + src/temporal.c
+    SS-07 evidence, softmax input, fast/slow EWMA, hysteresis/persistence, warm-up,
+    trend, confidence/coverage and stale/session reset behavior.
+
+src/main.c
+    SS-05 supervisor, SS-06 job/correlation manager, diagnostics/recovery, message
+    dispatch and the Vitis bare-metal event loop.
+
+tests_or_stubs/test_stage2.c
+    Fast native C tests for header/parser/CRC/state/correlation/temporal/accelerator.
+
+tests_or_stubs/stage2_server.c + test_stage1_interop.py
+    Portable Windows/Linux TCP test using the actual HostClient against Stage-2 C.
+
+config/HARDWARE_BINDINGS.txt
+    Generated driver names and override points for the final XSA.
+
+Fast host-side acceptance
+-------------------------
+From 02_arm_ps/tests_or_stubs:
+
+    make clean
+    make test
+
+Expected:
+
+    Stage 2 host tests: PASS
+    Stage1 HostClient <-> Stage2 C TCP: PASS
+
+Vitis 2023.1 targeted build after an XSA exists
+-----------------------------------------------
+The XSA is produced by 03_fpga_pl, so replace the two absolute paths below only.
+Run these commands in XSCT:
+
+    setws C:/work/zqnn_vitis
+    app create -name zqnn_arm_ps -hw C:/work/zynq_qnn.xsa -proc ps7_cortexa9_0 -os standalone -lang C -template {Empty Application(C)}
+    bsp setlib -name lwip213
+    platform generate
+    importsources -name zqnn_arm_ps -path C:/work/Zynq_QNN_Project/02_arm_ps/src
+    importsources -name zqnn_arm_ps -path C:/work/Zynq_QNN_Project/02_arm_ps/include
+    app config -name zqnn_arm_ps -add include-path C:/work/Zynq_QNN_Project/02_arm_ps/include
+    app config -name zqnn_arm_ps -add define-compiler-symbols ZQNN_PLATFORM_VITIS
+    app config -name zqnn_arm_ps -add libraries m
+    app build -name zqnn_arm_ps
+
+Production defaults to ZQNN_ACCEL_STUB=0. Define ZQNN_ACCEL_STUB=1 only for the
+explicit network/state/temporal bring-up build.
+
+Target run through XSCT (after PS init/bitstream as required by the XSA flow):
+
+    connect
+    targets -set -nocase -filter {name =~ "ARM*#0"}
+    rst -processor
+    dow C:/work/zqnn_vitis/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
+    con
+
+Current acceptance status
+-------------------------
+PASS in native/stub scope:
+- Protocol header/CRC/fragmented/coalesced input.
+- Stage-1 HostClient cross-language handshake over real TCP.
+- START/STOP and ARM-authoritative session creation.
+- Synthetic VisualSample -> job -> synthetic completion -> temporal result.
+- Duplicate/config/session/frame/job rejection behavior.
+- Invalid result exclusion from temporal update.
+- Deterministic drain and bounded timeout/recovery behavior.
+- STUB/REAL API compile-time separation.
+
+Implemented and awaiting physical validation:
+- XAxidma MM2S/S2MM transfers and XScuGic DMA/accelerator IRQs.
+- qnn_accel AXI4-Lite LOAD_CONFIG/INFER/SOFT_RESET operations.
+- Host QCFG upload, cache handling, bounded timeout and recovery.
+- Real DMA/TLAST fault injection and on-board latency measurements.

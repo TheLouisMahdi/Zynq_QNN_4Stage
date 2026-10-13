@@ -1,0 +1,10 @@
+This directory contains generated Stage-3 outputs. Source files live under
+code/03_fpga_pl; do not place hand-written code here.
+
+hls_project_p8/solution1/impl/ip/    frozen packaged qnn_accel Vivado IP
+hls_project_p8/solution1/syn/report  HLS synthesis reports
+hls_project_p16/                     rejected design-space evidence only
+dma_loopback/                        direct AXI DMA loopback project, BIT, XSA, reports
+system_p8_idx32/                     frozen final BIT, XSA and implementation reports
+
+Do not hand-edit generated AMD driver files or project output.

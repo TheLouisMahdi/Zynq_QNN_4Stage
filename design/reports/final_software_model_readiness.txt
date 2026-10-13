@@ -1,0 +1,189 @@
+SOFTWARE AND MODEL READINESS REPORT
+===================================
+Date: 2026-09-28
+
+1. FILES CHANGED
+----------------
+01_host/app/host_app.py
+  Loads and validates release/model metadata, validates QCFG before use, sequences
+  CONFIG_SET before START, rejects stale/mismatched results, exposes complete UI
+  state, records host E2E latency, and shuts down resources safely.
+01_host/app/host_protocol.py
+  Adds bounded send timeouts and clears session, credit, frame, and command state
+  across disconnects so stale traffic cannot cross a reconnect.
+01_host/app/host_storage.py
+  Persists job/config/timestamp/logit/probability/result metadata, migrates existing
+  databases, and waits for committed writes during flush.
+01_host/app/vision_pipeline.py
+  Handles invalid image shapes, unavailable/failing face detectors, invalid ROI
+  geometry, and repeated camera reconnect failures without runtime crashes.
+01_host/config/project_config.json
+  Points the production host at the active shared release config and model manifest.
+01_host/model/model_pipeline.py
+  Locks the exported final-logit scale to the ARM deployment contract (1/32) while
+  retaining calibrated intermediate activation scales.
+01_host/tests/test_protocol.py
+  Covers reconnect cleanup of stale session/credit/frame/control state.
+01_host/tests/test_dashboard_state.py
+  Covers raw inference display, result correlation rejection, and CONFIG-before-START.
+01_host/tests/test_storage.py
+  Covers the added traceability and inference metadata.
+01_host/tests/test_model_export.py
+  Covers the fixed ARM-compatible final output scale and rejects incompatible export.
+02_arm_ps/src/network_protocol.c
+  Clears prior-client TX queues at accept so stale responses cannot cross reconnects.
+02_arm_ps/src/main.c
+  Returns class_id, raw logits, probabilities, and latency with valid and warm-up results.
+04_system/config/release_config.json
+  Corrects the active frozen hardware metadata from P16/fallback to PAR_MAC=8.
+04_system/config/artifact_hashes.json
+  Updates the release_config.json SHA256 after the metadata correction.
+04_system/tests/test_contracts.py
+  Verifies active metadata paths, PAR_MAC=8, and manifest/ARM output-scale agreement.
+04_system/final/architecture_summary.txt
+  Corrects the architecture summary to the frozen P8 idx32 baseline.
+04_system/final/limitations.txt
+  Removes obsolete pre-freeze wording and retains only board/model evidence gaps.
+04_system/final/SOFTWARE_AND_MODEL_READINESS_REPORT.txt
+  Records this final software/model readiness result.
+
+2. TESTS RUN
+------------
+PASS  python -m unittest discover -s tests -p test_protocol.py -v
+      8 protocol tests, including fragmentation, CRC/size rejection, priority,
+      latest-frame-wins, and reconnect cleanup.
+PASS  python -m unittest discover -s tests -p test_vision.py -v
+      5 camera/ROI/quality tests.
+PASS  python -m unittest discover -s tests -p test_golden.py -v
+      4 integer mapping/rounding/saturation/pool/GAP tests.
+PASS  python -m unittest discover -s tests -p test_model_export.py -v
+      3 model/export/Golden/output-scale tests.
+PASS  dashboard, storage, metrics, and dataset-collection targeted unittest files
+      9 tests total.
+PASS  python 04_system/tests/test_contracts.py
+      8 protocol/model/QCFG/DMA/traceability contract tests.
+PASS  python 04_system/tests/test_traceability.py
+      3 session/result/storage traceability tests.
+PASS  python 04_system/tests/test_reporting.py
+      1 reporting acceptance test.
+PASS  GCC -std=c11 -O2 -Wall -Wextra -Werror ARM stub build + test_stage2.exe
+      Stage 2 host tests: PASS.
+PASS  GCC ARM TCP stub-server build + test_stage1_interop.py
+      HostClient <-> authoritative ARM software protocol smoke test: PASS.
+PASS  python -m py_compile on changed host/model production modules.
+
+Note: the first attempted command, "python -m unittest tests.test_protocol -v",
+failed only because tests/ is not a Python package. The corrected discover command
+above passed; this was a test invocation error, not a product failure.
+
+No HLS, XSIM, Vivado, synthesis, implementation, bitstream, or board test ran.
+
+3. CURRENT AI MODEL REPORT
+--------------------------
+Model class/framework : TinyFatigueCNN / PyTorch torch.nn
+Active model identity : tiny-fatigue-cnn, model_version=test-a
+Active model status   : DEMO/BRING-UP MODEL (not a final trained fatigue model)
+Input                 : 64x64x3 uint8 RGB HWC on the wire; PyTorch converts to
+                        NCHW float and normalizes x/127.5-1 for training.
+Quantized input       : round(((u8/255)*2-1)*127), ties away from zero,
+                        clamped to [-127,127], INT8 HWC.
+Classes               : 3, exact order [alert, low_vigilant, drowsy]
+Trainable parameters  : 23,779
+Approximate MACs      : 11,206,848 per inference. One multiply-accumulate pair is
+                        counted as one MAC; about 22,413,696 mul/add operations.
+                        Bias, ReLU, pooling, and GAP comparisons/additions excluded.
+
+Layer/tensor shapes (single sample; PyTorch channel-first notation):
+  Input                         3x64x64
+  Conv3x3 3->16 + ReLU         16x64x64
+  MaxPool2x2                    16x32x32
+  Conv3x3 16->32 + ReLU        32x32x32
+  MaxPool2x2                    32x16x16
+  Conv3x3 32->64 + ReLU        64x16x16
+  MaxPool2x2                    64x8x8
+  Global average pool          64x1x1
+  Flatten                      64
+  Fully connected 64->3        3
+
+Training defaults/code contract:
+  Optimizer          Adam, learning rate 1e-3
+  Loss               weighted CrossEntropyLoss
+  Class weights      N/(3*N_class), computed from the training partition
+  Batch / epochs     64 / 30 defaults
+  Early stopping     patience 7 on validation Macro-F1
+  Checkpoint rule    strict best validation Macro-F1
+  Split              5 subject folds; test fold 0, validation fold 1, remaining
+                     folds train by default
+  Leakage protection subject identifiers are disjoint and asserted across splits
+  Reproducibility     default seed 2026, deterministic cuDNN settings
+
+Export/deployment contract:
+  weights.bin order  conv1, conv2, conv3, FC; each INT8 weight tensor immediately
+                     followed by its little-endian INT32 bias tensor
+  layouts            Conv PyTorch OIHW -> accelerator OHWI; FC OC
+  weight quant       symmetric per-tensor, zero point 0, ties away from zero
+  activation calib   training partition, 99.9 percentile, up to 32 batches and
+                     250,000 sampled values/tensor; output logits fixed at 1/32
+                     for ARM probability/temporal compatibility
+  QCFG               magic QCFG, format 1, 32-byte header, four 32-byte layer
+                     descriptors, config_version 1, 24,284 bytes, valid CRC32
+  numeric            INT8 weights/activations, INT32 biases/accumulators,
+                     integer multiplier/shift requantization, nearest ties away
+                     from zero, explicit INT8 saturation
+
+Active artifacts in 04_system/config:
+  model_manifest.json  SHA256 cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869
+  weights.bin          SHA256 5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6
+  config_v1.qcfg       SHA256 353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999
+
+The active manifest is model_version "test-a" and its weights are the frozen
+model_a test-vector weights. It is suitable for protocol/numeric/bring-up work,
+not for final application-quality claims.
+
+Measured model quality:
+  FINAL TRAINED MODEL METRICS: NOT AVAILABLE
+  Accuracy             NOT AVAILABLE
+  Macro-F1             NOT AVAILABLE
+  Per-class recall     NOT AVAILABLE
+  Confusion matrix     NOT AVAILABLE
+  Float vs INT8 delta  NOT AVAILABLE
+
+Available numeric evidence is separate from model quality: the recorded portable
+integer regression reports zero full-model and conv1 mismatches for active config A.
+
+4. SOFTWARE READINESS
+---------------------
+PASS - ready for physical-board bring-up. The laptop camera/ROI path, production
+configuration loading, persistent protocol, reconnect cleanup, session/frame/config
+correlation, visible invalid/error states, metadata logging, export contract, ARM
+software endpoint, and laptop/stub integration are board-independent PASS.
+
+Final fatigue-model training is not a software bring-up blocker. Physical hardware
+acceptance remains pending by definition.
+
+5. REMAINING BOARD-ONLY TASKS
+-----------------------------
+- Build/link the production ARM application against the frozen XSA/BSP and boot it.
+- Validate physical Ethernet connection and CONFIG_SET/START/STOP/reconnect behavior.
+- Run DMA polling and interrupt loopback on the AX7Z020B.
+- Confirm on-board bit-exact inference against the Golden model.
+- Measure FPGA job latency, valid inference/s, live-camera E2E latency, STOP timing,
+  ARM CPU load, PS-only versus PS+PL speedup, power/energy, and thermal behavior.
+- Execute the required 60-minute physical soak and fault/recovery checks.
+
+6. REMAINING MODEL-QUALITY TASKS
+--------------------------------
+- Collect/prepare the final labeled dataset with stable subject identifiers.
+- Train and select the checkpoint using the existing subject-independent split.
+- Export calibrated artifacts with final output scale 1/32 and a new config_version.
+- Measure held-out Float and bit-accurate INT8 Accuracy, Macro-F1, per-class recall,
+  confusion matrix, Float-vs-INT8 deltas, and prediction agreement.
+- Replace the demo active artifacts only after those metrics and hashes are recorded.
+
+7. HARDWARE INTEGRITY
+---------------------
+03_fpga_pl modified: NO
+
+All nine recorded frozen P8 idx32 source/artifact/report SHA256 values were checked
+before and after this work and match the hardware freeze report. No hardware build
+or regeneration was performed.

@@ -1,0 +1,91 @@
+<design_size title="Design Size Report">
+    <item name="Total Instructions per Compilation Phase">
+        <table>
+            <keys size="4">Phase, Step, Instructions, Description</keys>
+            <column name="Compile/Link">, 3477, After all functions are compiled and linked into a single design</column>
+            <column name="">, , </column>
+            <column name="Unroll/Inline">, , After user unroll and inline pragmas are applied</column>
+            <column name="">(1) unroll, 8410, user unroll pragmas are applied</column>
+            <column name="">(2) simplification, 7110, simplification of applied user unroll pragmas</column>
+            <column name="">(3) inline, 6974, user inline pragmas are applied</column>
+            <column name="">(4) simplification, 6615, simplification of applied user inline pragmas</column>
+            <column name="">, , </column>
+            <column name="Array/Struct">, , After user array partition and struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(1) array partition, 5964, user array partition pragmas are applied</column>
+            <column name="">(2) simplification, 5889, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
+            <column name="">(3) aggregate/disaggregate , 5889, user struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(4) array reshape, 5889, apply array reshape pragmas</column>
+            <column name="">(5) access patterns, 5982, array access pattern optmizations</column>
+            <column name="">, , </column>
+            <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
+            <column name="">(1) loop simplification, 5672, loop and instruction simplification</column>
+            <column name="">(2) parallelization, 5665, loops are unrolled or pipelined to meet performance targets</column>
+            <column name="">(3) array partition, 8243, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification, 7452, simplification of design after performance transformations</column>
+            <column name="">, , </column>
+            <column name="HW Transforms">, , After hardware transfomations</column>
+            <column name="">(1) lowering, 7406, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations, 7395, high level synthesis optimizations</column>
+        </table>
+    </item>
+    <item name="Instructions per Function for each Compilation Phase">
+        <hiertable>
+            <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
+            <rows>
+                <row id="0" col0="qnn_accel" col1="qnn_accel.cpp:45" col2="3477" col3="6615" col4="5982" col5="7452" col6="7395">
+                    <row id="9" col0="read_bytes" col1="qnn_accel.cpp:7" col2="696" col2_disp=" 696 (3 calls)" col3="261" col3_disp=" 261 (3 calls)" col4="342" col4_disp=" 342 (3 calls)" col5="236" col5_disp=" 236 (3 calls)" col6="209" col6_disp=" 209 (3 calls)"/>
+                    <row id="2" col0="write_bytes" col1="qnn_accel.cpp:25" col2="498" col2_disp=" 498 (2 calls)" col3="134" col3_disp=" 134 (2 calls)" col4="194" col4_disp=" 194 (2 calls)" col5="122" col5_disp=" 122 (2 calls)" col6="97" col6_disp="  97 (2 calls)"/>
+                    <row id="4" col0="qnn_core_load_config" col1="qnn_core.cpp:62" col2="985" col3="831" col4="852" col5="1370" col6="1335">
+                        <row id="10" col0="rd16" col1="qnn_core.cpp:5" col2="24" col2_disp="  24 (2 calls)" col3="" col4="" col5="" col6=""/>
+                        <row id="3" col0="rd32" col1="qnn_core.cpp:9" col2="76" col2_disp="  76 (4 calls)" col3="" col4="" col5="" col6=""/>
+                        <row id="7" col0="qnn_crc32" col1="qnn_core.cpp:18" col2="31" col3="" col4="" col5="" col6=""/>
+                        <row id="16" col0="read_desc" col1="qnn_core.cpp:32" col2="216" col3="167" col4="199" col5="456" col6="456">
+                            <row id="3" col0="rd32" col1="qnn_core.cpp:9" col2="57" col2_disp="  57 (3 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="10" col0="rd16" col1="qnn_core.cpp:5" col2="72" col2_disp="  72 (6 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="5" col0="rdi32" col1="qnn_core.cpp:14" col2="42" col2_disp="  42 (2 calls)" col3="" col4="" col5="" col6="">
+                                <row id="3" col0="rd32" col1="qnn_core.cpp:9" col2="38" col2_disp="  38 (2 calls)" col3="" col4="" col5="" col6=""/>
+                            </row>
+                        </row>
+                        <row id="6" col0="desc_matches" col1="qnn_core.cpp:48" col2="236" col2_disp=" 236 (4 calls)" col3="140" col3_disp=" 140 (4 calls)" col4="140" col4_disp=" 140 (4 calls)" col5="100" col5_disp=" 100 (4 calls)" col6="100" col6_disp=" 100 (4 calls)"/>
+                        <row id="1" col0="copy_bias" col1="qnn_core.cpp:58" col2="152" col2_disp=" 152 (4 calls)" col3="144" col3_disp=" 144 (4 calls)" col4="132" col4_disp=" 132 (4 calls)" col5="148" col5_disp=" 148 (4 calls)" col6="160" col6_disp=" 160 (4 calls)">
+                            <row id="5" col0="rdi32" col1="qnn_core.cpp:14" col2="84" col2_disp="  84 (4 calls)" col3="" col4="" col5="" col6="">
+                                <row id="3" col0="rd32" col1="qnn_core.cpp:9" col2="76" col2_disp="  76 (4 calls)" col3="" col4="" col5="" col6=""/>
+                            </row>
+                        </row>
+                    </row>
+                    <row id="11" col0="qnn_core_infer" col1="qnn_core.cpp:216" col2="1121" col3="" col4="" col5="" col6="">
+                        <row id="13" col0="conv_relu_pool" col1="qnn_core.cpp:134" col2="888" col2_disp=" 888 (3 calls)" col3="" col4="" col5="" col6="">
+                            <row id="8" col0="input_at" col1="qnn_core.cpp:128" col2="75" col2_disp="  75 (3 calls)" col3="" col4="" col5="" col6="">
+                                <row id="12" col0="idx3" col1="qnn_core.cpp:124" col2="30" col2_disp="  30 (3 calls)" col3="" col4="" col5="" col6=""/>
+                            </row>
+                            <row id="17" col0="requantize" col1="qnn_core.cpp:116" col2="135" col2_disp=" 135 (3 calls)" col3="" col4="" col5="" col6="">
+                                <row id="14" col0="round_shift" col1="qnn_core.cpp:110" col2="75" col2_disp="  75 (3 calls)" col3="" col4="" col5="" col6=""/>
+                            </row>
+                            <row id="12" col0="idx3" col1="qnn_core.cpp:124" col2="30" col2_disp="  30 (3 calls)" col3="" col4="" col5="" col6=""/>
+                        </row>
+                        <row id="15" col0="gap_one" col1="qnn_core.cpp:204" col2="56" col3="" col4="" col5="" col6="">
+                            <row id="12" col0="idx3" col1="qnn_core.cpp:124" col2="10" col3="" col4="" col5="" col6=""/>
+                        </row>
+                        <row id="17" col0="requantize" col1="qnn_core.cpp:116" col2="45" col3="" col4="" col5="" col6="">
+                            <row id="14" col0="round_shift" col1="qnn_core.cpp:110" col2="25" col3="" col4="" col5="" col6=""/>
+                        </row>
+                    </row>
+                    <row id="13" col0="conv_relu_pool" col1="qnn_core.cpp:134" col2="" col3="4185" col3_disp="4,185 (3 calls)" col4="3226" col4_disp="3,226 (3 calls)" col5="4339" col5_disp="4,339 (3 calls)" col6="4381" col6_disp="4,381 (3 calls)">
+                        <row id="17" col0="requantize" col1="qnn_core.cpp:116" col2="" col3="1632" col3_disp="1,632 (48 calls)" col4="1536" col4_disp="1,536 (48 calls)" col5="1536" col5_disp="1,536 (48 calls)" col6="1536" col6_disp="1,536 (48 calls)"/>
+                    </row>
+                    <row id="15" col0="gap_one" col1="qnn_core.cpp:204" col2="" col3="975" col4="847" col5="847" col6="847">
+                        <row id="12" col0="idx3" col1="qnn_core.cpp:124" col2="" col3="640" col3_disp=" 640 (64 calls)" col4="512" col4_disp=" 512 (64 calls)" col5="512" col5_disp=" 512 (64 calls)" col6="512" col6_disp=" 512 (64 calls)"/>
+                    </row>
+                </row>
+            </rows>
+            <notes/>
+        </hiertable>
+    </item>
+    <item name="Design Size Message Settings">
+        <table>
+            <keys size="3">Message Setting, Value, Description</keys>
+            <column name="config_compile -design_size_maximum_warning">100000, Show a warning when total design instructions exceeds this value</column>
+        </table>
+    </item>
+</design_size>
+

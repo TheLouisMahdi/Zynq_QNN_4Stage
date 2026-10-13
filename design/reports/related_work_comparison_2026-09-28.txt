@@ -1,0 +1,1142 @@
+﻿ZYNQ QNN FPGA ACCELERATOR — RELATED WORK COMPARISON PACK
+===============================================================================
+Prepared for          : Zynq_QNN_Build_4Stage
+Target hardware       : ALINX AX7Z020B / XC7Z020-2CLG400I
+Current frozen design : P8 idx32
+Date                  : 2026-09-28
+Purpose               : Select highly cited FPGA/CNN accelerator papers that
+                        are sufficiently close to the current project for
+                        Related Work and quantitative comparison.
+
+IMPORTANT NOTE ABOUT CITATION COUNTS
+-------------------------------------------------------------------------------
+Citation counts are database-dependent and change over time. Google Scholar,
+Scopus, Semantic Scholar, OpenAlex-derived databases, ResearchGate and publisher
+pages may report different values.
+
+Therefore, citation numbers in this file should be read as:
+    "approximately N citations in the cited source/database"
+
+They should NOT be treated as immutable bibliometric facts.
+
+===============================================================================
+0. YOUR PROJECT — COMPARISON BASELINE
+===============================================================================
+
+Frozen hardware baseline:
+    Device                  : Xilinx Zynq-7000 XC7Z020-2CLG400I
+    Board                   : ALINX AX7Z020B
+    Accelerator             : Runtime-configurable quantized CNN accelerator
+    Topology                : 64x64x3
+                              -> Conv16 + ReLU + Pool
+                              -> Conv32 + ReLU + Pool
+                              -> Conv64 + ReLU + Pool
+                              -> GAP
+                              -> FC3
+    Weight precision        : INT8
+    Activation precision    : INT8
+    Accumulator             : INT32
+    Clock                   : 100 MHz
+    QNN_PAR_MAC             : 8
+    LUT                     : 22,113 Slice LUT
+    FF / Registers          : 19,621
+    BRAM Tile               : 38.5
+    DSP                     : 77
+    Post-route WNS          : +0.209 ns
+    Runtime model reload    : YES
+    Same-bitstream A->B->A  : Verified
+    AXIS width              : 64-bit
+    DMA                     : AXI DMA Simple Mode
+    Bitstream               : PASS
+    XSA                     : PASS
+
+Approximate arithmetic workload:
+    Conv1 MACs = 64*64*16*(3*3*3)    = 1,769,472
+    Conv2 MACs = 32*32*32*(3*3*16)   = 4,718,592
+    Conv3 MACs = 16*16*64*(3*3*32)   = 4,718,592
+    FC MACs    = 64*3                 =       192
+    -------------------------------------------------
+    Total MACs                         = 11,206,848
+
+If the common convention "1 MAC = 2 operations" is used:
+    Workload ~= 22.414 MOp/inference
+             ~= 0.022414 GOp/inference
+
+WARNING:
+Different FPGA papers use different operation-count conventions. Always verify
+whether each paper counts one MAC as one operation or two operations before
+comparing GOP/s directly.
+
+Board-measured values still required before the final paper comparison:
+    - inference/s
+    - FPGA latency p50/p95/p99
+    - end-to-end latency
+    - power
+    - energy/inference
+    - effective GOP/s
+    - GOP/s/DSP
+    - GOP/s/kLUT
+    - GOP/s/W
+
+
+===============================================================================
+1. ANGEL-EYE: A COMPLETE DESIGN FLOW FOR MAPPING CNN ONTO EMBEDDED FPGA
+===============================================================================
+
+TITLE
+    Angel-Eye: A Complete Design Flow for Mapping CNN Onto Embedded FPGA
+
+AUTHORS
+    Kaiyuan Guo
+    Lingzhi Sui
+    Jiantao Qiu
+    Jincheng Yu
+    Junbin Wang
+    Song Yao
+    Song Han
+    Yu Wang
+    Huazhong Yang
+
+YEAR
+    Online publication : 2017
+    Journal issue       : 2018
+
+VENUE
+    IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems
+    Volume 37, Issue 1, January 2018, pp. 35-47
+
+DOI
+    10.1109/TCAD.2017.2705069
+
+PRIMARY PAPER LINK
+    https://doi.org/10.1109/TCAD.2017.2705069
+
+IEEE LINK
+    https://ieeexplore.ieee.org/document/7927440
+
+APPROXIMATE CITATIONS
+    ~478 citations in the Metascience Observatory dataset (data to Jan. 2025)
+    ~442 indexed citations in Rankless at retrieval time
+    ~498 Semantic Scholar-based citations reported by another indexed source
+
+Citation-count reference:
+    https://explore.metascienceobservatory.org/papers/W2616014673
+    https://www.rankless.org/hit-papers/10.1109/tcad.2017.2705069
+
+SHORT SUMMARY
+    Angel-Eye presents a complete CNN-to-FPGA design flow for embedded FPGA
+    systems. The work combines quantization, architecture generation and
+    implementation on Zynq devices. It evaluates VGG, pedestrian detection and
+    face-alignment workloads and explicitly targets embedded constraints.
+
+    The most important aspect for this project is that Angel-Eye includes an
+    INT8 implementation on XC7Z020, which is the same FPGA device family and
+    essentially the same resource class as the current ZQNN project.
+
+KEY REPORTED RESULTS — XC7Z020 CONFIGURATION
+    Device              : XC7Z020
+    Precision           : INT8
+    Clock               : 214 MHz
+    LUT                 : 29,867
+    FF                  : 35,489
+    BRAM                : 85.5
+    DSP                 : 190
+    Performance         : 84.3 GOP/s
+    Power               : ~3.5 W
+    Energy efficiency   : ~24.1 GOP/s/W
+
+The original IEEE abstract states that VGG, pedestrian detection and face
+alignment were evaluated on XC7Z020 and reports up to 16x higher energy
+efficiency versus the compared embedded GPU platforms.
+
+RESULT SOURCES
+    IEEE paper:
+    https://doi.org/10.1109/TCAD.2017.2705069
+
+    Hardware table values are also reproduced in FPGA accelerator surveys /
+    datasets, for example:
+    https://github.com/AnouarITI/FPGA-based-DNN-Accels
+
+WHY IT IS CLOSE TO YOUR PROJECT
+    VERY HIGH RELEVANCE.
+
+    Similarities:
+        - Zynq embedded FPGA
+        - exact XC7Z020 class
+        - INT8 weights/activations
+        - CNN inference
+        - limited-resource embedded implementation
+        - hardware/software design flow
+        - reconfigurable/flexible accelerator philosophy
+
+    Differences:
+        - Angel-Eye evaluates much larger networks such as VGG16
+        - higher clock frequency
+        - substantially more DSP/BRAM usage
+        - different accelerator microarchitecture
+        - its published performance numbers cannot be compared to your project
+          without normalizing for workload
+
+DIRECT RESOURCE COMPARISON
+    Metric            Your P8 idx32       Angel-Eye XC7Z020
+    ---------------------------------------------------------
+    Device            XC7Z020             XC7Z020
+    Precision         INT8                INT8
+    Clock             100 MHz             214 MHz
+    LUT               22,113              29,867
+    FF                19,621              35,489
+    BRAM              38.5                85.5
+    DSP               77                  190
+
+Approximate raw resource reduction of your frozen design relative to the
+reported Angel-Eye XC7Z020 implementation:
+    LUT   : ~26% lower
+    FF    : ~45% lower
+    BRAM  : ~55% lower
+    DSP   : ~59% lower
+
+CAUTION:
+These resource numbers are useful, but they do NOT prove that your accelerator
+is more efficient because the networks and throughput requirements differ.
+
+BEST USE IN YOUR PAPER
+    This should be one of the central comparison papers in the final
+    State-of-the-Art table.
+
+
+===============================================================================
+2. GOING DEEPER WITH EMBEDDED FPGA PLATFORM FOR CONVOLUTIONAL NEURAL NETWORK
+===============================================================================
+
+TITLE
+    Going Deeper with Embedded FPGA Platform for Convolutional Neural Network
+
+AUTHORS
+    Jiantao Qiu
+    Jie Wang
+    Song Yao
+    Kaiyuan Guo
+    Boxun Li
+    Erjin Zhou
+    Jincheng Yu
+    Tianqi Tang
+    Ningyi Xu
+    Sen Song
+    Yu Wang
+    Huazhong Yang
+
+YEAR
+    2016
+
+VENUE
+    ACM/SIGDA International Symposium on Field-Programmable Gate Arrays
+    FPGA '16
+
+DOI
+    10.1145/2847263.2847265
+
+PAPER LINK
+    https://doi.org/10.1145/2847263.2847265
+
+ACM LINK
+    https://dl.acm.org/doi/10.1145/2847263.2847265
+
+APPROXIMATE CITATIONS
+    ~1,186 citations in the Metascience Observatory dataset
+    ~946 indexed citations in Rankless at retrieval time
+
+Citation-count references:
+    https://explore.metascienceobservatory.org/papers/W2276486856
+    https://www.rankless.org/hit-papers/10.1145/2847263.2847265
+
+SHORT SUMMARY
+    This paper demonstrates an end-to-end CNN implementation on an embedded
+    Zynq FPGA platform. It focuses on limited on-chip memory and memory
+    bandwidth, quantization, computation reuse and efficient mapping of a large
+    CNN to embedded FPGA hardware.
+
+KEY REPORTED RESULTS
+    Platform            : Xilinx Zynq ZC706 / XC7Z045
+    Model               : VGG16-SVD
+    Precision           : 16-bit quantization
+    Clock               : 150 MHz
+    Frame rate          : 4.45 fps
+    Top-5 accuracy      : 86.66%
+    Conv performance    : 187.8 GOP/s
+    Full-CNN performance: 137.0 GOP/s
+
+RESULT SOURCE
+    Paper copy / abstract:
+    https://doi.org/10.1145/2847263.2847265
+
+WHY IT IS CLOSE TO YOUR PROJECT
+    VERY HIGH RELEVANCE.
+
+    Similarities:
+        - embedded Zynq FPGA
+        - complete CNN mapped to PL
+        - quantized inference
+        - PS/PL style embedded deployment
+        - resource- and bandwidth-constrained architecture
+        - end-to-end FPGA system rather than isolated convolution only
+
+    Differences:
+        - XC7Z045 is considerably larger than XC7Z020
+        - 16-bit rather than INT8
+        - VGG16-SVD is much larger than your Tiny-Fatigue-CNN envelope
+        - their throughput should not be compared directly to your eventual fps
+
+BEST USE IN YOUR PAPER
+    Main embedded-Zynq reference for demonstrating how large full CNNs have
+    historically been mapped to the Zynq family.
+
+
+===============================================================================
+3. OPTIMIZING FPGA-BASED ACCELERATOR DESIGN FOR DEEP CONVOLUTIONAL NEURAL NETWORKS
+===============================================================================
+
+TITLE
+    Optimizing FPGA-based Accelerator Design for Deep Convolutional Neural Networks
+
+AUTHORS
+    Chen Zhang
+    Peng Li
+    Guangyu Sun
+    Yijin Guan
+    Bingjun Xiao
+    Jason Cong
+
+YEAR
+    2015
+
+VENUE
+    ACM/SIGDA International Symposium on Field-Programmable Gate Arrays
+    FPGA '15
+
+DOI
+    10.1145/2684746.2689060
+
+PAPER LINK
+    https://doi.org/10.1145/2684746.2689060
+
+MICROSOFT RESEARCH PAGE
+    https://www.microsoft.com/en-us/research/publication/optimizing-fpga-based-accelerator-design-for-deep-convolutional-neural-networks/
+
+APPROXIMATE CITATIONS
+    ~1,978 citations in the Metascience Observatory dataset
+    ~1.6k indexed citations in Rankless at retrieval time
+
+Citation-count references:
+    https://explore.metascienceobservatory.org/papers/W2094756095
+    https://www.rankless.org/hit-papers/10.1145/2684746.2689060
+
+SHORT SUMMARY
+    This is one of the classic FPGA-CNN accelerator design-space exploration
+    papers. It uses an analytical/roofline methodology to balance computational
+    parallelism against memory bandwidth and FPGA resources. The work emphasizes
+    that maximum parallelism is not necessarily the optimal hardware design.
+
+KEY REPORTED RESULTS
+    Platform            : Xilinx VC707
+    Clock               : 100 MHz
+    Peak performance    : 61.62 GFLOP/s
+
+The key contribution is not only the peak number; it is the resource/bandwidth
+design-space methodology using tiling, loop transformations and a roofline
+model.
+
+WHY IT IS CLOSE TO YOUR PROJECT
+    VERY HIGH METHODOLOGICAL RELEVANCE.
+
+    This paper is especially useful for your P16 -> P8 -> P8 idx32 story.
+
+    Your measured design-space path:
+        P16
+            -> HLS succeeds
+            -> physical LUT overcapacity
+            -> rejected
+
+        P8 initial
+            -> physically fits
+            -> 100 MHz post-route timing fails
+            -> WNS = -0.364 ns
+
+        P8 idx32
+            -> bounded index-width correction
+            -> physically fits
+            -> 100 MHz timing PASS
+            -> WNS = +0.209 ns
+
+    This is a physical-design version of the same fundamental idea:
+    accelerator optimization requires balancing parallelism, resources,
+    memory behavior and implementation constraints.
+
+IMPORTANT COMMON POINT
+    Both this paper and your final accelerator operate with a 100 MHz target,
+    although on different FPGA devices and different network workloads.
+
+BEST USE IN YOUR PAPER
+    Cite it in:
+        - accelerator design-space exploration
+        - parallelism/resource trade-off
+        - motivation for physical implementation evidence
+        - explanation of why HLS-level estimates alone are insufficient
+
+
+===============================================================================
+4. FROM HIGH-LEVEL DEEP NEURAL MODELS TO FPGAS — DNNWEAVER
+===============================================================================
+
+TITLE
+    From High-Level Deep Neural Models to FPGAs
+
+FRAMEWORK NAME
+    DNNWeaver
+
+AUTHORS
+    Hardik Sharma
+    Jongse Park
+    Divya Mahajan
+    Emmanuel Amaro
+    Joon Kyung Kim
+    Chenkai Shao
+    Asit Mishra
+    Hadi Esmaeilzadeh
+
+YEAR
+    2016
+
+VENUE
+    49th Annual IEEE/ACM International Symposium on Microarchitecture
+    MICRO 2016
+
+DOI
+    10.1109/MICRO.2016.7783720
+
+PAPER LINK
+    https://doi.org/10.1109/MICRO.2016.7783720
+
+PROJECT LINK
+    https://dnnweaver.org/
+
+APPROXIMATE CITATIONS
+    ~431 Scopus citations at retrieval time
+
+Citation-count reference:
+    https://pure.kaist.ac.kr/en/publications/from-high-level-deep-neural-models-to-fpgas/
+
+SHORT SUMMARY
+    DNNWeaver bridges high-level DNN model descriptions and FPGA acceleration.
+    A user describes the network at a high level, and the framework generates
+    a synthesizable accelerator specialized to a target DNN/FPGA pair.
+
+    It uses a design planner and hardware templates to map different networks
+    to target FPGA devices.
+
+EVALUATED PLATFORMS
+    - Xilinx Zynq
+    - Altera Stratix V
+    - Altera Arria 10
+
+EVALUATED NETWORKS
+    Eight DNN workloads, including:
+        - LeNet
+        - CIFAR-10 Full
+        - Network-in-Network
+        - Djinn-ASR
+        - AlexNet
+        - VGG-CNN-S
+        - Overfeat
+        - VGG-16
+
+SELECTED REPORTED RESULTS
+    Relative to ARM Cortex-A15:
+        Zynq accelerator average speedup       : ~4.7x
+        Zynq performance-per-watt improvement : ~11.5x
+
+    Relative to Xeon E3:
+        Zynq average speedup                   : ~0.59x
+        Zynq performance-per-watt improvement : ~16.6x
+
+    The paper evaluates generated accelerators across CPUs, GPUs and FPGA
+    platforms and emphasizes automatic model-to-hardware specialization.
+
+WHY IT IS CLOSE TO YOUR PROJECT
+    HIGH RELEVANCE.
+
+    Similarities:
+        - DNN-to-FPGA mapping
+        - Zynq support
+        - specialized hardware accelerator
+        - resource-aware design
+        - hardware/software interface
+        - model parameters and layer-level execution organization
+
+    Important difference:
+        DNNWeaver generates specialized accelerators/toolflow outputs for
+        network/FPGA pairs.
+
+        Your current design instead freezes one efficient computational envelope:
+            Conv16 -> Conv32 -> Conv64 -> GAP -> FC3
+
+        while allowing weights, biases, multipliers, shifts and config_version
+        to be changed at runtime through QCFG without resynthesis.
+
+BEST USE IN YOUR PAPER
+    Use this paper to position your work relative to automated FPGA DNN
+    frameworks:
+        general compiler/framework approach
+        versus
+        smaller fixed-envelope runtime-configurable embedded accelerator.
+
+
+===============================================================================
+5. FP-DNN: AN AUTOMATED FRAMEWORK FOR MAPPING DNNS ONTO FPGAS WITH RTL-HLS HYBRID TEMPLATES
+===============================================================================
+
+TITLE
+    FP-DNN: An Automated Framework for Mapping Deep Neural Networks onto FPGAs
+    with RTL-HLS Hybrid Templates
+
+AUTHORS
+    Yijin Guan
+    Hao Liang
+    Ningyi Xu
+    Wenqiang Wang
+    Shaoshuai Shi
+    Xi Chen
+    Guangyu Sun
+    Wei Zhang
+    Jason Cong
+
+YEAR
+    2017
+
+VENUE
+    IEEE 25th Annual International Symposium on Field-Programmable Custom
+    Computing Machines (FCCM 2017)
+
+DOI
+    10.1109/FCCM.2017.25
+
+PAPER LINK
+    https://doi.org/10.1109/FCCM.2017.25
+
+OPEN PDF
+    https://vast.cs.ucla.edu/sites/default/files/publications/fccm2017.pdf
+
+APPROXIMATE CITATIONS
+    ~309 Scopus citations at retrieval time
+    ~362 citations reported on ResearchGate at retrieval time
+
+Citation-count references:
+    https://researchportal.hkust.edu.hk/en/publications/fp-dnn-an-automated-framework-for-mapping-deep-neural-networks-on/
+    https://www.researchgate.net/publication/318125926_FP-DNN_An_Automated_Framework_for_Mapping_Deep_Neural_Networks_onto_FPGAs_with_RTL-HLS_Hybrid_Templates
+
+SHORT SUMMARY
+    FP-DNN combines RTL and HLS templates to automatically map DNN models onto
+    FPGA hardware. It maps operations onto a generalized matrix multiplication
+    engine and optimizes data movement and reuse.
+
+KEY REPORTED CNN RESULT
+    Model               : VGG-19
+    FPGA                : Stratix-V GSMD5
+    Clock               : 150 MHz
+    Precision           : fixed16
+    DSP                 : 1036 / 1590
+    Overall performance : 364.4 GOP/s
+
+CROSS-PLATFORM VGG-19 RESULT
+    fixed16 FPGA performance : 364.36 GOP/s
+    fixed16 energy efficiency: 14.57 GOP/J
+    reported accuracy        : 89.9%
+
+The paper also reports:
+    fixed16 LSTM-LM    : 315.85 GOP/s
+    fixed16 ResNet-152 : 226.47 GOP/s
+
+WHY IT IS CLOSE TO YOUR PROJECT
+    HIGH RELEVANCE.
+
+    Similarities:
+        - FPGA DNN inference
+        - HLS is an important implementation layer
+        - quantized/fixed-point inference
+        - resource/performance exploration
+        - reusable computational blocks
+        - full-model hardware mapping
+
+    Differences:
+        - Intel/Altera FPGA rather than Zynq-7000
+        - fixed16 rather than INT8
+        - very large matrix-multiplication-oriented architecture
+        - much larger models and resource budget
+
+BEST USE IN YOUR PAPER
+    Strong reference for explaining how your work differs from general,
+    high-resource HLS/RTL frameworks and instead targets a small XC7Z020 with a
+    controlled fixed computational envelope.
+
+
+===============================================================================
+6. FPGACONVNET: A FRAMEWORK FOR MAPPING CONVOLUTIONAL NEURAL NETWORKS ON FPGAS
+===============================================================================
+
+TITLE
+    fpgaConvNet: A Framework for Mapping Convolutional Neural Networks on FPGAs
+
+AUTHORS
+    Stylianos I. Venieris
+    Christos-Savvas Bouganis
+
+YEAR
+    2016
+
+VENUE
+    IEEE 24th Annual International Symposium on Field-Programmable Custom
+    Computing Machines (FCCM 2016)
+
+DOI
+    10.1109/FCCM.2016.22
+
+PAPER LINK
+    https://doi.org/10.1109/FCCM.2016.22
+
+IEEE LINK
+    https://ieeexplore.ieee.org/document/7544745/
+
+PROJECT / RESULTS LINK
+    https://cas.ee.ic.ac.uk/people/sv1310/fpgaConvNet.html
+
+APPROXIMATE CITATIONS
+    ~203 indexed citations in Rankless at retrieval time
+
+Citation-count reference:
+    https://www.rankless.org/authors/christossavvas-bouganis
+
+SHORT SUMMARY
+    fpgaConvNet models CNN inference as a streaming/Synchronous Dataflow (SDF)
+    problem. It performs automated performance-resource design-space exploration
+    and maps CNNs to FPGA streaming architectures.
+
+    The paper reports up to 1.62x improvement in performance density relative
+    to compared FPGA CNN designs and up to 90.75% of the raw performance of
+    architectures manually optimized for particular CNNs.
+
+SELECTED ZC706 RESULTS
+    Platform:
+        Xilinx Zynq ZC706 SoC @ 125 MHz
+
+    CIFAR-10:
+        workload                  : 0.0248 GOp
+        batch-1 performance       : 150.91 GOp/s
+        batch-1 frame rate        : ~6.08k fps
+
+    Sign Recognition CNN:
+        workload                  : 4.0284 GOp
+        performance               : 116.24 GOp/s
+        frame rate                : 28.85 fps
+
+IMPORTANT CONNECTION TO YOUR PROJECT
+    VERY INTERESTING COMPARISON.
+
+    The reported CIFAR-10 workload:
+        0.0248 GOp/inference
+
+    Your estimated current workload using 2 operations/MAC:
+        ~0.022414 GOp/inference
+
+    These workload magnitudes are surprisingly close.
+
+    Therefore, once your physical-board throughput is measured, fpgaConvNet's
+    CIFAR-10 data can become a useful normalized reference point.
+
+CAUTION
+    The architecture, FPGA size, precision assumptions, operation-count
+    convention and resource allocation must still be normalized before claiming
+    a performance advantage.
+
+SIMILARITIES
+    - Zynq SoC
+    - streaming CNN accelerator
+    - automated/resource-aware architecture
+    - small CNN examples
+    - strong focus on performance/resource density
+
+DIFFERENCES
+    - ZC706 uses a larger XC7Z045 device
+    - fpgaConvNet is a framework/toolflow
+    - your design prioritizes XC7Z020 footprint, runtime model parameter loading,
+      deterministic INT8 behavior and verification evidence
+
+BEST USE IN YOUR PAPER
+    Main comparison for:
+        - streaming FPGA CNN architecture
+        - performance density
+        - small-network workload normalization
+
+
+===============================================================================
+7. SUPPLEMENTARY HIGH-CITATION PAPER: FINN
+===============================================================================
+
+TITLE
+    FINN: A Framework for Fast, Scalable Binarized Neural Network Inference
+
+AUTHORS
+    Yaman Umuroglu
+    Nicholas J. Fraser
+    Giulio Gambardella
+    Michaela Blott
+    Philip H. W. Leong
+    Magnus Jahre
+    Kees Vissers
+
+YEAR
+    2017
+
+VENUE
+    ACM/SIGDA International Symposium on Field-Programmable Gate Arrays
+    FPGA '17
+
+DOI
+    10.1145/3020078.3021744
+
+PAPER LINK
+    https://doi.org/10.1145/3020078.3021744
+
+OPEN ACCESS
+    https://arxiv.org/abs/1612.07119
+
+PROJECT LINK
+    https://github.com/Xilinx/finn
+
+APPROXIMATE CITATIONS
+    ~1,415 citations reported by ResearchGate at retrieval time
+    ~1,000+ indexed citations in other scholarly indexes
+
+Citation-count reference:
+    https://www.researchgate.net/publication/311791725_FINN_A_Framework_for_Fast_Scalable_Binarized_Neural_Network_Inference
+
+SHORT SUMMARY
+    FINN is a highly influential framework for mapping binarized neural networks
+    to FPGA streaming architectures. Per-layer compute resources are customized
+    according to throughput requirements.
+
+KEY ZC706 RESULTS
+    Platform        : ZC706
+    System power    : <25 W
+
+    MNIST:
+        throughput  : up to 12.3 million classifications/s
+        latency     : ~0.31 us
+        accuracy    : 95.8%
+
+    CIFAR-10:
+        throughput  : 21,906 classifications/s
+        latency     : ~283 us
+        accuracy    : 80.1%
+
+    SVHN:
+        throughput  : 21,906 classifications/s
+        latency     : ~283 us
+        accuracy    : 94.9%
+
+WHY IT IS RELATED TO YOUR PROJECT
+    Relevant for:
+        - quantized FPGA neural-network acceleration
+        - streaming architectures
+        - scalable compute parallelism
+        - resource-tailored hardware
+        - framework-based deployment
+
+WHY IT SHOULD NOT BE A DIRECT RAW-PERFORMANCE BASELINE
+    FINN's original paper primarily uses binary weights and activations.
+
+    Your design uses:
+        INT8 weights
+        INT8 activations
+        INT32 accumulation
+
+    Binary MAC-like operations are fundamentally cheaper than INT8 MACs.
+    Therefore, FINN's fps and latency numbers must not be directly compared with
+    your future board results without explaining the precision difference.
+
+BEST USE IN YOUR PAPER
+    Related Work / quantized-neural-network accelerator context.
+
+
+===============================================================================
+8. SUPPLEMENTARY HIGH-CITATION PAPER: HLS4ML
+===============================================================================
+
+TITLE
+    Fast inference of deep neural networks in FPGAs for particle physics
+
+AUTHORS
+    Javier Duarte
+    Song Han
+    Philip Harris
+    Sergo Jindariani
+    Edward Kreinar
+    Benjamin Kreis
+    Jennifer Ngadiuba
+    Maurizio Pierini
+    Ryan Rivera
+    Nhan Tran
+    Zhenbin Wu
+
+YEAR
+    2018
+
+VENUE
+    Journal of Instrumentation (JINST), Volume 13, P07027
+
+DOI
+    10.1088/1748-0221/13/07/P07027
+
+PAPER LINK
+    https://doi.org/10.1088/1748-0221/13/07/P07027
+
+OPEN ACCESS
+    https://arxiv.org/abs/1804.06913
+
+HLS4ML PROJECT
+    https://fastmachinelearning.org/hls4ml/
+
+APPROXIMATE CITATIONS
+    487 total citations reported directly by the IOP publisher page at
+    retrieval time.
+
+Citation-count / publisher reference:
+    https://doi.org/10.1088/1748-0221/13/07/P07027
+
+SHORT SUMMARY
+    This work introduced the hls4ml approach for converting trained neural
+    networks into FPGA firmware using High-Level Synthesis. The primary goal is
+    extremely low latency for real-time scientific instrumentation.
+
+KEY REPORTED RESULT
+    For the example jet-substructure neural-network classifier:
+        latency is reported on the scale of ~100 ns
+        while fitting within the resources of the target FPGA.
+
+WHY IT IS RELATED TO YOUR PROJECT
+    Strong methodological connection:
+        - HLS-based neural-network hardware
+        - explicit latency/resource exploration
+        - quantized/fixed-point FPGA inference
+        - reproducible model-to-hardware flow
+
+WHY IT IS NOT A DIRECT PERFORMANCE BASELINE
+    - the network is very different from your CNN
+    - workload is much smaller/different
+    - FPGA platform is different
+    - application constraints are sub-microsecond particle-physics triggers
+    - a raw latency comparison would be misleading
+
+BEST USE IN YOUR PAPER
+    HLS methodology and low-latency FPGA inference background.
+
+
+===============================================================================
+9. PRIMARY STATE-OF-THE-ART TABLE
+===============================================================================
+
+Recommended six papers for the MAIN quantitative comparison table:
+
++--------------------+------+----------------------+------------+------------+
+| Work               | Year | FPGA / Platform      | Precision  | Approx Cite|
++--------------------+------+----------------------+------------+------------+
+| Zhang et al.       | 2015 | VC707                | Fixed-point| ~1,978     |
+| Going Deeper       | 2016 | ZC706 / XC7Z045     | INT16      | ~1,186     |
+| DNNWeaver          | 2016 | Zynq + other FPGAs  | Multiple   | ~431       |
+| fpgaConvNet        | 2016 | ZC706 / XC7Z045     | FPGA CNN   | ~203       |
+| FP-DNN             | 2017 | Stratix-V GSMD5     | Fixed16    | ~309       |
+| Angel-Eye          | 2018 | XC7Z020              | INT8       | ~478       |
++--------------------+------+----------------------+------------+------------+
+
+Supplementary Related Work:
+    FINN        : ~1,000-1,400+, binary NN
+    hls4ml      : 487 publisher-reported citations, HLS low-latency NN
+
+
+===============================================================================
+10. WHY THESE PAPERS WERE SELECTED
+===============================================================================
+
+These works collectively cover the closest scientific dimensions of your
+accelerator:
+
+1. SAME / CLOSE FPGA CLASS
+    Angel-Eye:
+        XC7Z020 — direct device-level relevance.
+
+    Going Deeper / fpgaConvNet:
+        larger Zynq XC7Z045 platforms.
+
+2. QUANTIZATION
+    Angel-Eye:
+        INT8, directly comparable precision class.
+
+    Going Deeper / FP-DNN:
+        16-bit quantized/fixed-point.
+
+    FINN:
+        extreme binary quantization.
+
+3. HLS / AUTOMATED HARDWARE MAPPING
+    FP-DNN
+    DNNWeaver
+    hls4ml
+    Zhang et al.
+    fpgaConvNet
+
+4. EMBEDDED ZYNQ DEPLOYMENT
+    Angel-Eye
+    Going Deeper
+    DNNWeaver
+    fpgaConvNet
+    FINN
+
+5. DESIGN-SPACE EXPLORATION
+    Zhang et al.
+    fpgaConvNet
+    DNNWeaver
+    FP-DNN
+
+6. RUNTIME / FLEXIBILITY STORY
+    Angel-Eye and general DNN frameworks establish the importance of
+    programmability/flexibility.
+
+    Your specific contribution is narrower but efficient:
+        fixed computational envelope
+        +
+        runtime-loadable QCFG parameters
+        +
+        same-bitstream Config A -> B -> A
+        +
+        strong bit-exact/fault/backpressure verification.
+
+
+===============================================================================
+11. CURRENT COMPARISON POSITION OF YOUR DESIGN
+===============================================================================
+
+Your strongest current comparison point:
+
+    Angel-Eye XC7Z020
+
+because it shares:
+    - XC7Z020
+    - embedded Zynq
+    - INT8
+    - CNN acceleration
+
+Resource comparison:
+
++----------------------+----------------------+----------------------+
+| Metric               | Your P8 idx32       | Angel-Eye XC7Z020   |
++----------------------+----------------------+----------------------+
+| FPGA                 | XC7Z020             | XC7Z020             |
+| Precision            | INT8 / INT32 acc.   | INT8                |
+| Clock                | 100 MHz             | 214 MHz             |
+| LUT                  | 22,113              | 29,867              |
+| FF                   | 19,621              | 35,489              |
+| BRAM                 | 38.5 tiles          | 85.5                |
+| DSP                  | 77                  | 190                 |
+| Performance          | TBD on board        | 84.3 GOP/s          |
+| Power                | TBD on board        | ~3.5 W              |
+| Energy efficiency    | TBD on board        | ~24.1 GOP/s/W       |
++----------------------+----------------------+----------------------+
+
+At this stage you MAY claim:
+    - lower raw FPGA resource consumption for the frozen implementation
+      relative to this reported Angel-Eye XC7Z020 configuration.
+
+At this stage you MUST NOT claim:
+    - better performance
+    - better energy efficiency
+    - better latency
+    - better GOP/s/DSP
+    - better GOP/s/LUT
+
+until the physical board measurements are collected.
+
+
+===============================================================================
+12. METRICS TO COMPUTE AFTER BOARD TESTING
+===============================================================================
+
+Once board latency / fps / power are available, calculate:
+
+A) Effective throughput
+    GOP/s =
+        network_GOp_per_inference * inference_per_second
+
+Using the current approximate 2-op/MAC convention:
+    network workload ~= 0.022414 GOp/inference
+
+B) DSP efficiency
+    GOP/s/DSP =
+        measured_GOP_per_second / 77
+
+C) LUT efficiency
+    GOP/s/kLUT =
+        measured_GOP_per_second / (22113 / 1000)
+
+D) Energy efficiency
+    GOP/s/W =
+        measured_GOP_per_second / measured_power_W
+
+E) Energy per inference
+    J/inference =
+        measured_power_W / inference_per_second
+
+F) Latency
+    Report at minimum:
+        p50
+        p95
+        p99
+
+These normalized metrics will make the comparison to Angel-Eye, fpgaConvNet,
+Going Deeper and other FPGA accelerators much more defensible.
+
+
+===============================================================================
+13. RECOMMENDED RELATED-WORK NARRATIVE
+===============================================================================
+
+A strong literature narrative for the final paper can be organized as follows:
+
+Paragraph 1 — Early FPGA CNN accelerator optimization
+    Zhang et al. (2015)
+    Show that resource/bandwidth-aware design-space exploration is required.
+
+Paragraph 2 — Embedded Zynq full-CNN deployment
+    Going Deeper (2016)
+    Demonstrate end-to-end CNN deployment on embedded Zynq.
+
+Paragraph 3 — Automated / framework approaches
+    DNNWeaver (2016)
+    fpgaConvNet (2016)
+    FP-DNN (2017)
+    Show the move toward automatic model-to-hardware mapping.
+
+Paragraph 4 — Low-precision and embedded efficiency
+    FINN (2017)
+    Angel-Eye (2018)
+    Show the strong role of quantization and streaming/reconfigurable hardware.
+
+Paragraph 5 — HLS methodology
+    hls4ml (2018)
+    Demonstrate that HLS can support highly optimized neural-network inference.
+
+Then position the present work as:
+
+    A compact runtime-configurable INT8 CNN accelerator targeted specifically at
+    the resource-constrained XC7Z020, retaining a fixed computational envelope
+    while allowing runtime model-parameter loading, with deterministic numeric
+    behavior and unusually extensive verification spanning Golden regression,
+    C/RTL CoSimulation, malformed-command testing, configuration atomicity,
+    AXI4-Stream backpressure, post-route timing closure and real-camera
+    hardware-free end-to-end integration.
+
+
+===============================================================================
+14. PAPER LINKS — QUICK COPY LIST
+===============================================================================
+
+[1] Angel-Eye
+    https://doi.org/10.1109/TCAD.2017.2705069
+
+[2] Going Deeper with Embedded FPGA Platform for CNN
+    https://doi.org/10.1145/2847263.2847265
+
+[3] Optimizing FPGA-based Accelerator Design for Deep CNNs
+    https://doi.org/10.1145/2684746.2689060
+
+[4] DNNWeaver — From High-Level Deep Neural Models to FPGAs
+    https://doi.org/10.1109/MICRO.2016.7783720
+
+[5] FP-DNN
+    https://doi.org/10.1109/FCCM.2017.25
+    Open PDF:
+    https://vast.cs.ucla.edu/sites/default/files/publications/fccm2017.pdf
+
+[6] fpgaConvNet
+    https://doi.org/10.1109/FCCM.2016.22
+
+[7] FINN
+    https://doi.org/10.1145/3020078.3021744
+    https://arxiv.org/abs/1612.07119
+
+[8] hls4ml foundational paper
+    https://doi.org/10.1088/1748-0221/13/07/P07027
+    https://arxiv.org/abs/1804.06913
+
+
+===============================================================================
+15. CITATION-COUNT SOURCE LINKS
+===============================================================================
+
+Angel-Eye:
+    https://explore.metascienceobservatory.org/papers/W2616014673
+    https://www.rankless.org/hit-papers/10.1109/tcad.2017.2705069
+
+Going Deeper:
+    https://explore.metascienceobservatory.org/papers/W2276486856
+    https://www.rankless.org/hit-papers/10.1145/2847263.2847265
+
+Zhang et al. 2015:
+    https://explore.metascienceobservatory.org/papers/W2094756095
+    https://www.rankless.org/hit-papers/10.1145/2684746.2689060
+
+DNNWeaver:
+    https://pure.kaist.ac.kr/en/publications/from-high-level-deep-neural-models-to-fpgas/
+
+FP-DNN:
+    https://researchportal.hkust.edu.hk/en/publications/fp-dnn-an-automated-framework-for-mapping-deep-neural-networks-on/
+
+fpgaConvNet:
+    https://www.rankless.org/authors/christossavvas-bouganis
+
+FINN:
+    https://www.researchgate.net/publication/311791725_FINN_A_Framework_for_Fast_Scalable_Binarized_Neural_Network_Inference
+
+hls4ml:
+    https://doi.org/10.1088/1748-0221/13/07/P07027
+
+
+===============================================================================
+16. FINAL SHORTLIST
+===============================================================================
+
+If only SIX papers can be included in the main comparison table, use:
+
+    1. Angel-Eye
+    2. Going Deeper
+    3. Optimizing FPGA-based Accelerator Design for Deep CNNs
+    4. DNNWeaver
+    5. FP-DNN
+    6. fpgaConvNet
+
+If space allows, add:
+
+    7. FINN
+    8. hls4ml
+
+The most important direct comparison is:
+    Angel-Eye
+
+The most important DSE/methodology reference is:
+    Zhang et al. 2015
+
+The most interesting workload-scale comparison after board measurements is:
+    fpgaConvNet CIFAR-10
+
+The most important embedded full-CNN baseline is:
+    Going Deeper
+
+END OF RELATED WORK COMPARISON PACK
+===============================================================================

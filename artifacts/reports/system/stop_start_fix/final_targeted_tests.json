@@ -1,0 +1,72 @@
+[
+  {
+    "step": "final_test_build",
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DZQNN_ACCEL_STUB=1",
+      "-DZQNN_HOST_TEST=1",
+      "-Icode/02_arm_ps/include",
+      "code/02_arm_ps/src/network_protocol.c",
+      "code/02_arm_ps/src/accelerator_runtime.c",
+      "code/02_arm_ps/src/temporal.c",
+      "code/02_arm_ps/src/main.c",
+      "code/02_arm_ps/tests_or_stubs/test_stage2.c",
+      "-lm",
+      "-o",
+      "artifacts/bin/stage2_test.exe"
+    ]
+  },
+  {
+    "step": "final_test",
+    "exit_code": 0,
+    "command": [
+      "D:\\Zynq_QNN_Build_4Stage\\artifacts\\bin\\stage2_test.exe"
+    ]
+  },
+  {
+    "step": "final_server_build",
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DZQNN_ACCEL_STUB=1",
+      "-DZQNN_HOST_TEST=1",
+      "-Icode/02_arm_ps/include",
+      "code/02_arm_ps/src/network_protocol.c",
+      "code/02_arm_ps/src/accelerator_runtime.c",
+      "code/02_arm_ps/src/temporal.c",
+      "code/02_arm_ps/src/main.c",
+      "code/02_arm_ps/tests_or_stubs/stage2_server.c",
+      "-lm",
+      "-lws2_32",
+      "-o",
+      "artifacts/bin/stage2_server.exe"
+    ]
+  },
+  {
+    "step": "final_interop",
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\poimu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "code/02_arm_ps/tests_or_stubs/test_stage1_interop.py"
+    ]
+  },
+  {
+    "step": "final_manifest",
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\poimu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "code/04_system/final/finalize_reports.py"
+    ]
+  }
+]

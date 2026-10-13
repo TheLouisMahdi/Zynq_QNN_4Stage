@@ -1,0 +1,2990 @@
+{
+  "date": "2026-10-13",
+  "selection": "Validation macro-F1 only; ties prefer smaller model. Test never used for ranking.",
+  "calibration": "Thresholds in [0,1]: all midpoints of adjacent distinct validation probabilities, plus 0, 0.5, 1. Comparison >= threshold.",
+  "scope": "769 original mouth ROIs; 568 train, 126 validation folder003, 75 development-test folder006; no paired/oversampled compositions.",
+  "labels": "Original CLOSED/NORMAL_OPEN folder labels; some contradictory frames remain; no ground-truth corrections for these scores.",
+  "caveats": [
+    "Directory labels include some visibly contradictory frames.",
+    "Nominal subject folders are not a verified subject identity study.",
+    "Test folder 006 has already been inspected in previous development; this is exploratory evidence.",
+    "No camera or physical FPGA evidence is produced."
+  ],
+  "backend": "OpenCV DNN CPU",
+  "candidates": [
+    {
+      "model": "vsdlm_l.onnx",
+      "crop": "full",
+      "graph": {
+        "layer_types": {
+          "Convolution": 42,
+          "Sigmoid": 35,
+          "NaryEltwise": 41,
+          "Pooling": 8,
+          "ReLU": 9,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            256,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            128,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            512,
+            1,
+            1
+          ],
+          [
+            1024,
+            256,
+            1,
+            1
+          ],
+          [
+            1024,
+            1,
+            3,
+            3
+          ],
+          [
+            128,
+            1024,
+            1,
+            1
+          ],
+          [
+            1024,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            1024,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 6372200,
+        "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.9985364079475403,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              325,
+              18
+            ],
+            [
+              93,
+              132
+            ]
+          ],
+          "accuracy": 0.8045774647887324,
+          "balanced_accuracy": 0.7670942662779398,
+          "macro_f1": 0.7790696452036794,
+          "open_precision": 0.88,
+          "open_recall": 0.5866666666666667
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              80,
+              8
+            ],
+            [
+              32,
+              6
+            ]
+          ],
+          "accuracy": 0.6825396825396826,
+          "balanced_accuracy": 0.5334928229665071,
+          "macro_f1": 0.5153846153846154,
+          "open_precision": 0.42857142857142855,
+          "open_recall": 0.15789473684210525
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              19,
+              21
+            ],
+            [
+              11,
+              24
+            ]
+          ],
+          "accuracy": 0.5733333333333334,
+          "balanced_accuracy": 0.5803571428571428,
+          "macro_f1": 0.5714285714285714,
+          "open_precision": 0.5333333333333333,
+          "open_recall": 0.6857142857142857
+        }
+      }
+    },
+    {
+      "model": "vsdlm_l.onnx",
+      "crop": "center_90x85",
+      "graph": {
+        "layer_types": {
+          "Convolution": 42,
+          "Sigmoid": 35,
+          "NaryEltwise": 41,
+          "Pooling": 8,
+          "ReLU": 9,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            256,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            128,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            512,
+            1,
+            1
+          ],
+          [
+            1024,
+            256,
+            1,
+            1
+          ],
+          [
+            1024,
+            1,
+            3,
+            3
+          ],
+          [
+            128,
+            1024,
+            1,
+            1
+          ],
+          [
+            1024,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            1024,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 6372200,
+        "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.5265286862850189,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              107,
+              236
+            ],
+            [
+              15,
+              210
+            ]
+          ],
+          "accuracy": 0.5580985915492958,
+          "balanced_accuracy": 0.6226433430515064,
+          "macro_f1": 0.5430732496835088,
+          "open_precision": 0.47085201793721976,
+          "open_recall": 0.9333333333333333
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              40,
+              48
+            ],
+            [
+              20,
+              18
+            ]
+          ],
+          "accuracy": 0.4603174603174603,
+          "balanced_accuracy": 0.46411483253588515,
+          "macro_f1": 0.44334719334719336,
+          "open_precision": 0.2727272727272727,
+          "open_recall": 0.47368421052631576
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              21,
+              19
+            ],
+            [
+              6,
+              29
+            ]
+          ],
+          "accuracy": 0.6666666666666666,
+          "balanced_accuracy": 0.6767857142857143,
+          "macro_f1": 0.6628304261823413,
+          "open_precision": 0.6041666666666666,
+          "open_recall": 0.8285714285714286
+        }
+      }
+    },
+    {
+      "model": "vsdlm_l.onnx",
+      "crop": "center_80x70",
+      "graph": {
+        "layer_types": {
+          "Convolution": 42,
+          "Sigmoid": 35,
+          "NaryEltwise": 41,
+          "Pooling": 8,
+          "ReLU": 9,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            256,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            128,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            512,
+            1,
+            1
+          ],
+          [
+            1024,
+            256,
+            1,
+            1
+          ],
+          [
+            1024,
+            1,
+            3,
+            3
+          ],
+          [
+            128,
+            1024,
+            1,
+            1
+          ],
+          [
+            1024,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            1024,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 6372200,
+        "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.916335254907608,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.7222222222222222,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              301,
+              42
+            ],
+            [
+              51,
+              174
+            ]
+          ],
+          "accuracy": 0.8362676056338029,
+          "balanced_accuracy": 0.8254421768707483,
+          "macro_f1": 0.8276513483091078,
+          "open_precision": 0.8055555555555556,
+          "open_recall": 0.7733333333333333
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              59,
+              29
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          "accuracy": 0.6507936507936508,
+          "balanced_accuracy": 0.6378588516746411,
+          "macro_f1": 0.6197530864197531,
+          "open_precision": 0.4423076923076923,
+          "open_recall": 0.6052631578947368
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              30,
+              10
+            ],
+            [
+              6,
+              29
+            ]
+          ],
+          "accuracy": 0.7866666666666666,
+          "balanced_accuracy": 0.7892857142857144,
+          "macro_f1": 0.786628733997155,
+          "open_precision": 0.7435897435897436,
+          "open_recall": 0.8285714285714286
+        }
+      }
+    },
+    {
+      "model": "vsdlm_p.onnx",
+      "crop": "full",
+      "graph": {
+        "layer_types": {
+          "Convolution": 7,
+          "Sigmoid": 7,
+          "NaryEltwise": 9,
+          "Pooling": 1,
+          "ReLU": 2,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 115097,
+        "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.999989926815033,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.746031746031746,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              325,
+              18
+            ],
+            [
+              204,
+              21
+            ]
+          ],
+          "accuracy": 0.6091549295774648,
+          "balanced_accuracy": 0.520427599611273,
+          "macro_f1": 0.45225187656380317,
+          "open_precision": 0.5384615384615384,
+          "open_recall": 0.09333333333333334
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              87,
+              1
+            ],
+            [
+              31,
+              7
+            ]
+          ],
+          "accuracy": 0.746031746031746,
+          "balanced_accuracy": 0.5864234449760766,
+          "macro_f1": 0.574504010130857,
+          "open_precision": 0.875,
+          "open_recall": 0.18421052631578946
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              40,
+              0
+            ],
+            [
+              35,
+              0
+            ]
+          ],
+          "accuracy": 0.5333333333333333,
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.34782608695652173,
+          "open_precision": 0.0,
+          "open_recall": 0.0
+        }
+      }
+    },
+    {
+      "model": "vsdlm_p.onnx",
+      "crop": "center_90x85",
+      "graph": {
+        "layer_types": {
+          "Convolution": 7,
+          "Sigmoid": 7,
+          "NaryEltwise": 9,
+          "Pooling": 1,
+          "ReLU": 2,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 115097,
+        "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.997263491153717,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.7222222222222222,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              150,
+              193
+            ],
+            [
+              55,
+              170
+            ]
+          ],
+          "accuracy": 0.5633802816901409,
+          "balanced_accuracy": 0.5964366699060577,
+          "macro_f1": 0.5628382739957296,
+          "open_precision": 0.46831955922865015,
+          "open_recall": 0.7555555555555555
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              61,
+              27
+            ],
+            [
+              21,
+              17
+            ]
+          ],
+          "accuracy": 0.6190476190476191,
+          "balanced_accuracy": 0.5702751196172249,
+          "macro_f1": 0.5661406025824964,
+          "open_precision": 0.38636363636363635,
+          "open_recall": 0.4473684210526316
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              38,
+              2
+            ],
+            [
+              25,
+              10
+            ]
+          ],
+          "accuracy": 0.64,
+          "balanced_accuracy": 0.6178571428571429,
+          "macro_f1": 0.58169799628176,
+          "open_precision": 0.8333333333333334,
+          "open_recall": 0.2857142857142857
+        }
+      }
+    },
+    {
+      "model": "vsdlm_p.onnx",
+      "crop": "center_80x70",
+      "graph": {
+        "layer_types": {
+          "Convolution": 7,
+          "Sigmoid": 7,
+          "NaryEltwise": 9,
+          "Pooling": 1,
+          "ReLU": 2,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 115097,
+        "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.9749123752117157,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.7063492063492064,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              180,
+              163
+            ],
+            [
+              53,
+              172
+            ]
+          ],
+          "accuracy": 0.6197183098591549,
+          "balanced_accuracy": 0.6446128927761581,
+          "macro_f1": 0.6196428571428572,
+          "open_precision": 0.5134328358208955,
+          "open_recall": 0.7644444444444445
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              72,
+              16
+            ],
+            [
+              25,
+              13
+            ]
+          ],
+          "accuracy": 0.6746031746031746,
+          "balanced_accuracy": 0.5801435406698565,
+          "macro_f1": 0.5832190399354579,
+          "open_precision": 0.4482758620689655,
+          "open_recall": 0.34210526315789475
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              24,
+              16
+            ],
+            [
+              22,
+              13
+            ]
+          ],
+          "accuracy": 0.49333333333333335,
+          "balanced_accuracy": 0.4857142857142857,
+          "macro_f1": 0.48219476744186046,
+          "open_precision": 0.4482758620689655,
+          "open_recall": 0.37142857142857144
+        }
+      }
+    },
+    {
+      "model": "vsdlm_s.onnx",
+      "crop": "full",
+      "graph": {
+        "layer_types": {
+          "Convolution": 22,
+          "Sigmoid": 19,
+          "NaryEltwise": 23,
+          "Pooling": 4,
+          "ReLU": 5,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 494914,
+        "sha256": "47e89d9e919ad83def655d7caddfb54e0b9b6031b91528173a5e0be363484eeb"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 1.0,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              342,
+              1
+            ],
+            [
+              223,
+              2
+            ]
+          ],
+          "accuracy": 0.6056338028169014,
+          "balanced_accuracy": 0.5029867184969226,
+          "macro_f1": 0.385423912203416,
+          "open_precision": 0.6666666666666666,
+          "open_recall": 0.008888888888888889
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              88,
+              0
+            ],
+            [
+              38,
+              0
+            ]
+          ],
+          "accuracy": 0.6984126984126984,
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.411214953271028,
+          "open_precision": 0.0,
+          "open_recall": 0.0
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              40,
+              0
+            ],
+            [
+              35,
+              0
+            ]
+          ],
+          "accuracy": 0.5333333333333333,
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.34782608695652173,
+          "open_precision": 0.0,
+          "open_recall": 0.0
+        }
+      }
+    },
+    {
+      "model": "vsdlm_s.onnx",
+      "crop": "center_90x85",
+      "graph": {
+        "layer_types": {
+          "Convolution": 22,
+          "Sigmoid": 19,
+          "NaryEltwise": 23,
+          "Pooling": 4,
+          "ReLU": 5,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 494914,
+        "sha256": "47e89d9e919ad83def655d7caddfb54e0b9b6031b91528173a5e0be363484eeb"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.7570279538631439,
+      "threshold_candidates": 127,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              79,
+              264
+            ],
+            [
+              27,
+              198
+            ]
+          ],
+          "accuracy": 0.4876760563380282,
+          "balanced_accuracy": 0.5551603498542275,
+          "macro_f1": 0.46415615487108663,
+          "open_precision": 0.42857142857142855,
+          "open_recall": 0.88
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              31,
+              57
+            ],
+            [
+              7,
+              31
+            ]
+          ],
+          "accuracy": 0.49206349206349204,
+          "balanced_accuracy": 0.5840311004784688,
+          "macro_f1": 0.49206349206349204,
+          "open_precision": 0.3522727272727273,
+          "open_recall": 0.8157894736842105
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              4,
+              36
+            ],
+            [
+              0,
+              35
+            ]
+          ],
+          "accuracy": 0.52,
+          "balanced_accuracy": 0.55,
+          "macro_f1": 0.4210977701543739,
+          "open_precision": 0.49295774647887325,
+          "open_recall": 1.0
+        }
+      }
+    },
+    {
+      "model": "vsdlm_s.onnx",
+      "crop": "center_80x70",
+      "graph": {
+        "layer_types": {
+          "Convolution": 22,
+          "Sigmoid": 19,
+          "NaryEltwise": 23,
+          "Pooling": 4,
+          "ReLU": 5,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 494914,
+        "sha256": "47e89d9e919ad83def655d7caddfb54e0b9b6031b91528173a5e0be363484eeb"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "family": "vsdlm",
+      "threshold_selected_on_validation": 0.6897129714488983,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              85,
+              258
+            ],
+            [
+              34,
+              191
+            ]
+          ],
+          "accuracy": 0.4859154929577465,
+          "balanced_accuracy": 0.5483511499838031,
+          "macro_f1": 0.4673654733001914,
+          "open_precision": 0.42538975501113585,
+          "open_recall": 0.8488888888888889
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              38,
+              50
+            ],
+            [
+              7,
+              31
+            ]
+          ],
+          "accuracy": 0.5476190476190477,
+          "balanced_accuracy": 0.6238038277511961,
+          "macro_f1": 0.546218487394958,
+          "open_precision": 0.38271604938271603,
+          "open_recall": 0.8157894736842105
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              4,
+              36
+            ],
+            [
+              0,
+              35
+            ]
+          ],
+          "accuracy": 0.52,
+          "balanced_accuracy": 0.55,
+          "macro_f1": 0.4210977701543739,
+          "open_precision": 0.49295774647887325,
+          "open_recall": 1.0
+        }
+      }
+    },
+    {
+      "model": "out_epoch_80_full",
+      "crop": "full",
+      "graph": {
+        "layer_types": {
+          "Reshape": 2,
+          "Convolution": 3,
+          "ReLU": 4,
+          "Pooling": 3,
+          "Permute": 1,
+          "MatMul": 2,
+          "Sigmoid": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            64,
+            3,
+            3
+          ]
+        ],
+        "fc_weight_shapes": [],
+        "file_bytes": 9815081,
+        "sha256": "7e66017cee679103b2ce7334a68acf6132bfb55c05136c1330dcfe99e028be55"
+      },
+      "input": "GRAY float32 NHWC Nx100x100x1, divide 255; no CLAHE",
+      "family": "hippoyd",
+      "threshold_selected_on_validation": 0.10609923675656319,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.7380952380952381,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              295,
+              48
+            ],
+            [
+              212,
+              13
+            ]
+          ],
+          "accuracy": 0.5422535211267606,
+          "balanced_accuracy": 0.45891804340783937,
+          "macro_f1": 0.3925133689839572,
+          "open_precision": 0.21311475409836064,
+          "open_recall": 0.057777777777777775
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              84,
+              4
+            ],
+            [
+              29,
+              9
+            ]
+          ],
+          "accuracy": 0.7380952380952381,
+          "balanced_accuracy": 0.5956937799043063,
+          "macro_f1": 0.5943810359964882,
+          "open_precision": 0.6923076923076923,
+          "open_recall": 0.23684210526315788
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              39,
+              1
+            ],
+            [
+              35,
+              0
+            ]
+          ],
+          "accuracy": 0.52,
+          "balanced_accuracy": 0.4875,
+          "macro_f1": 0.34210526315789475,
+          "open_precision": 0.0,
+          "open_recall": 0.0
+        }
+      }
+    },
+    {
+      "model": "out_epoch_80_full",
+      "crop": "center_90x85",
+      "graph": {
+        "layer_types": {
+          "Reshape": 2,
+          "Convolution": 3,
+          "ReLU": 4,
+          "Pooling": 3,
+          "Permute": 1,
+          "MatMul": 2,
+          "Sigmoid": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            64,
+            3,
+            3
+          ]
+        ],
+        "fc_weight_shapes": [],
+        "file_bytes": 9815081,
+        "sha256": "7e66017cee679103b2ce7334a68acf6132bfb55c05136c1330dcfe99e028be55"
+      },
+      "input": "GRAY float32 NHWC Nx100x100x1, divide 255; no CLAHE",
+      "family": "hippoyd",
+      "threshold_selected_on_validation": 0.032204873859882355,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              281,
+              62
+            ],
+            [
+              202,
+              23
+            ]
+          ],
+          "accuracy": 0.5352112676056338,
+          "balanced_accuracy": 0.4607321023647554,
+          "macro_f1": 0.41438725298758106,
+          "open_precision": 0.27058823529411763,
+          "open_recall": 0.10222222222222223
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              71,
+              17
+            ],
+            [
+              23,
+              15
+            ]
+          ],
+          "accuracy": 0.6825396825396826,
+          "balanced_accuracy": 0.6007775119617225,
+          "macro_f1": 0.6043956043956044,
+          "open_precision": 0.46875,
+          "open_recall": 0.39473684210526316
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              32,
+              8
+            ],
+            [
+              35,
+              0
+            ]
+          ],
+          "accuracy": 0.4266666666666667,
+          "balanced_accuracy": 0.4,
+          "macro_f1": 0.29906542056074764,
+          "open_precision": 0.0,
+          "open_recall": 0.0
+        }
+      }
+    },
+    {
+      "model": "out_epoch_80_full",
+      "crop": "center_80x70",
+      "graph": {
+        "layer_types": {
+          "Reshape": 2,
+          "Convolution": 3,
+          "ReLU": 4,
+          "Pooling": 3,
+          "Permute": 1,
+          "MatMul": 2,
+          "Sigmoid": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            64,
+            3,
+            3
+          ]
+        ],
+        "fc_weight_shapes": [],
+        "file_bytes": 9815081,
+        "sha256": "7e66017cee679103b2ce7334a68acf6132bfb55c05136c1330dcfe99e028be55"
+      },
+      "input": "GRAY float32 NHWC Nx100x100x1, divide 255; no CLAHE",
+      "family": "hippoyd",
+      "threshold_selected_on_validation": 0.028176183812320232,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              255,
+              88
+            ],
+            [
+              198,
+              27
+            ]
+          ],
+          "accuracy": 0.4964788732394366,
+          "balanced_accuracy": 0.4317201166180758,
+          "macro_f1": 0.3997635234998522,
+          "open_precision": 0.23478260869565218,
+          "open_recall": 0.12
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              68,
+              20
+            ],
+            [
+              22,
+              16
+            ]
+          ],
+          "accuracy": 0.6666666666666666,
+          "balanced_accuracy": 0.59688995215311,
+          "macro_f1": 0.5982386881263286,
+          "open_precision": 0.4444444444444444,
+          "open_recall": 0.42105263157894735
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              32,
+              8
+            ],
+            [
+              35,
+              0
+            ]
+          ],
+          "accuracy": 0.4266666666666667,
+          "balanced_accuracy": 0.4,
+          "macro_f1": 0.29906542056074764,
+          "open_precision": 0.0,
+          "open_recall": 0.0
+        }
+      }
+    },
+    {
+      "model": "out_epoch_80_lite",
+      "crop": "full",
+      "graph": {
+        "layer_types": {
+          "Reshape": 2,
+          "Convolution": 3,
+          "ReLU": 4,
+          "Pooling": 3,
+          "Permute": 1,
+          "MatMul": 2,
+          "Sigmoid": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            64,
+            32,
+            3,
+            3
+          ]
+        ],
+        "fc_weight_shapes": [],
+        "file_bytes": 1757572,
+        "sha256": "bab15edad5ab74d5219f1eaf016b55c46d51160e8e1736ac0b30acf539f059ca"
+      },
+      "input": "GRAY float32 NHWC Nx100x100x1, divide 255; no CLAHE",
+      "family": "hippoyd",
+      "threshold_selected_on_validation": 2.1180207587789823e-09,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              135,
+              208
+            ],
+            [
+              81,
+              144
+            ]
+          ],
+          "accuracy": 0.49119718309859156,
+          "balanced_accuracy": 0.5167930029154519,
+          "macro_f1": 0.4910694077998903,
+          "open_precision": 0.4090909090909091,
+          "open_recall": 0.64
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              49,
+              39
+            ],
+            [
+              9,
+              29
+            ]
+          ],
+          "accuracy": 0.6190476190476191,
+          "balanced_accuracy": 0.659988038277512,
+          "macro_f1": 0.6092013440165418,
+          "open_precision": 0.4264705882352941,
+          "open_recall": 0.7631578947368421
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              8,
+              32
+            ],
+            [
+              34,
+              1
+            ]
+          ],
+          "accuracy": 0.12,
+          "balanced_accuracy": 0.1142857142857143,
+          "macro_f1": 0.11226685796269728,
+          "open_precision": 0.030303030303030304,
+          "open_recall": 0.02857142857142857
+        }
+      }
+    },
+    {
+      "model": "out_epoch_80_lite",
+      "crop": "center_90x85",
+      "graph": {
+        "layer_types": {
+          "Reshape": 2,
+          "Convolution": 3,
+          "ReLU": 4,
+          "Pooling": 3,
+          "Permute": 1,
+          "MatMul": 2,
+          "Sigmoid": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            64,
+            32,
+            3,
+            3
+          ]
+        ],
+        "fc_weight_shapes": [],
+        "file_bytes": 1757572,
+        "sha256": "bab15edad5ab74d5219f1eaf016b55c46d51160e8e1736ac0b30acf539f059ca"
+      },
+      "input": "GRAY float32 NHWC Nx100x100x1, divide 255; no CLAHE",
+      "family": "hippoyd",
+      "threshold_selected_on_validation": 4.10984775101042e-08,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              188,
+              155
+            ],
+            [
+              89,
+              136
+            ]
+          ],
+          "accuracy": 0.5704225352112676,
+          "balanced_accuracy": 0.576274700356333,
+          "macro_f1": 0.5667916979244811,
+          "open_precision": 0.46735395189003437,
+          "open_recall": 0.6044444444444445
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              45,
+              43
+            ],
+            [
+              12,
+              26
+            ]
+          ],
+          "accuracy": 0.5634920634920635,
+          "balanced_accuracy": 0.5977870813397129,
+          "macro_f1": 0.5533354817918144,
+          "open_precision": 0.37681159420289856,
+          "open_recall": 0.6842105263157895
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              8,
+              32
+            ],
+            [
+              24,
+              11
+            ]
+          ],
+          "accuracy": 0.25333333333333335,
+          "balanced_accuracy": 0.2571428571428571,
+          "macro_f1": 0.25213675213675213,
+          "open_precision": 0.2558139534883721,
+          "open_recall": 0.3142857142857143
+        }
+      }
+    },
+    {
+      "model": "out_epoch_80_lite",
+      "crop": "center_80x70",
+      "graph": {
+        "layer_types": {
+          "Reshape": 2,
+          "Convolution": 3,
+          "ReLU": 4,
+          "Pooling": 3,
+          "Permute": 1,
+          "MatMul": 2,
+          "Sigmoid": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            64,
+            32,
+            3,
+            3
+          ]
+        ],
+        "fc_weight_shapes": [],
+        "file_bytes": 1757572,
+        "sha256": "bab15edad5ab74d5219f1eaf016b55c46d51160e8e1736ac0b30acf539f059ca"
+      },
+      "input": "GRAY float32 NHWC Nx100x100x1, divide 255; no CLAHE",
+      "family": "hippoyd",
+      "threshold_selected_on_validation": 1.3455931480166328e-07,
+      "threshold_candidates": 128,
+      "max_validation_accuracy_over_thresholds": 0.6984126984126984,
+      "splits": {
+        "train": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              80,
+              263
+            ],
+            [
+              68,
+              157
+            ]
+          ],
+          "accuracy": 0.41725352112676056,
+          "balanced_accuracy": 0.4655069646906382,
+          "macro_f1": 0.4063436429372109,
+          "open_precision": 0.3738095238095238,
+          "open_recall": 0.6977777777777778
+        },
+        "validation": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              33,
+              55
+            ],
+            [
+              4,
+              34
+            ]
+          ],
+          "accuracy": 0.5317460317460317,
+          "balanced_accuracy": 0.6348684210526316,
+          "macro_f1": 0.5317165354330708,
+          "open_precision": 0.38202247191011235,
+          "open_recall": 0.8947368421052632
+        },
+        "test": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              0,
+              40
+            ],
+            [
+              8,
+              27
+            ]
+          ],
+          "accuracy": 0.36,
+          "balanced_accuracy": 0.38571428571428573,
+          "macro_f1": 0.2647058823529412,
+          "open_precision": 0.40298507462686567,
+          "open_recall": 0.7714285714285715
+        }
+      }
+    }
+  ],
+  "selected_by_validation": {
+    "model": "vsdlm_l.onnx",
+    "crop": "center_80x70",
+    "graph": {
+      "layer_types": {
+        "Convolution": 42,
+        "Sigmoid": 35,
+        "NaryEltwise": 41,
+        "Pooling": 8,
+        "ReLU": 9,
+        "Reduce": 2,
+        "Concat": 1,
+        "Const": 2,
+        "Gemm": 2,
+        "Reshape": 1,
+        "Identity": 1
+      },
+      "conv_weight_shapes": [
+        [
+          32,
+          3,
+          3,
+          3
+        ],
+        [
+          32,
+          32,
+          3,
+          3
+        ],
+        [
+          128,
+          32,
+          1,
+          1
+        ],
+        [
+          128,
+          1,
+          3,
+          3
+        ],
+        [
+          16,
+          128,
+          1,
+          1
+        ],
+        [
+          128,
+          16,
+          1,
+          1
+        ],
+        [
+          32,
+          128,
+          1,
+          1
+        ],
+        [
+          128,
+          32,
+          1,
+          1
+        ],
+        [
+          128,
+          1,
+          3,
+          3
+        ],
+        [
+          16,
+          128,
+          1,
+          1
+        ],
+        [
+          128,
+          16,
+          1,
+          1
+        ],
+        [
+          32,
+          128,
+          1,
+          1
+        ],
+        [
+          128,
+          32,
+          1,
+          1
+        ],
+        [
+          128,
+          1,
+          3,
+          3
+        ],
+        [
+          16,
+          128,
+          1,
+          1
+        ],
+        [
+          128,
+          16,
+          1,
+          1
+        ],
+        [
+          64,
+          128,
+          1,
+          1
+        ],
+        [
+          256,
+          64,
+          1,
+          1
+        ],
+        [
+          256,
+          1,
+          3,
+          3
+        ],
+        [
+          32,
+          256,
+          1,
+          1
+        ],
+        [
+          256,
+          32,
+          1,
+          1
+        ],
+        [
+          64,
+          256,
+          1,
+          1
+        ],
+        [
+          256,
+          64,
+          1,
+          1
+        ],
+        [
+          256,
+          1,
+          3,
+          3
+        ],
+        [
+          32,
+          256,
+          1,
+          1
+        ],
+        [
+          256,
+          32,
+          1,
+          1
+        ],
+        [
+          128,
+          256,
+          1,
+          1
+        ],
+        [
+          512,
+          128,
+          1,
+          1
+        ],
+        [
+          512,
+          1,
+          3,
+          3
+        ],
+        [
+          64,
+          512,
+          1,
+          1
+        ],
+        [
+          512,
+          64,
+          1,
+          1
+        ],
+        [
+          128,
+          512,
+          1,
+          1
+        ],
+        [
+          512,
+          128,
+          1,
+          1
+        ],
+        [
+          512,
+          1,
+          3,
+          3
+        ],
+        [
+          64,
+          512,
+          1,
+          1
+        ],
+        [
+          512,
+          64,
+          1,
+          1
+        ],
+        [
+          256,
+          512,
+          1,
+          1
+        ],
+        [
+          1024,
+          256,
+          1,
+          1
+        ],
+        [
+          1024,
+          1,
+          3,
+          3
+        ],
+        [
+          128,
+          1024,
+          1,
+          1
+        ],
+        [
+          1024,
+          128,
+          1,
+          1
+        ],
+        [
+          256,
+          1024,
+          1,
+          1
+        ]
+      ],
+      "file_bytes": 6372200,
+      "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75"
+    },
+    "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+    "family": "vsdlm",
+    "threshold_selected_on_validation": 0.916335254907608,
+    "threshold_candidates": 128,
+    "max_validation_accuracy_over_thresholds": 0.7222222222222222,
+    "splits": {
+      "train": {
+        "n": 568,
+        "confusion_closed_open": [
+          [
+            301,
+            42
+          ],
+          [
+            51,
+            174
+          ]
+        ],
+        "accuracy": 0.8362676056338029,
+        "balanced_accuracy": 0.8254421768707483,
+        "macro_f1": 0.8276513483091078,
+        "open_precision": 0.8055555555555556,
+        "open_recall": 0.7733333333333333
+      },
+      "validation": {
+        "n": 126,
+        "confusion_closed_open": [
+          [
+            59,
+            29
+          ],
+          [
+            15,
+            23
+          ]
+        ],
+        "accuracy": 0.6507936507936508,
+        "balanced_accuracy": 0.6378588516746411,
+        "macro_f1": 0.6197530864197531,
+        "open_precision": 0.4423076923076923,
+        "open_recall": 0.6052631578947368
+      },
+      "test": {
+        "n": 75,
+        "confusion_closed_open": [
+          [
+            30,
+            10
+          ],
+          [
+            6,
+            29
+          ]
+        ],
+        "accuracy": 0.7866666666666666,
+        "balanced_accuracy": 0.7892857142857144,
+        "macro_f1": 0.786628733997155,
+        "open_precision": 0.7435897435897436,
+        "open_recall": 0.8285714285714286
+      }
+    }
+  },
+  "meets_80_accuracy_validation_and_test": false,
+  "generalization_certified": false,
+  "activated": false,
+  "fpga_compatible_without_kernel_change": false
+}

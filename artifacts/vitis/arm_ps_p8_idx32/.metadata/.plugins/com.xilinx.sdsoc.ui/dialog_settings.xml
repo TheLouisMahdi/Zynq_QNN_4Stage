@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="sdx.custom.platform.repository.locations" value="D:\Zynq_QNN_Build_4Stage\artifacts\vitis\arm_ps_p8_idx32\zqnn_system\export\zqnn_system"/>
+	<item key="sdx.custom.platform.repository.last.directory.dialog.location" value="D:\Zynq_QNN_Build_4Stage\artifacts\vitis\arm_ps_p8_idx32\zqnn_system\export\zqnn_system"/>
+</section>

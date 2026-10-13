@@ -1,0 +1,153 @@
+{
+  "scope": "compositions of held-out source ROIs; not live-video/full-face evaluation",
+  "subject_id_limit": "Folder IDs disjoint; real human identities have not been independently verified",
+  "thresholds_selected_on": "validation",
+  "source_modified": false,
+  "activated": false,
+  "physical_board": "NOT_RUN",
+  "thresholds": [
+    0.5250000000000001,
+    0.5750000000000001
+  ],
+  "validation_int8": {
+    "eye_closed": {
+      "tp": 225,
+      "tn": 188,
+      "fp": 68,
+      "fn": 31,
+      "accuracy": 0.806640625,
+      "positive_f1": 0.819672131147541,
+      "macro_f1": 0.805625539257981,
+      "threshold": 0.5250000000000001
+    },
+    "mouth_open": {
+      "tp": 168,
+      "tn": 138,
+      "fp": 118,
+      "fn": 88,
+      "accuracy": 0.59765625,
+      "positive_f1": 0.6199261992619927,
+      "macro_f1": 0.596270153572905,
+      "threshold": 0.5750000000000001
+    },
+    "mean_macro_f1": 0.700947846415443
+  },
+  "test_int8": {
+    "eye_closed": {
+      "tp": 248,
+      "tn": 174,
+      "fp": 82,
+      "fn": 8,
+      "accuracy": 0.82421875,
+      "positive_f1": 0.8464163822525598,
+      "macro_f1": 0.8204684650988826,
+      "threshold": 0.5250000000000001
+    },
+    "mouth_open": {
+      "tp": 174,
+      "tn": 256,
+      "fp": 0,
+      "fn": 82,
+      "accuracy": 0.83984375,
+      "positive_f1": 0.8093023255813954,
+      "macro_f1": 0.8356275937671287,
+      "threshold": 0.5750000000000001
+    },
+    "mean_macro_f1": 0.8280480294330057
+  },
+  "numeric_golden_checks": [
+    {
+      "test_index": 0,
+      "labels": [
+        0,
+        0
+      ],
+      "logits": [
+        13,
+        -17,
+        0
+      ],
+      "integer_mismatch": 0
+    },
+    {
+      "test_index": 4,
+      "labels": [
+        0,
+        1
+      ],
+      "logits": [
+        -46,
+        46,
+        0
+      ],
+      "integer_mismatch": 0
+    },
+    {
+      "test_index": 3,
+      "labels": [
+        1,
+        0
+      ],
+      "logits": [
+        93,
+        -14,
+        0
+      ],
+      "integer_mismatch": 0
+    },
+    {
+      "test_index": 1,
+      "labels": [
+        1,
+        1
+      ],
+      "logits": [
+        53,
+        41,
+        0
+      ],
+      "integer_mismatch": 0
+    }
+  ],
+  "test_float": {
+    "eye_closed": {
+      "tp": 249,
+      "tn": 163,
+      "fp": 93,
+      "fn": 7,
+      "accuracy": 0.8046875,
+      "positive_f1": 0.8327759197324415,
+      "macro_f1": 0.7990170678474414,
+      "threshold": 0.5250000000000001
+    },
+    "mouth_open": {
+      "tp": 173,
+      "tn": 256,
+      "fp": 0,
+      "fn": 83,
+      "accuracy": 0.837890625,
+      "positive_f1": 0.8065268065268065,
+      "macro_f1": 0.8335155041037394,
+      "threshold": 0.5750000000000001
+    },
+    "mean_macro_f1": 0.8162662859755905
+  },
+  "quality_gate": {
+    "must_per_head_macro_f1": 0.75,
+    "status": "PASS"
+  },
+  "files": {
+    "model_manifest.json": "d82036702f3ed51b207f8f2f7b96a14b41b2c7630967aea63db39a0a5fd31ab7",
+    "weights.bin": "564f097aa965993a502a08122ce9ded16ac0ce5eb066a0cd52f651a917384b0f",
+    "config_v3.qcfg": "6349c634cc8f51a2b715c251d27c5163e8950a720f51012a59eafc6e19a9d7e9",
+    "qat_best.pt": "2e0f61d4ea93aa329174bb369f5238e5f9b6128fbaf31cd0535731f593a7a031",
+    "split_manifest.json": "a4a8078d46d28482eaec77dd628d078366e2a6b0ffa249d7e6052043f58d700e"
+  },
+  "hardware_unchanged": {
+    "qcfg_bytes": 24284,
+    "weights_bytes": 24124,
+    "input_bytes": 12288,
+    "output_bytes": 12,
+    "topology": "Conv16/Pool/Conv32/Pool/Conv64/Pool/GAP/FC3"
+  }
+}

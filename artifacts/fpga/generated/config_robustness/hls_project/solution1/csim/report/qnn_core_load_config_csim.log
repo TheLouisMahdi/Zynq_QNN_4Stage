@@ -1,0 +1,23 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../config_robustness.cpp in debug mode
+   Compiling ../../../../../../hls/qnn_core.cpp in debug mode
+   Generating csim.exe
+===== CONFIG ROBUSTNESS TEST START =====
+PASS valid config A load
+PASS baseline inference A logits=0,4,-1
+PASS wrong QCFG magic             status=5 state-preserved output-preserved
+PASS wrong format version         status=5 state-preserved output-preserved
+PASS wrong requested version      status=5 state-preserved output-preserved
+PASS zero config version          status=5 state-preserved output-preserved
+PASS header size mismatch         status=5 state-preserved output-preserved
+PASS wrong layer count            status=5 state-preserved output-preserved
+PASS CRC payload corruption       status=7 state-preserved output-preserved
+PASS truncated config             status=4 state-preserved output-preserved
+PASS oversized config             status=4 state-preserved output-preserved
+PASS over maximum config          status=4 state-preserved output-preserved
+========================================
+CONFIG ROBUSTNESS TEST: PASS
+Atomic preservation: PASS
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

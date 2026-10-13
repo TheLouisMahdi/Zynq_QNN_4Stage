@@ -1,0 +1,63 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Mon Sep 28 20:57:49 2026
+# Process ID: 22164
+# Current directory: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/backpressure_rtl/verilog
+# Command line: xsim.exe -mode tcl -source {xsim.dir/qnn_accel/xsim_script.tcl}
+# Log file: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/backpressure_rtl/verilog/xsim.log
+# Journal file: D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/backpressure_rtl/verilog\xsim.jou
+# Running On: DESKTOP-OP2CLOH, OS: Windows, CPU Frequency: 2994 MHz, CPU Physical cores: 12, Host memory: 25095 MB
+#-----------------------------------------------------------
+source xsim.dir/qnn_accel/xsim_script.tcl
+# xsim {qnn_accel} -autoloadwcfg -tclbatch {qnn_accel.tcl}
+Time resolution is 1 ps
+source qnn_accel.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 16 [0.00%] @ "125000"
+BACKPRESSURE_SUMMARY stall_cycles=1315 handshakes=1536
+// RTL Simulation : 1 / 16 [0.00%] @ "446785000"
+BACKPRESSURE_SUMMARY stall_cycles=1315 handshakes=1536
+// RTL Simulation : 2 / 16 [0.00%] @ "447835000"
+BACKPRESSURE_SUMMARY stall_cycles=1315 handshakes=1536
+// RTL Simulation : 3 / 16 [0.00%] @ "1263785000"
+BACKPRESSURE_SUMMARY stall_cycles=1318 handshakes=1538
+// RTL Simulation : 4 / 16 [0.00%] @ "61622035000"
+BACKPRESSURE_SUMMARY stall_cycles=1318 handshakes=1538
+// RTL Simulation : 5 / 16 [0.00%] @ "62437985000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1540
+// RTL Simulation : 6 / 16 [0.00%] @ "122796235000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1540
+// RTL Simulation : 7 / 16 [0.00%] @ "123612185000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 8 / 16 [0.00%] @ "183970435000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 9 / 16 [0.00%] @ "183971585000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 10 / 16 [0.00%] @ "183972735000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 11 / 16 [0.00%] @ "183973885000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 12 / 16 [0.00%] @ "184789635000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 13 / 16 [0.00%] @ "184790785000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 14 / 16 [0.00%] @ "184791685000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 15 / 16 [0.00%] @ "184792735000"
+BACKPRESSURE_SUMMARY stall_cycles=1319 handshakes=1542
+// RTL Simulation : 16 / 16 [100.00%] @ "184793885000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 184793945 ns : File "D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/backpressure_rtl/verilog/qnn_accel.autotb.v" Line 452
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:52:41 . Memory (MB): peak = 206.203 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 198804 KB (Peak: 198804 KB), Simulation CPU Usage: 3137030 ms
+INFO: [Common 17-206] Exiting xsim at Mon Sep 28 21:50:32 2026...

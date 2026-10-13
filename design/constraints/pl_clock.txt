@@ -1,0 +1,4 @@
+No external PL clock pin is used by the Stage-3 accelerator path.
+The accelerator/DMA clock is PS FCLK_CLK0 fixed to 100 MHz in the block design.
+Vivado therefore derives the primary clock constraint from processing_system7.
+Do not add a second create_clock on FCLK_CLK0.

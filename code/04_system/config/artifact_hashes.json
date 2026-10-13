@@ -1,0 +1,7 @@
+{
+  "config_v1.qcfg": "353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999",
+  "config_v2_test.qcfg": "0098911e3f7a9856bb050a6892e70d269653924abee4647fd0682153335afb02",
+  "model_manifest.json": "cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869",
+  "release_config.json": "323797c1784a63cc0e2e7c259f6af94ee623ae0f8b4002cfe1cd76137c0ffafe",
+  "weights.bin": "5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6"
+}

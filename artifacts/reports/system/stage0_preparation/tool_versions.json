@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "vivado": "2023.2",
+    "vitis": "2023.2",
+    "vitis_hls": "2023.2",
+    "python": "3.11.6",
+    "gcc": "16.1.0",
+    "g++": "16.1.0"
+  },
+  "observed_tools": [
+    {
+      "name": "Python",
+      "path": "C:\\Users\\poimu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "version": "3.11.6"
+    },
+    {
+      "name": "GCC",
+      "path": "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.EXE",
+      "version": "16.1.0"
+    },
+    {
+      "name": "G++",
+      "path": "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.EXE",
+      "version": "16.1.0"
+    },
+    {
+      "name": "Vivado",
+      "path": "C:/Xilinx/Vivado/2023.2/bin/vivado.bat",
+      "probe": "-version",
+      "build": "4029153",
+      "version": "2023.2",
+      "probe_exit_code": 1,
+      "note": "Version banner was returned; this is not a synthesis check."
+    },
+    {
+      "name": "Vitis compiler",
+      "path": "C:/Xilinx/Vitis/2023.2/bin/v++.bat",
+      "probe": "--version",
+      "build": "4026344",
+      "version": "2023.2",
+      "probe_exit_code": 0
+    },
+    {
+      "name": "Vitis HLS",
+      "path": "C:/Xilinx/Vitis_HLS/2023.2/bin/vitis_hls.bat",
+      "probe": "-version",
+      "build": "4023990",
+      "version": "2023.2",
+      "probe_exit_code": 0
+    }
+  ],
+  "make_available": false,
+  "vendor_preset_provenance": "ALINX AX7Z020B 2023.1 reference design; retained unchanged",
+  "hardware_baseline": "P8 idx32, QNN_PAR_MAC=8, 100 MHz, AXIS 64-bit, AXI DMA Simple"
+}

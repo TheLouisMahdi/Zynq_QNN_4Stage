@@ -1,0 +1,6532 @@
+[
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000000_right.png"
+    },
+    "id": "b25fa955eeea36e08b4c",
+    "logits": [
+      29,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.712232184238947,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000001_right.png"
+    },
+    "id": "724c09a68e527608e13c",
+    "logits": [
+      38,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7662936430859597,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000002_right.png"
+    },
+    "id": "375105732c3a3eb996cb",
+    "logits": [
+      47,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8128673178375735,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111615_033965b9\\frame_000003_right.png"
+    },
+    "id": "512bd2d6c1c34b84112a",
+    "logits": [
+      52,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8354835371034369,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000000_right.png"
+    },
+    "id": "7224f41d757c1252bed2",
+    "logits": [
+      39,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7718434978390747,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000001_right.png"
+    },
+    "id": "d56ea7113f62f0e6b752",
+    "logits": [
+      48,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8175744761936437,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000002_right.png"
+    },
+    "id": "102ad753f1503d0e7592",
+    "logits": [
+      45,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8031737963569016,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111616_18045d41\\frame_000003_right.png"
+    },
+    "id": "d608989c3551570cdb97",
+    "logits": [
+      29,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.712232184238947,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111656_d81f7c0a\\frame_000000_left.png"
+    },
+    "id": "d779a79226d6be29fe47",
+    "logits": [
+      48,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8175744761936437,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111656_d81f7c0a\\frame_000001_left.png"
+    },
+    "id": "5b2bbe9885a9848f5382",
+    "logits": [
+      59,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8633916099737806,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111656_d81f7c0a\\frame_000002_left.png"
+    },
+    "id": "2eeb0145ac624c8f7ec7",
+    "logits": [
+      34,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7431680086124811,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111656_d81f7c0a\\frame_000003_left.png"
+    },
+    "id": "2bba156cfefd69980a6d",
+    "logits": [
+      51,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8311430478583168,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111656_d81f7c0a\\frame_000004_left.png"
+    },
+    "id": "e35d18764a3fb065f960",
+    "logits": [
+      60,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8670357598021706,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111657_cff91c8e\\frame_000000_left.png"
+    },
+    "id": "212fb5930cea6f615395",
+    "logits": [
+      65,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8840392817460332,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111657_cff91c8e\\frame_000001_left.png"
+    },
+    "id": "f8669816a005931e0ac8",
+    "logits": [
+      46,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8080672135527632,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111657_cff91c8e\\frame_000002_left.png"
+    },
+    "id": "29c7d6058c28155d05ca",
+    "logits": [
+      46,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8080672135527632,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111657_cff91c8e\\frame_000003_left.png"
+    },
+    "id": "c4fb4ccb16987d3962c1",
+    "logits": [
+      42,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7879311956428947,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111657_cff91c8e\\frame_000004_left.png"
+    },
+    "id": "c935b89f5234949ee3d5",
+    "logits": [
+      52,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8354835371034369,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111736_17b843b8\\frame_000000_right.png"
+    },
+    "id": "1cce06435aa982fd9b68",
+    "logits": [
+      16,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.6224593312018546,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111736_17b843b8\\frame_000001_right.png"
+    },
+    "id": "4edf223a7130b0526cfc",
+    "logits": [
+      3,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.523420348936324,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111736_17b843b8\\frame_000002_right.png"
+    },
+    "id": "231a576e17bbad4d17b8",
+    "logits": [
+      12,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5926665999540697,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111736_17b843b8\\frame_000003_right.png"
+    },
+    "id": "ece6b6332f6f09f32d9d",
+    "logits": [
+      6,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5467381519846138,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111737_927d80c8\\frame_000000_right.png"
+    },
+    "id": "4a33c07bb723324ab31d",
+    "logits": [
+      12,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5926665999540697,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111737_927d80c8\\frame_000001_right.png"
+    },
+    "id": "91e4955551b28f3ba089",
+    "logits": [
+      16,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.6224593312018546,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111737_927d80c8\\frame_000002_right.png"
+    },
+    "id": "70809cd89950a0b377a5",
+    "logits": [
+      16,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.6224593312018546,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\CLOSED\\20260801_111737_927d80c8\\frame_000003_right.png"
+    },
+    "id": "2a7302d666ae94adf8f6",
+    "logits": [
+      18,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.6370307944803831,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000000_right.png"
+    },
+    "id": "cd1e4c88cba9faeb9a43",
+    "logits": [
+      -1,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.4921881357207956,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000001_right.png"
+    },
+    "id": "648b075dc779fb9f0f67",
+    "logits": [
+      7,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5544704649604273,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000002_right.png"
+    },
+    "id": "1e1c716c0d8936e8e80a",
+    "logits": [
+      11,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5851011542032312,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000003_right.png"
+    },
+    "id": "f653096625cd85cb8b2b",
+    "logits": [
+      4,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5312093733737563,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111608_8c4dfef3\\frame_000004_right.png"
+    },
+    "id": "f01c240ab749a40ec2b8",
+    "logits": [
+      0,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000000_right.png"
+    },
+    "id": "cf07ad3bf7bc0496311a",
+    "logits": [
+      9,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5698526514141571,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000001_right.png"
+    },
+    "id": "684ab52231d11057a9e2",
+    "logits": [
+      -12,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.40733340004593027,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000002_right.png"
+    },
+    "id": "bb770bf17f15a9d77793",
+    "logits": [
+      -7,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.4455295350395727,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111609_4897077b\\frame_000003_right.png"
+    },
+    "id": "5c20ca7637cacfa7c33c",
+    "logits": [
+      2,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5156199157230156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111648_ad421790\\frame_000000_left.png"
+    },
+    "id": "e60c8747456db8243851",
+    "logits": [
+      -21,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.341582499438317,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111648_ad421790\\frame_000001_left.png"
+    },
+    "id": "a7515034d9303a303bd2",
+    "logits": [
+      -23,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.3276683008207139,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111648_ad421790\\frame_000002_left.png"
+    },
+    "id": "abafc1e0b7739e444caa",
+    "logits": [
+      -57,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.14414885303274058,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111648_ad421790\\frame_000003_left.png"
+    },
+    "id": "0277445b677521935b70",
+    "logits": [
+      -38,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.2337063569140403,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111648_ad421790\\frame_000004_left.png"
+    },
+    "id": "1f25f3a4032c3fa1b834",
+    "logits": [
+      -73,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.09268777863937604,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111648_ad421790\\frame_000005_left.png"
+    },
+    "id": "10c31a2fc60526510471",
+    "logits": [
+      -64,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.11920292202211755,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111730_e1d90ac7\\frame_000000_right.png"
+    },
+    "id": "f751e67a3b79f7fbf55f",
+    "logits": [
+      36,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7549149868676283,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111730_e1d90ac7\\frame_000001_right.png"
+    },
+    "id": "5993b198408186ce8d53",
+    "logits": [
+      35,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7490872131147275,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111730_e1d90ac7\\frame_000002_right.png"
+    },
+    "id": "9584ddeccf8ebf069f89",
+    "logits": [
+      41,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7826624789529376,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111730_e1d90ac7\\frame_000003_right.png"
+    },
+    "id": "4078ce6ba594aba4ac1b",
+    "logits": [
+      33,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7371581626286834,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111730_e1d90ac7\\frame_000004_right.png"
+    },
+    "id": "62d64f42ba8776ec6eb3",
+    "logits": [
+      37,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7606506526772884,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111731_6e25c485\\frame_000000_right.png"
+    },
+    "id": "685377982b30bc69b88e",
+    "logits": [
+      -25,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.31405054499180746,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111731_6e25c485\\frame_000001_right.png"
+    },
+    "id": "aa4c5a9510a6d83e5b45",
+    "logits": [
+      1,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5078118642792044,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111731_6e25c485\\frame_000002_right.png"
+    },
+    "id": "ea46abaf93e8d882327f",
+    "logits": [
+      10,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5774953651858118,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\003\\01\\OPEN\\20260801_111731_6e25c485\\frame_000003_right.png"
+    },
+    "id": "ba57aa5331925c6975c8",
+    "logits": [
+      -6,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.45326184801538616,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000000.jpg"
+    },
+    "id": "bca92b3241dfeb35c58e",
+    "logits": [
+      72,
+      -94,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05033063259747688
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000001.jpg"
+    },
+    "id": "3d7291648f906f2d0dc5",
+    "logits": [
+      72,
+      -84,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.0675466911396291
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000002.jpg"
+    },
+    "id": "59c06bee73bc0c39dfed",
+    "logits": [
+      72,
+      -87,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.06187598572364272
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000003.jpg"
+    },
+    "id": "492f6abe3f886bdaea30",
+    "logits": [
+      72,
+      -88,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.060086650174007626
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000004.jpg"
+    },
+    "id": "86aac9d8ef7f8d88ba01",
+    "logits": [
+      72,
+      -83,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.06954174450582809
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000005.jpg"
+    },
+    "id": "d5673bd566bfe9f2d7f5",
+    "logits": [
+      72,
+      -92,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05340332979982423
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000006.jpg"
+    },
+    "id": "278b7ff66eb31207f3ef",
+    "logits": [
+      72,
+      -94,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05033063259747688
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000007.jpg"
+    },
+    "id": "f99dee5f35c56d62753a",
+    "logits": [
+      72,
+      -96,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.04742587317756678
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000008.jpg"
+    },
+    "id": "29769cef4c588003dc38",
+    "logits": [
+      72,
+      -97,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.04603390239924038
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160605_537ffd4d_CLOSED\\frame_000009.jpg"
+    },
+    "id": "186fb84cdd6348f01154",
+    "logits": [
+      72,
+      -93,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05184546664977984
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000000.jpg"
+    },
+    "id": "b28692d6fc014718b566",
+    "logits": [
+      72,
+      -100,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.042087727915618836
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000001.jpg"
+    },
+    "id": "d3130b49811e6ea6f096",
+    "logits": [
+      72,
+      -54,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.1561048974454574
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000002.jpg"
+    },
+    "id": "e0c00276d81d078e7a12",
+    "logits": [
+      72,
+      -47,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.18713268216242657
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000003.jpg"
+    },
+    "id": "08fb19f22a50ec712d00",
+    "logits": [
+      72,
+      -48,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.18242552380635635
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000004.jpg"
+    },
+    "id": "316f7b1f0dfe6eacac7d",
+    "logits": [
+      72,
+      -22,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.334589441253186
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000005.jpg"
+    },
+    "id": "ca2b63f52f69c250e68f",
+    "logits": [
+      72,
+      -46,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.19193278644723683
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000006.jpg"
+    },
+    "id": "95c4e5ccccba9f1e40a7",
+    "logits": [
+      72,
+      -52,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.16451646289656316
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000007.jpg"
+    },
+    "id": "0432390307258e1c8331",
+    "logits": [
+      72,
+      -56,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.14804719803168948
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160608_5a9d9112_CLOSED\\frame_000008.jpg"
+    },
+    "id": "0a5f22bbf8963cd93713",
+    "logits": [
+      72,
+      -51,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.16885695214168317
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000000.jpg"
+    },
+    "id": "8b3925cf160d66025e87",
+    "logits": [
+      72,
+      -48,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.18242552380635635
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000001.jpg"
+    },
+    "id": "459c603acce1c5ebc9da",
+    "logits": [
+      72,
+      -61,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.12940273159163906
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000002.jpg"
+    },
+    "id": "b09ef1302544c738c52e",
+    "logits": [
+      72,
+      -96,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.04742587317756678
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000003.jpg"
+    },
+    "id": "43c948da0990279d1fdc",
+    "logits": [
+      72,
+      -62,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.12592276483513232
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000004.jpg"
+    },
+    "id": "37c4c370342b21f62363",
+    "logits": [
+      72,
+      -70,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.10087862273005652
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000005.jpg"
+    },
+    "id": "935c936b0c37dd3b25cb",
+    "logits": [
+      72,
+      -102,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03963883910097002
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000006.jpg"
+    },
+    "id": "5caedeb36d6d3fc55c00",
+    "logits": [
+      72,
+      -68,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.10669059394565118
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160611_5143ba35_CLOSED\\frame_000007.jpg"
+    },
+    "id": "12fb863ef5b74cbabac9",
+    "logits": [
+      72,
+      -74,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.09009299396195182
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160617_bafbb14c_CLOSED\\frame_000000.jpg"
+    },
+    "id": "261135143aa4f5237b92",
+    "logits": [
+      72,
+      -123,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.020964240818127502
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160617_bafbb14c_CLOSED\\frame_000001.jpg"
+    },
+    "id": "4211373986212d0a200c",
+    "logits": [
+      72,
+      -112,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.02931223075135632
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160617_bafbb14c_CLOSED\\frame_000002.jpg"
+    },
+    "id": "679c8f13ffdf367c4db7",
+    "logits": [
+      72,
+      -116,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.025957357197796852
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160617_bafbb14c_CLOSED\\frame_000003.jpg"
+    },
+    "id": "bd86261f139176a86190",
+    "logits": [
+      72,
+      -124,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.020332353342658753
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160617_bafbb14c_CLOSED\\frame_000004.jpg"
+    },
+    "id": "fe5d95853292b80d50a3",
+    "logits": [
+      72,
+      -115,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.026759283185443152
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160617_bafbb14c_CLOSED\\frame_000005.jpg"
+    },
+    "id": "c9f5f0ce17eb758740e5",
+    "logits": [
+      72,
+      -114,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.027585282226789992
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160617_bafbb14c_CLOSED\\frame_000006.jpg"
+    },
+    "id": "04554c3693760f739b06",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160620_ddab39dd_CLOSED\\frame_000000.jpg"
+    },
+    "id": "b3687e5292417419ae1b",
+    "logits": [
+      72,
+      -116,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.025957357197796852
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160620_ddab39dd_CLOSED\\frame_000001.jpg"
+    },
+    "id": "9d1ba053b17d2cac0980",
+    "logits": [
+      72,
+      -103,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03846619201832429
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160620_ddab39dd_CLOSED\\frame_000002.jpg"
+    },
+    "id": "07f81662e8c92bf6ddef",
+    "logits": [
+      72,
+      -83,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.06954174450582809
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160620_ddab39dd_CLOSED\\frame_000003.jpg"
+    },
+    "id": "9cdcafe0c7a35ca9f50f",
+    "logits": [
+      72,
+      -127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.018546564512117298
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160620_ddab39dd_CLOSED\\frame_000004.jpg"
+    },
+    "id": "1c1056c115d997452ae7",
+    "logits": [
+      72,
+      -120,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.022977369910025615
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160620_ddab39dd_CLOSED\\frame_000005.jpg"
+    },
+    "id": "deb1ff5b090c1d614f92",
+    "logits": [
+      72,
+      -115,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.026759283185443152
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000000.jpg"
+    },
+    "id": "222c57c4a806762ae810",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000001.jpg"
+    },
+    "id": "e821d14f6a525576c96c",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000002.jpg"
+    },
+    "id": "2f523a361bca9386d06f",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000003.jpg"
+    },
+    "id": "6d4493975c121d7cd10d",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000004.jpg"
+    },
+    "id": "3809d467bd42bb03ca09",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000005.jpg"
+    },
+    "id": "0c8873ca54cb93ed4deb",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000006.jpg"
+    },
+    "id": "146b93e9ab97ff0ada65",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160623_2dc9ddca_CLOSED\\frame_000007.jpg"
+    },
+    "id": "99f820daa46535463ffd",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160626_268238b9_CLOSED\\frame_000000.jpg"
+    },
+    "id": "1e016d5ac441c1b9d826",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160626_268238b9_CLOSED\\frame_000001.jpg"
+    },
+    "id": "32917a04c0e961fa9fa9",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160626_268238b9_CLOSED\\frame_000002.jpg"
+    },
+    "id": "1dde400aab6974f63b9c",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160626_268238b9_CLOSED\\frame_000003.jpg"
+    },
+    "id": "9cd5ea65996204e53cdc",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160626_268238b9_CLOSED\\frame_000004.jpg"
+    },
+    "id": "cecc1789ce711d335286",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160626_268238b9_CLOSED\\frame_000005.jpg"
+    },
+    "id": "aa85bba30d0f5eb2e8b3",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000000.jpg"
+    },
+    "id": "6024e622cecf70c355fb",
+    "logits": [
+      72,
+      46,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.8080672135527632
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000001.jpg"
+    },
+    "id": "1350ede942b19593ff1a",
+    "logits": [
+      72,
+      34,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.7431680086124811
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000002.jpg"
+    },
+    "id": "3c15d5a9cd9b720783fb",
+    "logits": [
+      72,
+      34,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.7431680086124811
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000003.jpg"
+    },
+    "id": "70b0d9ed65fc44529187",
+    "logits": [
+      72,
+      17,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.6297746074044134
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000004.jpg"
+    },
+    "id": "9dd42213b0422f6805b2",
+    "logits": [
+      72,
+      14,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.6076631698328917
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000005.jpg"
+    },
+    "id": "cfbc22a9de491957b47e",
+    "logits": [
+      72,
+      -2,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.4843800842769844
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000006.jpg"
+    },
+    "id": "073f506809d519acf527",
+    "logits": [
+      72,
+      12,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.5926665999540697
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000007.jpg"
+    },
+    "id": "0a95a419aa4d0ce88440",
+    "logits": [
+      72,
+      5,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.5389832206876841
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160644_c3c685b6_CLOSED\\frame_000008.jpg"
+    },
+    "id": "3c8bf61c6ec0333d319a",
+    "logits": [
+      72,
+      -1,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.4921881357207956
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160647_616d9e85_CLOSED\\frame_000000.jpg"
+    },
+    "id": "90379e7176f8aa442e32",
+    "logits": [
+      72,
+      -28,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.29421497216298875
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160647_616d9e85_CLOSED\\frame_000001.jpg"
+    },
+    "id": "39eb1e40411502e1ee10",
+    "logits": [
+      72,
+      -29,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.2877678157610531
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160647_616d9e85_CLOSED\\frame_000002.jpg"
+    },
+    "id": "59ca9a4ac4fe9718b8c4",
+    "logits": [
+      72,
+      -43,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.2068940488158881
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160647_616d9e85_CLOSED\\frame_000003.jpg"
+    },
+    "id": "918535dd6e7934bb8f39",
+    "logits": [
+      72,
+      -64,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.11920292202211755
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160647_616d9e85_CLOSED\\frame_000004.jpg"
+    },
+    "id": "0d9e253afafe93348b26",
+    "logits": [
+      72,
+      -49,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.17781086947804958
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160647_616d9e85_CLOSED\\frame_000005.jpg"
+    },
+    "id": "1ed7b6c26bf65ed92f82",
+    "logits": [
+      72,
+      -61,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.12940273159163906
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160649_4b299228_CLOSED\\frame_000000.jpg"
+    },
+    "id": "e82a0b1b29a81622ab1f",
+    "logits": [
+      72,
+      -15,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.3849121444839335
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160649_4b299228_CLOSED\\frame_000001.jpg"
+    },
+    "id": "8e88cfef53e89df975b9",
+    "logits": [
+      72,
+      5,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.5389832206876841
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160649_4b299228_CLOSED\\frame_000002.jpg"
+    },
+    "id": "8f72d6fb633dec51b747",
+    "logits": [
+      72,
+      -21,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.341582499438317
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160649_4b299228_CLOSED\\frame_000003.jpg"
+    },
+    "id": "9d267c4b9790a527e08a",
+    "logits": [
+      72,
+      -7,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.4455295350395727
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160649_4b299228_CLOSED\\frame_000004.jpg"
+    },
+    "id": "a5fe3e2eac559f756086",
+    "logits": [
+      72,
+      -9,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.43014734858584286
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160649_4b299228_CLOSED\\frame_000005.jpg"
+    },
+    "id": "a0801dea788a6a80c5dd",
+    "logits": [
+      72,
+      -6,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.45326184801538616
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160649_4b299228_CLOSED\\frame_000006.jpg"
+    },
+    "id": "8b0ee05b00e22b96c226",
+    "logits": [
+      72,
+      -9,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.43014734858584286
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160651_46b9e886_CLOSED\\frame_000000.jpg"
+    },
+    "id": "fb3c4af77d58d415c4b7",
+    "logits": [
+      72,
+      -92,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05340332979982423
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160651_46b9e886_CLOSED\\frame_000001.jpg"
+    },
+    "id": "fc5510867cb9fe47a6ca",
+    "logits": [
+      72,
+      -93,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05184546664977984
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160651_46b9e886_CLOSED\\frame_000002.jpg"
+    },
+    "id": "96932372419ec88ed3dd",
+    "logits": [
+      72,
+      -91,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05500528829345414
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160651_46b9e886_CLOSED\\frame_000003.jpg"
+    },
+    "id": "bb70f99e23128904bebb",
+    "logits": [
+      72,
+      -72,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.09534946489910949
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160651_46b9e886_CLOSED\\frame_000004.jpg"
+    },
+    "id": "960975f5d2e3701de05a",
+    "logits": [
+      72,
+      -81,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.07369626970604846
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160653_7e819d49_CLOSED\\frame_000000.jpg"
+    },
+    "id": "818cfe6818e8e95ff39e",
+    "logits": [
+      72,
+      -92,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05340332979982423
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160653_7e819d49_CLOSED\\frame_000001.jpg"
+    },
+    "id": "609be73bfac824ff3844",
+    "logits": [
+      72,
+      -116,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.025957357197796852
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160653_7e819d49_CLOSED\\frame_000002.jpg"
+    },
+    "id": "60132c884ac33cb85ade",
+    "logits": [
+      72,
+      -115,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.026759283185443152
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160653_7e819d49_CLOSED\\frame_000003.jpg"
+    },
+    "id": "89e1dd514c95b0d5fe13",
+    "logits": [
+      72,
+      -110,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03114383053477846
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160653_7e819d49_CLOSED\\frame_000004.jpg"
+    },
+    "id": "d45c667a038b92ffe485",
+    "logits": [
+      72,
+      -110,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03114383053477846
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160653_7e819d49_CLOSED\\frame_000005.jpg"
+    },
+    "id": "089b427fee9211267828",
+    "logits": [
+      72,
+      -108,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.033085978388704126
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\CLOSED\\20260729_160653_7e819d49_CLOSED\\frame_000006.jpg"
+    },
+    "id": "89ab58cb397daf5fdfa4",
+    "logits": [
+      72,
+      -113,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.02843603304485266
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "5ea7e62f0ccf705af438",
+    "logits": [
+      72,
+      -34,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.25683199138751883
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "eb66a2f9c9d8933f97cb",
+    "logits": [
+      72,
+      -38,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.2337063569140403
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "40f87f8a7b4096e9fb4e",
+    "logits": [
+      72,
+      -31,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.2751297238231752
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "278fc9b8207979b493d9",
+    "logits": [
+      72,
+      -39,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.22815650216092537
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "daa3e18ad3e7e2e05553",
+    "logits": [
+      72,
+      -16,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.3775406687981454
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "64da5562d5d48db74e3e",
+    "logits": [
+      72,
+      -32,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.2689414213699951
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000006.jpg"
+    },
+    "id": "ef5c1ea26ce415223823",
+    "logits": [
+      72,
+      -20,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.34864513533394575
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000007.jpg"
+    },
+    "id": "e11e86d92a3d050c97a4",
+    "logits": [
+      72,
+      -18,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.3629692055196168
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000008.jpg"
+    },
+    "id": "e8380d9473373509ed68",
+    "logits": [
+      72,
+      -14,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.39233683016710835
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000009.jpg"
+    },
+    "id": "9caf93a1e919f36e0ea6",
+    "logits": [
+      72,
+      -21,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.341582499438317
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160815_971e344d_NORMAL_OPEN\\frame_000010.jpg"
+    },
+    "id": "0465713bb99078112a65",
+    "logits": [
+      72,
+      -11,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.4148988457967688
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160819_96b21c6a_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "943cde33d772bd8b5bb3",
+    "logits": [
+      72,
+      9,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.5698526514141571
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160819_96b21c6a_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "0f6a5622fbfe61d4b0ea",
+    "logits": [
+      72,
+      -10,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.4225046348141883
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160819_96b21c6a_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "9627509874409c291dae",
+    "logits": [
+      72,
+      5,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.5389832206876841
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160819_96b21c6a_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "a15376de0ea3766fac61",
+    "logits": [
+      72,
+      0,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.5
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160819_96b21c6a_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "d81c83acfd528d62dee2",
+    "logits": [
+      72,
+      -10,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.4225046348141883
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160819_96b21c6a_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "752a663cd2f4fa3d1e6a",
+    "logits": [
+      72,
+      -12,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.40733340004593027
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160819_96b21c6a_NORMAL_OPEN\\frame_000006.jpg"
+    },
+    "id": "d1d9a306a37747e0f78c",
+    "logits": [
+      72,
+      -9,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.43014734858584286
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160821_b22a3b60_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "d75f05099b26282c5e3e",
+    "logits": [
+      72,
+      -40,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.22270013882530884
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160821_b22a3b60_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "2816d9da44b191cef072",
+    "logits": [
+      72,
+      -37,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.23934934732271163
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160821_b22a3b60_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "71636898e9f47df62ffa",
+    "logits": [
+      72,
+      -64,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.11920292202211755
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160821_b22a3b60_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "aee9935b35dbc1598d63",
+    "logits": [
+      72,
+      -35,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.25091278688527247
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160821_b22a3b60_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "2e210e4dad1b4488c0bc",
+    "logits": [
+      72,
+      -26,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.30735801686526387
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160821_b22a3b60_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "ea360db1cb1d6421b2f2",
+    "logits": [
+      72,
+      -35,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.25091278688527247
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160824_b5332b92_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "675e57edba41cab812b9",
+    "logits": [
+      72,
+      -21,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.341582499438317
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160824_b5332b92_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "42c67acfaed3f1ded964",
+    "logits": [
+      72,
+      -56,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.14804719803168948
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160824_b5332b92_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "4d8b3e894b078b52f029",
+    "logits": [
+      72,
+      -99,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.04336579876390677
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160824_b5332b92_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "5ee05453f3294e70eece",
+    "logits": [
+      72,
+      -100,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.042087727915618836
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160824_b5332b92_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "5593a76a92f6f0fb8aa0",
+    "logits": [
+      72,
+      -37,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.23934934732271163
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160824_b5332b92_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "e4d539cd2d985fbcee46",
+    "logits": [
+      72,
+      -89,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05834584061168106
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "07eda19953a184cea9c5",
+    "logits": [
+      72,
+      -102,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03963883910097002
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "e2cdfa8ddab82b3511a7",
+    "logits": [
+      72,
+      -125,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.019719128107346592
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "a866c0ac3c22beba2cd5",
+    "logits": [
+      72,
+      -104,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03732688734412946
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "ff9f4c093be711698579",
+    "logits": [
+      72,
+      -109,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03210070671700818
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "a42c6a034d055874fa07",
+    "logits": [
+      72,
+      -95,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.048857778622174906
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "f0334bff2d08611fbb94",
+    "logits": [
+      72,
+      -117,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.025178841700601858
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000006.jpg"
+    },
+    "id": "4dc8ed45101184232c3c",
+    "logits": [
+      72,
+      -112,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.02931223075135632
+    ]
+  },
+  {
+    "partition": "validation",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\003\\01\\NORMAL_OPEN\\20260729_160827_308e792e_NORMAL_OPEN\\frame_000007.jpg"
+    },
+    "id": "991ea6a065f69b84ee16",
+    "logits": [
+      72,
+      -128,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.01798620996209156
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000000_right.png"
+    },
+    "id": "f9ae507e9e89d757da92",
+    "logits": [
+      99,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9566342012360932,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000001_right.png"
+    },
+    "id": "fae02b11a25bb42309de",
+    "logits": [
+      90,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9433475746920261,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000002_right.png"
+    },
+    "id": "70744823f3db04f8eb0d",
+    "logits": [
+      93,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.94815453335022,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000003_right.png"
+    },
+    "id": "5e82b2571c70ef8ea3de",
+    "logits": [
+      103,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9615338079816756,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000004_right.png"
+    },
+    "id": "4684187bfa99a74a7840",
+    "logits": [
+      103,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9615338079816756,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000005_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000005_right.png"
+    },
+    "id": "cb38dd52934de24bd945",
+    "logits": [
+      99,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9566342012360932,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000006_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113037_f7646ac2\\frame_000006_right.png"
+    },
+    "id": "f90ba476faf39fbff186",
+    "logits": [
+      93,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.94815453335022,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000000_right.png"
+    },
+    "id": "e85daa96d90d63728ffc",
+    "logits": [
+      95,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9511422213778251,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000001_right.png"
+    },
+    "id": "dcecf7f9bbca9c919062",
+    "logits": [
+      94,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9496693674025232,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000002_right.png"
+    },
+    "id": "bba2733ecfb4148770db",
+    "logits": [
+      89,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.941654159388319,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000003_right.png"
+    },
+    "id": "b65db0754546fca892cc",
+    "logits": [
+      84,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9324533088603709,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000004_right.png"
+    },
+    "id": "3684bcd8a4b9ce7133b8",
+    "logits": [
+      88,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9399133498259924,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000005_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000005_right.png"
+    },
+    "id": "3e372f8e673fa7596f8e",
+    "logits": [
+      78,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9196425311777929,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000006_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000006_right.png"
+    },
+    "id": "f45427a8233d95c26dcc",
+    "logits": [
+      78,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9196425311777929,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000007_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000007_right.png"
+    },
+    "id": "e7922aad0a5cf865bca1",
+    "logits": [
+      58,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8596637505099167,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000008_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113038_b194bc01\\frame_000008_right.png"
+    },
+    "id": "4a26c0ed85ec438770bb",
+    "logits": [
+      73,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9073122213606241,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000000_right.png"
+    },
+    "id": "377746c0701569a0bcb3",
+    "logits": [
+      -11,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.4148988457967688,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000001_right.png"
+    },
+    "id": "c5f95e555a21c66e98cc",
+    "logits": [
+      -4,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.46879062662624377,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000002_right.png"
+    },
+    "id": "60726818ba4687882aa1",
+    "logits": [
+      -15,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.3849121444839335,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000003_right.png"
+    },
+    "id": "589b34d43beba633df42",
+    "logits": [
+      -29,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.2877678157610531,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000004_right.png"
+    },
+    "id": "29156a20ac77cee5308e",
+    "logits": [
+      35,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7490872131147275,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000005_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000005_right.png"
+    },
+    "id": "9c5fb8f5d4f3f810b738",
+    "logits": [
+      53,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8397339676722393,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000006_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000006_right.png"
+    },
+    "id": "1f2f53f473cf790023a2",
+    "logits": [
+      40,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7772998611746911,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000007_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000007_right.png"
+    },
+    "id": "3df4a6927979fa8d8210",
+    "logits": [
+      52,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8354835371034369,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000008_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000008_right.png"
+    },
+    "id": "a77c831b20814df1d387",
+    "logits": [
+      69,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8962513731336202,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000009_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000009_right.png"
+    },
+    "id": "9537f2d88fff667a2512",
+    "logits": [
+      78,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9196425311777929,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000010_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000010_right.png"
+    },
+    "id": "67a9e092b527d690b1ec",
+    "logits": [
+      81,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9263037302939515,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000011_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113114_e60fd44f\\frame_000011_right.png"
+    },
+    "id": "ec4c20d3994d16233918",
+    "logits": [
+      74,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9099070060380482,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000000_right.png"
+    },
+    "id": "6103da5a42d312fcb748",
+    "logits": [
+      72,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000001_right.png"
+    },
+    "id": "5e8bbbeeb173d3a34f2b",
+    "logits": [
+      77,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9173026573249612,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000002_right.png"
+    },
+    "id": "f11f790b2a13920fc5a0",
+    "logits": [
+      76,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9149009549929797,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000003_right.png"
+    },
+    "id": "af00d70e640d38d25eeb",
+    "logits": [
+      74,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9099070060380482,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000004_right.png"
+    },
+    "id": "015b7bd9d467380ad32d",
+    "logits": [
+      77,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9173026573249612,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000005_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000005_right.png"
+    },
+    "id": "9c2ff1ca9c1fb5c7c634",
+    "logits": [
+      70,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8991213772699436,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000006_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000006_right.png"
+    },
+    "id": "5e20a0844cc2e04f2086",
+    "logits": [
+      83,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9304582554941719,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000007_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000007_right.png"
+    },
+    "id": "7a54893a679d4cfc19df",
+    "logits": [
+      73,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9073122213606241,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000008_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000008_right.png"
+    },
+    "id": "be6db35d71e9078dbd85",
+    "logits": [
+      74,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9099070060380482,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000009_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000009_right.png"
+    },
+    "id": "732f1907d98b4abed8eb",
+    "logits": [
+      60,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8670357598021706,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000010_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000010_right.png"
+    },
+    "id": "4616e726fb5ada6db667",
+    "logits": [
+      65,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8840392817460332,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000011_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000011_right.png"
+    },
+    "id": "9184bed285b4ccd55ec9",
+    "logits": [
+      65,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8840392817460332,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000012_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000012_right.png"
+    },
+    "id": "7d45feea91eee391fc88",
+    "logits": [
+      76,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9149009549929797,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000013_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113116_b032de0d\\frame_000013_right.png"
+    },
+    "id": "4646c495c39c22174368",
+    "logits": [
+      65,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8840392817460332,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000000_right.png"
+    },
+    "id": "16755b8787aa3f398c41",
+    "logits": [
+      57,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8558511469672594,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000001_right.png"
+    },
+    "id": "9d33823d5a59ee5df36e",
+    "logits": [
+      44,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7981867777396212,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000002_right.png"
+    },
+    "id": "502bb2a2d581e6718ed8",
+    "logits": [
+      67,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8902942261220291,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000003_right.png"
+    },
+    "id": "a2276afbb1f2b76dcacb",
+    "logits": [
+      68,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8933094060543487,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000004_right.png"
+    },
+    "id": "56784d332ae52547219d",
+    "logits": [
+      68,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8933094060543487,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000005_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000005_right.png"
+    },
+    "id": "21142e7c0391b275611e",
+    "logits": [
+      53,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8397339676722393,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000006_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113118_6ca95f1d\\frame_000006_right.png"
+    },
+    "id": "d9724519698fdab343b1",
+    "logits": [
+      56,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8519528019683106,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113133_1535646d\\frame_000000_right.png"
+    },
+    "id": "1806e70a3fdb8d8fbb3a",
+    "logits": [
+      -6,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.45326184801538616,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113133_1535646d\\frame_000001_right.png"
+    },
+    "id": "7ba0539d13bf42ca6c4a",
+    "logits": [
+      -4,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.46879062662624377,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113133_1535646d\\frame_000002_right.png"
+    },
+    "id": "3b43067a865867dfc2c3",
+    "logits": [
+      35,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7490872131147275,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113133_1535646d\\frame_000003_right.png"
+    },
+    "id": "02c2c1d2817d3254eaf3",
+    "logits": [
+      30,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7185943925708561,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113133_1535646d\\frame_000004_right.png"
+    },
+    "id": "b5011168c8b60db4cfa0",
+    "logits": [
+      46,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8080672135527632,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113133_1535646d\\frame_000005_right.png"
+    },
+    "id": "e8a9450efff55140f1f1",
+    "logits": [
+      37,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7606506526772884,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113134_cab720f0\\frame_000000_right.png"
+    },
+    "id": "9aaae9eb69daec63b4fd",
+    "logits": [
+      74,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.9099070060380482,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113134_cab720f0\\frame_000001_right.png"
+    },
+    "id": "6176ddfde9bfe2d4d46d",
+    "logits": [
+      58,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8596637505099167,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113134_cab720f0\\frame_000002_right.png"
+    },
+    "id": "3f852af470eb84968afe",
+    "logits": [
+      54,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8438951025545426,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113134_cab720f0\\frame_000003_right.png"
+    },
+    "id": "ec14fa33eed3c3ee1a10",
+    "logits": [
+      27,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.6992544210587585,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113134_cab720f0\\frame_000004_right.png"
+    },
+    "id": "4fc8b713747839cb44e2",
+    "logits": [
+      48,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8175744761936437,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113134_cab720f0\\frame_000005_right.png"
+    },
+    "id": "910b3b41cc8883b22bdc",
+    "logits": [
+      58,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.8596637505099167,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113134_cab720f0\\frame_000006_right.png"
+    },
+    "id": "efea63f2ffb2c7e29f62",
+    "logits": [
+      0,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000000_right.png"
+    },
+    "id": "633320baa4d817928d7c",
+    "logits": [
+      19,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.6442251064863697,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000001_right.png"
+    },
+    "id": "c3f7ae7b627707fb2f61",
+    "logits": [
+      28,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7057850278370112,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000002_right.png"
+    },
+    "id": "b4591c2d7a082d51bf30",
+    "logits": [
+      34,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7431680086124811,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000003_right.png"
+    },
+    "id": "43db5a4c7fad9ba7c769",
+    "logits": [
+      12,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.5926665999540697,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000004_right.png"
+    },
+    "id": "7d1a6291b803d29cf6da",
+    "logits": [
+      44,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7981867777396212,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000005_right.png"
+    },
+    "id": "e597ebe9dd1cd27d0343",
+    "logits": [
+      42,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7879311956428947,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000006_right.png"
+    },
+    "id": "4614f63d70bd7496437e",
+    "logits": [
+      17,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.6297746074044134,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 1,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\CLOSED\\20260801_113135_03ff0fe8\\frame_000007_right.png"
+    },
+    "id": "cb692390e8209e5b1353",
+    "logits": [
+      39,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.7718434978390747,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000000_right.png"
+    },
+    "id": "671bf97de9c71b00e6fa",
+    "logits": [
+      -99,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.04336579876390677,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000001_right.png"
+    },
+    "id": "e5d861ea5fe34f0a28b1",
+    "logits": [
+      -87,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.06187598572364272,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000002_right.png"
+    },
+    "id": "4e010757cfb8dab52631",
+    "logits": [
+      -91,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.05500528829345414,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000003_right.png"
+    },
+    "id": "9420d94c9016d544d4cf",
+    "logits": [
+      -93,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.05184546664977984,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113030_ec74e5fe\\frame_000004_right.png"
+    },
+    "id": "cc55cc469a61a548b4e6",
+    "logits": [
+      -95,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.048857778622174906,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000000_right.png"
+    },
+    "id": "6f8bcc971ba84927b0e1",
+    "logits": [
+      -96,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.04742587317756678,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000001_right.png"
+    },
+    "id": "01841963ec307ad6ac28",
+    "logits": [
+      -84,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.0675466911396291,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000002_right.png"
+    },
+    "id": "e28d48e618312eb8afd7",
+    "logits": [
+      -80,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.07585818002124355,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000003_right.png"
+    },
+    "id": "5f285644a49256e76f87",
+    "logits": [
+      -82,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.07159119944455247,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113031_43ba3899\\frame_000004_right.png"
+    },
+    "id": "0be9cf1ab1bc9bbab208",
+    "logits": [
+      -90,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.05665242530797383,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000000_right.png"
+    },
+    "id": "3cba9256fc2438c92e91",
+    "logits": [
+      -81,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.07369626970604846,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000001_right.png"
+    },
+    "id": "111e38f8df5387994d2a",
+    "logits": [
+      -74,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.09009299396195182,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000002_right.png"
+    },
+    "id": "0bae62a364e08e76ad3e",
+    "logits": [
+      -93,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.05184546664977984,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000003_right.png"
+    },
+    "id": "e5d3b44ba05e44519e03",
+    "logits": [
+      -84,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.0675466911396291,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113107_aaf7fb41\\frame_000004_right.png"
+    },
+    "id": "6bbc0c86a3fc26df226b",
+    "logits": [
+      -93,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.05184546664977984,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000000_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000000_right.png"
+    },
+    "id": "35125ca79257279a084c",
+    "logits": [
+      -75,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.08756383952305867,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000001_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000001_right.png"
+    },
+    "id": "ea66bef3ca5f01ae32d6",
+    "logits": [
+      -87,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.06187598572364272,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000002_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000002_right.png"
+    },
+    "id": "8be840e645b6b08d29cd",
+    "logits": [
+      -100,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.042087727915618836,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000003_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000003_right.png"
+    },
+    "id": "ef580e81b4ed375f84f3",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "left": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000004_left.png",
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113108_de603cb8\\frame_000004_right.png"
+    },
+    "id": "40d905b311e6b81528c0",
+    "logits": [
+      -123,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.020964240818127502,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000000_right.png"
+    },
+    "id": "867ca7f8d3a5e9a39257",
+    "logits": [
+      -102,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.03963883910097002,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000001_right.png"
+    },
+    "id": "b93086422f0c3e95ed43",
+    "logits": [
+      -114,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.027585282226789992,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000002_right.png"
+    },
+    "id": "1de206b9653d45124d84",
+    "logits": [
+      -114,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.027585282226789992,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000003_right.png"
+    },
+    "id": "bfcc50339f34b4d1fddf",
+    "logits": [
+      -122,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.021615332762647654,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000004_right.png"
+    },
+    "id": "314d473a40caf92f1315",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000005_right.png"
+    },
+    "id": "12789b25d45e13f3c3b0",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000006_right.png"
+    },
+    "id": "2065f706ceb7e4f774ee",
+    "logits": [
+      -120,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.022977369910025615,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000007_right.png"
+    },
+    "id": "dc22aa46a5cdcc886796",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000008_right.png"
+    },
+    "id": "d09cda638afd3f3e92f0",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000009_right.png"
+    },
+    "id": "cfb882fb841c92fb038d",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113125_21b22e95\\frame_000010_right.png"
+    },
+    "id": "fb1de709b3bbe1546ce4",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113127_904beafd\\frame_000000_right.png"
+    },
+    "id": "cbb3f91333271d7a5f55",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113127_904beafd\\frame_000001_right.png"
+    },
+    "id": "82e024a76c4ed08a3461",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113127_904beafd\\frame_000002_right.png"
+    },
+    "id": "18924980b1604c713fb2",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113127_904beafd\\frame_000003_right.png"
+    },
+    "id": "e0d88b048aabe52cd67e",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113127_904beafd\\frame_000004_right.png"
+    },
+    "id": "1a34ad221bcfaf88b8d4",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113127_904beafd\\frame_000005_right.png"
+    },
+    "id": "19629ed71ca7746b7120",
+    "logits": [
+      -128,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.01798620996209156,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "eye",
+    "label": 0,
+    "files": {
+      "right": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\eye\\006\\01\\OPEN\\20260801_113127_904beafd\\frame_000006_right.png"
+    },
+    "id": "def65c05c04a55566175",
+    "logits": [
+      -8,
+      -118,
+      0
+    ],
+    "probabilities": [
+      0.43782349911420193,
+      0.02442309005410721
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161820_b4b5f141_CLOSED\\frame_000000.jpg"
+    },
+    "id": "273593cce7f6fcf047ee",
+    "logits": [
+      72,
+      67,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.8902942261220291
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161820_b4b5f141_CLOSED\\frame_000001.jpg"
+    },
+    "id": "d97a01033112be490c24",
+    "logits": [
+      72,
+      33,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.7371581626286834
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161820_b4b5f141_CLOSED\\frame_000002.jpg"
+    },
+    "id": "d0dd14b207d6be2ad597",
+    "logits": [
+      72,
+      64,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.8807970779778823
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161820_b4b5f141_CLOSED\\frame_000003.jpg"
+    },
+    "id": "31c00ab35342ee316897",
+    "logits": [
+      72,
+      82,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9284088005554476
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161820_b4b5f141_CLOSED\\frame_000004.jpg"
+    },
+    "id": "d40bd86876eb564a029f",
+    "logits": [
+      72,
+      36,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.7549149868676283
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161820_b4b5f141_CLOSED\\frame_000005.jpg"
+    },
+    "id": "79767651d8c2af436fcc",
+    "logits": [
+      72,
+      50,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.8267117940706734
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161820_b4b5f141_CLOSED\\frame_000006.jpg"
+    },
+    "id": "0cca1a61c4a50fd8334c",
+    "logits": [
+      72,
+      53,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.8397339676722393
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161822_bb5ae49a_CLOSED\\frame_000000.jpg"
+    },
+    "id": "472110ae36a9e504e531",
+    "logits": [
+      72,
+      -2,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.4843800842769844
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161822_bb5ae49a_CLOSED\\frame_000001.jpg"
+    },
+    "id": "e33ac585e37d1babb796",
+    "logits": [
+      72,
+      19,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.6442251064863697
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161822_bb5ae49a_CLOSED\\frame_000002.jpg"
+    },
+    "id": "4c836d48e556d8a6744c",
+    "logits": [
+      72,
+      24,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.679178699175393
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161822_bb5ae49a_CLOSED\\frame_000003.jpg"
+    },
+    "id": "0437b731a8b65ee49172",
+    "logits": [
+      72,
+      5,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.5389832206876841
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161822_bb5ae49a_CLOSED\\frame_000004.jpg"
+    },
+    "id": "889f56719161c5b63384",
+    "logits": [
+      72,
+      19,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.6442251064863697
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161822_bb5ae49a_CLOSED\\frame_000005.jpg"
+    },
+    "id": "ba571196a55783a5c8eb",
+    "logits": [
+      72,
+      -14,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.39233683016710835
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161822_bb5ae49a_CLOSED\\frame_000006.jpg"
+    },
+    "id": "b91a0b6f54e7eeafefb5",
+    "logits": [
+      72,
+      41,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.7826624789529376
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000000.jpg"
+    },
+    "id": "3a8f27b4325706887bc7",
+    "logits": [
+      72,
+      119,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9763105287006256
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000001.jpg"
+    },
+    "id": "285c8b83f718384cb88d",
+    "logits": [
+      72,
+      120,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9770226300899744
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000002.jpg"
+    },
+    "id": "9d51ec7c7423289289c3",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000003.jpg"
+    },
+    "id": "0d6778df11e9b1f3ed95",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000004.jpg"
+    },
+    "id": "4dc77844fd36f31c9408",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000005.jpg"
+    },
+    "id": "ee040f03c8884e51b5ad",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000006.jpg"
+    },
+    "id": "cb3e7729eaba93dd8d3a",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000007.jpg"
+    },
+    "id": "77a7033cf8a781bfa826",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161824_53e8dfb3_CLOSED\\frame_000008.jpg"
+    },
+    "id": "8ee93d0935f2065e5a0b",
+    "logits": [
+      72,
+      105,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9637799441350253
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000000.jpg"
+    },
+    "id": "e88f95200fcd9cca89b5",
+    "logits": [
+      72,
+      -105,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.03622005586497474
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000001.jpg"
+    },
+    "id": "ab6f35e939dbfc8512d0",
+    "logits": [
+      72,
+      -111,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.030214587067393973
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000002.jpg"
+    },
+    "id": "2e2c76c60150f80b0b7e",
+    "logits": [
+      72,
+      -124,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.020332353342658753
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000003.jpg"
+    },
+    "id": "3019272f190721e9be05",
+    "logits": [
+      72,
+      -116,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.025957357197796852
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000004.jpg"
+    },
+    "id": "34a5422067033a0e59fb",
+    "logits": [
+      72,
+      -96,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.04742587317756678
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000005.jpg"
+    },
+    "id": "27daee8dbe27227090da",
+    "logits": [
+      72,
+      -113,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.02843603304485266
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000006.jpg"
+    },
+    "id": "eab5529524e2099a5407",
+    "logits": [
+      72,
+      -113,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.02843603304485266
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161826_f2938c1b_CLOSED\\frame_000007.jpg"
+    },
+    "id": "7208ef31fb37af4582a3",
+    "logits": [
+      72,
+      -87,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.06187598572364272
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000000.jpg"
+    },
+    "id": "4a7b466182f14fd52195",
+    "logits": [
+      72,
+      -56,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.14804719803168948
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000001.jpg"
+    },
+    "id": "eccb375aadeeffe62064",
+    "logits": [
+      72,
+      -53,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.1602660323277607
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000002.jpg"
+    },
+    "id": "8ea10769d0b2128d5ffc",
+    "logits": [
+      72,
+      -43,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.2068940488158881
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000003.jpg"
+    },
+    "id": "ae90164d52d8985aa3c8",
+    "logits": [
+      72,
+      -60,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.13296424019782926
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000004.jpg"
+    },
+    "id": "2d982f6cd8547833fd37",
+    "logits": [
+      72,
+      -92,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.05340332979982423
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000005.jpg"
+    },
+    "id": "7da3621afe500b5f9c2b",
+    "logits": [
+      72,
+      -40,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.22270013882530884
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000006.jpg"
+    },
+    "id": "8ea8eb31a00c49d97ece",
+    "logits": [
+      72,
+      -62,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.12592276483513232
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 0,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\CLOSED\\20260729_161829_fa22df8c_CLOSED\\frame_000007.jpg"
+    },
+    "id": "f8b6a08857573db4d0d9",
+    "logits": [
+      72,
+      -60,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.13296424019782926
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161833_a25d0001_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "432c920638ca0613a4b0",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161833_a25d0001_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "3f0ddd7c83daa822bf4a",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161833_a25d0001_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "a2c702894b36d19a16ab",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161833_a25d0001_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "ae12584710565116c022",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161833_a25d0001_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "f5ae431eeb791ad4bb27",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161833_a25d0001_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "589ea749008e098ec212",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161833_a25d0001_NORMAL_OPEN\\frame_000006.jpg"
+    },
+    "id": "960f7fd2fc7d540aa040",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "d23465b4951070d9c639",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "18307f8aef283f80880b",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "4ff77e8a5de6faaa792c",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "3c20ca993847b22a3bdc",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "0c6f875c95e4ed74e381",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "c05242703e60795bd84f",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000006.jpg"
+    },
+    "id": "aaec4524ff9855fd54c1",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000007.jpg"
+    },
+    "id": "b62f51e4eea4411e39e4",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161835_0c84db2f_NORMAL_OPEN\\frame_000008.jpg"
+    },
+    "id": "887c3d56d2de5767d6ef",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161837_7a28a899_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "09c6308103db30e3afcd",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161837_7a28a899_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "331ebc3a7df2ba123bd6",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161837_7a28a899_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "32f3557477f4838798ba",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161837_7a28a899_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "591d0f0e0e625acaef3c",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161837_7a28a899_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "244e883a808b02fc5bec",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161837_7a28a899_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "4b40e5567c0a7216574e",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161837_7a28a899_NORMAL_OPEN\\frame_000006.jpg"
+    },
+    "id": "124612d82524ccb773c6",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161839_3a583633_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "ca35116633e497b9bce2",
+    "logits": [
+      72,
+      102,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.96036116089903
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161839_3a583633_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "0ac14b2245e481a65d1b",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161839_3a583633_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "d7164ccc5d20654bb949",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161839_3a583633_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "c4e1970760f7907790a3",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161839_3a583633_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "75fdb30b43bff943f8f1",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161839_3a583633_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "57b90ae29e80eeb11294",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161841_28355971_NORMAL_OPEN\\frame_000000.jpg"
+    },
+    "id": "13c425dba554691e68f6",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161841_28355971_NORMAL_OPEN\\frame_000001.jpg"
+    },
+    "id": "b7115943f5b8690b1fbf",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161841_28355971_NORMAL_OPEN\\frame_000002.jpg"
+    },
+    "id": "9b32d4001f1f33a0605a",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161841_28355971_NORMAL_OPEN\\frame_000003.jpg"
+    },
+    "id": "94ee22af382c00764f08",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161841_28355971_NORMAL_OPEN\\frame_000004.jpg"
+    },
+    "id": "da055f54aa9c7ae10b0c",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  },
+  {
+    "partition": "test",
+    "task": "mouth",
+    "label": 1,
+    "files": {
+      "single": "D:\\project\\projet\\project1.5v\\trainer\\dataset\\mouth\\006\\01\\NORMAL_OPEN\\20260729_161841_28355971_NORMAL_OPEN\\frame_000005.jpg"
+    },
+    "id": "1540dae0c59897ef8050",
+    "logits": [
+      72,
+      127,
+      0
+    ],
+    "probabilities": [
+      0.9046505351008906,
+      0.9814534354878828
+    ]
+  }
+]

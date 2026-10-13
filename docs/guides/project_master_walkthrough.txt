@@ -1,0 +1,1059 @@
+PROJECT MASTER WALKTHROUGH
+==========================
+
+Project: Zynq_QNN_Build_4Stage
+Target: ALINX AX7Z020B / Zynq-7000 XC7Z020
+Frozen PL baseline: P8 idx32, QNN_PAR_MAC=8, 100 MHz
+Documentation basis: current hand-written source, frozen reports, manifests, and
+release evidence present in the repository. Generated vendor files are not
+documented one by one. No build or test was run to prepare this document.
+
+STATUS LANGUAGE
+---------------
+FACT FROM SOURCE: directly encoded in source/configuration.
+MEASURED RESULT: recorded implementation or physical measurement evidence.
+SIMULATED RESULT: software stub, C simulation, or RTL simulation evidence.
+PLANNED/BOARD-ONLY: implemented procedure exists, but physical evidence is absent.
+NOT CONFIRMED FROM SOURCE: the repository does not prove the behavior.
+
+
+1. SYSTEM PURPOSE AND RESPONSIBILITY SPLIT
+==========================================
+
+The project is a real-time, three-class fatigue-monitoring demonstrator. The
+laptop captures a face, creates a 64x64 RGB crop, manages the user interface and
+persistent history, and sends frames over a persistent TCP connection. Bare-metal
+software on Cortex-A9 core 0 owns the authoritative session and system state,
+validates messages, converts RGB uint8 pixels to signed INT8, schedules AXI DMA,
+interprets accelerator completion, applies temporal logic, and returns results.
+The PL performs a fixed-envelope quantized CNN with runtime-loaded parameters.
+
+The PL is application-agnostic in the narrow sense that it does not encode
+fatigue labels or temporal thresholds. It is not a general NPU: topology and
+tensor sizes are fixed to Conv/ReLU/Pool x3, GAP, FC3. Runtime-configurable means
+that weights, biases, requantization parameters, and config_version may change by
+loading another valid QCFG without resynthesis.
+
+Responsibility summary:
+
+  Laptop host  camera/source, ROI, GUI, protocol client, training/export,
+               Golden INT8, SQLite history
+  ARM/PS       TCP server, framing, authoritative state/session, admission,
+               uint8-to-int8 conversion, DMA/cache/interrupt control, recovery,
+               softmax and temporal state
+  FPGA/PL      deterministic INT8 CNN execution and stream/config validation
+  Stage 4      frozen contracts, release orchestration, evidence collection,
+               traceability, acceptance reporting
+
+
+2. HOST / LAPTOP SOURCE WALKTHROUGH
+===================================
+
+2.1 Production and demo application files
+-----------------------------------------
+
+FILE: 01_host/run_gui.py
+1 Purpose: command-line launcher for the current PyQt engineering application.
+2 Main classes/functions: main; argument parsing for config, demo, source, host,
+  port, image, and startup behavior.
+3 Inputs: CLI arguments and project_config.json path.
+4 Outputs: process return code and a launched GUI.
+5 Who calls it: operator or Python.
+6 What it calls: engineering_dashboard.launch_application/launch_dashboard.
+7 Important state: selected demo/live mode and overrides.
+8 Errors handled: argparse validation; downstream startup exceptions reach caller.
+9 Category: production launcher.
+10 Paper relevance: Experimental Setup and reproducible application entry point.
+
+FILE: 01_host/run_gui.pyw
+1 Purpose: Windows no-console launcher.
+2 Main classes/functions: _run.
+3 Inputs: default project configuration.
+4 Outputs: launched GUI/process exit status.
+5 Who calls it: Windows user/shell.
+6 What it calls: run_gui.main after establishing the script directory.
+7 Important state: none beyond process path.
+8 Errors handled: returns launcher status; detailed GUI errors remain downstream.
+9 Category: production launcher.
+10 Paper relevance: Demo packaging, not an algorithmic contribution.
+
+FILE: 01_host/app/engineering_dashboard.py
+1 Purpose: final engineering GUI, startup/source selection, live-board controls,
+  offline image/webcam demonstration, visualization, and diagnostics.
+2 Main classes/functions: SessionOptions, build_http_camera_url,
+  discover_local_cameras, CameraDiscoveryThread, ResultView/build_result_view,
+  ImagePanel, StatusPill, SessionStartupWindow, EngineeringDashboard,
+  launch_application, launch_dashboard.
+3 Inputs: configuration, selected local camera/file/HTTP source, live HostRuntime
+  state/events, or DemoBackend output.
+4 Outputs: operator controls, images, score/class/temporal display, performance
+  summaries and an event log.
+5 Who calls it: run_gui.py/run_gui.pyw; Qt timers call its update methods.
+6 What it calls: HostRuntime for LIVE, CameraWorker/FaceROI through DemoBackend for
+  DEMO, and Qt/OpenCV rendering APIs.
+7 Important state: explicit LIVE versus DEMO mode, startup options, active runtime,
+  selected demo image, demo stream worker, last rendered result, observed events.
+8 Errors handled: no camera found, malformed URL/source, image load failure,
+  unavailable PyQt/runtime, connection/config/start failures, invalid results.
+  Invalid/stale/error data clear valid score fields rather than reusing old data.
+9 Category: production GUI with an explicitly labelled demo path.
+10 Paper relevance: System Architecture, Experimental Setup, human-facing
+  end-to-end demonstration, and the separation of real from simulated results.
+
+FILE: 01_host/app/demo_backend.py
+1 Purpose: deterministic offline result generator operating on the real ROI path.
+2 Main classes/functions: ROIExtractor protocol, DemoImage, softmax, DemoBackend
+  load_image/process_image/generate_result/reset/close.
+3 Inputs: BGR image or path, camera/quality configuration, optional ROI extractor.
+4 Outputs: face crop and a dictionary shaped like a dashboard result.
+5 Who calls it: EngineeringDashboard DEMO image and webcam workflows.
+6 What it calls: OpenCV, FaceROI, ROIQualityGate, deterministic image statistics,
+  and softmax.
+7 Important state: current DemoImage, frame counter, smoothed score/state, seeded
+  deterministic behavior.
+8 Errors handled: unreadable image, absent face, rejected ROI quality, generation
+  without a loaded image.
+9 Category: demo code; never evidence of FPGA inference.
+10 Paper relevance: demonstration fallback and limitations disclosure only.
+
+FILE: 01_host/app/vision_pipeline.py
+1 Purpose: camera abstraction, face extraction, 64x64 RGB preprocessing, and ROI
+  quality assessment.
+2 Main classes/functions: parse_camera_source, ROIQuality, ROIQualityGate.evaluate,
+  FaceROI.extract/close, CameraWorker start/close/open/run.
+3 Inputs: camera index/path/URL and BGR frames.
+4 Outputs: most recent BGR frame, 64x64 RGB uint8 face crop, bounding box, quality
+  measures/status, worker error/reconnect state.
+5 Who calls it: HostRuntime, DemoBackend, dataset tools, GUI discovery/streaming.
+6 What it calls: OpenCV VideoCapture; MediaPipe face detection when available,
+  otherwise Haar cascade; NumPy/OpenCV image statistics and resize/color conversion.
+7 Important state: capture thread, stop event, one-element latest-frame queue,
+  reconnect timing, selected backend, detector, ROI margin and quality thresholds.
+8 Errors handled: bad source, failed open/read, empty frame, no face, invalid crop,
+  detector failure, blur/contrast/exposure/clipping rejection.
+9 Category: production preprocessing shared with utilities/demo.
+10 Paper relevance: input contract and reproducible preprocessing methodology.
+
+FILE: 01_host/app/host_protocol.py
+1 Purpose: authoritative Python implementation of ZQNN v1.0 framing and persistent
+  reconnecting client transport.
+2 Main classes/functions: MessageType, Header.pack/unpack, Message,
+  encode/decode_message/json, MessageParser.feed, visual enums,
+  encode/decode_visual_payload, HostClient.
+3 Inputs: structured messages, JSON or binary payloads, RGB bytes, TCP bytes.
+4 Outputs: big-endian 64-byte-header packets, parsed Message objects, callbacks,
+  connection state, prioritized network traffic.
+5 Who calls it: HostRuntime, board benchmarks, interop/performance tests.
+6 What it calls: socket, struct, zlib.crc32, queues, threading, time.
+7 Important state: parser buffer, monotonically allocated request IDs, connection
+  thread/socket, control queue, latest-only frame slot, flow credits, session ID,
+  heartbeat transmit/receive timestamps.
+8 Errors handled: magic/version/header/length/CRC violations, malformed JSON/visual
+  payloads, partial/multiple TCP packets, send/receive failures, dead peer. On
+  disconnect it closes the socket and clears session, queued frames, and credits,
+  preventing stale packets from crossing a reconnect.
+9 Category: production protocol/transport.
+10 Paper relevance: Hardware/Software Co-design, protocol reliability and flow control.
+
+FILE: 01_host/app/host_storage.py
+1 Purpose: non-blocking persistent session, sample, and event history.
+2 Main classes/functions: AsyncStorage initialization/migration/start/close,
+  start_session, end_session, add_sample, add_event, history, sessions, flush.
+3 Inputs: official session/frame IDs, timestamps, result dictionaries and events.
+4 Outputs: SQLite rows and queried dictionaries.
+5 Who calls it: HostRuntime; tests query persistence.
+6 What it calls: sqlite3 and a bounded writer queue/thread.
+7 Important state: database path/connection lifecycle, write queue, writer thread;
+  samples are uniquely keyed by session_id and frame_id.
+8 Errors handled: schema migration, database initialization/write errors, bounded
+  queue pressure; critical writes may block briefly while noncritical writes can fail.
+9 Category: production storage.
+10 Paper relevance: traceability and experiment record retention.
+
+FILE: 01_host/app/host_app.py
+1 Purpose: orchestration layer joining configuration validation, HostClient,
+  CameraWorker/FaceROI, dashboard state, and SQLite.
+2 Main classes/functions: DashboardState.apply_result, load_qcfg, HostRuntime
+  connect/start_camera/load_config/start_session/stop_session/pump/message handlers,
+  plus the older run_gui helper.
+3 Inputs: project_config.json, QCFG and manifest/weight artifacts, captured frames,
+  board messages.
+4 Outputs: CONFIG/START/STOP/VISUAL messages, DashboardState, stored events/samples.
+5 Who calls it: EngineeringDashboard; tests instantiate its state/runtime helpers.
+6 What it calls: host_protocol, vision_pipeline, host_storage, hashing/JSON/QCFG
+  validation.
+7 Important state: connection/camera/config/session phases, pending request IDs,
+  ARM-issued official session, next frame ID, outstanding frame correlations,
+  last camera frame and event list.
+8 Errors handled: incompatible release/protocol/model hashes, invalid QCFG magic,
+  version/size/reserved/CRC errors, unavailable network/camera, rejected config or
+  session, mismatched session/frame/config results, invalid/stale/error outcomes,
+  disconnect and stop cleanup.
+9 Category: production host runtime.
+10 Paper relevance: central host-side co-design implementation and traceability.
+
+2.2 Model, dataset, metrics, export and Golden files
+---------------------------------------------------
+
+FILE: 01_host/model/collect_dataset.py
+1 Purpose: interactive live-camera collection of labelled face crops.
+2 Main classes/functions: CLI collection loop and append/index helpers.
+3 Inputs: camera source, subject ID, label, output path, sampling/quality options.
+4 Outputs: atomically written PNG samples, CSV index rows, collection report.
+5 Who calls it: dataset operator.
+6 What it calls: CameraWorker, FaceROI, ROIQualityGate, OpenCV and CSV/filesystem APIs.
+7 Important state: next resumable sample index, accepted/rejected counts, subject/label.
+8 Errors handled: unavailable camera, no face, poor quality, write/index failures,
+  interruption with cleanup.
+9 Category: model-data utility.
+10 Paper relevance: Dataset Preparation and reproducibility.
+
+FILE: 01_host/model/prepare_dataset.py
+1 Purpose: reproducibly extract face samples from labelled source videos.
+2 Main classes/functions: load_video_manifest, extract_dataset, main.
+3 Inputs: CSV video manifest containing path/label/subject, sample rate and options.
+4 Outputs: 64x64 sample images, dataset index CSV and extraction report.
+5 Who calls it: training-data preparation command.
+6 What it calls: OpenCV VideoCapture, FaceROI, ROIQualityGate and CSV/JSON writers.
+7 Important state: video/frame/sample counters and unique subject attribution.
+8 Errors handled: malformed manifest, duplicate/missing metadata, unreadable video,
+  no face/low quality; explicit flags control permitted rejections.
+9 Category: model-data utility.
+10 Paper relevance: Dataset and Preprocessing methodology.
+
+FILE: 01_host/model/metrics.py
+1 Purpose: compute and serialize multiclass evaluation metrics.
+2 Main classes/functions: classification_metrics, write_metrics_bundle.
+3 Inputs: true/predicted class IDs, class names, output location.
+4 Outputs: confusion matrix, accuracy, macro and weighted summaries, per-class
+  precision/recall/F1, JSON and CSV artifacts.
+5 Who calls it: model_pipeline training/INT8 evaluation and tests.
+6 What it calls: NumPy and standard JSON/CSV APIs.
+7 Important state: none; computation is functional.
+8 Errors handled: incompatible lengths/classes and zero-denominator cases.
+9 Category: model evaluation utility.
+10 Paper relevance: Experimental Results and class-imbalance-aware reporting.
+
+FILE: 01_host/model/model_pipeline.py
+1 Purpose: end-to-end subject-independent training, evaluation, calibration and
+  integer artifact export.
+2 Main classes/functions: TinyFatigueCNN, Record/load_index,
+  subject_independent_folds/split_records, IndexedImageDataset, set_reproducible,
+  train_float, calibrate_activation_scales, evaluate_int8, export_quantized, main.
+3 Inputs: indexed RGB images with subject and label, training parameters, checkpoint.
+4 Outputs: Float checkpoint/metrics, quantized weights.bin, model_manifest.json,
+  QCFG via pack_model.py, and Float-versus-INT8 evaluation artifacts.
+5 Who calls it: model-development command and model export tests.
+6 What it calls: PyTorch, OpenCV/NumPy, metrics.py, golden_int8.run_manifest and
+  03_fpga_pl/tools/pack_model.py.
+7 Important state: reproducibility seed, train/validation/test subject folds, best
+  validation Macro-F1 checkpoint, patience, per-layer activation scales and tensor
+  offsets. Architecture is Conv(16)-pool, Conv(32)-pool, Conv(64)-pool, GAP, FC3.
+8 Errors handled: missing dependencies/data, invalid labels/rows, subject leakage,
+  too few subjects, bad split, absent checkpoint/calibration, output-scale mismatch.
+9 Category: production model-development/export pipeline.
+10 Paper relevance: Network, Training, Quantization, Evaluation and Reproducibility.
+
+FILE: 01_host/golden/golden_int8.py
+1 Purpose: independent bit-accurate Python reference for the deployed integer CNN.
+2 Main classes/functions: round_half_away_from_zero, saturate_int8,
+  quantize_input_rgb_u8, round_shift, requantize, conv2d_same_hwc, maxpool2x2,
+  gap_round, fully_connected, run_manifest.
+3 Inputs: 64x64 RGB uint8 image, exported manifest and weights blob.
+4 Outputs: three integer logits and intermediate deterministic integer behavior.
+5 Who calls it: model_pipeline INT8 evaluation and Golden tests/vector generation.
+6 What it calls: NumPy, JSON, binary tensor loading.
+7 Important state: none; manifest offsets/shapes/scales define execution.
+8 Errors handled: wrong input shape, invalid weight ranges/offsets or manifest data.
+9 Category: verification reference, not deployed inference.
+10 Paper relevance: Quantization contract and numerical verification methodology.
+
+FILE: 01_host/config/project_config.json
+1 Purpose: host runtime configuration.
+2 Main classes/functions: declarative network, camera, ROI, storage, artifact and
+  timeout parameters.
+3 Inputs: edited JSON values.
+4 Outputs: configuration consumed by HostRuntime/GUI/vision/client.
+5 Who calls it: launchers and HostRuntime.
+6 What it calls: no code.
+7 Important state: board endpoint, camera source/backend, 64x64 ROI, protocol and
+  artifact locations, heartbeat/reconnect and storage settings.
+8 Errors handled: HostRuntime validates required compatibility/artifact fields.
+9 Category: production configuration.
+10 Paper relevance: reproducible Experimental Setup.
+
+2.3 Host verification files
+---------------------------
+
+FILE: 01_host/tests/test_protocol.py
+1 Purpose: protocol and HostClient regression.
+2 Main classes/functions: MockBoard and ProtocolTests.
+3 Inputs: constructed packets and loopback sockets.
+4 Outputs: assertions for 64-byte header, parser fragmentation/coalescing, CRC/size,
+  visual metadata, handshake/frame, control priority and latest-frame-wins.
+5 Who calls it: unittest/run_release.py. 6 Calls: host_protocol and socket helpers.
+7 State: mock-board session/credits. 8 Errors: malformed/oversize packets.
+9 Category: test. 10 Paper relevance: protocol verification.
+
+FILE: 01_host/tests/test_vision.py
+1 Purpose: camera/ROI/quality error-path regression.
+2 Main classes/functions: ClosedCapture, VisionTests.
+3 Inputs: blank/textured frames and sources. 4 Outputs: assertions.
+5 Called by: unittest/release. 6 Calls: vision pipeline/dashboard state.
+7 State: fake capture. 8 Errors: no face/camera unavailable.
+9 Category: test. 10 Paper relevance: preprocessing robustness.
+
+FILE: 01_host/tests/test_golden.py
+1 Purpose: integer primitive regression.
+2 Main classes/functions: GoldenTests. 3 Inputs: numeric edge vectors.
+4 Outputs: quantization, symmetric rounding, saturation, pool/GAP assertions.
+5 Called by: unittest/release. 6 Calls: golden_int8.
+7 State: none. 8 Errors: numeric boundary mismatches.
+9 Category: test. 10 Paper relevance: bit-accuracy evidence.
+
+FILE: 01_host/tests/test_model_export.py
+1 Purpose: exported artifact/scale contract regression.
+2 Main classes/functions: ModelExportTests. 3 Inputs: deterministic small model/scales.
+4 Outputs: weights/manifest assertions and rejection of ARM-incompatible output scale.
+5 Called by: unittest/release. 6 Calls: export_quantized.
+7 State: temporary artifacts. 8 Errors: invalid calibration/output scale.
+9 Category: test. 10 Paper relevance: model-to-hardware reproducibility.
+
+FILE: 01_host/tests/test_metrics.py
+1 Purpose: metrics and subject split regression.
+2 Main classes/functions: MetricsTests. 3 Inputs: labels/subjects/predictions.
+4 Outputs: artifact values, no-leakage and too-few-subject assertions.
+5 Called by: unittest/release. 6 Calls: metrics/model_pipeline split functions.
+7 State: temporary CSV/output. 8 Errors: leakage/invalid population.
+9 Category: test. 10 Paper relevance: evaluation validity.
+
+FILE: 01_host/tests/test_storage.py
+1 Purpose: SQLite session/sample/event lifecycle regression.
+2 Main classes/functions: StorageTests. 3 Inputs: synthetic session/result/event.
+4 Outputs: persisted/query assertions. 5 Called by: unittest/release.
+6 Calls: AsyncStorage. 7 State: temporary database/queue.
+8 Errors: migration/write/flush behavior. 9 Category: test.
+10 Paper relevance: experiment traceability.
+
+FILE: 01_host/tests/test_dashboard_state.py
+1 Purpose: ensure invalid outcomes cannot remain visually valid.
+2 Main classes/functions: DashboardStateTests. 3 Inputs: result dictionaries.
+4 Outputs: state-clearing assertions. 5 Called by: unittest/release.
+6 Calls: DashboardState. 7 State: dashboard history/validity.
+8 Errors: stale valid score propagation. 9 Category: test.
+10 Paper relevance: safety of result presentation.
+
+FILE: 01_host/tests/test_dataset_collection.py
+1 Purpose: dataset append/resume behavior regression.
+2 Main classes/functions: DatasetCollectionTests. 3 Inputs: temporary existing index.
+4 Outputs: next-index/resume assertions. 5 Called by: unittest/release.
+6 Calls: collection/preparation helpers. 7 State: temporary files.
+8 Errors: collision or lost index progression. 9 Category: test.
+10 Paper relevance: dataset provenance.
+
+FILE: 01_host/tests/test_engineering_gui.py
+1 Purpose: GUI helper/startup/result mapping regression without claiming inference.
+2 Main classes/functions: EngineeringGuiTests. 3 Inputs: options, URLs, result states.
+4 Outputs: helper/control assertions. 5 Called by: unittest/release.
+6 Calls: engineering_dashboard helpers. 7 State: GUI mode/options.
+8 Errors: invalid source/mode/result mapping. 9 Category: test.
+10 Paper relevance: demo integration verification.
+
+
+3. ARM / PROCESSING-SYSTEM SOURCE WALKTHROUGH
+=============================================
+
+FILE: 02_arm_ps/include/app_config.h
+1 Purpose: compile-time network, tensor, DMA, timing and temporal contract.
+2 Main definitions: port 5000; payload 32768; heartbeat 1 s/dead 3 s; 64x64x3;
+  three outputs; logit scale 1/32; one in-flight slot; DMA timeout 50 ms; PL 100 MHz;
+  temporal alphas/thresholds/hysteresis/persistence/warmup/stale window.
+3 Inputs: build flags including ZQNN_ACCEL_STUB and platform binding.
+4 Outputs: constants used across firmware. 5 Called by: all ARM modules/tests.
+6 Calls: none. 7 State: none. 8 Errors: compile-time contract guards.
+9 Category: production header. 10 Paper relevance: Experimental Setup/contracts.
+
+FILE: 02_arm_ps/include/network_protocol.h
+1 Purpose: C protocol wire contract and network API.
+2 Main definitions: message IDs, 64-byte header/message/parser structs, visual
+  metadata, callbacks, encode/send/listen/poll/test-feed functions.
+3 Inputs: raw TCP bytes and structured outbound fields. 4 Outputs: parsed callbacks
+  and framed packets. 5 Called by: main.c, server/tests. 6 Calls: implementation.
+7 State: parser and callbacks. 8 Errors: enumerated protocol/queue errors.
+9 Category: production header. 10 Paper relevance: co-design interface.
+
+FILE: 02_arm_ps/include/accelerator_runtime.h
+1 Purpose: isolate firmware state machine from stub or Vitis DMA/accelerator backend.
+2 Main definitions: accelerator state/status/slot/completion/runtime structs and
+  init/load/start/poll/take/drain/reset/query APIs.
+3 Inputs: config bytes, signed input tensor, IDs/time. 4 Outputs: completion/logits,
+  timing/status. 5 Called by: main.c/tests. 6 Calls: runtime implementation.
+7 State: configured version, slots, drain/error counters.
+8 Errors: busy, not configured, config mismatch, DMA/accelerator/timeout.
+9 Category: production interface. 10 Paper relevance: PS/PL boundary.
+
+FILE: 02_arm_ps/include/temporal.h
+1 Purpose: define temporal fatigue estimator interface/state.
+2 Main definitions: temporal levels, config/output/state structs, init/reset/update.
+3 Inputs: class probabilities, sample validity and timestamp.
+4 Outputs: score, NORMAL/WARNING/DROWSY-style level, confidence, coverage, trend and
+  validity/warmup/stale state. 5 Called by: main.c/tests. 6 Calls: temporal.c.
+7 State: fast/slow EMA, candidate persistence, sample/quality window.
+8 Errors: invalid/stale samples represented in output. 9 Category: production header.
+10 Paper relevance: application decision layer distinct from raw CNN class.
+
+FILE: 02_arm_ps/src/network_protocol.c
+1 Purpose: byte-exact parser/encoder and lwIP raw TCP single-client server.
+2 Main functions: endian helpers/CRC, parser feed, send JSON/binary/state/flow/error,
+  prioritized TX ring handling, lwIP accept/recv/sent/error/listen/poll/close.
+3 Inputs: pbuf TCP fragments and outbound messages. 4 Outputs: validated message
+  callback and queued TCP bytes. 5 Called by: main.c and portable server/tests.
+6 Calls: lwIP raw callbacks in platform build; host-test transport hooks otherwise.
+7 State: parser, callbacks, one active PCB, high/normal bounded TX rings.
+8 Errors: bad magic/version/header/payload/CRC, oversize payload, TX full, disconnect;
+  accept/disconnect clears queued traffic.
+9 Category: production protocol/network implementation.
+10 Paper relevance: reliable transport and flow-control implementation.
+
+FILE: 02_arm_ps/src/accelerator_runtime.c
+1 Purpose: execute LOAD_CONFIG and INFER using either a deterministic host stub or
+  production AXI DMA, HLS IP and GIC drivers.
+2 Main functions: init_interrupts/reset_dma/map_hw_status/set_command,
+  zqnn_accel_init/load_config/start_job/poll/take_completion/drain/soft_reset/query.
+3 Inputs: QCFG, signed input buffer, job/config IDs and timestamps.
+4 Outputs: completion with three logits, status/error flags and latency fields.
+5 Called by: main.c and Stage-2 tests. 6 Calls: XAxidma, XQnn_accel, XScuGic,
+  Xil_DCacheFlushRange/InvalidateRange; deterministic stub when selected.
+7 State: aligned config/input/output buffers, cached config/version, ISR flags,
+  DMA error, one runtime slot.
+8 Errors: initialization/IRQ/DMA reset failure, busy/unconfigured/mismatch, DMA or
+  accelerator error and 50 ms timeout. S2MM is started before accelerator/MM2S.
+9 Category: production backend plus compile-time test stub.
+10 Paper relevance: DMA/cache/interrupt co-design and physical latency path.
+
+FILE: 02_arm_ps/src/temporal.c
+1 Purpose: convert per-frame class probabilities into a stable fatigue score/state.
+2 Main functions: default config, init/reset/update and threshold/persistence helpers.
+3 Inputs: probabilities, validity and monotonic timestamp.
+4 Outputs: validity, smoothed score, level, confidence, coverage and trend.
+5 Called by: main.c and tests. 6 Calls: math and ring/window helpers.
+7 State: fast/slow exponential averages, candidate level/time, warmup count/time,
+  recent quality-valid flags and last timestamp.
+8 Errors: invalid samples, stale gaps and warmup prevent a valid application state;
+  hysteresis and persistence prevent chatter.
+9 Category: production application logic.
+10 Paper relevance: post-inference temporal decision method.
+
+FILE: 02_arm_ps/src/main.c
+1 Purpose: bare-metal application controller and authoritative session/job lifecycle.
+2 Main functions: state/flow/health senders, uint8 quantization, softmax, rejection,
+  recovery/stop, visual/start/stop/config handlers, completion handling,
+  app_init/app_step, lwIP platform main and host-test hooks.
+3 Inputs: protocol messages, connection events, accelerator completions, time.
+4 Outputs: state/flow/config/start/stop/reject/application-result/health messages,
+  DMA jobs and diagnostics.
+5 Called by: platform reset/main loop; network callbacks; Stage-2 harness.
+6 Calls: network_protocol, accelerator_runtime, temporal, lwIP/xil platform APIs.
+7 Important state: BOOT, INITIALIZING, IDLE, READY, STARTING, RUNNING, STOPPING,
+  DEGRADED, RECOVERING, ERROR; official session, active config, ordered frame IDs,
+  one in-flight correlation record, stop request, temporal state, diagnostics.
+8 Errors handled: invalid state/session/config/visual metadata/order, no credit,
+  accelerator status/timeout, unknown completion, disconnect, command timeout.
+  Recovery drains, soft-resets, and reloads cached config; failure reaches ERROR.
+9 Category: production firmware application plus host-test hooks.
+10 Paper relevance: central Hardware/Software Co-design and recovery state machine.
+
+FILE: 02_arm_ps/tests_or_stubs/test_stage2.c
+1 Purpose: portable unit/integration regression for parser, state, temporal and stub.
+2 Main functions: tests for fragmentation/CRC, lifecycle, queue full, timeout,
+  mismatch, stop/drain, reconnect and temporal behavior.
+3 Inputs: constructed packets/time. 4 Outputs: PASS/failing assertions.
+5 Called by: Makefile/run_release. 6 Calls: host-test firmware APIs.
+7 State: simulated clock/transport. 8 Errors: targeted fault paths.
+9 Category: test. 10 Paper relevance: firmware verification.
+
+FILE: 02_arm_ps/tests_or_stubs/stage2_server.c
+1 Purpose: portable TCP wrapper around the authoritative ARM application.
+2 Main functions: socket accept/read/write loop and host-test transport bridge.
+3 Inputs: localhost TCP packets. 4 Outputs: real C-protocol responses.
+5 Called by: interop/performance tests. 6 Calls: main.c host-test API and sockets.
+7 State: one client and test clock. 8 Errors: socket/disconnect/send failures.
+9 Category: test stub, not board firmware. 10 Paper relevance: host/ARM interop evidence.
+
+FILE: 02_arm_ps/tests_or_stubs/test_stage1_interop.py
+1 Purpose: exercise Python HostClient against the C stage2_server.
+2 Main functions: server launch, config/start/frame/warmup/stop exchange.
+3 Inputs: portable server and test QCFG. 4 Outputs: interop assertions/PASS.
+5 Called by: run_release. 6 Calls: HostClient and subprocess.
+7 State: official session/frame sequence. 8 Errors: timeout/protocol mismatch.
+9 Category: integration test. 10 Paper relevance: cross-language compatibility.
+
+FILE: 02_arm_ps/tests_or_stubs/Makefile
+1 Purpose: portable ARM/stub test build recipe. 2 Main targets: test/server/clean.
+3 Inputs: compiler/flags/source. 4 Outputs: host executables.
+5 Called by: developer. 6 Calls: C compiler. 7 State: build variables.
+8 Errors: compiler/link failure. 9 Category: test utility.
+10 Paper relevance: reproducibility, not deployed code.
+
+
+4. FPGA / PL SOURCE WALKTHROUGH
+================================
+
+FILE: 03_fpga_pl/hls/qnn_core.hpp
+1 Purpose: fixed accelerator envelope, QCFG layout/status and core API.
+2 Main definitions: 64x64x3 input, three outputs, format/header/descriptors, expected
+  24,284-byte config, state tensors, QNN_PAR_MAC default and core APIs.
+3 Inputs: compile-time QNN_PAR_MAC override and C++ callers. 4 Outputs: shared types.
+5 Called by: qnn_core.cpp, qnn_accel.cpp, tests. 6 Calls: standard integer types.
+7 State: qnn_core_state_t holds loaded weights/biases/multipliers/shifts/version.
+8 Errors: core status codes and strict size/layout constants.
+9 Category: production HLS header. 10 Paper relevance: hardware/numeric architecture.
+
+FILE: 03_fpga_pl/hls/qnn_core.cpp
+1 Purpose: strict config loader and synthesizable integer CNN.
+2 Main functions: qnn_core_reset/load_config, round_shift/requantize,
+  conv_relu_pool, first_layer, gap_one, qnn_core_infer.
+3 Inputs: QCFG bytes and 12,288 signed INT8 HWC activations.
+4 Outputs: three INT32 containers holding requantized logits, work_cycles, status.
+5 Called by: qnn_accel and portable/HLS tests. 6 Calls: CRC/layout readers and fused
+  convolution/pooling helpers.
+7 State: atomically replaced loaded parameter arrays/configured flag/version;
+  ping-pong activation buffers.
+8 Errors: magic/format/header/layer count/size/CRC/descriptor/range violations,
+  unconfigured inference. A bad load does not replace the previous good config.
+9 Category: production HLS compute core.
+10 Paper relevance: Hardware Accelerator, Quantization and runtime configuration.
+
+FILE: 03_fpga_pl/hls/qnn_accel.hpp
+1 Purpose: HLS top-level AXI stream/control signature and command/status values.
+2 Main definitions: ap_axiu<64> stream and qnn_accel register arguments.
+3 Inputs: streams and AXI4-Lite register values. 4 Outputs: output stream/status.
+5 Called by: HLS tool/testbench. 6 Calls: qnn_accel.cpp.
+7 State: declared externally in implementation. 8 Errors: status contract.
+9 Category: production HLS interface. 10 Paper relevance: PS/PL interface.
+
+FILE: 03_fpga_pl/hls/qnn_accel.cpp
+1 Purpose: HLS top wrapper implementing LOOPBACK, LOAD_CONFIG, INFER, SOFT_RESET.
+2 Main functions: read_bytes, write_bytes, qnn_accel.
+3 Inputs: 64-bit AXI4-Stream beats plus command/job/config/byte-count registers.
+4 Outputs: streamed loopback or 12-byte little-endian logits, status, active version,
+  cycle counter and error flags.
+5 Called by: generated AXI4-Lite IP control. 6 Calls: qnn_core load/infer/reset.
+7 State: static BRAM config/input buffers and qnn_core_state_t retained across calls.
+8 Errors: keep/strb/TLAST/length, illegal command, config and inference failures.
+9 Category: production HLS top.
+10 Paper relevance: command path, streaming architecture and runtime loading.
+
+FILE: 03_fpga_pl/hls/qnn_accel_tb.cpp
+1 Purpose: component testbench for top-level commands, streams and full numerics.
+2 Main functions: byte push/pop, malformed TLAST injection, run_config, main.
+3 Inputs: Config A/B and expected vectors. 4 Outputs: CSim/Cosim assertions.
+5 Called by: HLS scripts. 6 Calls: qnn_accel repeatedly.
+7 State: persistent DUT config across A/B/A sequence. 8 Errors: TLAST, reset,
+  unconfigured/illegal commands, wrong version/size, numeric mismatch.
+9 Category: test. 10 Paper relevance: C/RTL equivalence and fault methodology.
+
+FILE: 03_fpga_pl/hls/run_hls.tcl
+1 Purpose: parameterized HLS CSim/synthesis/export flow.
+2 Main operations: open project/solution, add sources/testbench, set part/clock,
+  define QNN_PAR_MAC, csim, csynth and export IP.
+3 Inputs: parallelism argument and source/vectors. 4 Outputs: HLS project/IP/reports.
+5 Called by: developer. 6 Calls: Vitis HLS commands.
+7 State: target 10 ns clock and 1 ns uncertainty. 8 Errors: tool stage failure.
+9 Category: build utility. 10 Paper relevance: DSE reproducibility.
+
+FILE: 03_fpga_pl/hls/run_cosim_p8.tcl
+1 Purpose: C/RTL co-simulation of P8. 2 Main operations: open P8 solution/cosim.
+3 Inputs: exported solution/vectors. 4 Outputs: equivalence log.
+5 Called by: developer. 6 Calls: Vitis HLS cosim_design.
+7 State: P8 compile definition. 8 Errors: compile/simulation/mismatch.
+9 Category: verification script. 10 Paper relevance: RTL numerical evidence.
+
+FILE: 03_fpga_pl/hls/run_fault_csim_p8.tcl
+1 Purpose: P8 component fault C simulation. 2 Main operations: configure/run csim.
+3 Inputs: HLS source/testbench. 4 Outputs: fault regression log.
+5 Called by: developer. 6 Calls: Vitis HLS. 7 State: P8 definition.
+8 Errors: expected fault behavior mismatch. 9 Category: verification script.
+10 Paper relevance: robustness verification.
+
+FILE: 03_fpga_pl/vivado/common.tcl
+1 Purpose: reusable Zynq block-design and implementation procedures.
+2 Main procedures: file/project/PS creation, AXI DMA, AXI-Lite control, HP0 memory,
+  clocks/resets, IRQ concat, BD validation/wrapper, implementation/reports/XSA.
+3 Inputs: board PS preset, HLS IP and output directory.
+4 Outputs: block design, bitstream, timing/utilization reports and XSA.
+5 Called by: build_system.tcl/build_dma_loopback.tcl. 6 Calls: Vivado Tcl/IP APIs.
+7 State: project/BD objects, assigned addresses and clocks.
+8 Errors: missing file/IP/interface, BD validation or implementation failure.
+9 Category: production build script. 10 Paper relevance: hardware system construction.
+
+FILE: 03_fpga_pl/vivado/build_system.tcl
+1 Purpose: assemble full PS + simple-mode AXI DMA + qnn_accel design.
+2 Main operations: source common, create/connect IP/control/streams/IRQs, implement.
+3 Inputs: PS preset, HLS IP, output path. 4 Outputs: full bitstream/XSA/reports.
+5 Called by: developer. 6 Calls: common.tcl procedures.
+7 State: qnn_accel/DMA address map and 100 MHz fabric clock.
+8 Errors: missing/incompatible IP and implementation failure.
+9 Category: production build script. 10 Paper relevance: co-design architecture.
+
+FILE: 03_fpga_pl/vivado/build_dma_loopback.tcl
+1 Purpose: smaller PS/DMA/AXIS FIFO board bring-up design.
+2 Main operations: create DMA and stream loopback, control/memory/IRQ, implement.
+3 Inputs: PS preset/output path. 4 Outputs: loopback bitstream/XSA.
+5 Called by: developer. 6 Calls: common.tcl/Vivado APIs.
+7 State: loopback address map. 8 Errors: BD/implementation failure.
+9 Category: bring-up utility. 10 Paper relevance: staged DMA validation.
+
+FILE: 03_fpga_pl/vivado/prepare_alinx_ps7_preset.py
+1 Purpose: extract a reusable PS7 configuration from the official ALINX reference Tcl.
+2 Main functions: main/parser/extractor. 3 Inputs: vendor design Tcl.
+4 Outputs: generated PS preset Tcl. 5 Called by: developer before Vivado builds.
+6 Calls: text parsing/filesystem. 7 State: selected PS property block.
+8 Errors: missing/ambiguous preset content. 9 Category: board utility.
+10 Paper relevance: board-specific reproducibility.
+
+FILE: 03_fpga_pl/tests/test_core.cpp
+1 Purpose: portable core numeric/config regression without HLS streams.
+2 Main functions: read_file, check_config, main.
+3 Inputs: A/B QCFG, input, first-layer and final expected vectors.
+4 Outputs: exact comparisons and work-cycle report.
+5 Called by: Makefile/run_release. 6 Calls: qnn_core load/first-layer/infer/reset.
+7 State: A/B/A core configuration. 8 Errors: CRC/atomic replacement and mismatch.
+9 Category: test. 10 Paper relevance: board-independent bit accuracy.
+
+FILE: 03_fpga_pl/tests/dma_loopback_baremetal.c
+1 Purpose: physical 12,288-byte DMA/cache test in polling and interrupt modes.
+2 Main functions: wait/reset/verify, run_polling, ISR/setup, run_interrupt, main.
+3 Inputs: deterministic aligned transmit buffer. 4 Outputs: bit-exact receive/PASS.
+5 Called by: Vitis board bring-up. 6 Calls: AXI DMA, GIC, cache and timer APIs.
+7 State: aligned TX/RX buffers and IRQ flags. 8 Errors: timeout/DMA IRQ/data mismatch.
+9 Category: board test. 10 Paper relevance: physical DMA validation.
+
+FILE: 03_fpga_pl/tests/Makefile
+1 Purpose: portable qnn_core test build. 2 Main targets: build/run/clean.
+3 Inputs: C++ compiler/core/vectors. 4 Outputs: test executable/result.
+5 Called by: developer. 6 Calls: compiler. 7 State: build variables.
+8 Errors: compile/run failure. 9 Category: test utility.
+10 Paper relevance: reproducibility.
+
+FILE: 03_fpga_pl/tools/pack_model.py
+1 Purpose: package manifest-described weights into strict QCFG v1.
+2 Main functions: _numeric_layers, pack, main.
+3 Inputs: model_manifest.json, weights.bin and config_version.
+4 Outputs: 32-byte header + four 32-byte descriptors + tensor data, 24,284 bytes,
+  with CRC32.
+5 Called by: model_pipeline export and vector tooling. 6 Calls: JSON/struct/zlib.
+7 State: descriptor offsets/ranges and payload CRC. 8 Errors: missing/mismatched
+  layers, bad offsets/shapes/data size, nonpositive version.
+9 Category: model-to-hardware utility. 10 Paper relevance: runtime configuration format.
+
+FILE: 03_fpga_pl/tools/generate_test_vectors.py
+1 Purpose: produce deterministic A/B QCFG and expected numeric vectors.
+2 Main functions: deterministic model/vector generation. 3 Inputs: fixed patterns.
+4 Outputs: model manifests, weights, QCFG, input and expected binaries.
+5 Called by: developer. 6 Calls: packer and Golden INT8.
+7 State: deterministic configuration/version. 8 Errors: artifact generation mismatch.
+9 Category: verification utility. 10 Paper relevance: repeatable numerical evidence.
+
+
+5. HARDWARE DESIGN-SPACE AND FROZEN BASELINE
+============================================
+
+P8/P16 refer to the number of parallel MAC lanes, not quantization width. Both use
+INT8 weights/activations and INT32 bias/accumulation.
+
+P16: HLS and full synthesis passed, but physical fit failed before placement. The
+freeze report records 68,609 LUTs as logic (128.97% of 53,200) and 69,951 Slice
+LUTs (131.49%). No P16 routed timing or bitstream exists.
+
+Initial P8: fit, placement, routing, bitstream and XSA passed, but 100 MHz setup
+timing failed: WNS -0.364 ns, TNS -171.361 ns; hold passed at WHS +0.022 ns.
+The critical path included a 64-bit multiplier created by a weight index expressed
+as size_t on the 64-bit Windows HLS host.
+
+P8 idx32: the maximum Conv3 weight index is only 18,431, so qnn_core changed that
+bounded address expression to uint32_t. This did not change topology, numeric
+behavior, interfaces, parallelism or target clock. The final implementation
+records WNS +0.209 ns, TNS 0, WHS +0.033 ns, 22,113 Slice LUTs (41.57%), 19,621
+registers (18.44%), 38.5 BRAM tiles (27.50%) and 77 DSPs (35.00%). It produced
+bitstream and XSA and is the approved frozen baseline.
+
+The recorded values above are implementation-tool measurements. They do not prove
+board inference latency, throughput, power, thermal behavior or DMA operation.
+
+
+6. SYSTEM / RELEASE / VERIFICATION WALKTHROUGH
+==============================================
+
+FILE: 04_system/config/release_config.json
+1 Purpose: freeze board/tool/network/tensor/performance/model acceptance settings.
+2 Main content: AX7Z020B, 2023.2 family tool contract, P8, 100 MHz, endpoints,
+  artifact paths and thresholds. 3 Inputs: release decisions. 4 Outputs: shared
+  configuration. 5 Called by: host/reports/operators. 6 Calls: none.
+7 State: release identity. 8 Errors: consumers validate compatibility.
+9 Category: production release config. 10 Paper relevance: Experimental Setup.
+
+FILE: 04_system/config/model_manifest.json
+1 Purpose: frozen tensor/model/numeric metadata for the active demo model.
+2 Main content: tiny-fatigue-cnn/test-a, 64x64 RGB HWC, alert/low_vigilant/drowsy,
+  four layers, offsets/shapes/scales/hashes and output scale 1/32.
+3 Inputs: export. 4 Outputs: loader/Golden metadata. 5 Called by: host/Golden/packer.
+6 Calls: none. 7 State: model version and artifact identity.
+8 Errors: checked by host, packer and tests. 9 Category: production artifact manifest.
+10 Paper relevance: model/numeric specification; not final accuracy evidence.
+
+FILE: 04_system/config/artifact_hashes.json
+1 Purpose: pin SHA-256 and sizes for frozen model/config artifacts.
+2 Main content: manifest, weights and QCFG identities. 3 Inputs: release artifacts.
+4 Outputs: integrity reference. 5 Called by: host/contracts/finalizer.
+6 Calls: none. 7 State: immutable hashes. 8 Errors: mismatch blocks compatibility.
+9 Category: release metadata. 10 Paper relevance: reproducibility/integrity.
+
+FILE: 04_system/tests/run_release.py
+1 Purpose: orchestrate board-independent staged regression and report generation.
+2 Main functions: STEPS and main. 3 Inputs: source/tools/test data.
+4 Outputs: per-step logs and pass/fail exit. 5 Called by: release operator.
+6 Calls: host unittest, C/C++ builds/tests, interop, contracts, faults, synthetic
+  performance/soak, evidence collector/finalizer. 7 State: ordered steps/logs.
+8 Errors: stops on first nonzero return. 9 Category: release utility.
+10 Paper relevance: verification methodology. It is not a physical-board run.
+
+FILE: 04_system/tests/test_contracts.py
+1 Purpose: cross-language header/enum/tensor/QCFG/hash/DMA contract regression.
+2 Main classes/functions: ContractTests. 3 Inputs: current sources/artifacts.
+4 Outputs: compatibility assertions. 5 Called by: run_release.
+6 Calls: source parsing, hashes/QCFG parsing. 7 State: none.
+8 Errors: contract drift. 9 Category: test. 10 Paper relevance: interface verification.
+
+FILE: 04_system/tests/test_traceability.py
+1 Purpose: session adoption, invalid clearing and storage-key traceability regression.
+2 Main classes/functions: TraceabilityTests. 3 Inputs: mocked ARM messages/results.
+4 Outputs: assertions. 5 Called by: run_release. 6 Calls: HostRuntime/state/storage.
+7 State: session/frame IDs/database. 8 Errors: aliasing/stale valid propagation.
+9 Category: test. 10 Paper relevance: end-to-end traceability.
+
+FILE: 04_system/tests/test_reporting.py
+1 Purpose: verify PASS/FAIL/BLOCKED evidence aggregation.
+2 Main classes/functions: ReportingTests. 3 Inputs: synthetic evidence rows.
+4 Outputs: aggregation assertions. 5 Called by: run_release.
+6 Calls: finalize_reports.evidence_status. 7 State: none.
+8 Errors: missing rows remain BLOCKED. 9 Category: test.
+10 Paper relevance: prevents unsupported claims.
+
+FILE: 04_system/tests/fault_injection.py
+1 Purpose: aggregate host, ARM and core negative-path checks.
+2 Main functions: check_raises, main. 3 Inputs: malformed packets/config and test logs.
+4 Outputs: fault_injection_results.csv. 5 Called by: run_release.
+6 Calls: host protocol/state/storage, ARM test, portable core, optional HLS.
+7 State: evidence rows. 8 Errors: invalid magic/version/length/CRC, camera/storage,
+  queue/DMA timeout/mismatch/stop/disconnect/config/TLAST.
+9 Category: verification utility. 10 Paper relevance: robustness methodology.
+
+FILE: 04_system/tests/performance_stub.py
+1 Purpose: measure software transport/stub integration only.
+2 Main functions: build_server, wait_type, run, write_report, main.
+3 Inputs: frame count and localhost C server. 4 Outputs: synthetic throughput/E2E/stop
+  rows explicitly marked PASS_SYNTHETIC; physical rows remain BLOCKED.
+5 Called by: run_release. 6 Calls: C compiler/server and HostClient.
+7 State: per-frame timestamps/results. 8 Errors: build/connect/timeout/mismatch.
+9 Category: test benchmark. 10 Paper relevance: software integration, not FPGA results.
+
+FILE: 04_system/tests/soak_stub.py
+1 Purpose: bounded software/stub stability smoke or 60-minute software soak.
+2 Main functions: main. 3 Inputs: duration. 4 Outputs: soak_summary.json/log.
+5 Called by: run_release/operator. 6 Calls: stub performance path.
+7 State: frames/errors/mismatches/duration. 8 Errors: crash/mismatch/invalid result.
+9 Category: test utility. 10 Paper relevance: software stability only.
+
+FILE: 04_system/tests/benchmark_board.py
+1 Purpose: headless physical-board correctness/latency/throughput/stop/soak recorder.
+2 Main classes/functions: FrameSource, percentile, wait_message,
+  update_performance_report, run, main.
+3 Inputs: board endpoint/QCFG; synthetic, dataset or live-camera frames.
+4 Outputs: raw board_benchmark.json and evidence-backed performance/soak rows.
+5 Called by: board-test operator. 6 Calls: HostClient, FaceROI, OpenCV/NumPy.
+7 State: official session, frame times, valid/invalid and FPGA/E2E samples.
+8 Errors: invalid config, connection/rejection/timeouts, missing valid/latency values.
+9 Category: board verification utility. 10 Paper relevance: physical Results method.
+
+FILE: 04_system/final/collect_hardware_evidence.py
+1 Purpose: parse existing Vivado timing/resource reports conservatively.
+2 Main functions: parse_wns, last_percent, find_util, main.
+3 Inputs: generated implementation reports if present. 4 Outputs: timing/resource
+  summaries with PASS/FAIL/UNKNOWN/BLOCKED. 5 Called by: release operator/script.
+6 Calls: regex/filesystem. 7 State: parsed evidence. 8 Errors: absent/unparseable
+  reports never become PASS. 9 Category: reporting utility.
+10 Paper relevance: implementation Results provenance.
+
+FILE: 04_system/final/record_power_measurement.py
+1 Purpose: record user-supplied measured ARM-only/FPGA latency and power.
+2 Main functions: main. 3 Inputs: path, latency, watts and evidence path.
+4 Outputs: power_summary.csv including computed energy/inference.
+5 Called by: measurement operator. 6 Calls: argparse/CSV.
+7 State: rows by path. 8 Errors: absent measurement/evidence remains BLOCKED.
+9 Category: measurement utility. 10 Paper relevance: power/energy Results method.
+
+FILE: 04_system/final/finalize_reports.py
+1 Purpose: consolidate evidence into requirements trace, acceptance report and
+  release manifest without treating missing evidence as success.
+2 Main functions: text_status, load_perf, evidence_status, power_status, main.
+3 Inputs: reports, artifacts and hashes. 4 Outputs: trace CSV, acceptance text,
+  compatibility/change-control/numerical/application and manifest material.
+5 Called by: run_release/operator. 6 Calls: JSON/CSV/hash/filesystem.
+7 State: requirement rows and artifact inventory. 8 Errors: FAIL dominates;
+  missing/unknown physical evidence is BLOCKED.
+9 Category: release reporting utility. 10 Paper relevance: claim/evidence separation.
+
+FILE GROUP: 04_system/final architecture_summary.txt, limitations.txt,
+SOFTWARE_AND_MODEL_READINESS_REPORT.txt, FINAL_BOARD_IMPLEMENTATION_AUDIT.txt,
+demo_checklist.txt, FINAL_RUN_INSTRUCTIONS.txt, PAPER_GAP_PLAN.md,
+release_manifest.json
+1 Purpose: frozen architecture/readiness/limitations/runbook/research-gap/release
+  documentation. 2 Main content: human-readable facts and machine inventory.
+3 Inputs: source/test/build evidence. 4 Outputs: review and execution guidance.
+5 Called by: project owner/reviewer. 6 Calls: none.
+7 State: recorded readiness at report time. 8 Errors: explicit PASS/PARTIAL/BLOCKED
+  labels and warnings against inventing evidence. 9 Category: release documentation.
+10 Paper relevance: all major methodology/results/limitations sections.
+
+
+7. COMPLETE DATA FLOWS
+======================
+
+A. LIVE FPGA
+------------
+1 CameraWorker opens an index, file or stream and retains only the newest BGR frame.
+2 FaceROI detects a face, applies margin/crop, resizes to 64x64, converts BGR to RGB,
+  and quality logic can reject unusable crops.
+3 HostRuntime pumps only while connected and in an accepted official session.
+4 HostClient wraps 32-byte visual metadata plus 12,288 RGB bytes in a v1.0 packet,
+  obeys ARM flow credits, and uses latest-frame-wins under backpressure.
+5 TCP carries the 64-byte big-endian header and payload to the lwIP raw server.
+6 ARM parser validates magic/version/header length/payload limit/CRC and dispatches.
+7 main.c checks RUNNING state, official session, active config, frame order and exact
+  pixel/layout/ROI/quality contract; failure yields FRAME_REJECTED/RESULT_INVALID.
+8 ARM maps RGB uint8 to signed INT8, records session/frame/job/config/timestamps,
+  flushes cache, programs S2MM then accelerator/MM2S, and starts the job.
+9 DMA moves input DDR -> 64-bit AXI stream -> qnn_accel. The core uses its already
+  loaded QCFG parameters. Output streams 12 bytes back through S2MM to DDR.
+10 Runtime observes IRQ flags or polling fallback, invalidates output cache, maps
+   hardware status and returns completion.
+11 main.c correlates job ID, converts logits using scale 1/32, computes softmax,
+   updates temporal logic, and sends APPLICATION_RESULT or an invalid/error result.
+12 HostRuntime checks session/frame/config correlation, updates DashboardState and
+   queues sample/event writes. The GUI renders current validity/state/performance.
+
+B. DEMO WEBCAM
+--------------
+1 The GUI labels and enters DEMO mode; no HostClient/board session is used.
+2 CameraWorker captures webcam frames and FaceROI produces the same 64x64 RGB crop.
+3 DemoBackend applies deterministic local image-derived simulation and temporal-like
+  smoothing, returning a result dictionary.
+4 The GUI displays it as simulated demo output. It is not stored or reported as
+  physical FPGA evidence.
+
+C. MODEL TRAIN / EXPORT
+-----------------------
+1 collect_dataset.py or prepare_dataset.py creates indexed face crops with labels
+  and subject IDs.
+2 model_pipeline loads the index, checks labels and creates subject-disjoint folds.
+3 IndexedImageDataset reads BGR files, converts to RGB, resizes to 64x64, converts
+  CHW float and normalizes approximately to [-1,1].
+4 TinyFatigueCNN trains with weighted cross entropy and Adam (1e-3); reproducible
+  seed and best validation Macro-F1 govern checkpoint/early stopping.
+5 Held-out Float metrics are computed. Calibration observes activation ranges using
+  the configured percentile; final output scale is constrained to 1/32.
+6 Weights are symmetrically quantized INT8; biases become INT32; fixed multipliers
+  and shifts encode requantization; convolution weights are exported OHWI.
+7 export_quantized writes weights.bin and model_manifest.json with hashes/offsets.
+8 pack_model.py creates the CRC-protected QCFG v1 blob.
+9 Golden INT8 executes exported artifacts on held-out RGB uint8 samples and produces
+  integer results/metrics for comparison.
+10 Host sends QCFG to ARM; ARM DMA-streams it to qnn_accel LOAD_CONFIG; PL validates
+   and atomically activates it. Final dataset accuracy remains unavailable until a
+   final trained dataset/model evaluation is supplied.
+
+D. FPGA INTERNAL INFERENCE
+--------------------------
+1 qnn_accel reads exactly 12,288 INT8 activation bytes from 64-bit AXI stream and
+  validates keep/strb/TLAST.
+2 Conv1: same-padded 3x3, 3->16, INT32 bias/accumulation, requantize, ReLU, 2x2 max
+  pool: 64x64x3 -> 32x32x16.
+3 Conv2/ReLU/pool: 32x32x16 -> 16x16x32.
+4 Conv3/ReLU/pool: 16x16x32 -> 8x8x64.
+5 GAP rounds the average of each 8x8 channel with the explicit integer rule.
+6 FC maps 64 values to three outputs with INT32 accumulation and requantization.
+7 Three results are placed in INT32 containers and emitted as 12 little-endian bytes.
+
+
+8. CALL / DEPENDENCY GRAPH
+==========================
+
+  run_gui.py / run_gui.pyw
+    -> engineering_dashboard.launch_application
+       -> SessionStartupWindow
+          -> EngineeringDashboard
+             LIVE -> HostRuntime
+                       -> load_qcfg / release-hash validation
+                       -> CameraWorker -> FaceROI -> ROIQualityGate
+                       -> HostClient -> Header/MessageParser/TCP
+                       -> AsyncStorage
+             DEMO -> DemoBackend -> FaceROI/ROIQualityGate
+                  -> optional CameraWorker for webcam
+
+  ARM reset -> main
+    -> platform/lwIP initialization -> zqnn_net_listen
+    -> app_step
+       -> zqnn_net_poll / parser callback -> on_message
+          -> CONFIG_SET -> zqnn_accel_load_config
+          -> START_REQUEST -> authoritative session -> RUNNING
+          -> VISUAL_SAMPLE -> quantize_pixels -> zqnn_accel_start_job
+          -> STOP_REQUEST -> drain -> STOP_COMPLETED
+       -> zqnn_accel_poll -> handle_completion
+          -> logits_to_probabilities -> zqnn_temporal_update
+          -> zqnn_send_json(APPLICATION_RESULT)
+
+  zqnn_accel_start_job (production)
+    -> cache flush -> S2MM DMA -> qnn_accel command/start -> MM2S DMA
+    -> DMA/accelerator IRQs or polling -> cache invalidate -> completion
+
+  AXI DMA stream -> qnn_accel
+    LOAD_CONFIG -> qnn_core_load_config -> persistent qnn_core_state_t
+    INFER -> qnn_core_infer
+             -> conv_relu_pool x3 -> gap_one x64 -> FC3
+          -> qnn_accel output stream -> AXI DMA
+
+
+9. STATE-MACHINE SUMMARIES
+==========================
+
+Host session:
+  stopped -> network started -> disconnected/reconnecting -> connected
+  connected -> CONFIG_SET pending -> config accepted
+  config accepted -> START_REQUEST pending -> official ARM session/RUNNING
+  RUNNING -> STOP_REQUEST pending -> STOP_ACCEPTED/draining -> STOP_COMPLETED
+  Any disconnect clears local session, outstanding frames, queued frames and credits.
+  Rejected/mismatched replies do not establish a valid session.
+
+GUI mode/session:
+  startup chooses LIVE or DEMO and a source. LIVE enables connect/config/camera/start
+  controls according to HostRuntime phase. DEMO accepts an image or starts a local
+  camera stream and never pretends to be connected to FPGA. Close stops timers,
+  camera/backend/runtime and storage.
+
+ARM application:
+  BOOT -> INITIALIZING -> IDLE. Client/config load can lead to READY. Valid START in
+  READY creates the official session and reaches RUNNING. STOP enters STOPPING,
+  rejects new work, drains the slot, returns STOP_COMPLETED and becomes READY.
+  Disconnect during RUNNING enters DEGRADED and drains; non-running disconnect
+  returns IDLE. Accelerator failure enters RECOVERING: drain, soft reset, reload
+  cached QCFG; success returns a usable state, failure enters ERROR. START outside
+  READY, wrong config/session/frame order, and frames outside RUNNING are rejected.
+
+Accelerator command path:
+  SOFT_RESET clears core configuration. LOAD_CONFIG receives a QCFG stream and
+  activates it only after full validation. INFER requires configured state, matching
+  version and exact input length. LOOPBACK returns validated stream bytes. Illegal
+  command or malformed stream returns a nonzero status. SOFT_RESET exists at the
+  accelerator/runtime level; there is no host-visible network SOFT_RESET message in
+  the current protocol.
+
+
+10. PROTOCOL SUMMARY
+====================
+
+Wire framing: 64-byte, network-byte-order (big-endian) header using
+!4sBBHHHIQQQQQII, followed by payload. Magic is "ZQNN" and version is 1.0.
+Fields are: magic, major, minor, header_bytes, message_type, flags, payload_length,
+sequence, request_id, session_id, frame_id, timestamp_us, config_version,
+payload_crc32. Maximum payload is 32,768 bytes.
+
+Message IDs are defined identically in Python/C and cover HELLO/HELLO_ACK,
+HEARTBEAT/HEARTBEAT_ACK, STATE_QUERY/STATE_RESPONSE, CONFIG_SET/CONFIG_RESPONSE,
+START_REQUEST/START_ACCEPTED/START_REJECTED, STOP_REQUEST/STOP_ACCEPTED/
+STOP_COMPLETED, VISUAL_SAMPLE, FRAME_ACCEPTED/FRAME_REJECTED, APPLICATION_RESULT,
+RESULT_INVALID, FLOW_CONTROL, HEALTH and ERROR. Exact numeric values must be taken
+from host_protocol.py/network_protocol.h when implementing another endpoint; the
+cross-contract test checks equality.
+
+Visual payload: 32-byte big-endian metadata followed by exactly 64*64*3 bytes.
+Current accepted enums are RGB_U8, HWC, FULL_FACE and VALID. ARM additionally
+requires the active config_version, official session_id and increasing frame_id.
+request_id correlates commands/replies; session_id and frame_id correlate samples;
+job_id in result JSON correlates the ARM in-flight record; timestamps permit E2E
+measurement. The PL register receives job_id, but the current HLS top does not use
+it internally; ARM owns the completion correlation.
+
+Host control messages have priority over frame data. ARM advertises available slots
+through FLOW_CONTROL; maximum in-flight is one. The host retains only the newest
+unsent frame. Heartbeat is 1 s and the configured dead interval is 3 s. Both ends
+clear connection queues/state on disconnect, and HostRuntime clears the official
+session, preventing a stale pre-reconnect frame/result from being accepted.
+
+PL command status includes OK and failures for illegal command, stream error,
+unconfigured/config/version/size/CRC/layer errors (exact enum names/values live in
+qnn_core.hpp/qnn_accel.hpp). `error_flags` is exposed by the HLS top but current
+source initializes it to zero; detailed failure is carried in status.
+
+
+11. NUMERIC CONTRACT
+====================
+
+Input on network: uint8 RGB, HWC, 64x64x3, full-face ROI, 12,288 pixels/bytes.
+ARM mapping to INT8 is the exact integer mapping implemented by quantize_u8 and is
+matched by Golden quantize_input_rgb_u8; endpoints map uint8 0 -> -128 and 255 ->
+127 with explicit integer rounding behavior.
+
+  Weights              INT8, symmetric zero point 0
+  Intermediate acts    INT8
+  Bias                 INT32
+  Convolution/FC acc   INT32
+  Requant product      widened integer arithmetic
+  Rounding             nearest, ties away from zero
+  Saturation           explicit clamp to INT8; ReLU floors hidden outputs at zero
+  Output containers    3 x INT32 carrying requantized integer logits
+  ARM logit scale      1/32
+  Class order          0 alert, 1 low_vigilant, 2 drowsy
+
+Float training normalization is separate from deployed input quantization. The
+exported scales/multipliers bridge the trained model to the integer pipeline.
+
+
+12. EVIDENCE, LIMITATIONS, AND UNCONFIRMED BEHAVIOR
+===================================================
+
+FACT FROM SOURCE:
+- All interfaces, state machines, numeric operations, fixed topology, QCFG validation,
+  timeout/recovery paths, test procedures and acceptance thresholds described above.
+- Active artifact is a deterministic demo/bring-up model, not a final research model.
+
+MEASURED RESULT (implementation reports):
+- P16 LUT over-capacity; initial P8 negative WNS; final P8-idx32 WNS/resources,
+  successful route/bitstream/XSA. These are tool implementation measurements.
+
+SIMULATED / BOARD-INDEPENDENT RESULT:
+- Python unit tests, C ARM stub tests, Python/C TCP interop, portable qnn_core
+  A/B/A numerical tests and recorded HLS C/RTL co-simulation/fault evidence.
+- Synthetic transport throughput/latency is explicitly PASS_SYNTHETIC and cannot be
+  reported as FPGA or physical end-to-end performance.
+
+PLANNED / BOARD-ONLY OR DATA-ONLY:
+- Physical polling and interrupt DMA loopback; real QCFG load/inference on AX7Z020B;
+  FPGA p95 latency <=50 ms; live valid rate >=15/s; E2E p95 <=200 ms; STOP ack
+  <=100 ms and completion <=2 s; 60-minute live-camera soak; ARM-only comparison;
+  comparable power/energy/thermal evidence; final UTA-RLDD subject-independent
+  accuracy/Macro-F1 (target >=0.75) and confusion matrix.
+
+NOT CONFIRMED FROM SOURCE:
+- Real board latency, throughput, power, temperature, long-run stability and physical
+  DMA/interrupt completion.
+- Final trained fatigue-model accuracy or generalization.
+- A host/network-accessible SOFT_RESET command (none is defined).
+- Independent cryptographic authenticity of QCFG; it has CRC32 integrity only.
+- Nonzero population of dma_tx_us and dma_rx_us in the current production runtime;
+  completion exposes fields, but assignment was not found. `fpga_latency_ms` should
+  be validated on board against the intended timing boundary.
+- `work_cycles` as physical latency: it is explicitly an algorithmic counter, not a
+  free-running measured accelerator timer.
+- Current error_flags conveying detailed PL faults; current top leaves it zero.
+

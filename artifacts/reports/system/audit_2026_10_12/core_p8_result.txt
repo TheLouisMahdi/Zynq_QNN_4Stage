@@ -1,0 +1,3 @@
+config a: PASS, work_cycles=1401088, logits=[0,4,-1]
+config b: PASS, work_cycles=1401088, logits=[-4,-1,3]
+Stage 3 portable numeric core: PASS

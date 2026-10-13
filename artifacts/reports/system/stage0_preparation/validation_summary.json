@@ -1,0 +1,96 @@
+{
+  "stage": 0,
+  "status": "PASS",
+  "regression_steps": [
+    {
+      "step": "stage1",
+      "exit_code": 0,
+      "seconds": 15.6
+    },
+    {
+      "step": "stage2_build",
+      "exit_code": 0,
+      "seconds": 1.21
+    },
+    {
+      "step": "stage2_test",
+      "exit_code": 0,
+      "seconds": 0.02
+    },
+    {
+      "step": "stage2_server_build",
+      "exit_code": 0,
+      "seconds": 2.0
+    },
+    {
+      "step": "stage2_interop",
+      "exit_code": 0,
+      "seconds": 0.4
+    },
+    {
+      "step": "stage3_build",
+      "exit_code": 0,
+      "seconds": 0.59
+    },
+    {
+      "step": "stage3_test",
+      "exit_code": 0,
+      "seconds": 0.04
+    },
+    {
+      "step": "contracts",
+      "exit_code": 0,
+      "seconds": 0.16
+    },
+    {
+      "step": "traceability",
+      "exit_code": 0,
+      "seconds": 0.47
+    },
+    {
+      "step": "reporting",
+      "exit_code": 0,
+      "seconds": 0.13
+    },
+    {
+      "step": "faults",
+      "exit_code": 0,
+      "seconds": 21.69
+    },
+    {
+      "step": "performance_stub",
+      "exit_code": 0,
+      "seconds": 2.66
+    },
+    {
+      "step": "soak_smoke",
+      "exit_code": 0,
+      "seconds": 7.28
+    },
+    {
+      "step": "hardware_evidence",
+      "exit_code": 0,
+      "seconds": 0.07
+    },
+    {
+      "step": "finalize",
+      "exit_code": 0,
+      "seconds": 0.1
+    }
+  ],
+  "host_tests": 46,
+  "hls_fault_csim": "PASS",
+  "p8_numeric_configs": [
+    "A",
+    "B"
+  ],
+  "p8_work_counter": 1401088,
+  "frozen_files_unchanged": 9,
+  "config_hashes_valid": 5,
+  "full_project_acceptance": "BLOCKED",
+  "remaining_blocked_requirements": 8,
+  "physical_board_run": false,
+  "synthesis_or_implementation_run": false,
+  "next_stage": 1,
+  "functional_audit_bugs_fixed_in_stage0": false
+}

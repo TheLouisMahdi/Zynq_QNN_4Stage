@@ -1,0 +1,1556 @@
+﻿ZYNQ QNN HARDWARE FREEZE REPORT
+===============================================================================
+Project              : Zynq_QNN_Build_4Stage
+Target Board         : ALINX AX7Z020B
+Target Device        : Xilinx Zynq-7000 XC7Z020-2CLG400I
+Toolchain            : Vitis HLS / Vivado 2023.2
+Freeze Candidate     : P8 idx32
+Freeze ID            : ZQNN-P8-IDX32-FREEZE-2026-09-28
+Report Date          : 2026-09-28
+Report Language      : English
+Report Purpose       : Hardware architecture, development history, verification,
+                       measured implementation results, freeze evidence, and
+                       change-control baseline.
+
+STATUS DEFINITIONS
+-------------------------------------------------------------------------------
+PASS       : Proven by an executed test, build, simulation, report, or artifact.
+FAIL       : Executed but did not satisfy the required criterion.
+PARTIAL    : A meaningful subset was proven, but the complete criterion was not.
+BLOCKED    : Requires physical hardware, final trained model, or measurement that
+             was not available during the laptop-only verification phase.
+NOT RUN    : No direct execution evidence is available.
+
+IMPORTANT INTERPRETATION RULES
+-------------------------------------------------------------------------------
+1. CSim time, XSIM wall time, and XSIM simulated time are NOT FPGA latency.
+2. qnn_core work_cycles is an algorithmic/software-side counter and is NOT
+   measured FPGA latency.
+3. Config A and Config B are deterministic bring-up / verification models.
+   They are NOT the final trained fatigue-monitoring model.
+4. A generated bitstream/XSA proves successful implementation and packaging;
+   it does NOT prove physical DMA, board throughput, or power behavior.
+5. The final real-camera E2E test uses the independent Golden INT8 model for
+   inference. RTL correctness was proven separately by C/RTL Co-Simulation,
+   fault tests, and a dedicated RTL backpressure test.
+
+
+===============================================================================
+1. EXECUTIVE HARDWARE FREEZE DECLARATION
+===============================================================================
+
+The hardware baseline to be frozen is:
+
+    P8 idx32
+
+This is the first explored implementation that simultaneously satisfies:
+
+    - HLS synthesis
+    - full Vivado synthesis
+    - physical placement
+    - physical optimization
+    - routing
+    - 100 MHz post-route setup timing
+    - hold timing
+    - project resource limits
+    - bitstream generation
+    - XSA generation
+    - deterministic INT8 numerical regression
+    - representative C/RTL equivalence
+    - expanded RTL fault/control verification
+    - RTL AXI4-Stream output backpressure verification
+    - runtime Config A / Config B reloading without resynthesis
+    - software-side configuration robustness
+    - hardware-free real-camera end-to-end integration
+
+The frozen hardware core SHALL NOT be modified unless a reproducible defect,
+board-level blocker, or paper-critical correctness problem is demonstrated.
+
+Frozen design identity:
+
+    Accelerator parallelism : QNN_PAR_MAC = 8
+    Accelerator nickname    : P8
+    Weight-index fix        : uint32_t bounded address arithmetic
+    Target clock            : 100 MHz
+    Clock period            : 10.000 ns
+    HLS uncertainty         : 1.000 ns
+    PL datapath             : AXI4-Stream 64-bit
+    DMA                     : AXI DMA Simple Mode
+    Final timing WNS        : +0.209 ns
+    Final timing TNS        : 0.000 ns
+    Final hold WHS          : +0.033 ns
+    Final hold THS          : 0.000 ns
+
+Freeze decision:
+
+    HARDWARE FREEZE STATUS: APPROVED AS CURRENT BASELINE
+
+The following are NOT part of this freeze claim:
+
+    - final fatigue-model accuracy / Macro-F1
+    - measured board latency
+    - measured board throughput
+    - measured board power
+    - measured board thermal behavior
+    - one-hour board soak
+    - physical DMA polling/interrupt completion
+
+
+===============================================================================
+2. SYSTEM MODEL
+===============================================================================
+
+2.1 Reference Application
+-------------------------------------------------------------------------------
+
+The reference application is real-time fatigue / drowsiness monitoring.
+
+The FPGA accelerator itself does NOT hard-code fatigue semantics. The PL block is
+implemented as a reusable/configurable quantized CNN accelerator with a fixed
+computational envelope and runtime-loadable model parameters.
+
+High-level system:
+
+    Camera / Laptop
+         |
+         |  face ROI, 64x64 RGB
+         v
+    Host software
+         |
+         |  persistent TCP
+         v
+    Zynq Processing System (Cortex-A9)
+         |
+         |  AXI DMA + AXI4-Lite
+         v
+    Programmable Logic
+         |
+         |  quantized CNN
+         v
+    3-class logits
+         |
+         v
+    ARM temporal logic
+         |
+         v
+    NORMAL / WARNING / DROWSY-style temporal decision
+
+
+2.2 Responsibility Split
+-------------------------------------------------------------------------------
+
++----------------------+-------------------------------------------------------+
+| Component            | Main Responsibility                                   |
++----------------------+-------------------------------------------------------+
+| Laptop / Host        | Camera, ROI, UI, storage, model training/export,      |
+|                      | Golden INT8 reference, TCP client                     |
++----------------------+-------------------------------------------------------+
+| Cortex-A9 / PS       | TCP server, protocol, job/state control, DMA runtime, |
+|                      | configuration control, temporal logic, recovery       |
++----------------------+-------------------------------------------------------+
+| FPGA / PL            | Deterministic INT8 CNN inference                      |
++----------------------+-------------------------------------------------------+
+| AXI DMA              | Bulk DDR <-> AXI4-Stream data movement                |
++----------------------+-------------------------------------------------------+
+
+
+2.3 Neural-Network Computational Envelope
+-------------------------------------------------------------------------------
+
+The hardware topology is fixed to:
+
+    64x64x3
+        |
+        v
+    Conv 3x3, 16 channels
+        |
+      ReLU
+        |
+      Pool
+        |
+        v
+    Conv 3x3, 32 channels
+        |
+      ReLU
+        |
+      Pool
+        |
+        v
+    Conv 3x3, 64 channels
+        |
+      ReLU
+        |
+      Pool
+        |
+        v
+    Global Average Pool
+        |
+        v
+    Fully Connected
+        |
+        v
+    3 output classes
+
+Reference class ordering:
+
+    0 : alert
+    1 : low_vigilant
+    2 : drowsy
+
+The topology is NOT a fully programmable NPU. The correct characterization is:
+
+    "A reusable/configurable quantized CNN accelerator with runtime-loadable
+     model parameters, while retaining a fixed hardware computational envelope
+     for efficient implementation on XC7Z020."
+
+
+===============================================================================
+3. NUMERIC CONTRACT
+===============================================================================
+
++----------------------------+-----------------------------------------------+
+| Property                   | Frozen Contract                               |
++----------------------------+-----------------------------------------------+
+| Weights                    | INT8                                          |
+| Activations                | INT8                                          |
+| Bias                       | INT32                                         |
+| Accumulator                | INT32                                         |
+| Zero point                 | 0                                             |
+| Requantization             | Integer-based                                 |
+| Rounding                   | Nearest, ties away from zero                   |
+| Saturation                 | Explicit clamp                                |
+| Output logits              | 3 x INT32                                     |
+| Input image contract       | 64 x 64 x 3 RGB/HWC                           |
++----------------------------+-----------------------------------------------+
+
+Important deterministic rule:
+
+    Positive and negative half-way cases are rounded away from zero.
+
+The final regression and edge tests verified this contract against an
+independent Python Golden implementation.
+
+
+===============================================================================
+4. RUNTIME MODEL CONFIGURATION
+===============================================================================
+
+4.1 Runtime Commands
+-------------------------------------------------------------------------------
+
+The accelerator command set is:
+
+    LOOPBACK
+    LOAD_CONFIG
+    INFER
+    SOFT_RESET
+
+
+4.2 Configuration Model
+-------------------------------------------------------------------------------
+
+The accelerator uses a QCFG configuration blob.
+
+Recorded QCFG characteristics:
+
+    Magic                   : "QCFG"
+    Format version          : 1
+    Header size             : 32 bytes
+    Layer descriptor size   : 32 bytes
+    Layer count             : 4
+    Expected config size    : 24,284 bytes
+    Maximum config size     : 32,768 bytes
+    Integrity mechanism     : CRC32
+
+Runtime-loadable items include:
+
+    - weights
+    - biases
+    - per-layer multiplier
+    - per-layer shift
+    - config_version
+
+The PL hardware topology does not change when Config A and Config B are loaded.
+
+The project therefore demonstrates:
+
+    same hardware / same bitstream
+        -> load Config A
+        -> infer
+        -> load Config B
+        -> infer
+        -> load Config A again
+        -> infer
+
+without resynthesis.
+
+Important wording:
+
+    QCFG currently provides CRC32 integrity checking.
+    No separate cryptographic configuration hash validation is claimed.
+
+
+===============================================================================
+5. PS / PL HARDWARE ARCHITECTURE
+===============================================================================
+
+5.1 Processing System
+-------------------------------------------------------------------------------
+
+    CPU                 : ARM Cortex-A9 Core 0
+    Software model      : Standalone / Bare-Metal
+    Network stack       : lwIP Raw TCP
+    Laptop role         : TCP client
+    Zynq role           : TCP server
+
+
+5.2 Control Path
+-------------------------------------------------------------------------------
+
+    Cortex-A9
+        |
+        v
+    PS M_AXI_GP0
+        |
+        v
+    AXI Interconnect
+        |
+        +----------------------+
+        |                      |
+        v                      v
+    AXI DMA control        qnn_accel control
+    AXI4-Lite              AXI4-Lite
+
+
+5.3 Bulk Data Path
+-------------------------------------------------------------------------------
+
+    DDR
+     ^
+     |
+     v
+    S_AXI_HP0
+     ^
+     |
+     v
+    AXI DMA
+       MM2S
+        |
+        | AXI4-Stream 64-bit
+        v
+    qnn_accel
+        |
+        | AXI4-Stream 64-bit
+        v
+       S2MM
+        |
+        v
+       DDR
+
+
+5.4 Interrupt Topology
+-------------------------------------------------------------------------------
+
+    DMA MM2S interrupt ----\
+                            \
+    DMA S2MM interrupt ------> xlconcat ---> PS IRQ_F2P
+                            /
+    qnn_accel interrupt ----/
+
+
+5.5 DMA Configuration
+-------------------------------------------------------------------------------
+
++--------------------------+-----------------------------------------------+
+| Parameter                | Value                                         |
++--------------------------+-----------------------------------------------+
+| Mode                     | Simple Mode                                   |
+| Scatter / Gather         | Disabled                                      |
+| MM2S                     | Enabled                                       |
+| S2MM                     | Enabled                                       |
+| Stream width             | 64-bit                                        |
+| Burst                    | 16                                            |
+| DRE                      | Disabled                                      |
+| Bring-up path            | Polling                                       |
+| Operational target       | Interrupt-driven                              |
++--------------------------+-----------------------------------------------+
+
+
+5.6 Full-System Address Map
+-------------------------------------------------------------------------------
+
++--------------------------+-------------------------+
+| Block                    | Address                 |
++--------------------------+-------------------------+
+| DDR                      | 0x00000000 [1 GiB]      |
+| qnn_accel AXI4-Lite      | 0x40000000 [64 KiB]     |
+| AXI DMA AXI4-Lite        | 0x41E00000 [64 KiB]     |
++--------------------------+-------------------------+
+
+A separate DMA-loopback bring-up design used DMA AXI-Lite at:
+
+    0x40400000 [64 KiB]
+
+
+===============================================================================
+6. HLS PARALLELISM DESIGN SPACE
+===============================================================================
+
+The explored HLS parallel-MAC configurations were:
+
+    P8  = QNN_PAR_MAC = 8
+    P16 = QNN_PAR_MAC = 16
+
+Important:
+
+    P8 / P16 describe parallel MAC count.
+    They do NOT describe 8-bit versus 16-bit quantization.
+    The numeric model remains INT8 for both.
+
+
+6.1 P16
+-------------------------------------------------------------------------------
+
+HLS:
+    PASS
+
+Full synthesis:
+    PASS
+
+Physical fit:
+    FAIL
+
+Reason:
+    LUT over-utilization before placement.
+
+Measured implementation requirement:
+
++----------------------+-------------+-------------+-----------+
+| Resource             | Required    | Available   | Util.     |
++----------------------+-------------+-------------+-----------+
+| LUT as Logic         | 68,609      | 53,200      | 128.97%   |
+| Slice LUT            | 69,951      | 53,200      | 131.49%   |
++----------------------+-------------+-------------+-----------+
+
+Result:
+
+    Placer              : NOT RUN
+    Post-route timing   : NOT PRODUCED
+    Bitstream           : NOT PRODUCED
+    Final system XSA    : NOT PRODUCED
+
+This failure was intentionally retained as design-space evidence. DRC was NOT
+disabled to force an invalid physical implementation.
+
+
+6.2 P8 Initial
+-------------------------------------------------------------------------------
+
+HLS:
+    PASS
+
+Full physical implementation:
+    PASS
+
+Placement:
+    PASS
+
+Routing:
+    PASS
+
+Bitstream:
+    PASS
+
+XSA:
+    PASS
+
+Resource fit:
+    PASS
+
+100 MHz setup timing:
+    FAIL
+
+Measured post-route timing:
+
+    WNS = -0.364 ns
+    TNS = -171.361 ns
+    WHS = +0.022 ns
+    THS = 0.000 ns
+
+Approximate equivalent failing period:
+
+    10.364 ns
+
+Approximate corresponding frequency:
+
+    ~96.5 MHz
+
+The target clock was NOT relaxed.
+Instead, the physical critical path was investigated.
+
+
+===============================================================================
+7. TIMING ROOT-CAUSE ANALYSIS
+===============================================================================
+
+The critical path was located inside qnn_accel.
+
+Critical multiplier identified in the implementation:
+
+    mul_64ns_66ns_129_2_1
+
+Timing-path characteristics:
+
+    Requirement          : 10.000 ns
+    Data Path Delay      : 9.054 ns
+    Logic contribution   : 6.757 ns  (~74.6%)
+    Route contribution   : 2.297 ns  (~25.4%)
+
+The source-level expression was:
+
+    const size_t wi =
+        ((((size_t)oc * 3u + ky) * 3u + kx) * cin) + ic;
+
+On the Windows HLS host, size_t is 64-bit.
+
+This caused a bounded weight address calculation to be implemented with
+unnecessarily wide arithmetic.
+
+The largest required weight index is in Conv3:
+
+    64 output channels
+      x 3
+      x 3
+      x 32 input channels
+      = 18,432 weights
+
+Maximum index:
+
+    18,431
+
+Therefore, 64-bit index arithmetic was unnecessary.
+
+Minimal source correction:
+
+    const uint32_t wi =
+        (((oc * 3u + ky) * 3u + kx) * cin) + ic;
+
+This change:
+
+    - did NOT change network topology
+    - did NOT change INT8/INT32 numeric behavior
+    - did NOT change DMA
+    - did NOT change AXI interfaces
+    - did NOT change PAR_MAC
+    - did NOT change target clock
+    - did NOT change model semantics
+
+It only removed unnecessary address-arithmetic width.
+
+Post-fix HLS inspection confirmed that the old wide 64-bit address multiplier
+disappeared while the actual neural-network MAC multipliers remained.
+
+
+===============================================================================
+8. FINAL P8 IDX32 PHYSICAL IMPLEMENTATION
+===============================================================================
+
+Final implementation directory:
+
+    D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8_idx32
+
+Flow status:
+
++------------------------------+---------+
+| Stage                        | Result  |
++------------------------------+---------+
+| HLS rebuild                  | PASS    |
+| Full synthesis               | PASS    |
+| Placement                    | PASS    |
+| Physical optimization        | PASS    |
+| Routing                      | PASS    |
+| Timing constraints           | PASS    |
+| Bitstream                    | PASS    |
+| XSA                          | PASS    |
++------------------------------+---------+
+
+Routing integrity:
+
+    Failed nets          : 0
+    Unrouted nets        : 0
+    Partially routed     : 0
+    Node overlaps        : 0
+    Unconstrained EPs    : 0
+
+Final timing:
+
++----------------------+-------------+
+| Metric               | Result      |
++----------------------+-------------+
+| WNS                  | +0.209 ns   |
+| TNS                  | 0.000 ns    |
+| WHS                  | +0.033 ns   |
+| THS                  | 0.000 ns    |
++----------------------+-------------+
+
+WNS improvement versus P8 initial:
+
+    -0.364 ns  ->  +0.209 ns
+    improvement = +0.573 ns
+
+Final routing utilization:
+
+    Global vertical routing   : 10.3252%
+    Global horizontal routing : 12.1461%
+
+Final route task elapsed:
+
+    ~1 min 41 s
+
+Bitstream generation elapsed:
+
+    26 s
+
+Recorded additional implementation times:
+
+    impl_1 wait_on_runs       : 6 min 47 s
+    report_timing_summary     : 9 s
+    report_drc                : 6 s
+    write_hw_platform         : 9 s
+
+
+===============================================================================
+9. FINAL RESOURCE UTILIZATION
+===============================================================================
+
+Project limits:
+
+    LUT          <= 70%
+    FF           <= 70%
+    BRAM Tile    <= 75%
+    DSP          <= 80%
+
+Measured final implementation:
+
++----------------------+-------------+-------------+-----------+---------+
+| Resource             | Used        | Available   | Util.     | Result  |
++----------------------+-------------+-------------+-----------+---------+
+| Slice LUT            | 22,113      | 53,200      | 41.57%    | PASS    |
+| LUT as Logic         | 21,051      | 53,200      | 39.57%    | PASS    |
+| Registers            | 19,621      | 106,400     | 18.44%    | PASS    |
+| Block RAM Tile       | 38.5        | 140         | 27.50%    | PASS    |
+| DSP                  | 77          | 220         | 35.00%    | PASS    |
++----------------------+-------------+-------------+-----------+---------+
+
+Detailed BRAM primitive use:
+
+    RAMB36/FIFO : 24
+    RAMB18      : 29
+
+Final bitstream-flow DRC:
+
+    Errors             : 0
+    Critical Warnings  : 0
+    Warnings           : 176
+    Advisories         : 4
+
+Observed warning families included:
+
+    DPIP-1
+    DPOP-1
+    DPOP-2
+
+These were treated as QoR/pipelining advisories and not functional failures.
+
+
+===============================================================================
+10. HLS TIMING ESTIMATE VERSUS PHYSICAL TIMING
+===============================================================================
+
+Recorded HLS estimate:
+
+    Estimated period : ~9.512 ns
+    Estimated Fmax   : ~105.12 MHz
+
+This estimate was not accepted as physical signoff.
+
+Evidence:
+
+    HLS estimate suggested >100 MHz capability,
+    but the first P8 physical implementation failed 100 MHz timing with
+    WNS = -0.364 ns.
+
+Only post-route timing was used for the hardware freeze.
+
+Final physical signoff:
+
+    100 MHz : PASS
+    WNS     : +0.209 ns
+
+
+===============================================================================
+11. NUMERIC VERIFICATION
+===============================================================================
+
+11.1 Golden Primitive Unit Tests
+-------------------------------------------------------------------------------
+
+Tests:
+
+    - input quantization endpoints
+    - symmetric rounding
+    - requantization saturation + ReLU
+    - pooling + GAP
+
+Result:
+
+    4 / 4 PASS
+
+Recorded runtime:
+
+    0.003 s
+
+
+11.2 Numeric Edge Test
+-------------------------------------------------------------------------------
+
+Direct edge cases exercised:
+
+Rounding:
+    +0.5              ->  1
+    +1.5              ->  2
+    -0.5              -> -1
+    -1.5              -> -2
+    positive shift
+    negative shift
+    zero shift
+
+Requantization:
+    +127 boundary
+    -128 boundary
+    positive saturation
+    negative saturation
+    ReLU negative clamp
+    positive tie
+    negative tie
+    positive multiplier case
+    negative multiplier case
+    INT32_MAX saturation
+    INT32_MIN saturation
+
+GAP:
+    zero
+    +127
+    -128
+    +0.5 tie
+    -0.5 tie
+
+Representative MAC arithmetic:
+    max positive products
+    near INT32_MAX
+    negative products
+    near INT32_MIN
+
+Result:
+
+    NUMERIC EDGE TEST: PASS
+    CSim errors: 0
+
+Recorded CSim elapsed:
+
+    1.467 s
+
+Recorded total elapsed:
+
+    3.185 s
+
+Important scope note:
+
+    The direct MAC edge helper is a representative arithmetic probe.
+    Full-model and first-layer Golden regressions independently verify the
+    actual qnn_core data path.
+
+
+11.3 Large Deterministic Numerical Regression
+-------------------------------------------------------------------------------
+
+Configurations:
+
+    Config A
+    Config B
+
+Per configuration:
+
+    Full-model vectors : 1,000
+    Conv1 vectors      : 100
+
+Results:
+
+    Config A full mismatch  : 0
+    Config A Conv1 mismatch : 0
+
+    Config B full mismatch  : 0
+    Config B Conv1 mismatch : 0
+
+Total exact full-model comparisons:
+
+    2,000
+
+Conv1 output tensor dimensions:
+
+    32 x 32 x 16 = 16,384 INT8 values
+
+Total Conv1 tensors:
+
+    200
+
+Total Conv1 scalar comparisons:
+
+    3,276,800
+
+Mismatch count:
+
+    0
+
+Recorded work_cycles:
+
+    min = 1,401,088
+    max = 1,401,088
+
+IMPORTANT:
+
+    work_cycles is NOT measured FPGA latency.
+
+Recorded CSim time:
+
+    99.422 s
+
+Recorded total Vitis HLS time:
+
+    100.976 s
+
+Interpretation:
+
+    Full integer numerical consistency against the independent Golden model
+    is strongly verified for two runtime-loadable configurations.
+
+
+===============================================================================
+12. C/RTL CO-SIMULATION
+===============================================================================
+
+12.1 Original Representative RTL Co-Simulation
+-------------------------------------------------------------------------------
+
+Result:
+
+    C testbench             : PASS
+    RTL transactions        : 7 / 7 PASS
+    C post-check            : PASS
+    C/RTL CoSim             : PASS
+    Max stream depth        : 3036
+
+Recorded XSIM wall time:
+
+    00:33:27
+
+Recorded cosim_design elapsed:
+
+    2068.74 s
+
+Recorded total Vitis HLS elapsed:
+
+    2070.28 s
+
+
+12.2 Expanded Fault / Control RTL Co-Simulation
+-------------------------------------------------------------------------------
+
+Covered behavior:
+
+    - Config A
+    - Config B
+    - A -> B -> A reload
+    - INFER before LOAD_CONFIG
+    - illegal / unknown command
+    - inference config-version mismatch
+    - wrong input descriptor length
+    - wrong output descriptor length
+    - SOFT_RESET
+    - malformed TLAST
+    - deterministic Golden output for exercised A/B transactions
+
+Result:
+
+    RTL transactions   : 16 / 16 PASS
+    C post-check       : PASS
+    Max stream depth   : 3036
+    C/RTL CoSim        : PASS
+
+Recorded XSIM wall time:
+
+    00:55:05
+
+Recorded cosim_design elapsed:
+
+    3351.63 s
+
+Recorded total Vitis HLS elapsed:
+
+    3353.57 s
+
+IMPORTANT:
+
+    The XSIM simulated timestamp and simulator wall-clock time are NOT
+    hardware inference latency.
+
+
+===============================================================================
+13. RTL AXI4-STREAM BACKPRESSURE TEST
+===============================================================================
+
+Purpose:
+
+    Prove that intermittent downstream TREADY deassertion does not cause:
+
+        - output data loss
+        - output corruption
+        - output reordering
+        - TLAST corruption
+        - deadlock
+
+The test was performed on a COPY of the generated RTL simulation environment.
+Frozen source files were not modified.
+
+Backpressure pattern:
+
+    4 cycles allow / 3 cycles stall
+    repeated deterministically
+
+The generated sink was adjusted in the copied test environment so FIFO writes
+occur only on a true AXI4-Stream handshake:
+
+    TVALID && TREADY
+
+RTL result:
+
+    Transactions complete : 16 / 16
+    XSIM exit code         : 0
+    $finish reached        : YES
+    Deadlock               : NO
+
+Final observed counters:
+
+    stall_cycles = 1319
+    handshakes   = 1542
+
+Therefore:
+
+    Real TREADY backpressure was exercised while TVALID was active.
+
+Output files were compared byte-for-byte and SHA256-to-SHA256 against the
+non-stalled RTL baseline.
+
++----------------------+--------+--------------------------------------------------------------+
+| AXIS Component       | Result | SHA256                                                       |
++----------------------+--------+--------------------------------------------------------------+
+| TDATA                | PASS   | 5BA9DFE9F9FDA84C83C8B8AB86751EE50AF0A4B80ED11C7A2856782215F9386E |
+| TKEEP                | PASS   | 508E998AF265A991DB80D15E7977263636D94E9266F0334E75E1F730CBA0E6AD |
+| TLAST                | PASS   | 50D7AD645D863456EE1C55E664B10D1FCF77ECA0FB95F4EA24C78C33157EA347 |
+| TSTRB                | PASS   | 508E998AF265A991DB80D15E7977263636D94E9266F0334E75E1F730CBA0E6AD |
++----------------------+--------+--------------------------------------------------------------+
+
+File sizes:
+
+    TDATA : 31,607 bytes
+    TKEEP : 10,019 bytes
+    TLAST :  8,477 bytes
+    TSTRB : 10,019 bytes
+
+Final conclusion:
+
+    T-HLS-007 AXI4-Stream backpressure : PASS
+
+
+===============================================================================
+14. CONFIGURATION ROBUSTNESS
+===============================================================================
+
+A dedicated CSim robustness test was executed using the real qnn_core
+configuration loader and a valid Config A snapshot.
+
+The test verified rejection of:
+
+    - wrong QCFG magic
+    - wrong QCFG format version
+    - wrong requested config version
+    - zero config version
+    - header-declared size mismatch
+    - wrong layer count
+    - CRC-corrupted payload
+    - truncated config
+    - oversized config
+    - config larger than maximum allowed size
+
+After each rejected configuration:
+
+    - qnn_core_state_t remained byte-for-byte equal to the valid snapshot
+    - Config A remained active
+    - inference output remained equal to the Config A baseline
+
+Result:
+
+    CONFIG ROBUSTNESS TEST : PASS
+    Atomic preservation    : PASS
+
+Interpretation:
+
+    Invalid configuration data is rejected before replacing the active valid
+    model for the tested failure modes.
+
+
+===============================================================================
+15. HARDWARE-FREE REAL-CAMERA END-TO-END TEST
+===============================================================================
+
+Purpose:
+
+    Exercise the real host preprocessing path and real ARM temporal code in one
+    final laptop-only integration chain.
+
+Executed chain:
+
+    real camera frame
+        ->
+    FaceROI
+        ->
+    64x64x3 RGB uint8 contract
+        ->
+    independent Golden INT8 CNN
+        ->
+    3 logits
+        ->
+    stable softmax
+        ->
+    real 02_arm_ps/src/temporal.c logic
+        ->
+    temporal decision
+
+Observed result:
+
+    Camera frame         : PASS
+    FaceROI              : PASS
+    RGB contract         : PASS
+    ROI quality          : 0.9398053547915289
+    ROI geometry         : (357, 91, 280, 280)
+
+Golden INT8 logits:
+
+    [0, 3, -2]
+
+Softmax probabilities:
+
+    alert          : 0.047123416524664154
+    low_vigilant   : 0.9464991225528937
+    drowsy         : 0.006377460922442298
+
+ARM temporal:
+
+    TEMPORAL E2E: PASS
+    level = 0
+
+Final result:
+
+    FINAL HARDWARE-FREE E2E: PASS
+
+Scope:
+
+    This proves host-preprocess -> quantized reference inference ->
+    probability conversion -> production temporal-code integration.
+
+It does NOT claim that the live camera frame was passed through a physical FPGA
+or live RTL simulator in this test. RTL equivalence was established separately.
+
+
+===============================================================================
+16. HOST / SOFTWARE VERIFICATION SUMMARY
+===============================================================================
+
++------------------------------------------------------+---------+
+| Verification Item                                    | Result  |
++------------------------------------------------------+---------+
+| Host test suite, 24 tests                            | PASS    |
+| Python <-> C protocol                                | PASS    |
+| Portable QCFG core                                   | PASS    |
+| Golden primitive tests                               | PASS    |
+| Numeric edge cases                                   | PASS    |
+| 1000-vector full-model regression, Config A          | PASS    |
+| 1000-vector full-model regression, Config B          | PASS    |
+| 100-vector Conv1 regression, Config A                | PASS    |
+| 100-vector Conv1 regression, Config B                | PASS    |
+| Representative C/RTL CoSim                           | PASS    |
+| Expanded 16/16 fault/control RTL CoSim               | PASS    |
+| RTL output backpressure                              | PASS    |
+| Config robustness / atomic preservation              | PASS    |
+| Real-camera hardware-free E2E                        | PASS    |
++------------------------------------------------------+---------+
+
+
+===============================================================================
+17. DMA LOOPBACK BRING-UP DESIGN
+===============================================================================
+
+A separate AXI DMA loopback design was built as a physical bring-up tool.
+
+Vivado result:
+
+    Synthesis        : PASS
+    Implementation   : PASS
+    Timing           : PASS
+    Bitstream        : PASS
+    XSA              : PASS
+
+XSA:
+
+    D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/
+    zqnn_dma_loopback.xsa
+
+Bare-metal test source:
+
+    03_fpga_pl/tests/dma_loopback_baremetal.c
+
+Built ELF:
+
+    D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/dma_loopback/
+    vitis_ws/dma_loopback/Debug/dma_loopback.elf
+
+Test-buffer size:
+
+    12,288 bytes
+
+Expected board outputs:
+
+    DMA polling 12288-byte loopback: PASS
+    DMA interrupt 12288-byte loopback: PASS
+
+Current physical status:
+
+    Polling loopback   : BLOCKED
+    Interrupt loopback : BLOCKED
+
+Reason:
+
+    Physical board execution was not performed in the laptop-only verification
+    phase.
+
+
+===============================================================================
+18. VERIFICATION MATRIX
+===============================================================================
+
++-------------+------------------------------------------------------------+---------+
+| ID          | Requirement                                                | Status  |
++-------------+------------------------------------------------------------+---------+
+| T-NUM-001   | Quant/dequant endpoints, zero, ties, saturation            | PASS    |
+| T-NUM-002   | INT8 MAC / INT32 accumulation edge behavior                | PASS    |
+| T-NUM-003   | Requant multiplier/shift/ties/saturation                   | PASS    |
+| T-NUM-004   | Conv layout/padding behavior through Golden regressions    | PASS    |
+| T-NUM-005   | Pool / GAP / FC numeric behavior                           | PASS*   |
+| T-NUM-006   | >=1000 integer validation frames, zero mismatch            | PASS    |
+| T-HLS-001   | Command/parser fault behavior                              | PASS*   |
+| T-HLS-002   | Config loader robustness / CRC / atomic preservation       | PASS    |
+| T-HLS-003   | First-layer Conv/ReLU/Pool, >=100 vectors                  | PASS    |
+| T-HLS-004   | Full Tiny-CNN, >=1000 vectors                              | PASS    |
+| T-HLS-005   | Multiple configs without resynthesis                       | PASS    |
+| T-HLS-006   | INFER-before-config / reset / busy-load behavior           | PARTIAL |
+| T-HLS-007   | Intermittent AXIS TREADY backpressure                      | PASS    |
++-------------+------------------------------------------------------------+---------+
+
+Notes:
+
+    * T-NUM-005:
+      Pool/GAP are directly edge-tested and full-model regression covers FC.
+      The complete network Golden regression complements component-level tests.
+
+    * T-HLS-001:
+      Command faults, malformed TLAST, and descriptor size errors are covered.
+      A physically short stream that intentionally starves a blocking read was
+      not used as a required freeze test because it can intentionally hang
+      without a dedicated watchdog environment.
+
+    * T-HLS-006:
+      INFER-before-config and SOFT_RESET are covered.
+      A truly concurrent LOAD_CONFIG-while-busy transaction is not fully proven
+      because the HLS top-level call structure used in these tests is blocking.
+
+
+===============================================================================
+19. DESIGN-SPACE / FAILURE HISTORY
+===============================================================================
+
+The final hardware was not selected from a single successful build.
+The following sequence was measured:
+
++------------------+------------------------+----------------------+------------------+
+| Design Point     | Physical Fit           | 100 MHz Timing       | Final Outcome    |
++------------------+------------------------+----------------------+------------------+
+| P16              | FAIL, LUT overcapacity | N/A                  | Rejected         |
+| P8 initial       | PASS                   | FAIL, WNS -0.364 ns  | Rejected         |
+| P8 idx32         | PASS                   | PASS, WNS +0.209 ns  | FROZEN           |
++------------------+------------------------+----------------------+------------------+
+
+Engineering sequence:
+
+    1. Build high-parallelism P16.
+    2. Confirm HLS success.
+    3. Observe physical LUT overcapacity.
+    4. Keep failure as DSE evidence.
+    5. Move to P8.
+    6. Confirm physical fit.
+    7. Observe post-route 100 MHz timing failure.
+    8. Trace physical critical path.
+    9. Identify unnecessary 64-bit size_t weight-index arithmetic.
+   10. Bound weight index to uint32_t.
+   11. Re-run HLS.
+   12. Confirm old wide multiplier is removed.
+   13. Re-run full Vivado implementation.
+   14. Close timing at 100 MHz.
+   15. Generate final bitstream and XSA.
+   16. Re-run numerical, RTL fault, backpressure, config, and E2E evidence.
+
+This sequence is a strong engineering/research result because the final design
+choice is supported by both negative and positive physical evidence.
+
+
+===============================================================================
+20. FINAL FROZEN ARTIFACTS
+===============================================================================
+
+Final bitstream:
+
+    D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8_idx32/
+    zqnn_system_wrapper.bit
+
+Final hardware platform:
+
+    D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/system_p8_idx32/
+    zqnn_system.xsa
+
+Final reports:
+
+    .../reports/timing_summary.rpt
+    .../reports/utilization_impl.rpt
+    .../reports/drc.rpt
+
+
+20.1 Recorded SHA256 Freeze Hashes
+-------------------------------------------------------------------------------
+
+qnn_core.cpp
+    DD65A4E4301BA7BA6ECDAA0CA96C26067C1E066C1214382605CDA124904FDDD1
+
+qnn_core.hpp
+    6F81A99B877C858E80A8CBED4B4E9E826128F69DB7BAFD18629833F11F05C5E9
+
+qnn_accel.cpp
+    CA27EA25A273166C9B3A10BCA025B9FFC68AD678BEA88A2D5BC2CD93D63ACFF4
+
+qnn_accel.hpp
+    7852BCA52ECFC02895BB63CC24FB13650BA874845CFEC5B7C3E7F950C6D7F761
+
+zqnn_system_wrapper.bit
+    34A382168ACACA2B0B1B9A80BB1AA5137049D84724ABD2B92A607876839195DA
+
+zqnn_system.xsa
+    EBF96F9774CE00810D1613C4E2F43676BD0B65BBB82E5B69058ED1DF4454B1A9
+
+timing_summary.rpt
+    1A1988EC6AA07FE11469EA3E866A34CCBBDFAA6C0B170E4CDD6CF415DB1A12E2
+
+utilization_impl.rpt
+    2D2C040E50D91C9F972DFB0441ABA089F42AC96E4649886C6F00B71CEFAD0984
+
+drc.rpt
+    56738E45C4937F4DE4CEBD3106EDE98533E9F9E9BC8474309BC3CF398B7ACEE6
+
+
+20.2 Freeze Meaning
+-------------------------------------------------------------------------------
+
+The hashes above form the reproducibility identity of the current frozen
+hardware baseline.
+
+Any change to a frozen source file or implementation artifact SHALL be treated
+as a new hardware revision and SHALL require a new verification record.
+
+
+===============================================================================
+21. FROZEN VERSUS NON-FROZEN SCOPE
+===============================================================================
+
+21.1 Frozen
+-------------------------------------------------------------------------------
+
+The following are frozen for the current hardware baseline:
+
+    - qnn_core computational implementation
+    - qnn_accel wrapper behavior
+    - qnn_accel interface contract
+    - QNN_PAR_MAC = 8
+    - INT8 / INT32 numeric contract
+    - rounding and saturation behavior
+    - QCFG format assumptions used by this implementation
+    - fixed CNN computational envelope
+    - AXI4-Stream width = 64 bit
+    - AXI DMA Simple Mode architecture
+    - PS GP0 control / HP0 data topology
+    - 100 MHz PL clock target
+    - final P8 idx32 source-level timing fix
+    - final Vivado block-design implementation represented by the bitstream/XSA
+
+
+21.2 Not Frozen as Final Scientific Result
+-------------------------------------------------------------------------------
+
+The following are intentionally NOT frozen as final paper results:
+
+    - final trained model weights
+    - final fatigue classification accuracy
+    - final Macro-F1
+    - final confusion matrix
+    - board-measured latency
+    - board-measured throughput
+    - board-measured power
+    - board-measured energy per inference
+    - board thermal results
+    - PS-only versus PS+PL measured speedup
+    - one-hour board stability result
+
+
+===============================================================================
+22. CHANGE CONTROL AFTER FREEZE
+===============================================================================
+
+A frozen source or hardware artifact should be changed ONLY if one of these is
+demonstrated:
+
+    1. Reproducible functional bug.
+    2. Physical-board blocker that cannot be solved in PS/software/integration.
+    3. Numeric mismatch against the frozen contract.
+    4. AXI protocol defect.
+    5. Timing failure after a required implementation/environment change.
+    6. A paper-critical reproducibility issue.
+
+Before any frozen modification:
+
+    - archive current hashes
+    - record the exact failing evidence
+    - identify the smallest possible change
+    - state affected interfaces
+    - state affected tests
+    - avoid unrelated refactoring
+
+After any frozen modification, at minimum re-run:
+
+    - HLS CSim
+    - targeted numerical regression
+    - HLS synthesis
+    - representative RTL CoSim
+    - Vivado synthesis
+    - place/route
+    - timing report
+    - utilization report
+    - bitstream generation
+    - XSA generation
+
+If the change affects AXI streaming:
+
+    - re-run the backpressure test
+
+If the change affects configuration loading:
+
+    - re-run config robustness
+
+If the change affects numeric operations:
+
+    - re-run edge tests and full 1000-vector regression
+
+
+===============================================================================
+23. BOARD-DEPENDENT WORK REMAINING
+===============================================================================
+
+These are the main remaining validation items and are not laptop-test gaps.
+
++------------------------------------------------------+---------+
+| Item                                                 | Status  |
++------------------------------------------------------+---------+
+| Physical DMA polling loopback                        | BLOCKED |
+| Physical DMA interrupt loopback                      | BLOCKED |
+| On-board bit-exact inference                         | BLOCKED |
+| FPGA latency p50 / p95 / p99                         | BLOCKED |
+| Valid inference/s                                    | BLOCKED |
+| End-to-end latency p95                               | BLOCKED |
+| ARM CPU load                                         | BLOCKED |
+| PS-only vs PS+PL speedup                             | BLOCKED |
+| Power                                                | BLOCKED |
+| Energy / inference                                   | BLOCKED |
+| Thermal behavior                                     | BLOCKED |
+| One-hour soak                                        | BLOCKED |
+| Final trained-model Accuracy / Macro-F1              | BLOCKED |
++------------------------------------------------------+---------+
+
+Project-level acceptance targets reserved for board testing:
+
+    Valid inference throughput  >= 15 inference/s
+    FPGA job p95               <= 50 ms
+    End-to-End p95             <= 200 ms
+    Post-route WNS             >= 0 ns at 100 MHz
+    Stable runtime             >= 1 hour
+
+The post-route timing requirement is already PASS.
+The performance/stability requirements require physical measurement.
+
+
+===============================================================================
+24. PUBLICATION-SAFE CLAIMS FROM CURRENT EVIDENCE
+===============================================================================
+
+The following claims are supported by the current evidence:
+
+    - A runtime-configurable INT8 CNN accelerator was implemented on XC7Z020.
+    - Model parameters can be loaded at runtime without resynthesis.
+    - Config A -> B -> A reload was verified.
+    - The design uses deterministic INT8 activation/weight arithmetic with
+      INT32 accumulation.
+    - Full-model integer regression produced zero mismatches for 1,000 vectors
+      per configuration across two configurations.
+    - First-layer regression produced zero mismatches for 100 vectors per
+      configuration.
+    - Representative and expanded C/RTL CoSimulation passed.
+    - A dedicated RTL TREADY-stall test preserved TDATA, TKEEP, TSTRB and TLAST
+      byte-for-byte while completing without deadlock.
+    - A higher-parallelism P16 design failed physical fit due to LUT pressure.
+    - The first P8 implementation physically fit but failed 100 MHz timing.
+    - A bounded index-width correction removed unnecessary wide address
+      arithmetic.
+    - The final P8 idx32 implementation closed 100 MHz timing with
+      WNS = +0.209 ns.
+    - Final resource use is well below the project-defined limits.
+    - Bitstream and XSA generation completed successfully.
+    - Real-camera preprocessing and production ARM temporal logic were
+      integrated successfully in a hardware-free E2E test.
+
+The following claims are NOT yet supported:
+
+    - measured FPGA latency <= 50 ms
+    - measured E2E p95 <= 200 ms
+    - >=15 measured inference/s
+    - measured energy efficiency
+    - measured speedup over PS-only inference
+    - one-hour physical stability
+    - final fatigue-model accuracy or Macro-F1
+
+
+===============================================================================
+25. FINAL VERIFICATION SUMMARY
+===============================================================================
+
++------------------------------------------------------+----------------------+
+| Category                                             | Final Status         |
++------------------------------------------------------+----------------------+
+| Numeric contract                                     | PASS                 |
+| Golden equivalence                                   | PASS                 |
+| Runtime model configurability                        | PASS                 |
+| RTL functional equivalence                           | PASS                 |
+| RTL fault/control behavior                           | PASS                 |
+| RTL AXIS backpressure                                | PASS                 |
+| Config robustness                                    | PASS                 |
+| Physical FPGA resource fit                           | PASS                 |
+| 100 MHz post-route timing                            | PASS                 |
+| Bitstream generation                                 | PASS                 |
+| XSA generation                                       | PASS                 |
+| Real-camera hardware-free integration                | PASS                 |
+| Physical DMA                                         | BLOCKED              |
+| Measured FPGA performance                            | BLOCKED              |
+| Power / thermal                                      | BLOCKED              |
+| 1-hour physical soak                                 | BLOCKED              |
+| Final trained-model scientific metrics               | BLOCKED              |
++------------------------------------------------------+----------------------+
+
+
+===============================================================================
+26. FINAL FREEZE SIGN-OFF
+===============================================================================
+
+Final hardware baseline:
+
+    P8 idx32
+    XC7Z020-2CLG400I
+    QNN_PAR_MAC = 8
+    100 MHz
+    AXI4-Stream 64-bit
+    AXI DMA Simple Mode
+    INT8 weights / activations
+    INT32 accumulator
+    Runtime-loadable QCFG model parameters
+
+Final physical timing:
+
+    WNS = +0.209 ns
+    TNS = 0.000 ns
+    WHS = +0.033 ns
+    THS = 0.000 ns
+
+Final major resources:
+
+    Slice LUT = 41.57%
+    Registers = 18.44%
+    BRAM Tile = 27.50%
+    DSP       = 35.00%
+
+Final implementation artifacts:
+
+    Bitstream : PASS
+    XSA       : PASS
+
+Final laptop-side verification:
+
+    PASS
+
+Hardware freeze decision:
+
+    ===============================================================
+    =  ZYNQ QNN P8 IDX32 HARDWARE BASELINE: FROZEN / APPROVED    =
+    ===============================================================
+
+Recommended rule from this point forward:
+
+    Do not modify the frozen PL/HLS implementation for cleanup, style,
+    speculative optimization, or warning reduction.
+
+    Only reopen the hardware if physical-board evidence demonstrates a
+    reproducible blocker or correctness defect.
+
+
+===============================================================================
+27. SOURCE EVIDENCE USED TO BUILD THIS FREEZE REPORT
+===============================================================================
+
+This report consolidates recorded project evidence from:
+
+    - Zynq_QNN_Verification_Evidence_Log_2026-09-28.txt
+    - Zynq_QNN_Project_Technical_History_2026-09-28_FA.txt
+    - Pasted text(20260928-171621).txt        [numeric edge test]
+    - Pasted text(20260928-191548).txt        [QCFG loader inspection]
+    - Pasted text(20260928-192021).txt        [preprocess / temporal inspection]
+    - prior C/RTL CoSim logs
+    - final P8 idx32 Vivado timing/utilization/DRC logs
+    - dedicated RTL backpressure run and SHA256 comparison
+    - final configuration robustness run
+    - final real-camera hardware-free E2E run
+
+No board-level measurement was invented or inferred from simulator timing.
+
+END OF HARDWARE FREEZE REPORT
+===============================================================================

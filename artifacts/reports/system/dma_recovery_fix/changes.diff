@@ -1,0 +1,1677 @@
+--- before/code/02_arm_ps/src/accelerator_runtime.c
++++ after/code/02_arm_ps/src/accelerator_runtime.c
+@@ -1,413 +1,514 @@
+-#include "accelerator_runtime.h"
+-
+-#include <string.h>
+-
+-#if !ZQNN_ACCEL_STUB && defined(ZQNN_PLATFORM_VITIS)
+-#include "xaxidma.h"
+-#include "xil_cache.h"
+-#include "xil_exception.h"
+-#include "xparameters.h"
+-#include "xqnn_accel.h"
+-#include "xscugic.h"
+-#include "xtime_l.h"
+-
+-#ifndef ZQNN_DMA_DEVICE_ID
+-#define ZQNN_DMA_DEVICE_ID XPAR_AXIDMA_0_DEVICE_ID
+-#endif
+-#ifndef ZQNN_ACCEL_DEVICE_ID
+-#define ZQNN_ACCEL_DEVICE_ID XPAR_QNN_ACCEL_0_DEVICE_ID
+-#endif
+-#ifndef ZQNN_GIC_DEVICE_ID
+-#if defined(XPAR_SCUGIC_SINGLE_DEVICE_ID)
+-#define ZQNN_GIC_DEVICE_ID XPAR_SCUGIC_SINGLE_DEVICE_ID
+-#else
+-#define ZQNN_GIC_DEVICE_ID XPAR_SCUGIC_0_DEVICE_ID
+-#endif
+-#endif
+-#ifndef ZQNN_DMA_MM2S_IRQ_ID
+-#define ZQNN_DMA_MM2S_IRQ_ID XPAR_FABRIC_AXI_DMA_0_MM2S_INTROUT_INTR
+-#endif
+-#ifndef ZQNN_DMA_S2MM_IRQ_ID
+-#define ZQNN_DMA_S2MM_IRQ_ID XPAR_FABRIC_AXI_DMA_0_S2MM_INTROUT_INTR
+-#endif
+-#ifndef ZQNN_ACCEL_IRQ_ID
+-#define ZQNN_ACCEL_IRQ_ID XPAR_FABRIC_QNN_ACCEL_0_INTERRUPT_INTR
+-#endif
+-
+-#define IRQ_MM2S_DONE  (1u << 0)
+-#define IRQ_S2MM_DONE  (1u << 1)
+-#define IRQ_ACCEL_DONE (1u << 2)
+-#define IRQ_ALL_DONE   (IRQ_MM2S_DONE | IRQ_S2MM_DONE | IRQ_ACCEL_DONE)
+-
+-static XAxidma g_dma;
+-static XQnn_accel g_accel;
+-static XScuGic g_gic;
+-static volatile uint32_t g_done_flags;
+-static volatile uint32_t g_dma_error;
+-static uint32_t g_cached_config_version;
+-static size_t g_cached_config_bytes;
+-static uint8_t g_config[ZQNN_MAX_PAYLOAD_BYTES] __attribute__((aligned(64)));
+-
+-static uint64_t hw_now_us(void) {
+-    XTime ticks;
+-    XTime_GetTime(&ticks);
+-    return (uint64_t)((ticks * 1000000ull) / COUNTS_PER_SECOND);
+-}
+-
+-static void dma_isr(void *ref) {
+-    int direction = (int)(intptr_t)ref;
+-    uint32_t irq = XAxidma_IntrGetIrq(&g_dma, direction);
+-    XAxidma_IntrAckIrq(&g_dma, irq, direction);
+-    if (irq & XAXIDMA_IRQ_ERROR_MASK) g_dma_error |= irq;
+-    if (irq & XAXIDMA_IRQ_IOC_MASK)
+-        g_done_flags |= direction == XAXIDMA_DMA_TO_DEVICE ? IRQ_MM2S_DONE : IRQ_S2MM_DONE;
+-}
+-
+-static void accel_isr(void *ref) {
+-    uint32_t irq;
+-    (void)ref;
+-    irq = XQnn_accel_InterruptGetStatus(&g_accel);
+-    XQnn_accel_InterruptClear(&g_accel, irq);
+-    if (irq & 1u) g_done_flags |= IRQ_ACCEL_DONE;
+-}
+-
+-static bool init_interrupts(void) {
+-    XScuGic_Config *cfg = XScuGic_LookupConfig(ZQNN_GIC_DEVICE_ID);
+-    if (!cfg || XScuGic_CfgInitialize(&g_gic, cfg, cfg->CpuBaseAddress) != XST_SUCCESS)
+-        return false;
+-    Xil_ExceptionInit();
+-    Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_INT,
+-                                 (Xil_ExceptionHandler)XScuGic_InterruptHandler, &g_gic);
+-    if (XScuGic_Connect(&g_gic, ZQNN_DMA_MM2S_IRQ_ID, dma_isr,
+-                        (void *)(intptr_t)XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS ||
+-        XScuGic_Connect(&g_gic, ZQNN_DMA_S2MM_IRQ_ID, dma_isr,
+-                        (void *)(intptr_t)XAXIDMA_DEVICE_TO_DMA) != XST_SUCCESS ||
+-        XScuGic_Connect(&g_gic, ZQNN_ACCEL_IRQ_ID, accel_isr, NULL) != XST_SUCCESS)
+-        return false;
+-    XScuGic_SetPriorityTriggerType(&g_gic, ZQNN_DMA_MM2S_IRQ_ID, 0xA0u, 0x3u);
+-    XScuGic_SetPriorityTriggerType(&g_gic, ZQNN_DMA_S2MM_IRQ_ID, 0xA0u, 0x3u);
+-    XScuGic_SetPriorityTriggerType(&g_gic, ZQNN_ACCEL_IRQ_ID, 0xA0u, 0x3u);
+-    XScuGic_Enable(&g_gic, ZQNN_DMA_MM2S_IRQ_ID);
+-    XScuGic_Enable(&g_gic, ZQNN_DMA_S2MM_IRQ_ID);
+-    XScuGic_Enable(&g_gic, ZQNN_ACCEL_IRQ_ID);
+-    Xil_ExceptionEnable();
+-    return true;
+-}
+-
+-static bool reset_dma(void) {
+-    uint64_t deadline = hw_now_us() + ZQNN_DMA_TIMEOUT_US;
+-    XAxidma_Reset(&g_dma);
+-    while (!XAxidma_ResetIsDone(&g_dma))
+-        if (hw_now_us() >= deadline) return false;
+-    return true;
+-}
+-
+-static zqnn_accel_status_code_t map_hw_status(uint32_t status) {
+-    if (status == 0u) return ZQNN_ACCEL_OK;
+-    if (status == 1u || status == 4u || status == 5u || status == 7u)
+-        return ZQNN_ACCEL_ERR_CONFIG;
+-    if (status == 2u) return ZQNN_ACCEL_ERR_BUSY;
+-    if (status == 6u) return ZQNN_ACCEL_ERR_OUTPUT;
+-    return ZQNN_ACCEL_ERR_INTERNAL;
+-}
+-
+-static void set_command(uint32_t command, uint64_t job_id, uint32_t config_version,
+-                        uint32_t input_bytes, uint32_t output_bytes) {
+-    XQnn_accel_Set_command(&g_accel, command);
+-    XQnn_accel_Set_job_id(&g_accel, job_id);
+-    XQnn_accel_Set_config_version(&g_accel, config_version);
+-    XQnn_accel_Set_input_bytes(&g_accel, input_bytes);
+-    XQnn_accel_Set_output_bytes(&g_accel, output_bytes);
+-}
+-#endif
+-
+-static bool slot_processing(const zqnn_accel_slot_t *slot) {
+-    return slot->state != ZQNN_BUF_FREE && slot->state != ZQNN_BUF_PS_RESULT_READY;
+-}
+-
+-static bool any_in_use(const zqnn_accel_runtime_t *rt) {
+-    unsigned i;
+-    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
+-        if (rt->slots[i].state != ZQNN_BUF_FREE) return true;
+-    return false;
+-}
+-
+-bool zqnn_accel_init(zqnn_accel_runtime_t *rt) {
+-    if (!rt) return false;
+-    memset(rt, 0, sizeof(*rt));
+-#if ZQNN_ACCEL_STUB
+-    rt->state = ZQNN_ACCEL_IDLE;
+-    return true;
+-#elif defined(ZQNN_PLATFORM_VITIS)
+-    XAxidma_Config *dma_cfg = XAxidma_LookupConfig(ZQNN_DMA_DEVICE_ID);
+-    XQnn_accel_Config *accel_cfg = XQnn_accel_LookupConfig(ZQNN_ACCEL_DEVICE_ID);
+-    if (!dma_cfg || !accel_cfg ||
+-        XAxidma_CfgInitialize(&g_dma, dma_cfg) != XST_SUCCESS || XAxidma_HasSg(&g_dma) ||
+-        XQnn_accel_CfgInitialize(&g_accel, accel_cfg) != XST_SUCCESS || !init_interrupts()) {
+-        rt->state = ZQNN_ACCEL_FAULT;
+-        return false;
+-    }
+-    XAxidma_IntrDisable(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DMA_TO_DEVICE);
+-    XAxidma_IntrDisable(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
+-    XAxidma_IntrEnable(&g_dma, XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK,
+-                       XAXIDMA_DMA_TO_DEVICE);
+-    XAxidma_IntrEnable(&g_dma, XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK,
+-                       XAXIDMA_DEVICE_TO_DMA);
+-    XQnn_accel_InterruptEnable(&g_accel, 1u);
+-    XQnn_accel_InterruptGlobalEnable(&g_accel);
+-    rt->state = ZQNN_ACCEL_IDLE;
+-    return true;
+-#else
+-    rt->state = ZQNN_ACCEL_FAULT;
+-    return false;
+-#endif
+-}
+-
+-bool zqnn_accel_load_config(zqnn_accel_runtime_t *rt, uint32_t config_version,
+-                            const void *config_blob, size_t config_bytes) {
+-    if (!rt || rt->state == ZQNN_ACCEL_FAULT || any_in_use(rt) || !config_version)
+-        return false;
+-#if ZQNN_ACCEL_STUB
+-    (void)config_blob;
+-    (void)config_bytes;
+-    rt->config_version = config_version;
+-    rt->config_loaded = true;
+-    return true;
+-#elif defined(ZQNN_PLATFORM_VITIS)
+-    uint64_t deadline;
+-    if (config_blob) {
+-        if (!config_bytes || config_bytes > sizeof(g_config)) return false;
+-        memcpy(g_config, config_blob, config_bytes);
+-        g_cached_config_bytes = config_bytes;
+-        g_cached_config_version = config_version;
+-    } else if (!g_cached_config_bytes || g_cached_config_version != config_version) {
+-        return false;
+-    }
+-    Xil_DCacheFlushRange((INTPTR)g_config, (u32)g_cached_config_bytes);
+-    g_done_flags = 0;
+-    g_dma_error = 0;
+-    set_command(2u, 0u, config_version, (uint32_t)g_cached_config_bytes, 0u);
+-    XQnn_accel_Start(&g_accel);
+-    if (XAxidma_SimpleTransfer(&g_dma, (UINTPTR)g_config, (u32)g_cached_config_bytes,
+-                               XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS) {
+-        (void)reset_dma();
+-        return false;
+-    }
+-    deadline = hw_now_us() + ZQNN_DMA_TIMEOUT_US;
+-    while ((XAxidma_Busy(&g_dma, XAXIDMA_DMA_TO_DEVICE) || !XQnn_accel_IsDone(&g_accel)) &&
+-           !g_dma_error) {
+-        if (hw_now_us() >= deadline) {
+-            ++rt->timeout_count;
+-            (void)reset_dma();
+-            return false;
+-        }
+-    }
+-    if (g_dma_error || XQnn_accel_Get_status(&g_accel) != 0u ||
+-        XQnn_accel_Get_active_config_version(&g_accel) != config_version)
+-        return false;
+-    rt->config_version = config_version;
+-    rt->config_loaded = true;
+-    return true;
+-#else
+-    (void)config_blob;
+-    (void)config_bytes;
+-    return false;
+-#endif
+-}
+-
+-static zqnn_accel_slot_t *find_free(zqnn_accel_runtime_t *rt) {
+-    unsigned i;
+-    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
+-        if (rt->slots[i].state == ZQNN_BUF_FREE) return &rt->slots[i];
+-    return NULL;
+-}
+-
+-zqnn_accel_status_code_t zqnn_accel_start_job(zqnn_accel_runtime_t *rt,
+-                                               uint64_t job_id,
+-                                               const int8_t *input,
+-                                               size_t input_bytes,
+-                                               uint64_t now_us) {
+-    zqnn_accel_slot_t *slot;
+-    if (!rt || !input || input_bytes != ZQNN_INPUT_BYTES || !job_id)
+-        return ZQNN_ACCEL_ERR_INTERNAL;
+-    if (!rt->config_loaded) return ZQNN_ACCEL_ERR_CONFIG;
+-    if (rt->draining || rt->state != ZQNN_ACCEL_IDLE) return ZQNN_ACCEL_ERR_BUSY;
+-    slot = find_free(rt);
+-    if (!slot) return ZQNN_ACCEL_ERR_BUSY;
+-    memset(slot, 0, sizeof(*slot));
+-    slot->state = ZQNN_BUF_PS_PREPARING;
+-    slot->job_id = job_id;
+-    slot->started_us = now_us;
+-    slot->completion_status = ZQNN_ACCEL_OK;
+-    memcpy(slot->input, input, input_bytes);
+-
+-#if ZQNN_ACCEL_STUB
+-    slot->state = ZQNN_BUF_PL_PROCESSING;
+-    rt->state = ZQNN_ACCEL_BUSY;
+-    return ZQNN_ACCEL_OK;
+-#elif defined(ZQNN_PLATFORM_VITIS)
+-    Xil_DCacheFlushRange((INTPTR)slot->input, (u32)input_bytes);
+-    Xil_DCacheInvalidateRange((INTPTR)slot->output, (u32)sizeof(slot->output));
+-    g_done_flags = 0;
+-    g_dma_error = 0;
+-    XQnn_accel_InterruptClear(&g_accel, 0xFFFFFFFFu);
+-    if (XAxidma_SimpleTransfer(&g_dma, (UINTPTR)slot->output, (u32)sizeof(slot->output),
+-                               XAXIDMA_DEVICE_TO_DMA) != XST_SUCCESS) {
+-        slot->state = ZQNN_BUF_FREE;
+-        return ZQNN_ACCEL_ERR_DMA;
+-    }
+-    set_command(3u, job_id, rt->config_version, (uint32_t)input_bytes,
+-                (uint32_t)sizeof(slot->output));
+-    XQnn_accel_Start(&g_accel);
+-    if (XAxidma_SimpleTransfer(&g_dma, (UINTPTR)slot->input, (u32)input_bytes,
+-                               XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS) {
+-        (void)reset_dma();
+-        slot->state = ZQNN_BUF_FREE;
+-        return ZQNN_ACCEL_ERR_DMA;
+-    }
+-    slot->state = ZQNN_BUF_PL_PROCESSING;
+-    rt->state = ZQNN_ACCEL_BUSY;
+-    return ZQNN_ACCEL_OK;
+-#else
+-    slot->state = ZQNN_BUF_FREE;
+-    return ZQNN_ACCEL_ERR_INTERNAL;
+-#endif
+-}
+-
+-#if ZQNN_ACCEL_STUB
+-static void stub_finish(zqnn_accel_slot_t *slot) {
+-    long sum = 0;
+-    unsigned i;
+-    for (i = 0; i < 96u; ++i) sum += slot->input[i];
+-    if (sum < -256) {
+-        slot->output[0] = 96; slot->output[1] = 16; slot->output[2] = -48;
+-    } else if (sum > 256) {
+-        slot->output[0] = -48; slot->output[1] = 16; slot->output[2] = 96;
+-    } else {
+-        slot->output[0] = 8; slot->output[1] = 80; slot->output[2] = 8;
+-    }
+-    slot->cycle_count = 70000u;
+-    slot->state = ZQNN_BUF_PS_RESULT_READY;
+-}
+-#endif
+-
+-void zqnn_accel_poll(zqnn_accel_runtime_t *rt, uint64_t now_us) {
+-    unsigned i;
+-    if (!rt) return;
+-    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i) {
+-        zqnn_accel_slot_t *slot = &rt->slots[i];
+-        if (!slot_processing(slot)) continue;
+-        if (now_us >= slot->started_us && now_us - slot->started_us > ZQNN_DMA_TIMEOUT_US) {
+-#if !ZQNN_ACCEL_STUB && defined(ZQNN_PLATFORM_VITIS)
+-            (void)reset_dma();
+-#endif
+-            slot->completion_status = ZQNN_ACCEL_ERR_TIMEOUT;
+-            slot->error_flags = 1u;
+-            slot->state = ZQNN_BUF_PS_RESULT_READY;
+-            ++rt->timeout_count;
+-            rt->state = ZQNN_ACCEL_FAULT;
+-            continue;
+-        }
+-#if ZQNN_ACCEL_STUB
+-        if (now_us - slot->started_us >= 1000u) stub_finish(slot);
+-#elif defined(ZQNN_PLATFORM_VITIS)
+-        if (g_dma_error) {
+-            slot->completion_status = ZQNN_ACCEL_ERR_DMA;
+-            slot->error_flags = g_dma_error;
+-            slot->state = ZQNN_BUF_PS_RESULT_READY;
+-            ++rt->error_count;
+-            rt->state = ZQNN_ACCEL_FAULT;
+-            (void)reset_dma();
+-        } else if ((g_done_flags & IRQ_ALL_DONE) == IRQ_ALL_DONE ||
+-                   (!XAxidma_Busy(&g_dma, XAXIDMA_DMA_TO_DEVICE) &&
+-                    !XAxidma_Busy(&g_dma, XAXIDMA_DEVICE_TO_DMA) &&
+-                    XQnn_accel_IsDone(&g_accel))) {
+-            Xil_DCacheInvalidateRange((INTPTR)slot->output, (u32)sizeof(slot->output));
+-            slot->completion_status = map_hw_status(XQnn_accel_Get_status(&g_accel));
+-            slot->error_flags = XQnn_accel_Get_error_flags(&g_accel);
+-            slot->cycle_count = XQnn_accel_Get_cycle_count(&g_accel);
+-            slot->state = ZQNN_BUF_PS_RESULT_READY;
+-            if (slot->completion_status != ZQNN_ACCEL_OK || slot->error_flags) {
+-                ++rt->error_count;
+-                rt->state = ZQNN_ACCEL_FAULT;
+-            }
+-        }
+-#endif
+-    }
+-    if (rt->state != ZQNN_ACCEL_FAULT)
+-        rt->state = any_in_use(rt) ? ZQNN_ACCEL_BUSY : ZQNN_ACCEL_IDLE;
+-}
+-
+-bool zqnn_accel_take_completion(zqnn_accel_runtime_t *rt,
+-                                zqnn_accel_completion_t *completion) {
+-    unsigned i;
+-    if (!rt || !completion) return false;
+-    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i) {
+-        zqnn_accel_slot_t *slot = &rt->slots[i];
+-        if (slot->state != ZQNN_BUF_PS_RESULT_READY) continue;
+-        memset(completion, 0, sizeof(*completion));
+-        completion->job_id = slot->job_id;
+-        completion->status = slot->completion_status;
+-        completion->error_flags = slot->error_flags;
+-        if (completion->status == ZQNN_ACCEL_OK && !completion->error_flags) {
+-            memcpy(completion->logits, slot->output, sizeof(completion->logits));
+-            completion->output_bytes = sizeof(completion->logits);
+-            completion->accelerator_us =
+-                ((uint64_t)slot->cycle_count * 1000000ull + ZQNN_PL_CLOCK_HZ - 1u) /
+-                ZQNN_PL_CLOCK_HZ;
+-        }
+-        memset(slot, 0, sizeof(*slot));
+-        if (!any_in_use(rt) && rt->state != ZQNN_ACCEL_FAULT) rt->state = ZQNN_ACCEL_IDLE;
+-        return true;
+-    }
+-    return false;
+-}
+-
+-void zqnn_accel_drain(zqnn_accel_runtime_t *rt) {
+-    if (rt) rt->draining = true;
+-}
+-
+-bool zqnn_accel_drained(const zqnn_accel_runtime_t *rt) {
+-    return rt && !any_in_use(rt);
+-}
+-
+-bool zqnn_accel_finish_drain(zqnn_accel_runtime_t *rt) {
+-    if (!rt || rt->state != ZQNN_ACCEL_IDLE || any_in_use(rt)) return false;
+-    rt->draining = false;
+-    return true;
+-}
+-
+-bool zqnn_accel_soft_reset(zqnn_accel_runtime_t *rt) {
+-    unsigned i;
+-    if (!rt) return false;
+-#if !ZQNN_ACCEL_STUB && defined(ZQNN_PLATFORM_VITIS)
+-    uint64_t deadline;
+-    if (!reset_dma()) return false;
+-    set_command(4u, 0u, 0u, 0u, 0u);
+-    XQnn_accel_Start(&g_accel);
+-    deadline = hw_now_us() + ZQNN_DMA_TIMEOUT_US;
+-    while (!XQnn_accel_IsDone(&g_accel))
+-        if (hw_now_us() >= deadline) return false;
+-    if (XQnn_accel_Get_status(&g_accel) != 0u) return false;
+-#endif
+-    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
+-        memset(&rt->slots[i], 0, sizeof(rt->slots[i]));
+-    rt->config_loaded = false;
+-    rt->draining = false;
+-    rt->state = ZQNN_ACCEL_IDLE;
+-    return true;
+-}
+-
+-uint32_t zqnn_accel_available_slots(const zqnn_accel_runtime_t *rt) {
+-    uint32_t free_count = 0;
+-    unsigned i;
+-    if (!rt || rt->draining || rt->state == ZQNN_ACCEL_FAULT || !rt->config_loaded)
+-        return 0;
+-    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
+-        if (rt->slots[i].state == ZQNN_BUF_FREE) ++free_count;
+-    return free_count;
+-}
+-
+-zqnn_accel_state_t zqnn_accel_query_status(const zqnn_accel_runtime_t *rt) {
+-    return rt ? rt->state : ZQNN_ACCEL_FAULT;
+-}
++#include "accelerator_runtime.h"
++
++#include <string.h>
++
++#if !ZQNN_ACCEL_STUB && defined(ZQNN_PLATFORM_VITIS)
++#include "xaxidma.h"
++#include "xil_cache.h"
++#include "xil_exception.h"
++#include "xparameters.h"
++#include "xqnn_accel.h"
++#include "xscugic.h"
++#include "xtime_l.h"
++
++#ifndef ZQNN_DMA_DEVICE_ID
++#define ZQNN_DMA_DEVICE_ID XPAR_AXIDMA_0_DEVICE_ID
++#endif
++#ifndef ZQNN_ACCEL_DEVICE_ID
++#define ZQNN_ACCEL_DEVICE_ID XPAR_QNN_ACCEL_0_DEVICE_ID
++#endif
++#ifndef ZQNN_GIC_DEVICE_ID
++#if defined(XPAR_SCUGIC_SINGLE_DEVICE_ID)
++#define ZQNN_GIC_DEVICE_ID XPAR_SCUGIC_SINGLE_DEVICE_ID
++#else
++#define ZQNN_GIC_DEVICE_ID XPAR_SCUGIC_0_DEVICE_ID
++#endif
++#endif
++#ifndef ZQNN_DMA_MM2S_IRQ_ID
++#define ZQNN_DMA_MM2S_IRQ_ID XPAR_FABRIC_AXI_DMA_0_MM2S_INTROUT_INTR
++#endif
++#ifndef ZQNN_DMA_S2MM_IRQ_ID
++#define ZQNN_DMA_S2MM_IRQ_ID XPAR_FABRIC_AXI_DMA_0_S2MM_INTROUT_INTR
++#endif
++#ifndef ZQNN_ACCEL_IRQ_ID
++#define ZQNN_ACCEL_IRQ_ID XPAR_FABRIC_QNN_ACCEL_0_INTERRUPT_INTR
++#endif
++
++#define IRQ_MM2S_DONE  (1u << 0)
++#define IRQ_S2MM_DONE  (1u << 1)
++#define IRQ_ACCEL_DONE (1u << 2)
++#define IRQ_ALL_DONE   (IRQ_MM2S_DONE | IRQ_S2MM_DONE | IRQ_ACCEL_DONE)
++
++static XAxiDma g_dma;
++static XQnn_accel g_accel;
++static XScuGic g_gic;
++static volatile uint32_t g_done_flags;
++static volatile uint32_t g_dma_error;
++static uint32_t g_cached_config_version;
++static size_t g_cached_config_bytes;
++static uint8_t g_config[ZQNN_MAX_PAYLOAD_BYTES] __attribute__((aligned(64)));
++static uint8_t g_config_candidate[ZQNN_MAX_PAYLOAD_BYTES] __attribute__((aligned(64)));
++
++static uint64_t hw_now_us(void) {
++    XTime ticks;
++    XTime_GetTime(&ticks);
++    return (uint64_t)((ticks * 1000000ull) / COUNTS_PER_SECOND);
++}
++
++static void dma_isr(void *ref) {
++    int direction = (int)(intptr_t)ref;
++    uint32_t irq = XAxiDma_IntrGetIrq(&g_dma, direction);
++    XAxiDma_IntrAckIrq(&g_dma, irq, direction);
++    if (irq & XAXIDMA_IRQ_ERROR_MASK) g_dma_error |= irq;
++    if (irq & XAXIDMA_IRQ_IOC_MASK)
++        g_done_flags |= direction == XAXIDMA_DMA_TO_DEVICE ? IRQ_MM2S_DONE : IRQ_S2MM_DONE;
++}
++
++static void accel_isr(void *ref) {
++    uint32_t irq;
++    (void)ref;
++    irq = XQnn_accel_InterruptGetStatus(&g_accel);
++    XQnn_accel_InterruptClear(&g_accel, irq);
++    if (irq & 1u) g_done_flags |= IRQ_ACCEL_DONE;
++}
++
++static bool init_interrupts(void) {
++    XScuGic_Config *cfg = XScuGic_LookupConfig(ZQNN_GIC_DEVICE_ID);
++    if (!cfg || XScuGic_CfgInitialize(&g_gic, cfg, cfg->CpuBaseAddress) != XST_SUCCESS)
++        return false;
++    Xil_ExceptionInit();
++    Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_INT,
++                                 (Xil_ExceptionHandler)XScuGic_InterruptHandler, &g_gic);
++    if (XScuGic_Connect(&g_gic, ZQNN_DMA_MM2S_IRQ_ID, dma_isr,
++                        (void *)(intptr_t)XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS ||
++        XScuGic_Connect(&g_gic, ZQNN_DMA_S2MM_IRQ_ID, dma_isr,
++                        (void *)(intptr_t)XAXIDMA_DEVICE_TO_DMA) != XST_SUCCESS ||
++        XScuGic_Connect(&g_gic, ZQNN_ACCEL_IRQ_ID, accel_isr, NULL) != XST_SUCCESS)
++        return false;
++    XScuGic_SetPriorityTriggerType(&g_gic, ZQNN_DMA_MM2S_IRQ_ID, 0xA0u, 0x3u);
++    XScuGic_SetPriorityTriggerType(&g_gic, ZQNN_DMA_S2MM_IRQ_ID, 0xA0u, 0x3u);
++    XScuGic_SetPriorityTriggerType(&g_gic, ZQNN_ACCEL_IRQ_ID, 0xA0u, 0x3u);
++    XScuGic_Enable(&g_gic, ZQNN_DMA_MM2S_IRQ_ID);
++    XScuGic_Enable(&g_gic, ZQNN_DMA_S2MM_IRQ_ID);
++    XScuGic_Enable(&g_gic, ZQNN_ACCEL_IRQ_ID);
++    Xil_ExceptionEnable();
++    return true;
++}
++
++static void arm_dma_interrupts(void) {
++    XAxiDma_IntrAckIrq(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DMA_TO_DEVICE);
++    XAxiDma_IntrAckIrq(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
++    XAxiDma_IntrEnable(&g_dma, (XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK),
++                       XAXIDMA_DMA_TO_DEVICE);
++    XAxiDma_IntrEnable(&g_dma, (XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK),
++                       XAXIDMA_DEVICE_TO_DMA);
++}
++
++static bool reset_dma(void) {
++    uint64_t deadline = hw_now_us() + ZQNN_DMA_TIMEOUT_US;
++    XAxiDma_IntrDisable(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DMA_TO_DEVICE);
++    XAxiDma_IntrDisable(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
++    XAxiDma_Reset(&g_dma);
++    while (!XAxiDma_ResetIsDone(&g_dma))
++        if (hw_now_us() >= deadline) return false;
++    g_done_flags = 0;
++    g_dma_error = 0;
++    /* DMA reset disables both channel interrupt enables. */
++    arm_dma_interrupts();
++    return true;
++}
++
++static bool accelerator_done(void) {
++    return (g_done_flags & IRQ_ACCEL_DONE) != 0 || XQnn_accel_IsDone(&g_accel);
++}
++
++static void prepare_command(void) {
++    /* Serialize all three completion sources before discarding their old flags. */
++    XScuGic_Disable(&g_gic, ZQNN_DMA_MM2S_IRQ_ID);
++    XScuGic_Disable(&g_gic, ZQNN_DMA_S2MM_IRQ_ID);
++    XScuGic_Disable(&g_gic, ZQNN_ACCEL_IRQ_ID);
++    XAxiDma_IntrAckIrq(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DMA_TO_DEVICE);
++    XAxiDma_IntrAckIrq(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
++    uint32_t pending = XQnn_accel_InterruptGetStatus(&g_accel);
++    if (pending) XQnn_accel_InterruptClear(&g_accel, pending);
++    (void)XQnn_accel_IsDone(&g_accel); /* Clear a prior command's ap_done latch. */
++    g_done_flags = 0;
++    g_dma_error = 0;
++    XScuGic_Enable(&g_gic, ZQNN_DMA_MM2S_IRQ_ID);
++    XScuGic_Enable(&g_gic, ZQNN_DMA_S2MM_IRQ_ID);
++    XScuGic_Enable(&g_gic, ZQNN_ACCEL_IRQ_ID);
++}
++
++static zqnn_accel_status_code_t map_hw_status(uint32_t status) {
++    if (status == 0u) return ZQNN_ACCEL_OK;
++    if (status == 1u || status == 4u || status == 5u || status == 7u)
++        return ZQNN_ACCEL_ERR_CONFIG;
++    if (status == 2u) return ZQNN_ACCEL_ERR_BUSY;
++    if (status == 6u) return ZQNN_ACCEL_ERR_OUTPUT;
++    return ZQNN_ACCEL_ERR_INTERNAL;
++}
++
++static void set_command(uint32_t command, uint64_t job_id, uint32_t config_version,
++                        uint32_t input_bytes, uint32_t output_bytes) {
++    XQnn_accel_Set_command(&g_accel, command);
++    XQnn_accel_Set_job_id(&g_accel, job_id);
++    XQnn_accel_Set_config_version(&g_accel, config_version);
++    XQnn_accel_Set_input_bytes(&g_accel, input_bytes);
++    XQnn_accel_Set_output_bytes(&g_accel, output_bytes);
++}
++#endif
++
++static bool slot_processing(const zqnn_accel_slot_t *slot) {
++    return slot->state != ZQNN_BUF_FREE && slot->state != ZQNN_BUF_PS_RESULT_READY;
++}
++
++static bool any_in_use(const zqnn_accel_runtime_t *rt) {
++    unsigned i;
++    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
++        if (rt->slots[i].state != ZQNN_BUF_FREE) return true;
++    return false;
++}
++
++static zqnn_accel_status_code_t latch_fault(zqnn_accel_runtime_t *rt,
++                                           zqnn_accel_status_code_t status) {
++    if (rt->state != ZQNN_ACCEL_FAULT) {
++        if (status == ZQNN_ACCEL_ERR_TIMEOUT) ++rt->timeout_count;
++        else ++rt->error_count;
++    }
++    rt->state = ZQNN_ACCEL_FAULT;
++    rt->draining = true;
++    rt->config_loaded = false;
++    return status;
++}
++
++bool zqnn_accel_init(zqnn_accel_runtime_t *rt) {
++    if (!rt) return false;
++    memset(rt, 0, sizeof(*rt));
++#if ZQNN_ACCEL_STUB
++    rt->state = ZQNN_ACCEL_IDLE;
++    return true;
++#elif defined(ZQNN_PLATFORM_VITIS)
++    XAxiDma_Config *dma_cfg = XAxiDma_LookupConfig(ZQNN_DMA_DEVICE_ID);
++    XQnn_accel_Config *accel_cfg = XQnn_accel_LookupConfig(ZQNN_ACCEL_DEVICE_ID);
++    if (!dma_cfg || !accel_cfg ||
++        XAxiDma_CfgInitialize(&g_dma, dma_cfg) != XST_SUCCESS || XAxiDma_HasSg(&g_dma) ||
++        XQnn_accel_CfgInitialize(&g_accel, accel_cfg) != XST_SUCCESS || !init_interrupts()) {
++        rt->state = ZQNN_ACCEL_FAULT;
++        return false;
++    }
++    XAxiDma_IntrDisable(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DMA_TO_DEVICE);
++    XAxiDma_IntrDisable(&g_dma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
++    arm_dma_interrupts();
++    XQnn_accel_InterruptEnable(&g_accel, 1u);
++    XQnn_accel_InterruptGlobalEnable(&g_accel);
++    rt->state = ZQNN_ACCEL_IDLE;
++    return true;
++#else
++    rt->state = ZQNN_ACCEL_FAULT;
++    return false;
++#endif
++}
++
++bool zqnn_accel_load_config(zqnn_accel_runtime_t *rt, uint32_t config_version,
++                            const void *config_blob, size_t config_bytes) {
++    if (!rt || rt->state != ZQNN_ACCEL_IDLE || any_in_use(rt) || !config_version)
++        return false;
++#if ZQNN_ACCEL_STUB
++    (void)config_blob;
++    (void)config_bytes;
++#ifdef ZQNN_HOST_TEST
++    if (rt->test_config_failure) {
++        rt->test_config_failure = false;
++        (void)latch_fault(rt, ZQNN_ACCEL_ERR_CONFIG);
++        return false;
++    }
++#endif
++    rt->config_version = config_version;
++    rt->config_loaded = true;
++    return true;
++#elif defined(ZQNN_PLATFORM_VITIS)
++    uint64_t deadline;
++    const uint8_t *transfer;
++    size_t transfer_bytes;
++    if (config_blob) {
++        if (!config_bytes || config_bytes > sizeof(g_config)) return false;
++        memcpy(g_config_candidate, config_blob, config_bytes);
++        transfer = g_config_candidate;
++        transfer_bytes = config_bytes;
++    } else if (!g_cached_config_bytes || g_cached_config_version != config_version) {
++        return false;
++    } else {
++        transfer = g_config;
++        transfer_bytes = g_cached_config_bytes;
++    }
++    Xil_DCacheFlushRange((INTPTR)transfer, (u32)transfer_bytes);
++    prepare_command();
++    set_command(2u, 0u, config_version, (uint32_t)transfer_bytes, 0u);
++    XQnn_accel_Start(&g_accel);
++    if (XAxiDma_SimpleTransfer(&g_dma, (UINTPTR)transfer, (u32)transfer_bytes,
++                               XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS) {
++        (void)latch_fault(rt, ZQNN_ACCEL_ERR_DMA);
++        return false;
++    }
++    deadline = hw_now_us() + ZQNN_DMA_TIMEOUT_US;
++    while ((XAxiDma_Busy(&g_dma, XAXIDMA_DMA_TO_DEVICE) || !accelerator_done()) &&
++           !g_dma_error) {
++        if (hw_now_us() >= deadline) {
++            (void)latch_fault(rt, ZQNN_ACCEL_ERR_TIMEOUT);
++            return false;
++        }
++    }
++    if (g_dma_error) {
++        (void)latch_fault(rt, ZQNN_ACCEL_ERR_DMA);
++        return false;
++    }
++    if (XQnn_accel_Get_status(&g_accel) != 0u) {
++        /* Rejected QCFG must not overwrite the last successfully loaded cache. */
++        if (!config_blob || XQnn_accel_Get_active_config_version(&g_accel) !=
++            (rt->config_loaded ? rt->config_version : 0u))
++            (void)latch_fault(rt, ZQNN_ACCEL_ERR_CONFIG);
++        return false;
++    }
++    if (XQnn_accel_Get_active_config_version(&g_accel) != config_version) {
++        (void)latch_fault(rt, ZQNN_ACCEL_ERR_CONFIG);
++        return false;
++    }
++    if (config_blob) {
++        memcpy(g_config, g_config_candidate, config_bytes);
++        g_cached_config_bytes = config_bytes;
++        g_cached_config_version = config_version;
++    }
++    rt->config_version = config_version;
++    rt->config_loaded = true;
++    return true;
++#else
++    (void)config_blob;
++    (void)config_bytes;
++    return false;
++#endif
++}
++
++static zqnn_accel_slot_t *find_free(zqnn_accel_runtime_t *rt) {
++    unsigned i;
++    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
++        if (rt->slots[i].state == ZQNN_BUF_FREE) return &rt->slots[i];
++    return NULL;
++}
++
++zqnn_accel_status_code_t zqnn_accel_start_job(zqnn_accel_runtime_t *rt,
++                                               uint64_t job_id,
++                                               const int8_t *input,
++                                               size_t input_bytes,
++                                               uint64_t now_us) {
++    zqnn_accel_slot_t *slot;
++    if (!rt || !input || input_bytes != ZQNN_INPUT_BYTES || !job_id)
++        return ZQNN_ACCEL_ERR_INTERNAL;
++    if (rt->state == ZQNN_ACCEL_FAULT) return ZQNN_ACCEL_ERR_INTERNAL;
++    if (!rt->config_loaded) return ZQNN_ACCEL_ERR_CONFIG;
++    if (rt->draining || rt->state != ZQNN_ACCEL_IDLE) return ZQNN_ACCEL_ERR_BUSY;
++    slot = find_free(rt);
++    if (!slot) return ZQNN_ACCEL_ERR_BUSY;
++    memset(slot, 0, sizeof(*slot));
++    slot->state = ZQNN_BUF_PS_PREPARING;
++    slot->job_id = job_id;
++    slot->started_us = now_us;
++    slot->completion_status = ZQNN_ACCEL_OK;
++    memcpy(slot->input, input, input_bytes);
++
++#if ZQNN_ACCEL_STUB
++#ifdef ZQNN_HOST_TEST
++    if (rt->test_start_failure != ZQNN_ACCEL_OK) {
++        zqnn_accel_status_code_t failure = rt->test_start_failure;
++        rt->test_start_failure = ZQNN_ACCEL_OK;
++        slot->state = ZQNN_BUF_FREE;
++        return latch_fault(rt, failure);
++    }
++#endif
++    slot->state = ZQNN_BUF_PL_PROCESSING;
++    rt->state = ZQNN_ACCEL_BUSY;
++    return ZQNN_ACCEL_OK;
++#elif defined(ZQNN_PLATFORM_VITIS)
++    Xil_DCacheFlushRange((INTPTR)slot->input, (u32)input_bytes);
++    Xil_DCacheInvalidateRange((INTPTR)slot->output, (u32)sizeof(slot->output));
++    prepare_command();
++    if (XAxiDma_SimpleTransfer(&g_dma, (UINTPTR)slot->output, (u32)sizeof(slot->output),
++                               XAXIDMA_DEVICE_TO_DMA) != XST_SUCCESS) {
++        slot->state = ZQNN_BUF_FREE;
++        return latch_fault(rt, ZQNN_ACCEL_ERR_DMA);
++    }
++    set_command(3u, job_id, rt->config_version, (uint32_t)input_bytes,
++                (uint32_t)sizeof(slot->output));
++    XQnn_accel_Start(&g_accel);
++    if (XAxiDma_SimpleTransfer(&g_dma, (UINTPTR)slot->input, (u32)input_bytes,
++                               XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS) {
++        return latch_fault(rt, ZQNN_ACCEL_ERR_DMA);
++    }
++    slot->state = ZQNN_BUF_PL_PROCESSING;
++    rt->state = ZQNN_ACCEL_BUSY;
++    return ZQNN_ACCEL_OK;
++#else
++    slot->state = ZQNN_BUF_FREE;
++    return ZQNN_ACCEL_ERR_INTERNAL;
++#endif
++}
++
++#if ZQNN_ACCEL_STUB
++static void stub_finish(zqnn_accel_slot_t *slot) {
++    long sum = 0;
++    unsigned i;
++    for (i = 0; i < 96u; ++i) sum += slot->input[i];
++    if (sum < -256) {
++        slot->output[0] = 96; slot->output[1] = 16; slot->output[2] = -48;
++    } else if (sum > 256) {
++        slot->output[0] = -48; slot->output[1] = 16; slot->output[2] = 96;
++    } else {
++        slot->output[0] = 8; slot->output[1] = 80; slot->output[2] = 8;
++    }
++    slot->cycle_count = 70000u;
++    slot->state = ZQNN_BUF_PS_RESULT_READY;
++}
++#endif
++
++void zqnn_accel_poll(zqnn_accel_runtime_t *rt, uint64_t now_us) {
++    unsigned i;
++    if (!rt) return;
++    if (rt->state == ZQNN_ACCEL_FAULT) return;
++    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i) {
++        zqnn_accel_slot_t *slot = &rt->slots[i];
++        if (!slot_processing(slot)) continue;
++        if (now_us >= slot->started_us && now_us - slot->started_us > ZQNN_DMA_TIMEOUT_US) {
++            slot->completion_status = ZQNN_ACCEL_ERR_TIMEOUT;
++            slot->error_flags = 1u;
++            slot->state = ZQNN_BUF_PS_RESULT_READY;
++            (void)latch_fault(rt, ZQNN_ACCEL_ERR_TIMEOUT);
++            continue;
++        }
++#if ZQNN_ACCEL_STUB
++        if (now_us - slot->started_us >= 1000u) stub_finish(slot);
++#elif defined(ZQNN_PLATFORM_VITIS)
++        if (g_dma_error) {
++            slot->completion_status = ZQNN_ACCEL_ERR_DMA;
++            slot->error_flags = g_dma_error;
++            slot->state = ZQNN_BUF_PS_RESULT_READY;
++            (void)latch_fault(rt, ZQNN_ACCEL_ERR_DMA);
++        } else if ((g_done_flags & IRQ_ALL_DONE) == IRQ_ALL_DONE ||
++                   (!XAxiDma_Busy(&g_dma, XAXIDMA_DMA_TO_DEVICE) &&
++                    !XAxiDma_Busy(&g_dma, XAXIDMA_DEVICE_TO_DMA) &&
++                    accelerator_done())) {
++            Xil_DCacheInvalidateRange((INTPTR)slot->output, (u32)sizeof(slot->output));
++            slot->completion_status = map_hw_status(XQnn_accel_Get_status(&g_accel));
++            slot->error_flags = XQnn_accel_Get_error_flags(&g_accel);
++            slot->cycle_count = XQnn_accel_Get_cycle_count(&g_accel);
++            slot->state = ZQNN_BUF_PS_RESULT_READY;
++            if (slot->completion_status == ZQNN_ACCEL_OK &&
++                XQnn_accel_Get_active_config_version(&g_accel) != rt->config_version)
++                slot->completion_status = ZQNN_ACCEL_ERR_CONFIG;
++            if (slot->completion_status == ZQNN_ACCEL_OK && slot->error_flags)
++                slot->completion_status = ZQNN_ACCEL_ERR_OUTPUT;
++            if (slot->completion_status != ZQNN_ACCEL_OK || slot->error_flags) {
++                (void)latch_fault(rt, slot->completion_status);
++            }
++        }
++#endif
++    }
++    if (rt->state != ZQNN_ACCEL_FAULT)
++        rt->state = any_in_use(rt) ? ZQNN_ACCEL_BUSY : ZQNN_ACCEL_IDLE;
++}
++
++bool zqnn_accel_take_completion(zqnn_accel_runtime_t *rt,
++                                zqnn_accel_completion_t *completion) {
++    unsigned i;
++    if (!rt || !completion) return false;
++    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i) {
++        zqnn_accel_slot_t *slot = &rt->slots[i];
++        if (slot->state != ZQNN_BUF_PS_RESULT_READY) continue;
++        memset(completion, 0, sizeof(*completion));
++        completion->job_id = slot->job_id;
++        completion->status = slot->completion_status;
++        completion->error_flags = slot->error_flags;
++        if (completion->status == ZQNN_ACCEL_OK && !completion->error_flags) {
++            memcpy(completion->logits, slot->output, sizeof(completion->logits));
++            completion->output_bytes = sizeof(completion->logits);
++            completion->accelerator_us =
++                ((uint64_t)slot->cycle_count * 1000000ull + ZQNN_PL_CLOCK_HZ - 1u) /
++                ZQNN_PL_CLOCK_HZ;
++        }
++        memset(slot, 0, sizeof(*slot));
++        if (!any_in_use(rt) && rt->state != ZQNN_ACCEL_FAULT) rt->state = ZQNN_ACCEL_IDLE;
++        return true;
++    }
++    return false;
++}
++
++void zqnn_accel_drain(zqnn_accel_runtime_t *rt) {
++    if (rt) rt->draining = true;
++}
++
++bool zqnn_accel_drained(const zqnn_accel_runtime_t *rt) {
++    return rt && !any_in_use(rt);
++}
++
++bool zqnn_accel_finish_drain(zqnn_accel_runtime_t *rt) {
++    if (!rt || rt->state != ZQNN_ACCEL_IDLE || any_in_use(rt)) return false;
++    rt->draining = false;
++    return true;
++}
++
++bool zqnn_accel_soft_reset(zqnn_accel_runtime_t *rt) {
++    unsigned i;
++    if (!rt) return false;
++    /* Fail closed throughout reset, including any timeout/failure return. */
++    rt->state = ZQNN_ACCEL_FAULT;
++    rt->draining = true;
++    rt->config_loaded = false;
++#if !ZQNN_ACCEL_STUB && !defined(ZQNN_PLATFORM_VITIS)
++    return false;
++#endif
++#if ZQNN_ACCEL_STUB && defined(ZQNN_HOST_TEST)
++    if (rt->test_reset_failure) {
++        rt->test_reset_failure = false;
++        return false;
++    }
++#endif
++#if !ZQNN_ACCEL_STUB && defined(ZQNN_PLATFORM_VITIS)
++    uint64_t deadline;
++    XQnn_accel_InterruptGlobalDisable(&g_accel);
++    if (!reset_dma()) return false;
++    /* A DMA reset cannot release a starved AXIS read in the HLS core. */
++    deadline = hw_now_us() + ZQNN_DMA_TIMEOUT_US;
++    while (!XQnn_accel_IsIdle(&g_accel))
++        if (hw_now_us() >= deadline) return false;
++    prepare_command();
++    set_command(4u, 0u, 0u, 0u, 0u);
++    XQnn_accel_Start(&g_accel);
++    deadline = hw_now_us() + ZQNN_DMA_TIMEOUT_US;
++    while (!accelerator_done())
++        if (hw_now_us() >= deadline) return false;
++    if (XQnn_accel_Get_status(&g_accel) != 0u ||
++        XQnn_accel_Get_active_config_version(&g_accel) != 0u) return false;
++    prepare_command();
++    XQnn_accel_InterruptEnable(&g_accel, 1u);
++    XQnn_accel_InterruptGlobalEnable(&g_accel);
++#endif
++    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
++        memset(&rt->slots[i], 0, sizeof(rt->slots[i]));
++    rt->config_loaded = false;
++    rt->config_version = 0;
++    rt->draining = false;
++    rt->state = ZQNN_ACCEL_IDLE;
++    return true;
++}
++
++uint32_t zqnn_accel_available_slots(const zqnn_accel_runtime_t *rt) {
++    uint32_t free_count = 0;
++    unsigned i;
++    if (!rt || rt->draining || rt->state == ZQNN_ACCEL_FAULT || !rt->config_loaded)
++        return 0;
++    for (i = 0; i < ZQNN_ACCEL_BUFFER_COUNT; ++i)
++        if (rt->slots[i].state == ZQNN_BUF_FREE) ++free_count;
++    return free_count;
++}
++
++zqnn_accel_state_t zqnn_accel_query_status(const zqnn_accel_runtime_t *rt) {
++    return rt ? rt->state : ZQNN_ACCEL_FAULT;
++}
+--- before/code/02_arm_ps/src/main.c
++++ after/code/02_arm_ps/src/main.c
+@@ -223,14 +223,23 @@
+     g_app.state = SYS_RECOVERING;
+     ++g_app.diag.recovery_count;
+     zqnn_accel_drain(&g_app.accel);
++    for (unsigned i = 0; i < ZQNN_MAX_INFLIGHT; ++i)
++        if (g_app.inflight[i].used)
++            send_invalid_result(&g_app.inflight[i], "ERROR", reason, now_us);
+     clear_inflight();
++    g_app.official_session_id = 0;
++    g_app.peer_session_tag = 0;
++    g_app.last_frame_id = 0;
++    g_app.last_start_request_id = 0;
+     if (!zqnn_accel_soft_reset(&g_app.accel) ||
+-        !zqnn_accel_load_config(&g_app.accel, g_app.active_config_version, NULL, 0)) {
++        !zqnn_accel_load_config(&g_app.accel, g_app.active_config_version, NULL, 0) ||
++        !g_app.accel.config_loaded || g_app.accel.config_version != g_app.active_config_version ||
++        zqnn_accel_query_status(&g_app.accel) != ZQNN_ACCEL_IDLE) {
++        g_app.accel.config_loaded = false;
++        zqnn_accel_drain(&g_app.accel);
+         g_app.state = SYS_ERROR;
+     } else {
+         g_app.diag.critical_fault = false;
+-        g_app.official_session_id = 0;
+-        g_app.peer_session_tag = 0;
+         g_app.state = g_app.network_connected ? SYS_READY : SYS_IDLE;
+     }
+     snprintf(json, sizeof(json), "{\"error\":\"%s\",\"state\":\"%s\"}", reason, state_name(g_app.state));
+@@ -285,14 +294,13 @@
+         send_invalid_result(j, "INVALID", "CORRELATION_MISMATCH", now_us);
+         release_job(j); send_flow(now_us); return;
+     }
+-    if (c->status != ZQNN_ACCEL_OK || c->output_bytes != sizeof(c->logits)) {
++    if (c->status != ZQNN_ACCEL_OK || c->error_flags || c->output_bytes != sizeof(c->logits)) {
+         ++g_app.diag.accel_errors;
+         if (c->status == ZQNN_ACCEL_ERR_TIMEOUT) ++g_app.diag.accel_timeouts;
+         zqnn_temporal_note_invalid(&g_app.temporal);
+         send_invalid_result(j, "ERROR", c->status == ZQNN_ACCEL_ERR_TIMEOUT ? "ACCEL_TIMEOUT" : "ACCEL_ERROR", now_us);
+         release_job(j);
+-        if (c->status == ZQNN_ACCEL_ERR_TIMEOUT) enter_recovery("ACCEL_TIMEOUT", now_us);
+-        else send_flow(now_us);
++        enter_recovery(c->status == ZQNN_ACCEL_ERR_TIMEOUT ? "ACCEL_TIMEOUT" : "ACCEL_ERROR", now_us);
+         return;
+     }
+     logits_to_probabilities(c->logits, p);
+@@ -376,6 +384,17 @@
+     j->config_version = g_app.active_config_version;
+     rc = zqnn_accel_start_job(&g_app.accel, j->job_id, g_app.quant_scratch, ZQNN_INPUT_BYTES, now_us);
+     if (rc != ZQNN_ACCEL_OK) {
++        if (zqnn_accel_query_status(&g_app.accel) == ZQNN_ACCEL_FAULT ||
++            rc == ZQNN_ACCEL_ERR_DMA || rc == ZQNN_ACCEL_ERR_TIMEOUT ||
++            rc == ZQNN_ACCEL_ERR_OUTPUT || rc == ZQNN_ACCEL_ERR_INTERNAL) {
++            ++g_app.diag.accel_errors;
++            if (rc == ZQNN_ACCEL_ERR_TIMEOUT) ++g_app.diag.accel_timeouts;
++            zqnn_temporal_note_invalid(&g_app.temporal);
++            send_invalid_result(j, "ERROR", "ACCEL_START_FAILED", now_us);
++            memset(j, 0, sizeof(*j));
++            enter_recovery("ACCEL_START_FAILED", now_us);
++            return;
++        }
+         memset(j, 0, sizeof(*j));
+         reject_frame(msg, rc == ZQNN_ACCEL_ERR_BUSY ? "ACCEL_BUSY" : "ACCEL_NOT_READY", now_us, false);
+         return;
+@@ -418,7 +437,7 @@
+     if (!g_app.official_session_id) g_app.official_session_id = ++g_app.session_counter;
+     g_app.peer_session_tag = msg->header.session_id;
+     g_app.last_frame_id = 0;
+-    g_app.next_job_id = 0;
++    /* Job IDs remain unique across sessions and recovery within this boot. */
+     g_app.last_start_request_id = msg->header.request_id;
+     clear_inflight();
+     zqnn_temporal_reset(&g_app.temporal, g_app.official_session_id, g_app.active_config_version);
+@@ -514,6 +533,9 @@
+                 (void)zqnn_net_queue_json(ZQNN_MSG_CONFIG_RESPONSE, 1, msg->header.request_id,
+                                           0, 0, g_app.active_config_version, now_us,
+                                           "{\"accepted\":false,\"reason\":\"CONFIG_LOAD_FAILED\"}");
++                if (zqnn_accel_query_status(&g_app.accel) == ZQNN_ACCEL_FAULT &&
++                    g_app.state != SYS_ERROR)
++                    enter_recovery("CONFIG_DMA_ERROR", now_us);
+             } else {
+                 g_app.active_config_version = msg->header.config_version;
+                 g_app.state = g_app.network_connected ? SYS_READY : SYS_IDLE;
+@@ -618,6 +640,11 @@
+     }
+     zqnn_accel_poll(&g_app.accel, now_us);
+     while (zqnn_accel_take_completion(&g_app.accel, &c)) handle_completion(&c, now_us);
++    if (zqnn_accel_query_status(&g_app.accel) == ZQNN_ACCEL_FAULT &&
++        g_app.state != SYS_ERROR && g_app.state != SYS_RECOVERING) {
++        ++g_app.diag.accel_errors;
++        enter_recovery("ACCEL_FAULT", now_us);
++    }
+     finish_stop_if_ready(now_us);
+ 
+     if (g_app.state == SYS_RUNNING && !g_app.stale_reported &&
+@@ -646,6 +673,10 @@
+ uint32_t zqnn_test_inflight(void) { return g_app.inflight_count; }
+ uint32_t zqnn_test_job_mismatch(void) { return g_app.diag.job_mismatch; }
+ zqnn_accel_runtime_t *zqnn_test_accel_runtime(void) { return &g_app.accel; }
++uint32_t zqnn_test_recovery_count(void) { return g_app.diag.recovery_count; }
++void zqnn_test_inject_completion(const zqnn_accel_completion_t *c, uint64_t now_us) {
++    handle_completion(c, now_us);
++}
+ void zqnn_test_inject_unknown_completion(uint64_t job_id, uint64_t now_us) {
+     zqnn_accel_completion_t c;
+     memset(&c, 0, sizeof(c));
+--- before/code/02_arm_ps/include/accelerator_runtime.h
++++ after/code/02_arm_ps/include/accelerator_runtime.h
+@@ -66,6 +66,12 @@
+     bool draining;
+     uint32_t timeout_count;
+     uint32_t error_count;
++#if ZQNN_ACCEL_STUB && defined(ZQNN_HOST_TEST)
++    /* One-shot fault injection; absent from the production runtime layout. */
++    zqnn_accel_status_code_t test_start_failure;
++    bool test_reset_failure;
++    bool test_config_failure;
++#endif
+     zqnn_accel_slot_t slots[ZQNN_ACCEL_BUFFER_COUNT];
+ } zqnn_accel_runtime_t;
+ 
+--- before/code/02_arm_ps/tests_or_stubs/test_stage2.c
++++ after/code/02_arm_ps/tests_or_stubs/test_stage2.c
+@@ -18,6 +18,8 @@
+ void zqnn_test_inject_unknown_completion(uint64_t job_id, uint64_t now_us);
+ void zqnn_test_temporal_fast_mode(void);
+ zqnn_accel_runtime_t *zqnn_test_accel_runtime(void);
++uint32_t zqnn_test_recovery_count(void);
++void zqnn_test_inject_completion(const zqnn_accel_completion_t *c, uint64_t now_us);
+ 
+ static void be16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)(v >> 8); p[1] = (uint8_t)v; }
+ static void be32(uint8_t *p, uint32_t v) {
+@@ -520,6 +522,113 @@
+     assert(drain_type(ZQNN_MSG_APPLICATION_RESULT, NULL) == 1);
+ }
+ 
++static void assert_fault_messages(uint64_t old_session, const char *state, unsigned expected_errors) {
++    uint8_t packet[ZQNN_TX_PACKET_BYTES];
++    size_t bytes;
++    unsigned errors = 0, events = 0;
++    while (zqnn_net_pop_tx(packet, sizeof(packet), &bytes)) {
++        zqnn_header_t h;
++        assert(zqnn_header_decode(packet, &h));
++        assert(bytes < sizeof(packet)); packet[bytes] = 0;
++        const char *body = (const char *)packet + ZQNN_HEADER_BYTES;
++        assert(h.message_type != ZQNN_MSG_APPLICATION_RESULT);
++        if (h.message_type == ZQNN_MSG_RESULT_INVALID) {
++            assert(h.session_id == old_session && h.frame_id == 1);
++            assert(strstr(body, "\"validity\":\"ERROR\""));
++            ++errors;
++        }
++        if (h.message_type == ZQNN_MSG_ERROR_EVENT) {
++            assert(strstr(body, state)); ++events;
++        }
++    }
++    assert(errors == expected_errors && events == 1);
++}
++
++static uint64_t start_test_session(uint64_t request) {
++    uint8_t packet[256]; zqnn_header_t h;
++    size_t n = make_packet(packet, sizeof(packet), ZQNN_MSG_START_REQUEST,
++                           request, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++    assert(zqnn_net_feed(packet, n));
++    assert(drain_type(ZQNN_MSG_START_ACCEPTED, &h) == 1);
++    return h.session_id;
++}
++
++static void test_accelerator_recovery_matrix(void) {
++    uint8_t visual[ZQNN_HEADER_BYTES + ZQNN_VISUAL_META_BYTES + ZQNN_INPUT_BYTES];
++    for (unsigned scenario = 0; scenario < 7; ++scenario) {
++        zqnn_header_t h;
++        zqnn_test_init(10000); zqnn_test_connect(true); zqnn_test_temporal_fast_mode();
++        const uint64_t old_session = start_test_session(100);
++        zqnn_accel_runtime_t *rt = zqnn_test_accel_runtime();
++        if (scenario == 0) rt->test_start_failure = ZQNN_ACCEL_ERR_DMA;
++        size_t n = make_visual(visual, 255, old_session, 1, 1);
++        assert(zqnn_net_feed(visual, n));
++        if (scenario != 0) {
++            assert(zqnn_test_inflight() == 1);
++            if (scenario == 2) zqnn_test_step(100000); /* Actual timeout path. */
++            else {
++                rt->state = ZQNN_ACCEL_FAULT; rt->config_loaded = false; rt->draining = true;
++                if (scenario == 6) memset(rt->slots, 0, sizeof(rt->slots)); /* FAULT without completion. */
++                else {
++                    rt->slots[0].state = ZQNN_BUF_PS_RESULT_READY;
++                    rt->slots[0].completion_status = scenario == 3 ? ZQNN_ACCEL_ERR_OUTPUT :
++                        scenario == 4 ? ZQNN_ACCEL_ERR_CONFIG : scenario == 5 ? ZQNN_ACCEL_OK : ZQNN_ACCEL_ERR_DMA;
++                    rt->slots[0].error_flags = 32;
++                }
++                zqnn_test_step(12000);
++            }
++        }
++        assert_fault_messages(old_session, "READY", 1);
++        assert(strcmp(zqnn_test_state(), "READY") == 0 && zqnn_test_session_id() == 0);
++        assert(zqnn_test_inflight() == 0 && zqnn_test_recovery_count() == 1);
++        assert(rt->config_loaded && rt->config_version == 1 && !rt->draining);
++        const uint64_t session = start_test_session(101);
++        assert(session && session != old_session);
++        n = make_visual(visual, 255, session, 1, 1);
++        assert(zqnn_net_feed(visual, n) && zqnn_test_inflight() == 1);
++        zqnn_accel_completion_t stale;
++        memset(&stale, 0, sizeof(stale)); stale.job_id = 1;
++        stale.status = ZQNN_ACCEL_OK; stale.output_bytes = sizeof(stale.logits);
++        const uint32_t mismatches = zqnn_test_job_mismatch();
++        zqnn_test_inject_completion(&stale, 100500);
++        assert(zqnn_test_job_mismatch() == mismatches + 1 && zqnn_test_inflight() == 1);
++        assert(drain_type(ZQNN_MSG_APPLICATION_RESULT, NULL) == 0);
++        zqnn_test_step(scenario == 2 ? 102000 : 14000);
++        assert(drain_type(ZQNN_MSG_APPLICATION_RESULT, &h) == 1);
++        assert(h.session_id == session && h.frame_id == 1 && zqnn_test_recovery_count() == 1);
++    }
++    puts("7 supervisor fault/recovery cases, QCFG reload and stale-completion rejection: PASS");
++}
++
++static void test_recovery_failure_stays_error(void) {
++    uint8_t visual[ZQNN_HEADER_BYTES + ZQNN_VISUAL_META_BYTES + ZQNN_INPUT_BYTES];
++    uint8_t packet[256];
++    for (unsigned scenario = 0; scenario < 2; ++scenario) {
++        zqnn_test_init(10000); zqnn_test_connect(true);
++        const uint64_t session = start_test_session(110);
++        zqnn_accel_runtime_t *rt = zqnn_test_accel_runtime();
++        rt->test_reset_failure = scenario == 0;
++        rt->test_config_failure = scenario == 1;
++        size_t n = make_visual(visual, 255, session, 1, 1);
++        assert(zqnn_net_feed(visual, n));
++        rt->state = ZQNN_ACCEL_FAULT;
++        rt->slots[0].state = ZQNN_BUF_PS_RESULT_READY;
++        rt->slots[0].completion_status = ZQNN_ACCEL_ERR_DMA;
++        zqnn_test_step(12000);
++        assert_fault_messages(session, "ERROR", 1);
++        assert(strcmp(zqnn_test_state(), "ERROR") == 0 && zqnn_test_session_id() == 0);
++        assert(zqnn_test_inflight() == 0 && !rt->config_loaded && rt->draining);
++        assert(zqnn_accel_available_slots(rt) == 0 && zqnn_test_recovery_count() == 1);
++        n = make_packet(packet, sizeof(packet), ZQNN_MSG_START_REQUEST,
++                        111, 0, 0, 1, (const uint8_t *)"{\"config_version\":1}", 20);
++        assert(zqnn_net_feed(packet, n));
++        assert(drain_type(ZQNN_MSG_START_REJECTED, NULL) == 1);
++        zqnn_test_step(14000);
++        assert(zqnn_test_recovery_count() == 1 && drain_type(ZQNN_MSG_APPLICATION_RESULT, NULL) == 0);
++    }
++    puts("Reset/reload failure stays ERROR with zero credit and no automatic retry loop: PASS");
++}
++
+ int main(void) {
+     test_header_and_parser();
+     test_temporal();
+@@ -533,6 +642,8 @@
+     test_repeated_stop_start();
+     test_reconnect_during_job();
+     test_stop_timeout_keeps_session();
++    test_accelerator_recovery_matrix();
++    test_recovery_failure_stays_error();
+     puts("Stage 2 host tests: PASS");
+     return 0;
+ }
+--- before/code/04_system/tests/run_release.py
++++ after/code/04_system/tests/run_release.py
+@@ -25,6 +25,7 @@
+ ARM_TEST = BUILD / f"stage2_test{EXE}"
+ ARM_SERVER = BUILD / f"stage2_server{EXE}"
+ PL_TEST = BUILD / f"stage3_test{EXE}"
++RUNTIME_HW_TEST = BUILD / f"runtime_hardware_test{EXE}"
+ ARM_SOURCES = [ARM / f"src/{name}" for name in
+                ("network_protocol.c", "accelerator_runtime.c", "temporal.c", "main.c")]
+ ARM_FLAGS = ["-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+@@ -35,6 +36,13 @@
+     ("stage2_build", [CC, *ARM_FLAGS, *map(str, ARM_SOURCES),
+                       str(ARM/"tests_or_stubs/test_stage2.c"), "-lm", "-o", str(ARM_TEST)], ROOT),
+     ("stage2_test", [str(ARM_TEST)], ROOT),
++    ("runtime_hardware_build", [CC, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
++                                "-DZQNN_ACCEL_STUB=0", "-DZQNN_PLATFORM_VITIS=1",
++                                f"-I{ARM/'include'}", f"-I{ARM/'tests_or_stubs/hardware_mock'}",
++                                str(ARM/"src/accelerator_runtime.c"),
++                                str(ARM/"tests_or_stubs/test_runtime_hardware.c"),
++                                "-o", str(RUNTIME_HW_TEST)], ROOT),
++    ("runtime_hardware_test", [str(RUNTIME_HW_TEST)], ROOT),
+     ("stage2_server_build", [CC, *ARM_FLAGS, *map(str, ARM_SOURCES),
+                              str(ARM/"tests_or_stubs/stage2_server.c"), "-lm", "-o", str(ARM_SERVER),
+                              *(["-lws2_32"] if sys.platform == "win32" else [])], ROOT),
+--- before/docs/guides/project_preparation_plan.txt
++++ after/docs/guides/project_preparation_plan.txt
+@@ -62,14 +62,17 @@
+ 
+ [x] بعد از STOP کامل، فلگ draining فقط در حالت سالم و تخلیه‌شده آزاد شود.
+ [x] قطع اتصال و reconnect نیز بتوانند جلسه جدید و inference جدید بسازند.
+-[ ] خطای DMA، stream و خروجی نامعتبر سیستم را در RUNNING بی‌کار رها نکند.
+-[ ] recovery یا ERROR صریح داشته باش؛ جلسه، job و credit قبلی پاک شوند.
++[x] خطای DMA، stream و خروجی نامعتبر سیستم را در RUNNING بی‌کار رها نکند.
++[x] recovery یا ERROR صریح داشته باش؛ جلسه، job و credit قبلی پاک شوند.
+ [ ] پاسخ‌های ضروری فرمان‌ها در ازدحام صف گم نشوند یا شکست ارسال ثبت شود.
+ 
+ وضعیت اصلاح اول: انجام شد — ۲۰۲۶/۱۰/۱۲، با تست محلی/STUB.
+ ۱۰۰ چرخه STOP/START، ۱۰ حالت reconnect و ۱۰ جلسه TCP پاس شدند.
+ گزارش: design/reports/stage1_stop_start_completed_2026-10-12.txt
+-مرحله ۱ هنوز کامل نیست؛ recovery خطاهای DMA و کنترل صف باقی مانده‌اند.
++وضعیت اصلاح دوم: recovery DMA انجام شد — تست محلی/STUB و mock شاخه REAL پاس شدند.
++runtime با کامپایلر ARM و header واقعی SDK هم به object تبدیل شد؛ ELF کامل هنوز ساخته نشده است.
++گزارش: design/reports/stage1_dma_recovery_completed_2026-10-12.txt
++مرحله ۱ هنوز کامل نیست؛ کنترل ازدحام صف پاسخ‌ها باقی مانده است.
+ 
+ تست تأیید:
+   START -> inference -> STOP -> START -> inference؛ حداقل ۱۰ چرخه.
+@@ -282,9 +285,9 @@
+ مرحله ۷: [ ] تمام شد | تاریخ: ........ | شاهد: ........................
+ مرحله ۸: [ ] تمام شد | تاریخ: ........ | شاهد: ........................
+ 
+-کار فعلی: مرحله ۱ — اصلاح STOP/START انجام شد؛ recovery DMA باقی است.
+-مانع فعلی: مسیر یکپارچه بازیابی خطای DMA، فعال‌سازی مجدد IRQ و کنترل صف باقی است.
+-اقدام بعدی: اصلاح خطای شروع RX/TX، FAULT و reset/re-arm DMA همراه reload QCFG.
++کار فعلی: مرحله ۱ — STOP/START و recovery DMA انجام شده‌اند؛ کنترل صف باقی است.
++مانع فعلی: تضمین پاسخ فرمان‌ها هنگام پر شدن صف ARM؛ تأیید فیزیکی در مراحل برد انجام می‌شود.
++اقدام بعدی: کنترل ازدحام صف پاسخ ARM و ثبت/رسیدگی به شکست ارسال فرمان‌های ضروری.
+ 
+ ترتیب کوتاه:
+ baseline -> ARM پایدار -> Host درست -> اندازه‌گیری درست -> ELF واقعی
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/test_runtime_hardware.c
+@@ -0,0 +1,208 @@
++/* Compile the REAL runtime against test drivers; this is not a physical-board test. */
++#include "accelerator_runtime.h"
++#include "mock_drivers.h"
++#include <assert.h>
++#include <stdio.h>
++#include <string.h>
++
++static struct {
++    u32 enabled[2], irq[2], accel_irq, command, requested_version, active_version, status, flags;
++    unsigned reset_count, enable_count[2], flush_count, invalidate_count;
++    int fail_direction;
++    bool busy[2], done, idle, global_irq, reset_stuck, core_stuck, reject_config, wrong_version, reset_error;
++    UINTPTR output;
++    XTime now;
++    uint8_t config_tag;
++    Xil_ExceptionHandler handler[64];
++    void *ref[64];
++    bool gic_enabled[64];
++} hw;
++
++static XAxiDma_Config dma_cfg;
++static XQnn_accel_Config accel_cfg;
++static XScuGic_Config gic_cfg;
++
++static void raise_dma(int direction, u32 irq) {
++    hw.irq[direction] |= irq;
++    unsigned id = direction == XAXIDMA_DMA_TO_DEVICE ? 61u : 62u;
++    if ((hw.enabled[direction] & irq) && hw.gic_enabled[id] && hw.handler[id]) hw.handler[id](hw.ref[id]);
++}
++
++static void raise_accel(void) {
++    hw.accel_irq = 1;
++    if (hw.global_irq && hw.gic_enabled[63] && hw.handler[63]) hw.handler[63](hw.ref[63]);
++}
++
++XAxiDma_Config *XAxiDma_LookupConfig(unsigned id) { (void)id; return &dma_cfg; }
++int XAxiDma_CfgInitialize(XAxiDma *p, XAxiDma_Config *cfg) { (void)p; (void)cfg; return 0; }
++int XAxiDma_HasSg(XAxiDma *p) { (void)p; return 0; }
++void XAxiDma_Reset(XAxiDma *p) {
++    (void)p; ++hw.reset_count;
++    memset(hw.enabled, 0, sizeof(hw.enabled)); /* The actual driver documents this reset behavior. */
++    memset(hw.irq, 0, sizeof(hw.irq));
++    memset(hw.busy, 0, sizeof(hw.busy));
++}
++int XAxiDma_ResetIsDone(XAxiDma *p) { (void)p; return !hw.reset_stuck; }
++u32 XAxiDma_Busy(XAxiDma *p, int d) { (void)p; return hw.busy[d]; }
++u32 XAxiDma_IntrGetIrq(XAxiDma *p, int d) { (void)p; return hw.irq[d]; }
++void XAxiDma_IntrAckIrq(XAxiDma *p, u32 mask, int d) { (void)p; hw.irq[d] &= ~mask; }
++void XAxiDma_IntrEnable(XAxiDma *p, u32 mask, int d) { (void)p; hw.enabled[d] |= mask; ++hw.enable_count[d]; }
++void XAxiDma_IntrDisable(XAxiDma *p, u32 mask, int d) { (void)p; hw.enabled[d] &= ~mask; }
++u32 XAxiDma_SimpleTransfer(XAxiDma *p, UINTPTR address, u32 bytes, int d) {
++    (void)p;
++    assert(address % 64u == 0 && bytes > 0);
++    if (hw.fail_direction == d) { hw.fail_direction = -1; return 1; }
++    hw.busy[d] = true;
++    if (d == XAXIDMA_DEVICE_TO_DMA) { assert(bytes == 12); hw.output = address; }
++    if (d == XAXIDMA_DMA_TO_DEVICE && hw.command == 2) {
++        hw.config_tag = *(const uint8_t *)address;
++        hw.status = hw.reject_config ? 7u : 0u;
++        if (!hw.reject_config)
++            hw.active_version = hw.requested_version + (hw.wrong_version ? 1u : 0u);
++        hw.done = hw.idle = true;
++        hw.busy[d] = false;
++        raise_dma(d, XAXIDMA_IRQ_IOC_MASK);
++        raise_accel();
++    }
++    return 0;
++}
++XQnn_accel_Config *XQnn_accel_LookupConfig(unsigned id) { (void)id; return &accel_cfg; }
++int XQnn_accel_CfgInitialize(XQnn_accel *p, XQnn_accel_Config *cfg) { (void)p; (void)cfg; return 0; }
++void XQnn_accel_Start(XQnn_accel *p) {
++    (void)p; hw.done = false; hw.idle = false; hw.flags = hw.status = 0;
++    if (hw.command == 4) {
++        hw.active_version = 0;
++        hw.status = hw.reset_error ? 8u : 0u;
++        hw.done = hw.idle = true;
++        raise_accel();
++    }
++}
++u32 XQnn_accel_IsDone(XQnn_accel *p) { (void)p; bool done = hw.done; hw.done = false; return done; }
++u32 XQnn_accel_IsIdle(XQnn_accel *p) { (void)p; return hw.idle && !hw.core_stuck; }
++void XQnn_accel_Set_command(XQnn_accel *p, u32 v) { (void)p; hw.command = v; }
++void XQnn_accel_Set_job_id(XQnn_accel *p, uint64_t v) { (void)p; (void)v; }
++void XQnn_accel_Set_config_version(XQnn_accel *p, u32 v) { (void)p; hw.requested_version = v; }
++void XQnn_accel_Set_input_bytes(XQnn_accel *p, u32 v) { (void)p; (void)v; }
++void XQnn_accel_Set_output_bytes(XQnn_accel *p, u32 v) { (void)p; (void)v; }
++u32 XQnn_accel_Get_status(XQnn_accel *p) { (void)p; return hw.status; }
++u32 XQnn_accel_Get_error_flags(XQnn_accel *p) { (void)p; return hw.flags; }
++u32 XQnn_accel_Get_cycle_count(XQnn_accel *p) { (void)p; return 123; }
++u32 XQnn_accel_Get_active_config_version(XQnn_accel *p) { (void)p; return hw.active_version; }
++u32 XQnn_accel_InterruptGetStatus(XQnn_accel *p) { (void)p; return hw.accel_irq; }
++void XQnn_accel_InterruptClear(XQnn_accel *p, u32 mask) {
++    (void)p;
++    assert((mask & 3u) == mask && (mask & ~hw.accel_irq) == 0);
++    hw.accel_irq ^= mask; /* Frozen HLS control RTL: ISR is toggle-on-write. */
++}
++void XQnn_accel_InterruptEnable(XQnn_accel *p, u32 mask) { (void)p; assert(mask == 1); }
++void XQnn_accel_InterruptGlobalEnable(XQnn_accel *p) { (void)p; hw.global_irq = true; }
++void XQnn_accel_InterruptGlobalDisable(XQnn_accel *p) { (void)p; hw.global_irq = false; }
++XScuGic_Config *XScuGic_LookupConfig(unsigned id) { (void)id; return &gic_cfg; }
++int XScuGic_CfgInitialize(XScuGic *p, XScuGic_Config *cfg, UINTPTR a) { (void)p; (void)cfg; (void)a; return 0; }
++int XScuGic_Connect(XScuGic *p, unsigned id, Xil_ExceptionHandler h, void *ref) {
++    (void)p; assert(id < 64); hw.handler[id] = h; hw.ref[id] = ref; return 0;
++}
++void XScuGic_SetPriorityTriggerType(XScuGic *p, unsigned id, unsigned a, unsigned b) { (void)p; (void)id; (void)a; (void)b; }
++void XScuGic_Enable(XScuGic *p, unsigned id) { (void)p; hw.gic_enabled[id] = true; }
++void XScuGic_Disable(XScuGic *p, unsigned id) { (void)p; hw.gic_enabled[id] = false; }
++void XScuGic_InterruptHandler(void *ref) { (void)ref; }
++void Xil_ExceptionInit(void) {}
++void Xil_ExceptionRegisterHandler(unsigned id, Xil_ExceptionHandler h, void *ref) { (void)id; (void)h; (void)ref; }
++void Xil_ExceptionEnable(void) {}
++void Xil_DCacheFlushRange(INTPTR a, u32 bytes) { assert((UINTPTR)a % 64 == 0 && bytes > 0); ++hw.flush_count; }
++void Xil_DCacheInvalidateRange(INTPTR a, u32 bytes) { assert((UINTPTR)a % 64 == 0 && bytes == 12); ++hw.invalidate_count; }
++void XTime_GetTime(XTime *t) { hw.now += 1000; *t = hw.now; }
++
++static void setup(zqnn_accel_runtime_t *rt) {
++    uint8_t cfg[128]; memset(cfg, 0xA1, sizeof(cfg));
++    memset(&hw, 0, sizeof(hw)); hw.fail_direction = -1; hw.idle = true;
++    assert(zqnn_accel_init(rt));
++    assert(zqnn_accel_load_config(rt, 1, cfg, sizeof(cfg)));
++    assert(rt->config_loaded && hw.config_tag == 0xA1);
++}
++
++static void complete(u32 status, u32 flags) {
++    const int32_t logits[3] = {-48, 16, 96};
++    hw.status = status; hw.flags = flags; hw.done = hw.idle = true;
++    hw.busy[0] = hw.busy[1] = false;
++    memcpy((void *)hw.output, logits, sizeof(logits));
++    raise_dma(0, XAXIDMA_IRQ_IOC_MASK); raise_dma(1, XAXIDMA_IRQ_IOC_MASK); raise_accel();
++}
++
++static void healthy_job(zqnn_accel_runtime_t *rt, uint64_t job) {
++    int8_t input[ZQNN_INPUT_BYTES] = {0}; zqnn_accel_completion_t result;
++    /* Model old peripheral status with delayed interrupt delivery. */
++    hw.irq[0] = hw.irq[1] = XAXIDMA_IRQ_IOC_MASK;
++    hw.accel_irq = 1; hw.done = true;
++    assert(zqnn_accel_start_job(rt, job, input, sizeof(input), 1000) == ZQNN_ACCEL_OK);
++    assert(hw.irq[0] == 0 && hw.irq[1] == 0 && hw.accel_irq == 0);
++    zqnn_accel_poll(rt, 1000);
++    assert(!zqnn_accel_take_completion(rt, &result)); /* Config IRQs are not inference completion. */
++    complete(0, 0); zqnn_accel_poll(rt, 2000);
++    assert(zqnn_accel_take_completion(rt, &result));
++    assert(result.job_id == job && result.status == ZQNN_ACCEL_OK && result.output_bytes == 12);
++    assert(result.logits[0] == -48 && result.logits[2] == 96);
++}
++
++static void recover(zqnn_accel_runtime_t *rt) {
++    unsigned before[2] = {hw.enable_count[0], hw.enable_count[1]};
++    assert(zqnn_accel_soft_reset(rt));
++    for (int d = 0; d < 2; ++d) {
++        assert(hw.enabled[d] == (XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK));
++        assert(hw.enable_count[d] == before[d] + 1);
++    }
++    assert(!rt->config_loaded && zqnn_accel_drained(rt));
++    assert(zqnn_accel_load_config(rt, 1, NULL, 0));
++    assert(rt->config_loaded && rt->config_version == 1 && hw.config_tag == 0xA1);
++    healthy_job(rt, 2);
++}
++
++int main(void) {
++    zqnn_accel_runtime_t rt; zqnn_accel_completion_t result; int8_t input[ZQNN_INPUT_BYTES] = {0};
++    for (int d = 0; d < 2; ++d) {
++        setup(&rt); hw.fail_direction = d;
++        assert(zqnn_accel_start_job(&rt, 1, input, sizeof(input), 1000) == ZQNN_ACCEL_ERR_DMA);
++        assert(rt.state == ZQNN_ACCEL_FAULT && !rt.config_loaded && zqnn_accel_available_slots(&rt) == 0);
++        if (d == 1) recover(&rt); /* RX submission fails before HLS starts. */
++        else {
++            /* A failed TX can leave the core waiting for input: reset must fail closed. */
++            assert(!zqnn_accel_soft_reset(&rt) && rt.state == ZQNN_ACCEL_FAULT);
++            assert(hw.now < 120000);
++        }
++    }
++    for (int d = 0; d < 2; ++d) {
++        setup(&rt); assert(zqnn_accel_start_job(&rt, 1, input, sizeof(input), 1000) == ZQNN_ACCEL_OK);
++        hw.idle = true; raise_dma(d, XAXIDMA_IRQ_ERROR_MASK);
++        zqnn_accel_poll(&rt, 2000);
++        assert(zqnn_accel_take_completion(&rt, &result));
++        assert(result.status == ZQNN_ACCEL_ERR_DMA && result.output_bytes == 0 && result.error_flags);
++        recover(&rt);
++    }
++    for (unsigned scenario = 0; scenario < 3; ++scenario) {
++        setup(&rt); assert(zqnn_accel_start_job(&rt, 1, input, sizeof(input), 1000) == ZQNN_ACCEL_OK);
++        if (scenario == 0) { hw.idle = true; zqnn_accel_poll(&rt, 100000); }
++        else { complete(scenario == 1 ? 6u : 0u, scenario == 2 ? 32u : 0u); zqnn_accel_poll(&rt, 2000); }
++        assert(zqnn_accel_take_completion(&rt, &result) && result.status != ZQNN_ACCEL_OK && result.output_bytes == 0);
++        recover(&rt);
++    }
++    setup(&rt);
++    uint8_t candidate[128]; memset(candidate, 0xB2, sizeof(candidate));
++    hw.reject_config = true;
++    assert(!zqnn_accel_load_config(&rt, 2, candidate, sizeof(candidate)));
++    assert(rt.state == ZQNN_ACCEL_IDLE && rt.config_version == 1 && rt.config_loaded);
++    hw.reject_config = false; recover(&rt); /* Cached A survived rejected B. */
++    setup(&rt); hw.wrong_version = true;
++    assert(!zqnn_accel_load_config(&rt, 2, candidate, sizeof(candidate)) && rt.state == ZQNN_ACCEL_FAULT);
++    hw.wrong_version = false; recover(&rt);
++    for (unsigned scenario = 0; scenario < 3; ++scenario) {
++        setup(&rt);
++        hw.reset_stuck = scenario == 0; hw.core_stuck = scenario == 1; hw.reset_error = scenario == 2;
++        assert(!zqnn_accel_soft_reset(&rt));
++        assert(rt.state == ZQNN_ACCEL_FAULT && rt.draining && !rt.config_loaded);
++        assert(zqnn_accel_available_slots(&rt) == 0 && hw.now < 120000);
++    }
++    setup(&rt); assert(zqnn_accel_soft_reset(&rt)); hw.reject_config = true;
++    assert(!zqnn_accel_load_config(&rt, 1, NULL, 0) && rt.state == ZQNN_ACCEL_FAULT);
++    puts("REAL runtime with driver mocks: RX/TX errors, IRQ re-arm, bounded reset, QCFG cache and fresh inference: PASS");
++    return 0;
++}
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/mock_drivers.h
+@@ -0,0 +1,70 @@
++#ifndef ZQNN_MOCK_DRIVERS_H
++#define ZQNN_MOCK_DRIVERS_H
++/* Test-only API surface. Implementations model register/IRQ behavior in test_runtime_hardware.c. */
++#include <stdint.h>
++#include <stddef.h>
++typedef uint32_t u32;
++typedef uintptr_t UINTPTR;
++typedef intptr_t INTPTR;
++typedef uint64_t XTime;
++typedef struct { int unused; } XAxiDma, XAxiDma_Config, XQnn_accel, XQnn_accel_Config, XScuGic;
++typedef struct { UINTPTR CpuBaseAddress; } XScuGic_Config;
++typedef void (*Xil_ExceptionHandler)(void *);
++#define XST_SUCCESS 0
++#define XAXIDMA_DMA_TO_DEVICE 0
++#define XAXIDMA_DEVICE_TO_DMA 1
++#define XAXIDMA_IRQ_IOC_MASK 0x1000u
++#define XAXIDMA_IRQ_ERROR_MASK 0x4000u
++#define XAXIDMA_IRQ_ALL_MASK 0x7000u
++#define XIL_EXCEPTION_ID_INT 5
++#define COUNTS_PER_SECOND 1000000u
++#define XPAR_AXIDMA_0_DEVICE_ID 0
++#define XPAR_QNN_ACCEL_0_DEVICE_ID 0
++#define XPAR_SCUGIC_SINGLE_DEVICE_ID 0
++#define XPAR_FABRIC_AXI_DMA_0_MM2S_INTROUT_INTR 61
++#define XPAR_FABRIC_AXI_DMA_0_S2MM_INTROUT_INTR 62
++#define XPAR_FABRIC_QNN_ACCEL_0_INTERRUPT_INTR 63
++XAxiDma_Config *XAxiDma_LookupConfig(unsigned id);
++int XAxiDma_CfgInitialize(XAxiDma *p, XAxiDma_Config *cfg);
++int XAxiDma_HasSg(XAxiDma *p);
++void XAxiDma_Reset(XAxiDma *p);
++int XAxiDma_ResetIsDone(XAxiDma *p);
++u32 XAxiDma_Busy(XAxiDma *p, int direction);
++u32 XAxiDma_SimpleTransfer(XAxiDma *p, UINTPTR address, u32 bytes, int direction);
++u32 XAxiDma_IntrGetIrq(XAxiDma *p, int direction);
++void XAxiDma_IntrAckIrq(XAxiDma *p, u32 mask, int direction);
++void XAxiDma_IntrEnable(XAxiDma *p, u32 mask, int direction);
++void XAxiDma_IntrDisable(XAxiDma *p, u32 mask, int direction);
++XQnn_accel_Config *XQnn_accel_LookupConfig(unsigned id);
++int XQnn_accel_CfgInitialize(XQnn_accel *p, XQnn_accel_Config *cfg);
++void XQnn_accel_Start(XQnn_accel *p);
++u32 XQnn_accel_IsDone(XQnn_accel *p);
++u32 XQnn_accel_IsIdle(XQnn_accel *p);
++void XQnn_accel_Set_command(XQnn_accel *p, u32 value);
++void XQnn_accel_Set_job_id(XQnn_accel *p, uint64_t value);
++void XQnn_accel_Set_config_version(XQnn_accel *p, u32 value);
++void XQnn_accel_Set_input_bytes(XQnn_accel *p, u32 value);
++void XQnn_accel_Set_output_bytes(XQnn_accel *p, u32 value);
++u32 XQnn_accel_Get_status(XQnn_accel *p);
++u32 XQnn_accel_Get_error_flags(XQnn_accel *p);
++u32 XQnn_accel_Get_cycle_count(XQnn_accel *p);
++u32 XQnn_accel_Get_active_config_version(XQnn_accel *p);
++u32 XQnn_accel_InterruptGetStatus(XQnn_accel *p);
++void XQnn_accel_InterruptClear(XQnn_accel *p, u32 mask);
++void XQnn_accel_InterruptEnable(XQnn_accel *p, u32 mask);
++void XQnn_accel_InterruptGlobalEnable(XQnn_accel *p);
++void XQnn_accel_InterruptGlobalDisable(XQnn_accel *p);
++XScuGic_Config *XScuGic_LookupConfig(unsigned id);
++int XScuGic_CfgInitialize(XScuGic *p, XScuGic_Config *cfg, UINTPTR address);
++int XScuGic_Connect(XScuGic *p, unsigned id, Xil_ExceptionHandler handler, void *ref);
++void XScuGic_SetPriorityTriggerType(XScuGic *p, unsigned id, unsigned priority, unsigned trigger);
++void XScuGic_Enable(XScuGic *p, unsigned id);
++void XScuGic_Disable(XScuGic *p, unsigned id);
++void XScuGic_InterruptHandler(void *ref);
++void Xil_ExceptionInit(void);
++void Xil_ExceptionRegisterHandler(unsigned id, Xil_ExceptionHandler handler, void *ref);
++void Xil_ExceptionEnable(void);
++void Xil_DCacheFlushRange(INTPTR address, u32 bytes);
++void Xil_DCacheInvalidateRange(INTPTR address, u32 bytes);
++void XTime_GetTime(XTime *time);
++#endif
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/xaxidma.h
+@@ -0,0 +1,2 @@
++/* Test-only driver shim; never add this directory to the Vitis build. */
++#include "mock_drivers.h"
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/xil_cache.h
+@@ -0,0 +1,2 @@
++/* Test-only driver shim; never add this directory to the Vitis build. */
++#include "mock_drivers.h"
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/xil_exception.h
+@@ -0,0 +1,2 @@
++/* Test-only driver shim; never add this directory to the Vitis build. */
++#include "mock_drivers.h"
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/xparameters.h
+@@ -0,0 +1,2 @@
++/* Test-only driver shim; never add this directory to the Vitis build. */
++#include "mock_drivers.h"
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/xqnn_accel.h
+@@ -0,0 +1,2 @@
++/* Test-only driver shim; never add this directory to the Vitis build. */
++#include "mock_drivers.h"
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/xscugic.h
+@@ -0,0 +1,2 @@
++/* Test-only driver shim; never add this directory to the Vitis build. */
++#include "mock_drivers.h"
+--- /dev/null
++++ after/code/02_arm_ps/tests_or_stubs/hardware_mock/xtime_l.h
+@@ -0,0 +1,2 @@
++/* Test-only driver shim; never add this directory to the Vitis build. */
++#include "mock_drivers.h"
+--- /dev/null
++++ after/design/reports/stage1_dma_recovery_completed_2026-10-12.txt
+@@ -0,0 +1,99 @@
++گزارش مرحله ۱ — اصلاح دوم: بازیابی خطاهای DMA و accelerator
++تاریخ: ۲۰۲۶/۱۰/۱۲
++وضعیت اصلاح دوم: PASS در تست محلی، mock درایورها و compile مستقل runtime برای ARM
++وضعیت کل مرحله ۱: کنترل ازدحام صف پاسخ‌ها هنوز باقی است.
++
++محدوده کار
++بخش ۳.۲ تحقیق ارسالی و مشکل A02 ممیزی پروژه.
++مسیر خطای شروع RX/TX، خطا هنگام job، timeout، خروجی نامعتبر و FAULT بدون completion
++به بازیابی یکپارچه یا ERROR بسته متصل شد.
++
++اصلاحات runtime
++- نام API غلط XAxidma به نام واقعی XAxiDma در SDK 2023.2 اصلاح شد.
++- خطاهای جدی، runtime را FAULT، draining و config_loaded=false می‌کنند.
++- reset فقط در مسیر recovery انجام می‌شود؛ polling دیگر reset پراکنده انجام نمی‌دهد.
++- reset DMA ابتدا وقفه‌های دو جهت را می‌بندد و پس از موفقیت reset، pending IRQ را پاک
++  و IOC/ERROR را در هر دو جهت دوباره فعال می‌کند.
++- AP_DONE و فلگ‌های completion پیش از فرمان جدید پاک می‌شوند.
++- پاک‌سازی ISR شتاب‌دهنده مطابق RTL فریز، toggle-on-write است؛ فقط بیت‌های واقعاً
++  pending نوشته می‌شوند. read/clear و پاک‌سازی فلگ‌ها با غیرفعال کردن موقت سه IRQ
++  مربوط به DMA/شتاب‌دهنده در GIC از handlerها جدا شده‌اند؛ Ethernet و timer تغییر نمی‌کنند.
++- اگر HLS هنوز busy باشد، انتظار برای IDLE محدود است. گیر جریان ناقص، reset موفق
++  فرض نمی‌شود؛ پس از deadline مسیر ERROR انتخاب می‌شود.
++- SOFT_RESET تا پایان موفق در FAULT باقی می‌ماند؛ هر شکست پذیرش job را بسته نگه می‌دارد.
++- QCFG جدید ابتدا در buffer نامزد بارگذاری می‌شود. cache فقط پس از تأیید status و نسخه
++  active به‌روز می‌شود؛ QCFG ردشده cache آخرین config سالم را خراب نمی‌کند.
++- reload از cache، status و نسخه active را بررسی می‌کند.
++- completion دارای error_flags یا نسخه config اشتباه، خروجی معتبر تولید نمی‌کند.
++
++اصلاحات supervisor
++- خطای شروع انتقال و تمام completionهای نامعتبر وارد enter_recovery می‌شوند.
++- jobهای معلق نامعتبر می‌شوند؛ جدول inflight و session قبلی پاک می‌شوند.
++- READY فقط پس از reset، reload QCFG و تأیید runtime سالم اعلام می‌شود.
++- شکست reset/reload -> ERROR، صفر credit و عدم retry خودکار نامحدود.
++- FAULT بدون completion نیز از RUNNING بی‌کار خارج می‌شود.
++- job_id در همان boot بین جلسه‌ها تکرار نمی‌شود؛ completion جلسه قبلی به job جدید
++  نسبت داده نمی‌شود.
++
++تست‌ها
++۱. supervisor با STUB:
++   هفت مسیر خطا شامل شروع ناموفق، DMA، timeout، خروجی، config، error_flags و FAULT
++   بدون completion پاس شدند. پس از recovery موفق، inference تازه تکمیل شد.
++   completion قدیمی در جلسه جدید رد شد. شکست reset و reload در ERROR ماندند.
++
++۲. شاخه REAL runtime با mock درایورها، بدون STUB:
++   خطای شروع RX و TX، وقفه خطای دو جهت، فعال‌سازی دوباره IRQ، timeout، خروجی نامعتبر،
++   cache پس از رد QCFG، نسخه active اشتباه و شکست reset/reload بررسی شدند.
++   مدل reset عمداً enable وقفه‌های دو جهت را صفر می‌کند تا re-arm واقعی آزمون شود.
++   مدل HLS گیرکرده، بازیابی را ناموفق می‌کند؛ job معتبر بعدی در این حالت پذیرفته نمی‌شود.
++   مدل ISR مطابق RTL، toggle-on-write است. تست قبل از اصلاح ماسک ALL شکست خورد و
++   پس از پاک‌کردن فقط بیت‌های pending پاس شد؛ لاگ tow_before_fix.log حفظ شده است.
++
++۳. بررسی SDK واقعی:
++   accelerator_runtime.c با arm-none-eabi-gcc برای Cortex-A9 و headerهای واقعی SDK
++   با -Wall -Wextra -Werror کامپایل شد. یک object از نوع ELF32/ARM تولید شد.
++   از BSP موجود DMA-loopback و driver تولیدشده P8 استفاده شد؛ چون BSP loopback
++   accelerator ندارد، Device ID و IRQ آن در این compile موقت override شدند.
++   این بررسی، لینک ELF کامل یا تأیید bindingهای XSA نهایی نیست.
++
++۴. regression:
++   هفده گام PASS، شامل دو گام جدید برای build/test شاخه REAL با mock.
++   تست‌های قبلی ۱۰۰ STOP/START، ۱۰ reconnect، ۱۰ جلسه TCP و HLS P8 C-sim نیز PASS.
++   پس از اصلاح mask برای macro واقعی SDK، تست‌های ARM/driver-mock/TCP دوباره PASS شدند.
++
++حدود شواهد
++هیچ بردی پروگرام نشد؛ صحت DMA، IRQ و بازیابی جریان ناقص روی برد هنوز باید سنجیده شود.
++ELF کامل برنامه ARM ساخته نشده است. platform/lwIP/GIC همچنان کار مرحله build هستند.
++هسته HLS، BIT/XSA، قرارداد wire/QCFG و معماری CNN تغییر نکردند.
++نه هش فایل فریز‌شده همچنان برابرند.
++پذیرش کل پروژه BLOCKED است؛ هشت نیازمندی هنوز شواهد نهایی ندارند.
++
++فایل‌های اصلی تغییرکرده
++code/02_arm_ps/src/accelerator_runtime.c
++code/02_arm_ps/src/main.c
++code/02_arm_ps/include/accelerator_runtime.h
++code/02_arm_ps/tests_or_stubs/test_stage2.c
++code/04_system/tests/run_release.py
++
++تست‌های جدید
++code/02_arm_ps/tests_or_stubs/test_runtime_hardware.c
++code/02_arm_ps/tests_or_stubs/hardware_mock/
++این headerهای mock فقط برای تست‌اند و نباید به include path برنامه Vitis اضافه شوند.
++
++شواهد و snapshot
++artifacts/reports/system/dma_recovery_fix/validation_summary.json
++artifacts/reports/system/dma_recovery_fix/final_supervisor_test.log
++artifacts/reports/system/dma_recovery_fix/final_hardware_mock_test.log
++artifacts/reports/system/dma_recovery_fix/arm_sdk_compile.json
++artifacts/reports/system/dma_recovery_fix/regression.log
++artifacts/reports/system/dma_recovery_fix/changes.diff
++artifacts/backups/dma_recovery_20261012_230203/before.zip
++
++مرجع رفتار reset
++SDK محلی AMD، axidma_v9_17/src/xaxidma.c: یادداشت XAxiDma_Reset صریحاً می‌گوید
++پس از reset، همه وقفه‌ها disabled هستند. header xaxidma.h نیز API و macroها را مشخص می‌کند.
++RTL موجود qnn_accel_control_s_axi.v رفتار toggle-on-write رجیستر ISR را نشان می‌دهد؛
++این RTL فقط خوانده شد و تغییر نکرد.
++
++کار باقی‌مانده مرحله ۱
++تضمین پاسخ فرمان‌های ضروری در ازدحام صف یا ثبت و رسیدگی مشخص به شکست enqueue/send.
+--- before/README.md
++++ after/README.md
+@@ -112,6 +112,8 @@
+ 
+ تست‌های portable نیز با `QNN_PAR_MAC=8` ساخته می‌شوند. اگر `vitis_hls` در PATH
+ باشد، تست fault فقط C-sim مخصوص P8 را اجرا می‌کند و IP فریز‌شده را بازسازی نمی‌کند.
++در regression، شاخه‌ی REAL در ARM نیز با mock درایورها برای reset، IRQ و recovery
++تست می‌شود؛ این آزمون، اجرای فیزیکی روی برد نیست.
+ برای اجرای مستقیم همین تست در PowerShell از ریشه‌ی پروژه:
+ 
+ ```powershell

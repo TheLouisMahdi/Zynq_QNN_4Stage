@@ -1,0 +1,7 @@
+Running: xsim.dir/watchdog/xsimk.exe -runall -simmode gui -wdb watchdog.wdb -simrunnum 0 -socket 46304
+Design successfully loaded
+Design Loading Memory Usage: 14576 KB (Peak: 14576 KB)
+Design Loading CPU Usage: 46 ms
+Simulation completed
+Simulation Memory Usage: 16408 KB (Peak: 16408 KB)
+Simulation CPU Usage: 374 ms

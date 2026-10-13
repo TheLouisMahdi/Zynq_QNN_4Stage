@@ -1,0 +1,100 @@
+SAFE BOARD DEPLOYMENT - WEBCAM + JTAG + ETHERNET
+
+CURRENT OUTPUT
+Live laptop image, face crop, FPGA classifier results, connection status and
+charts. Active test-a is untrained: this is an engineering demonstration, not
+reliable eye/mouth/fatigue recognition. Actual board operation is not yet verified.
+
+BEFORE YOU GO
+From PowerShell:
+  Set-Location "D:\Zynq_QNN_Build_4Stage"
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy_board.ps1 -CheckOnly
+
+CheckOnly verifies the existing deployment files and Vitis tool paths. It does
+not change IP settings, access JTAG, or open the webcam. ExecutionPolicy Bypass
+applies only to this PowerShell process; it does not change the system policy.
+
+AT THE BOARD
+1. With power OFF, select JTAG boot according to the actual board manual.
+2. Connect the correct power supply, JTAG programmer/header, and laptop Ethernet.
+   A UART cable alone is not a JTAG programmer. SD card and UART are not required.
+3. Power ON. Check Ethernet link LEDs. Close Vivado Hardware Manager/Vitis debug
+   sessions using this board, other Host sessions, and apps using the webcam.
+4. Open PowerShell with Run as administrator. Run:
+
+  Set-Location "D:\Zynq_QNN_Build_4Stage"
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy_board.ps1
+
+The script stops on a failed check. It verifies tools/files, checks administrator
+rights and Ethernet link, rejects a competing local 192.168.1.x adapter, saves
+the previous IPv4 settings, sets ONLY the selected Ethernet adapter to
+192.168.1.20/24 without gateway, and invokes the existing launcher.
+
+The launcher starts/reuses hw_server, resets Zynq, programs the existing BIT,
+initializes PS/DDR, downloads and runs the existing REAL ARM ELF, waits for
+192.168.1.10:5000, then opens the dashboard and starts webcam/model/session.
+Do not open a separate Host GUI in parallel.
+
+FILES LOADED
+  FPGA: artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit
+  PS init: artifacts/fpga/generated/system_p8_idx32/ps7_init.tcl
+  ARM: artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
+  Model: current Host configuration via TCP, after ARM starts.
+
+Vitis 2023.2 XSCT/hw_server and working Xilinx JTAG drivers are required.
+Vivado and Vitis HLS are not run during deployment: synthesis, implementation,
+and ARM compilation were already performed. Do not rebuild the frozen design
+to solve a cable, driver, or network problem. Power loss requires redeployment.
+
+OPTIONAL PATH/DEVICE OVERRIDES
+  Get-NetAdapter -Physical
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy_board.ps1 -AdapterName "Ethernet" -VitisRoot "C:\Xilinx\Vitis\2023.2" -Camera 0
+
+FAILURES AND RECOVERY
+python not recognized: use the same Python installation that passed preflight;
+  ensure it is on this PowerShell's PATH. Do not switch interpreters blindly.
+Missing Python dependencies: from the project root, using that same Python:
+  python -m pip install -r code/01_host/requirements.txt
+Missing/changed release file: stop. Restore the matching release file. Do not
+  edit hashes to approve unknown code, ELF, BIT, or model changes.
+Missing XSCT/hw_server: correct -VitisRoot. This deployment expects Vitis 2023.2.
+Access denied on network settings: reopen PowerShell as administrator.
+Adapter missing/down: select its actual name, connect Ethernet, power the board,
+  and check cable/link LEDs. Wi-Fi is not the board's Ethernet adapter.
+Competing 192.168.1.x adapter/route: resolve the conflict before running; this
+  script stops instead of changing other adapters. VPN routing can also interfere.
+No JTAG target/APU/ARM target: check board power, JTAG cable/header, boot switches,
+  USB recognition and cable drivers. Close competing debug sessions and retry.
+hw_server timeout/port 3121 busy: inspect hw_server.log; close the owning Xilinx
+  debug session normally before retrying. Do not kill unrelated processes.
+FPGA program/DDR initialization/ELF download error: stop; inspect jtag.log.
+  Confirm the actual board is AX7Z020B/XC7Z020 and use the matching frozen files.
+  After fixing the cause, power-cycle the board and repeat the full deployment.
+TCP server timeout: inspect jtag.log first, then cable/link, laptop IP, conflicting
+  routes, VPN and endpoint-security rules. Check:
+  Test-NetConnection 192.168.1.10 -Port 5000
+  TcpTestSucceeded must be True. Ping alone is not the criterion. Do not disable
+  the entire firewall. If policy blocks traffic, allow the required Python/board
+  TCP connection according to the local policy. Do not use --skip-program to hide
+  a JTAG failure.
+No camera image: close Teams/Zoom/browser camera sessions, check Windows camera
+  permission, and select the correct -Camera index (0 is the laptop default).
+No face/results: face the webcam in good light; inspect connection/quality/status.
+  An invalid/stale/disconnected result is not a valid new classification.
+DMA/CONFIG/ERROR state: stop the session and save logs. Redeploy after diagnosing
+  the cause; do not present an old frame/result as successful fresh inference.
+
+LOGS AND SAFE-FAIL LIMITS
+  artifacts/logs/live_deployment/jtag.log
+  artifacts/logs/live_deployment/hw_server.log
+  artifacts/logs/live_deployment/deployment_TIMESTAMP.log
+  artifacts/logs/live_deployment/network_before_TIMESTAMP.json
+The script performs no automatic retry. A programming failure can leave the
+board partly initialized; power-cycle and redeploy after fixing the cause.
+The selected Ethernet IP remains static after a failure. The original settings
+are recorded before mutation. If it previously used DHCP, restore it with:
+  netsh interface ipv4 set address name="Ethernet" source=dhcp
+For a previously static address, restore the saved address/prefix/gateway instead.
+Never run the DHCP command blindly on an adapter that was previously static.
+Stop on reported errors. A GUI opening alone does not prove model accuracy,
+hardware throughput, long-run stability, or final project acceptance.

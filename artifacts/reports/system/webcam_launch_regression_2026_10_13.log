@@ -1,0 +1,202 @@
+
+== stage1 ==
+n (test_offline_readiness.OfflineReadinessTests.test_recovery_state_clears_host_and_client_session) ... ok
+test_slow_roi_does_not_block_freshness_watchdog (test_offline_readiness.OfflineReadinessTests.test_slow_roi_does_not_block_freshness_watchdog) ... ok
+test_sqlite_failure_and_dropped_write_are_not_successful_flush (test_offline_readiness.OfflineReadinessTests.test_sqlite_failure_and_dropped_write_are_not_successful_flush) ... ok
+test_control_priority_and_latest_frame_wins (test_protocol.ProtocolTests.test_control_priority_and_latest_frame_wins) ... ok
+test_disconnect_discards_session_credit_and_stale_queues (test_protocol.ProtocolTests.test_disconnect_discards_session_credit_and_stale_queues) ... ok
+test_header_is_64_bytes (test_protocol.ProtocolTests.test_header_is_64_bytes) ... ok
+test_mock_board_handshake_and_frame (test_protocol.ProtocolTests.test_mock_board_handshake_and_frame) ... ok
+test_parser_partial_and_multiple (test_protocol.ProtocolTests.test_parser_partial_and_multiple) ... ok
+test_rejects_bad_crc_and_length (test_protocol.ProtocolTests.test_rejects_bad_crc_and_length) ... ok
+test_rejects_oversized_outbound_binary (test_protocol.ProtocolTests.test_rejects_oversized_outbound_binary) ... ok
+test_visual_metadata_roundtrip (test_protocol.ProtocolTests.test_visual_metadata_roundtrip) ... ok
+test_creates_missing_parent_directory (test_storage.StorageTests.test_creates_missing_parent_directory) ... ok
+test_session_sample_event_flow (test_storage.StorageTests.test_session_sample_event_flow) ... ok
+test_blank_frame_is_cleanly_rejected (test_vision.VisionTests.test_blank_frame_is_cleanly_rejected) ... 2026-10-13 10:35:21.551210: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-10-13 10:35:23.181251: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ok
+test_camera_backend_exception_is_contained (test_vision.VisionTests.test_camera_backend_exception_is_contained) ... ok
+test_camera_sources_support_index_path_and_stream (test_vision.VisionTests.test_camera_sources_support_index_path_and_stream) ... ok
+test_dashboard_has_disconnected_state (test_vision.VisionTests.test_dashboard_has_disconnected_state) ... ok
+test_quality_gate_rejects_blank_and_accepts_textured_roi (test_vision.VisionTests.test_quality_gate_rejects_blank_and_accepts_textured_roi) ... ok
+test_unavailable_camera_reports_error (test_vision.VisionTests.test_unavailable_camera_reports_error) ... ok
+
+----------------------------------------------------------------------
+Ran 88 tests in 14.556s
+
+OK
+[stage1] rc=0 19.70s
+
+== stage2_build ==
+
+[stage2_build] rc=0 1.46s
+
+== stage2_test ==
+100 coalesced snapshots, reserved command queue and explicit overflow: PASS
+Maximum CONFIG packet plus coalesced next header: PASS
+100 STOP/START cycles with valid inference and unchanged config: PASS
+10 disconnect-during-job/reconnect cases with fresh valid inference: PASS
+7 supervisor fault/recovery cases, QCFG reload and stale-completion rejection: PASS
+Reset/reload failure stays ERROR with zero credit and no automatic retry loop: PASS
+Stage 2 host tests: PASS
+[stage2_test] rc=0 0.05s
+
+== runtime_hardware_build ==
+
+[runtime_hardware_build] rc=0 0.59s
+
+== runtime_hardware_test ==
+REAL runtime with driver mocks: RX/TX errors, IRQ re-arm, bounded reset, QCFG cache and fresh inference: PASS
+[runtime_hardware_test] rc=0 0.01s
+
+== board_phy_build ==
+
+[board_phy_build] rc=0 0.36s
+
+== board_phy_test ==
+JL2121 MDIO contract: PASS (speed negotiation, latched link, bounded timeout, failures)
+[board_phy_test] rc=0 0.01s
+
+== stage2_server_build ==
+
+[stage2_server_build] rc=0 2.26s
+
+== stage2_interop ==
+Stage1 HostClient <-> Stage2 C TCP: 10 sessions with inference, one CONFIG_SET: PASS
+[stage2_interop] rc=0 1.62s
+
+== benchmark_tools ==
+..
+----------------------------------------------------------------------
+Ran 2 tests in 1.472s
+
+OK
+[benchmark_tools] rc=0 1.93s
+
+== deployment_tools ==
+{
+  "board": "192.168.1.10",
+  "port": 5000
+}
+{
+  "board": "192.168.1.10",
+  "port": 5000
+}
+{
+  "board": "192.168.1.10",
+  "port": 5000
+}
+{
+  "files": "PASS"
+}
+usage: launch_live.py [-h] [--camera CAMERA | --camera-url CAMERA_URL]
+                      [--config CONFIG] [--vitis VITIS] [--preflight]
+                      [--skip-program] [--allow-untrained]
+launch_live.py: error: --camera must be between 0 and 9
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.044s
+
+OK
+[deployment_tools] rc=0 0.28s
+
+== stage3_build ==
+
+[stage3_build] rc=0 0.58s
+
+== stage3_test ==
+config a: PASS, work_cycles=1401088, logits=[0,4,-1]
+config b: PASS, work_cycles=1401088, logits=[-4,-1,3]
+Stage 3 portable numeric core: PASS
+[stage3_test] rc=0 0.04s
+
+== contracts ==
+test_dma_and_cache_contract (__main__.ContractTests.test_dma_and_cache_contract) ... ok
+test_hls_interface_and_application_agnostic_pl (__main__.ContractTests.test_hls_interface_and_application_agnostic_pl) ... ok
+test_manifest_weight_hash (__main__.ContractTests.test_manifest_weight_hash) ... ok
+test_model_shape_numeric_contract (__main__.ContractTests.test_model_shape_numeric_contract) ... ok
+test_payload_and_visual_contract (__main__.ContractTests.test_payload_and_visual_contract) ... ok
+test_protocol_header_and_enum_match (__main__.ContractTests.test_protocol_header_and_enum_match) ... ok
+test_qcfg_v1_crc_and_size (__main__.ContractTests.test_qcfg_v1_crc_and_size) ... ok
+test_traceability_fields_exist (__main__.ContractTests.test_traceability_fields_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+
+OK
+[contracts] rc=0 0.16s
+
+== traceability ==
+test_host_adopts_arm_session_and_clears_on_stop (__main__.TraceabilityTests.test_host_adopts_arm_session_and_clears_on_stop) ... ok
+test_invalid_never_remains_valid_in_dashboard (__main__.TraceabilityTests.test_invalid_never_remains_valid_in_dashboard) ... ok
+test_storage_keys_by_official_session_and_frame (__main__.TraceabilityTests.test_storage_keys_by_official_session_and_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.144s
+
+OK
+[traceability] rc=0 0.51s
+
+== reporting ==
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK
+[reporting] rc=0 0.22s
+
+== faults ==
+camera unavailable | PASS | camera unavailable
+malformed visual payload | PASS | Host visual structural validation
+invalid magic | PASS | Host parser rejects bad magic
+invalid version | PASS | Host parser rejects non-1.0 protocol
+invalid length | PASS | Host parser enforces 32768 max payload
+payload CRC | PASS | Host parser rejects CRC mismatch
+invalid result display | PASS | Dashboard clears valid fields on ERROR
+storage failure | PASS | SQLite initialization failure detected
+queue full | PASS | Stage2 test_queue_full
+DMA timeout | PASS | Stage2 accelerator timeout path
+result/job mismatch | PASS | Stage2 unknown completion injection
+stop during in-flight job | PASS | Stage2 stop/drain regression
+TCP disconnect/reconnect | PASS | Stage2 connection state regression
+invalid accelerator config | PASS | Stage3 CRC/atomic config replacement regression
+incorrect TLAST | BLOCKED | Fault test is implemented in qnn_accel_tb.cpp; Vitis HLS unavailable in this environment
+[faults] rc=0 0.52s
+
+== performance_stub ==
+synthetic stub performance: {'frames': 120, 'valid': 120, 'throughput': 506.9295151691167, 'p50_ms': 1.6835000133141875, 'p95_ms': 3.326699952594936, 'max_ms': 4.471300053410232, 'stop_ms': 2.5816999841481447, 'mean_ms': 1.971862498127545}
+[performance_stub] rc=0 2.58s
+
+== soak_smoke ==
+{
+  "status": "PASS_SMOKE",
+  "scope": "synthetic_stage2_stub_tcp",
+  "required_seconds": 3600,
+  "requested_seconds": 5.0,
+  "measured_seconds": 5.037226899992675,
+  "frames": 2422,
+  "valid": 2422,
+  "correlation_mismatch": 0,
+  "errors": [],
+  "physical_board_status": "BLOCKED"
+}
+[soak_smoke] rc=0 7.30s
+
+== hardware_evidence ==
+XSA: PRESENT D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\zqnn_system.xsa
+BIT: PRESENT D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\zqnn_system_wrapper.bit
+STATUS: PASS
+STATUS: PASS
+[hardware_evidence] rc=0 0.07s
+
+== rtl_watchdog ==
+{"status": "PASS", "scope": "frozen RTL simulation", "no_input": "STALLED", "short_input": "STALLED", "external_reset_then_loopback": "PASS", "software_recovery": "one bounded PS FCLK_RESET0_N pulse through existing BD; ERROR if reset/reload fails", "physical_validation": "BLOCKED", "rtl_sha256": "69af3a6e045058a1414ae280da952009db3927163dd1e1cab5be40b31b935776"}
+[rtl_watchdog] rc=0 17.10s
+
+== finalize ==
+acceptance=BLOCKED; blocked=10; fail=0
+[finalize] rc=0 0.32s
+
+RELEASE REGRESSION: SOFTWARE/STUB PASS; PHYSICAL HARDWARE ITEMS MAY REMAIN BLOCKED

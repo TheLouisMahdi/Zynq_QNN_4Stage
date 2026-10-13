@@ -1,0 +1,69 @@
+﻿ZYNQ QNN FINAL SYSTEM ARCHITECTURE
+==================================
+
+Laptop
+├─ Camera capture
+├─ Face detection + FaceROI
+├─ 64x64 RGB uint8 preprocessing
+├─ TinyFatigueCNN training/evaluation
+├─ INT8 export + Golden reference
+├─ weights.bin / model_manifest.json / QCFG
+├─ UI + logging
+└─ TCP client
+        |
+        | Ethernet
+        v
+Zynq-7020
+├─ PS: ARM Cortex-A9 (32-bit)
+│  ├─ Bare-metal / lwIP TCP server
+│  ├─ Protocol + session/frame/config control
+│  ├─ QCFG/model loading
+│  ├─ AXI DMA control
+│  ├─ Result handling
+│  └─ Temporal fatigue logic
+│
+└─ PL: FPGA Accelerator
+   ├─ Input image     : uint8 RGB -> INT8
+   ├─ Weights         : INT8
+   ├─ Activations     : INT8
+   ├─ Bias            : INT32
+   ├─ Accumulator     : INT32
+   ├─ Conv3x3 3->16 + ReLU + Pool
+   ├─ Conv3x3 16->32 + ReLU + Pool
+   ├─ Conv3x3 32->64 + ReLU + Pool
+   ├─ Global Average Pooling
+   └─ FC 64->3 logits
+
+Classes
+-------
+0 = alert
+1 = low_vigilant
+2 = drowsy
+
+Data Path
+---------
+Camera
+-> Laptop FaceROI 64x64 RGB
+-> Ethernet
+-> ARM Cortex-A9
+-> AXI DMA
+-> FPGA INT8 CNN
+-> 3 logits
+-> ARM temporal decision
+-> Laptop UI/logging
+
+Design Principle
+----------------
+Python/image processing/training stay on the laptop.
+ARM performs control, communication, DMA and temporal logic.
+FPGA performs the deterministic quantized CNN inference.
+
+Frozen FPGA Baseline
+--------------------
+Device       : XC7Z020-2CLG400I
+Clock        : 100 MHz
+QNN_PAR_MAC  : 8
+AXIS         : 64-bit
+DMA          : AXI DMA Simple Mode
+WNS          : +0.209 ns
+Hardware     : FROZEN

@@ -1,0 +1,4 @@
+STATUS: PASS
+WNS_NS: 0.209
+REQUIRED: >= 0 ns @ 100 MHz
+SOURCE: D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\reports\timing_summary.rpt

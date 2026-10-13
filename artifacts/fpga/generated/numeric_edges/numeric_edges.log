@@ -1,0 +1,75 @@
+ECHO is off.
+ECHO is off.
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'poimu' on host 'desktop-op2cloh' (Windows NT_amd64 version 6.2) on Mon Sep 28 20:46:04 +0330 2026
+INFO: [HLS 200-10] In directory 'D:/Zynq_QNN_Build_4Stage/01_host'
+INFO: [HLS 200-2053] The vitis_hls executable is being deprecated. Consider using vitis-run --mode hls --tcl
+Sourcing Tcl script 'D:\Zynq_QNN_Build_4Stage\03_fpga_pl\generated\numeric_edges\run_numeric_edges.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/numeric_edges/hls_edge_test 
+INFO: [HLS 200-10] Creating and opening project 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/numeric_edges/hls_edge_test'.
+INFO: [HLS 200-1510] Running: set_top edge_round_shift 
+INFO: [HLS 200-1510] Running: add_files D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/numeric_edges/numeric_edge_probe.cpp -cflags -std=c++14 -DQNN_PAR_MAC=8 -ID:/Zynq_QNN_Build_4Stage/03_fpga_pl/hls 
+INFO: [HLS 200-10] Adding design file 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/numeric_edges/numeric_edge_probe.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/numeric_edges/numeric_edge_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/numeric_edges/numeric_edge_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset solution1 -flow_target vivado 
+INFO: [HLS 200-10] Creating and opening solution 'D:/Zynq_QNN_Build_4Stage/03_fpga_pl/generated/numeric_edges/hls_edge_test/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xc7z020clg400-2 
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-2'
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../numeric_edge_tb.cpp in debug mode
+   Compiling ../../../../numeric_edge_probe.cpp in debug mode
+   Generating csim.exe
+===== NUMERIC EDGE TEST START =====
+PASS round +0.5                   value=1
+PASS round +1.5                   value=2
+PASS round -0.5                   value=-1
+PASS round -1.5                   value=-2
+PASS round +1.5 shift2            value=2
+PASS round -1.5 shift2            value=-2
+PASS shift zero                   value=37
+PASS negative shift               value=74
+PASS requant +127                 value=127
+PASS sat positive                 value=127
+PASS requant -128                 value=-128
+PASS sat negative                 value=-128
+PASS relu negative                value=0
+PASS requant tie +                value=2
+PASS requant tie -                value=-2
+PASS multiplier +                 value=5
+PASS multiplier -                 value=-5
+PASS INT32_MAX saturation         value=127
+PASS INT32_MIN saturation         value=-128
+PASS GAP zero                     value=0
+PASS GAP +127                     value=127
+PASS GAP -128                     value=-128
+PASS GAP +0.5 tie                 value=1
+PASS GAP -0.5 tie                 value=-1
+PASS MAC max-positive products    value=435483
+PASS MAC near INT32_MAX           value=2147483647
+PASS MAC negative products        value=-438912
+PASS MAC near INT32_MIN           value=-2147483648
+===================================
+NUMERIC EDGE TEST: PASS
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.467 seconds; current allocated memory: 1.090 MB.
+INFO: [HLS 200-112] Total CPU user time: 1 seconds. Total CPU system time: 1 seconds. Total elapsed time: 3.185 seconds; peak allocated memory: 92.379 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Mon Sep 28 20:46:07 2026...

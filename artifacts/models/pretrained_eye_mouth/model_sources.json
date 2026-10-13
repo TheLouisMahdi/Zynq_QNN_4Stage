@@ -1,0 +1,16 @@
+{
+  "eye": {
+    "file": "intel_eye.onnx",
+    "source": "https://storage.openvinotoolkit.org/repositories/open_model_zoo/public/2022.1/open-closed-eye-0001/open_closed_eye.onnx",
+    "sha256": "4daa100034482525a26c9afb9297c16580a531189e66e3d2b2ac7d32becfd593",
+    "license": "Apache-2.0"
+  },
+  "mouth": {
+    "file": "vsdlm_p.onnx",
+    "source": "https://github.com/PINTO0309/VSDLM/releases/download/onnx/vsdlm_p.onnx",
+    "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b",
+    "license": "MIT"
+  },
+  "backend": "LAPTOP_CPU",
+  "activated_on_fpga": false
+}

@@ -1,0 +1,254 @@
+PAPER IMPLEMENTATION MAP
+========================
+
+Purpose
+-------
+This map tells the paper author which repository evidence supports each likely
+section. FACT, MEASURED, SIMULATED and PLANNED/BOARD-ONLY must remain separate.
+The active model is a demo/bring-up model; do not publish its deterministic test
+behavior as final fatigue-classification accuracy.
+
+
+1. SYSTEM ARCHITECTURE
+======================
+
+FACT FROM SOURCE
+- Laptop -> persistent TCP -> Cortex-A9/lwIP -> AXI DMA -> P8 qnn_accel -> ARM
+  temporal logic -> TCP -> GUI/SQLite.
+- Control uses PS M_AXI_GP0/AXI4-Lite; bulk data uses DDR/S_AXI_HP0, simple-mode AXI
+  DMA and 64-bit AXI4-Stream; interrupts are concatenated to IRQ_F2P.
+- Primary sources: 04_system/final/architecture_summary.txt,
+  03_fpga_pl/vivado/common.tcl, build_system.tcl, 02_arm_ps/src/main.c,
+  01_host/app/host_app.py.
+
+MEASURED RESULT
+- Final implementation generated bitstream/XSA and met 100 MHz after idx32.
+
+SIMULATED RESULT
+- Python/C TCP interop and stub end-to-end flow.
+
+PLANNED/BOARD-ONLY RESULT
+- Photograph/block validation and real physical end-to-end inference.
+
+Suggested figure: camera/host, Ethernet, PS, DMA, PL accelerator, temporal/UI blocks.
+
+
+2. HARDWARE ACCELERATOR ARCHITECTURE
+====================================
+
+FACT FROM SOURCE
+- Fixed envelope: 64x64x3 -> Conv3x3(16)/ReLU/Pool -> Conv3x3(32)/ReLU/Pool ->
+  Conv3x3(64)/ReLU/Pool -> GAP64 -> FC3.
+- qnn_accel implements LOOPBACK, LOAD_CONFIG, INFER and SOFT_RESET with persistent
+  BRAM-backed state; qnn_core performs strict config validation and integer compute.
+- Runtime-loaded data: INT8 weights, INT32 bias, per-layer multiplier/shift and
+  config_version. Topology is not runtime programmable.
+- Primary sources: qnn_accel.hpp/cpp, qnn_core.hpp/cpp, pack_model.py.
+
+MEASURED RESULT
+- P8-idx32 resources: Slice LUT 22,113 (41.57%); registers 19,621 (18.44%);
+  BRAM tile 38.5 (27.50%); DSP 77 (35.00%).
+
+SIMULATED RESULT
+- Recorded C/RTL co-simulation PASS including representative numerical behavior;
+  portable A/B/A reload regression is board-independent.
+
+PLANNED/BOARD-ONLY RESULT
+- Real accelerator correctness and latency on AX7Z020B.
+
+
+3. QUANTIZATION / NUMERIC REPRESENTATION
+========================================
+
+FACT FROM SOURCE
+- Network input: RGB_U8 HWC, full-face, 64x64x3.
+- ARM/Golden map uint8 to signed INT8; weights/activations INT8; biases and
+  accumulators INT32; zero point 0; widened integer requantization; nearest rounding
+  with ties away from zero; explicit saturation; output logit scale 1/32.
+- Class order: alert, low_vigilant, drowsy.
+- Primary sources: golden_int8.py, model_pipeline.py, app_config.h, main.c,
+  qnn_core.cpp, model_manifest.json.
+
+MEASURED RESULT
+- No physical numeric measurement is required to state the representation.
+
+SIMULATED RESULT
+- Golden primitive tests and exact portable/HLS vector comparisons.
+
+PLANNED/BOARD-ONLY RESULT
+- Compare physical PL logits against Golden for the frozen final trained model.
+
+
+4. HARDWARE/SOFTWARE CO-DESIGN
+==============================
+
+FACT FROM SOURCE
+- Host owns acquisition, ROI, GUI/history; ARM owns authoritative session/admission,
+  cache/DMA/recovery/temporal logic; PL owns CNN arithmetic.
+- Protocol is a 64-byte big-endian v1.0 header with CRC32 payload, request/session/
+  frame/config/timestamp correlation and flow credits. Host uses control priority and
+  latest-frame-wins. ARM admits one in-flight job.
+- Primary sources: host_protocol.py, host_app.py, network_protocol.h/c, main.c,
+  accelerator_runtime.h/c.
+
+MEASURED RESULT
+- None yet at the physical boundary.
+
+SIMULATED RESULT
+- Cross-language HostClient <-> authoritative C server PASS; traceability tests PASS.
+
+PLANNED/BOARD-ONLY RESULT
+- Verify cache maintenance, S2MM-before-MM2S scheduling, IRQ/polling, reconnection,
+  recovery and STOP drain on the final board.
+
+
+5. DESIGN SPACE EXPLORATION
+===========================
+
+FACT FROM SOURCE
+- QNN_PAR_MAC controls parallel MAC lanes; it does not change INT8 precision.
+- Source correction replaced an unnecessarily host-width size_t weight address with
+  bounded uint32_t indexing; maximum relevant Conv3 index is 18,431.
+
+MEASURED RESULT
+- P16 failed physical fit: LUT-as-logic 68,609/53,200 (128.97%), Slice LUT
+  69,951/53,200 (131.49%); no route/timing/bitstream.
+- Initial P8 routed but missed setup: WNS -0.364 ns, TNS -171.361 ns.
+- P8-idx32 kept P8/topology/interfaces/clock/numerics and achieved WNS +0.209 ns,
+  TNS 0, WHS +0.033 ns. WNS improved by 0.573 ns.
+- Primary evidence: Zynq_QNN_Hardware_Freeze_Report_2026-09-28.txt and frozen reports.
+
+SIMULATED RESULT
+- HLS validation showed the wide address multiplier disappeared while CNN MAC
+  multipliers remained; functional regressions stayed exact.
+
+PLANNED/BOARD-ONLY RESULT
+- None needed for the fit/timing claim; performance/power consequences need board data.
+
+
+6. MODEL, TRAINING AND PREPROCESSING
+====================================
+
+FACT FROM SOURCE
+- FaceROI uses MediaPipe if available and Haar fallback, margin crop, resize and
+  BGR->RGB. Dataset rows retain subject identity.
+- TinyFatigueCNN matches the hardware envelope. Training uses deterministic seed,
+  subject-disjoint folds, weighted cross entropy, Adam 1e-3, best validation
+  Macro-F1, early stopping (default 30 epochs, patience 7), activation calibration
+  and export. Release configuration records five folds and seed 2026.
+- Parameter count in the frozen manifest/report: 23,779; approximate MACs 11,206,848.
+- Primary sources: vision_pipeline.py, prepare_dataset.py, collect_dataset.py,
+  model_pipeline.py, metrics.py.
+
+MEASURED RESULT
+- No final dataset result is available.
+
+SIMULATED RESULT
+- Export, split/leakage, metrics and Golden tests pass on test fixtures.
+
+PLANNED/BOARD-ONLY OR DATA-ONLY RESULT
+- Freeze the final UTA-RLDD protocol, train/repeat as selected, report held-out Float
+  and INT8 metrics, confusion matrices, agreement and quantization loss.
+
+
+7. VERIFICATION METHODOLOGY
+===========================
+
+FACT FROM SOURCE
+- Layered plan: host unit tests; ARM parser/state/temporal/stub tests; Python/C TCP
+  interop; portable qnn_core exact vectors; HLS CSim/Cosim and stream faults; Vivado
+  timing/resources; DMA polling/IRQ; physical benchmark; live soak; traceability.
+- Faults include invalid magic/version/length/CRC, malformed visual/TLAST, unavailable
+  camera/storage, queue full, timeout, unknown completion, stop in flight, disconnect,
+  and corrupt config with atomic retention.
+- Primary sources: all test files, qnn_accel_tb.cpp, dma_loopback_baremetal.c,
+  run_release.py, fault_injection.py, benchmark_board.py.
+
+MEASURED RESULT
+- Implementation timing/resource/bitstream evidence.
+
+SIMULATED RESULT
+- Board-independent software/stub/numeric/Cosim results recorded PASS as described in
+  readiness/freeze reports. Do not call synthetic latency FPGA latency.
+
+PLANNED/BOARD-ONLY RESULT
+- Physical DMA, inference, fault recovery and one-hour live soak.
+
+
+8. EXPERIMENTAL SETUP
+=====================
+
+FACT FROM SOURCE
+- Board: ALINX AX7Z020B / xc7z020clg400-2 family target; PL 100 MHz; P8; ARM core 0,
+  standalone/lwIP; board endpoint 192.168.1.10:5000; Python 3.11.6 recorded.
+- Active toolchain baseline is Vivado/Vitis/Vitis HLS 2023.2, aligned with the
+  frozen implementation reports. Earlier readiness prose named 2023.1/HLS 2023.1.1;
+  record the exact tool builds used for each reported result.
+- Acceptance: FPGA p95 <=50 ms; valid live inference >=15/s; E2E p95 <=200 ms;
+  STOP ack <=100 ms; graceful stop <=2 s; 60-minute physical soak.
+
+MEASURED RESULT
+- Only implementation results are currently available.
+
+SIMULATED RESULT
+- Synthetic local TCP numbers exist but belong in software-validation discussion,
+  not the physical experiment table.
+
+PLANNED/BOARD-ONLY RESULT
+- Run benchmark_board.py in synthetic mode for physical accelerator latency and in
+  camera mode for live E2E/STOP/soak. Record raw logs and consistent measurement scope.
+
+
+9. RESULTS
+==========
+
+Currently defensible results:
+- P16 fit failure and P8/P8-idx32 timing/resource implementation results.
+- Successful frozen bitstream/XSA generation.
+- Exact board-independent Golden/portable core and recorded C/RTL equivalence.
+- Host/ARM protocol, state, fault and traceability regression results.
+
+Not currently defensible as measured results:
+- Board latency/throughput/power/energy/temperature.
+- Physical DMA/IRQ behavior or long soak.
+- Final UTA-RLDD accuracy/Macro-F1.
+- DemoBackend output as model accuracy.
+
+Recommended results tables:
+1 DSE: variant, PAR_MAC, LUT/FF/BRAM/DSP, WNS/TNS, fit/result.
+2 Numeric: Float metrics, INT8 metrics, agreement, quantization loss.
+3 Board: FPGA latency p50/p95, live E2E p50/p95, valid rate, STOP, errors/soak.
+4 Efficiency: ARM-only versus FPGA latency, speedup, power boundary and energy/image.
+
+
+10. LIMITATIONS AND CLAIM BOUNDARIES
+===================================
+
+- Fixed CNN topology and input dimensions; runtime configuration is parameter loading,
+  not arbitrary graph programming.
+- CRC32 detects corruption but is not cryptographic authentication.
+- Single client and one in-flight accelerator slot prioritize deterministic bring-up.
+- Face detector availability can select MediaPipe or Haar; report the actual backend.
+- The temporal decision is an ARM application layer, not the raw CNN prediction.
+- QCFG Config A/B and current demo model are verification/bring-up artifacts.
+- `work_cycles` is algorithmic, not measured FPGA latency.
+- Detailed PL error_flags are not populated in current top; status is authoritative.
+- dma_tx_us/dma_rx_us population was not confirmed in current runtime source.
+- Conference/dataset claims, novelty, label semantics and submission rules require
+  primary external sources and are not established by this repository.
+
+
+11. PAPER WRITING CHECKLIST
+===========================
+
+[ ] Select one primary novelty claim and state it narrowly.
+[ ] Freeze dataset protocol, ROI type, sampling, seeds and temporal thresholds.
+[ ] Cite exact source/artifact commit/hash and tool versions.
+[ ] Use “runtime-loaded parameters within a fixed computational envelope.”
+[ ] Keep implementation measurements separate from CSim/Cosim and board metrics.
+[ ] Never convert CSim/XSIM wall time or work_cycles into FPGA latency.
+[ ] Add final Float/INT8 held-out subject metrics and confusion matrices.
+[ ] Add physical DMA, FPGA, E2E, STOP, recovery and 60-minute soak evidence.
+[ ] Add matched ARM-only/FPGA power scope and energy per inference.
+[ ] Verify UTA-RLDD and conference facts from primary sources before submission.
+

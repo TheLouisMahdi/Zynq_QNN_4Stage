@@ -1,0 +1,89 @@
+{
+  "release": "1.0.0-rc1",
+  "toolchain": {
+    "vivado": "2023.2",
+    "vitis": "2023.2",
+    "vitis_hls": "2023.2",
+    "python": "3.11.6"
+  },
+  "protocol": {
+    "magic": "ZQNN",
+    "major": 1,
+    "minor": 0,
+    "header_bytes": 64,
+    "visual_meta_bytes": 32,
+    "max_payload_bytes": 32768,
+    "byte_order": "network-big-endian"
+  },
+  "network": {
+    "board_ip": "192.168.1.10",
+    "port": 5000,
+    "heartbeat_ms": 1000,
+    "dead_after_ms": 3000,
+    "operational_client_count": 1
+  },
+  "model": {
+    "config_version": 1,
+    "family": "tiny_cnn_v1",
+    "input_shape": [
+      64,
+      64,
+      3
+    ],
+    "host_pixels": "RGB_U8/HWC",
+    "pl_activations": "INT8",
+    "weights": "INT8",
+    "bias_accumulator": "INT32",
+    "output_classes": 3,
+    "qcfg_format_version": 1
+  },
+  "dma": {
+    "mode": "simple",
+    "stream_width_bits": 64,
+    "input_bytes": 12288,
+    "output_bytes": 12,
+    "buffer_alignment_bytes": 64,
+    "timeout_ms": 50,
+    "cache_policy": [
+      "flush TX before MM2S",
+      "invalidate RX before/after S2MM completion"
+    ],
+    "job_watchdog_ms": 100,
+    "timeout_scope": "DMA reset/config wait; inference watchdog is separate"
+  },
+  "hardware": {
+    "board": "ALINX AX7Z020B",
+    "part": "xc7z020clg400-2",
+    "pl_clock_mhz": 100,
+    "control": "M_AXI_GP0 -> AXI4-Lite",
+    "bulk": "AXI DMA via S_AXI_HP0",
+    "par_mac": 8
+  },
+  "targets": {
+    "valid_inference_per_s_must": 15,
+    "valid_inference_per_s_target": 30,
+    "fpga_job_p95_ms_must": 50,
+    "fpga_job_p95_ms_target": 30,
+    "e2e_p95_ms_must": 200,
+    "e2e_p95_ms_target": 120,
+    "stop_ack_p95_ms": 100,
+    "graceful_stop_ms": 2000,
+    "nominal_drop_pct_max": 2.0,
+    "soak_minutes": 60,
+    "macro_f1_must": 0.75,
+    "macro_f1_target": 0.8
+  },
+  "validity": [
+    "VALID",
+    "INVALID",
+    "STALE",
+    "ERROR"
+  ],
+  "traceability": [
+    "session_id",
+    "frame_id",
+    "job_id",
+    "config_version",
+    "timestamps"
+  ]
+}

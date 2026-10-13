@@ -1,0 +1,167 @@
+{
+  "scope": "compositions of held-out source ROIs; not live-video/full-face evaluation",
+  "subject_id_limit": "Folder IDs disjoint; real human identities have not been independently verified",
+  "thresholds_selected_on": "native unique validation ROIs",
+  "source_modified": false,
+  "activated": false,
+  "physical_board": "NOT_RUN",
+  "thresholds": [
+    0.5,
+    0.5
+  ],
+  "validation_int8": {
+    "eye_closed": {
+      "tp": 256,
+      "tn": 58,
+      "fp": 198,
+      "fn": 0,
+      "accuracy": 0.61328125,
+      "positive_f1": 0.7211267605633803,
+      "macro_f1": 0.5452767560778685,
+      "threshold": 0.5
+    },
+    "mouth_open": {
+      "tp": 192,
+      "tn": 173,
+      "fp": 83,
+      "fn": 64,
+      "accuracy": 0.712890625,
+      "positive_f1": 0.7231638418079096,
+      "macro_f1": 0.7124946998086201,
+      "threshold": 0.5
+    },
+    "mean_macro_f1": 0.6288857279432443
+  },
+  "test_int8": {
+    "eye_closed": {
+      "tp": 233,
+      "tn": 256,
+      "fp": 0,
+      "fn": 23,
+      "accuracy": 0.955078125,
+      "positive_f1": 0.9529652351738241,
+      "macro_f1": 0.9549872904841084,
+      "threshold": 0.5
+    },
+    "mouth_open": {
+      "tp": 256,
+      "tn": 256,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "positive_f1": 1.0,
+      "macro_f1": 1.0,
+      "threshold": 0.5
+    },
+    "mean_macro_f1": 0.9774936452420542
+  },
+  "numeric_golden_checks": [
+    {
+      "test_index": 0,
+      "labels": [
+        0,
+        0
+      ],
+      "logits": [
+        -96,
+        -93,
+        0
+      ],
+      "integer_mismatch": 0
+    },
+    {
+      "test_index": 4,
+      "labels": [
+        0,
+        1
+      ],
+      "logits": [
+        -105,
+        106,
+        0
+      ],
+      "integer_mismatch": 0
+    },
+    {
+      "test_index": 3,
+      "labels": [
+        1,
+        0
+      ],
+      "logits": [
+        59,
+        -128,
+        0
+      ],
+      "integer_mismatch": 0
+    },
+    {
+      "test_index": 1,
+      "labels": [
+        1,
+        1
+      ],
+      "logits": [
+        79,
+        127,
+        0
+      ],
+      "integer_mismatch": 0
+    }
+  ],
+  "test_float": {
+    "eye_closed": {
+      "tp": 233,
+      "tn": 256,
+      "fp": 0,
+      "fn": 23,
+      "accuracy": 0.955078125,
+      "positive_f1": 0.9529652351738241,
+      "macro_f1": 0.9549872904841084,
+      "threshold": 0.5
+    },
+    "mouth_open": {
+      "tp": 256,
+      "tn": 256,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "positive_f1": 1.0,
+      "macro_f1": 1.0,
+      "threshold": 0.5
+    },
+    "mean_macro_f1": 0.9774936452420542
+  },
+  "quality_gate": {
+    "scope": "test compositions only",
+    "must_per_head_macro_f1": 0.75,
+    "status": "PASS"
+  },
+  "validation_gate": {
+    "must_per_head_macro_f1": 0.75,
+    "status": "FAIL"
+  },
+  "generalization_certified": false,
+  "files": {
+    "model_manifest.json": "dbd8914e09c2d292b11ada4527f1f53413bb04b760c4732ad66b7ad7726afaca",
+    "weights.bin": "d2f78f5087f79bedddbba27e15742629ebdad75d139b3cced62d7ce6eac2c35f",
+    "config_v7.qcfg": "4d58f16b91bd0e5288ff0c217401903a5c10cd2bef554ae6cd786c56920a525d",
+    "qat_best.pt": "f14be07737d4fb905bb64ff02fb6a767e10933f916bd9e6bf9deb3595cad370f",
+    "split_manifest.json": "8f2bbcba92254e27f406be299f4f9aeaf3245a0dc76532b27cea232f91de1e65"
+  },
+  "hardware_unchanged": {
+    "qcfg_bytes": 24284,
+    "weights_bytes": 24124,
+    "input_bytes": 12288,
+    "output_bytes": 12,
+    "topology": "Conv16/Pool/Conv32/Pool/Conv64/Pool/GAP/FC3"
+  },
+  "test_float_thresholds": [
+    0.5,
+    0.5
+  ],
+  "unique_roi_quality_gate": {
+    "minimum_accuracy_and_macro_f1_per_head_on_both_splits": 0.8,
+    "status": "FAIL"
+  }
+}

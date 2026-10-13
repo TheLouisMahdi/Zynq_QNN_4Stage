@@ -1,0 +1,17 @@
+ZYNQ QNN FINAL ACCEPTANCE REPORT
+================================
+OVERALL: BLOCKED
+
+Software/stub integration: PASS if run_release.py completed successfully.
+Numerical Golden: PASS; required mismatch=0
+Timing: PASS
+Resources: PASS
+Fault injection: BLOCKED
+Physical XSA/BIT present: True
+
+Blocked items are not treated as failures when the required physical Vivado/board/dataset evidence does not exist.
+Final project acceptance requires clearing every BLOCKED item in requirements_trace.csv.
+
+Known integration limitation:
+- REAL ARM ELF has an independent build manifest; physical execution remains required.
+- Starved HLS streams use one bounded PS fabric reset and cached QCFG reload; physical reset qualification is pending. Failure remains ERROR with zero admission.

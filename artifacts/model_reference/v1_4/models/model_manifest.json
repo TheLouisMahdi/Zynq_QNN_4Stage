@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "package_version": "1.4.0",
+  "backend": "TFLITE",
+  "eye": {
+    "file": "eye_model.tflite",
+    "bytes": 74484,
+    "sha256": "93e9008afbcd9e40fa7ce1e29b33c4b2419792eed23122e813add0ab36e4b4c2",
+    "input": "32x32x1 grayscale, float normalized to 0..1 by runtime",
+    "installed_output_labels": ["OPEN", "PARTIAL", "CLOSED", "OCCLUDED", "UNCERTAIN"],
+    "supported_output_counts": [2, 5]
+  },
+  "mouth": {
+    "file": "mouth_model.tflite",
+    "bytes": 1314800,
+    "sha256": "1c0724f0b18d3da098a6b81db72938b79f9c682765af47eb6e108c7f53ef364c",
+    "input": "96x96x3 RGB, 0..255",
+    "installed_output_labels": ["CLOSED", "NORMAL_OPEN", "TALKING", "YAWNING", "OCCLUDED", "UNCERTAIN"],
+    "supported_output_counts": [2, 6]
+  },
+  "threshold_files": {
+    "eye_thresholds.json": "90fba0724270589c74727c52423b4958343c173f43b08b23b78bfb7df7c5ffeb",
+    "mouth_thresholds.json": "a715932095f8f32ef7b1d4aca9eeb7718f687142cf68fcdde83716fbc8a366aa"
+  }
+}

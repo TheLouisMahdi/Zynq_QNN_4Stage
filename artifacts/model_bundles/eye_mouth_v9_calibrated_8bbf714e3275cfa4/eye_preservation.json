@@ -1,0 +1,7 @@
+{
+  "scope": "Same 358 actual encoded inputs, old and new QCFG on unchanged native P8 core",
+  "eye_integer_mismatch_count": 0,
+  "n": 358,
+  "old_qcfg_sha256": "5197710707d3db19a5c35ad15cfafefe3d72f2d7dffbe99b381fb9a94416d135",
+  "new_qcfg_sha256": "8bbf714e3275cfa4c96d85c40a9c3ab5812d4701148faa797a00d10e730bae51"
+}

@@ -1,0 +1,20 @@
+# Disposable caches only; build outputs, evidence and backups are preserved.
+__pycache__/
+*.py[cod]
+.Xil/
+*.jou
+*.str
+*.wdb
+*.vcd
+*.obj
+*.o
+*.cache/
+.autopilot/
+artifacts/cache/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+artifacts/runtime/*.sqlite*

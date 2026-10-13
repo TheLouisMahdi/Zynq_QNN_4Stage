@@ -1,0 +1,28 @@
+<AutoPilot:solution xmlns:AutoPilot="com.autoesl.autopilot.solution">
+    <clockList>
+        <clock default="false" name="default" uncertainty="1.0" period="10"/>
+    </clockList>
+    <config>
+        <config_export format="ip_catalog" rtl="verilog" display_name="ZQNN Quantized Accelerator" library="hls" vendor="zqnn.local" version="1.0"/>
+    </config>
+    <Simulation argv="D:/Zynq_QNN_Build_4Stage/03_fpga_pl/tests/vectors">
+        <SimFlow name="cosim" setup="false" dumpTrace="none" optimizeCompile="false" ldflags="" mflags="" compiledLibrary="" toolName="xsim">
+            <Rtl name="verilog" active="true"/>
+            <Rtl name="vhdl" active="false"/>
+        </SimFlow>
+    </Simulation>
+    <name>
+        <value string="solution1"/>
+    </name>
+    <project>
+        <value string="hls_project_p8"/>
+    </project>
+    <targetInfo>
+        <TargetInfo value="xc7z020:-clg400:-2"/>
+    </targetInfo>
+    <libraryList>
+        <library value="xilinx/zynq/zynq" name="DefaultPlatform"/>
+    </libraryList>
+    <flowTarget value="vivado"/>
+</AutoPilot:solution>
+

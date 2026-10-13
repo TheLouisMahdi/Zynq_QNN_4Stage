@@ -1,0 +1,17 @@
+                             latency        interval
+transaction       0:           44664           44610
+transaction       1:             159             105
+transaction       2:           81649           81595
+transaction       3:         6035879         6035825
+transaction       4:           81649           81595
+transaction       5:         6035879         6035825
+transaction       6:           81649           81595
+transaction       7:         6035879         6035825
+transaction       8:             169             115
+transaction       9:             169             115
+transaction      10:             169             115
+transaction      11:           81629           81575
+transaction      12:             169             115
+transaction      13:             144              90
+transaction      14:             159             105
+transaction      15:             169               x

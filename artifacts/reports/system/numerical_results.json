@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "run_id": "022d9d00-59fb-4774-8bdd-1ac57cdb8a0f",
+  "source_sha256": "f71864cdfe9cc880fbc4ab22d75a77debd4566c924722fa7aded2f399559d600",
+  "required_integer_mismatch_count": 0,
+  "source": "current portable P8 core against recorded golden vectors",
+  "config_a": {
+    "work_cycles": 1401088,
+    "logits": [
+      0,
+      4,
+      -1
+    ]
+  },
+  "config_b": {
+    "work_cycles": 1401088,
+    "logits": [
+      -4,
+      -1,
+      3
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "backend": "REAL",
+  "target": "ELF32 ARM Cortex-A9 executable",
+  "physical_execution": "NOT_RUN",
+  "files": {
+    "code/02_arm_ps/lscript.ld": "7b5f5ccfdbdb47e8d931f3bbe9e15414cab763904473f29a1786a8069563ac8a",
+    "code/02_arm_ps/include/accelerator_runtime.h": "9d6686a9e5c541c626c8a168c0dc0382032306502a348b3921f14d27c613d025",
+    "code/02_arm_ps/include/app_config.h": "6f9ca4f2c75e038e4c2249a8d2770d9c6a2767ea5b90d863ff58304a2e483705",
+    "code/02_arm_ps/include/network_protocol.h": "422d6ff8383c4acfab16eb1a1092857c4769fc222648033dd6546597b3468265",
+    "code/02_arm_ps/include/platform.h": "b87ecbbcf23835802f0689e0dc6dfb1790d2749a14e0f6df8c7ef500174db3fe",
+    "code/02_arm_ps/include/temporal.h": "283d77354e45ab09d524672cc8f362908833554595247c77db59d66d9ad78613",
+    "code/02_arm_ps/src/accelerator_runtime.c": "c61c48c3a31827fad8d75feeb657b776d924ed66f146a795ddf88a0dfa7894de",
+    "code/02_arm_ps/src/board_phy.c": "f4659797663eb1f5671f49e3d9f3c917c3f2d91eadcba192e47c53ded2b5e186",
+    "code/02_arm_ps/src/main.c": "e38f0197cd8739acd04c07ab554e2221327e4a16c8ac77e86500b530c7520ac6",
+    "code/02_arm_ps/src/network_protocol.c": "3361a6b7f869bf61f361d3bc30cb10e48073f7ae17dfbc85629597142faeb1a7",
+    "code/02_arm_ps/src/platform.c": "baa17ccfee38c12bbd289b071490e9e8f63d6e2bfeb8a7777d5fb85998df6584",
+    "code/02_arm_ps/src/temporal.c": "d626834c1af3dc73acf912a8cebfb0c07c67f8579a387eaa7c64328663e4079d",
+    "code/04_system/final/build_arm.py": "0550ad44d8c2474ab8891f3ce6f79ad8cc6360a040bf0efc090863557760f3fa",
+    "code/04_system/final/generate_arm_bsp.tcl": "c98532f807060f47b2fb159dea9903e3ee0b6215944d562e5fe847a7f7878de1",
+    "code/04_system/final/patch_board_bsp.py": "c6406c5b067ee47a4eb8a52f481da9d60c2673d959a7166a2281602def9e4ec6",
+    "artifacts/vitis/arm_ps_p8_idx32/headless_bsp/ps7_cortexa9_0/libsrc/lwip213_v1_1/src/contrib/ports/xilinx/netif/xemacpsif_physpeed.c": "9143049d39ec888852c3ce61d9be5ac478c3027cbc8b88f65be6fb77c40aaf99",
+    "artifacts/vitis/arm_ps_p8_idx32/headless_bsp/ps7_cortexa9_0/include/xparameters.h": "9a9a1adc44600615a48cbee83b3f596fec7bfbf944017e0d6b01f10d6a0589fd",
+    "artifacts/vitis/arm_ps_p8_idx32/headless_bsp/ps7_cortexa9_0/include/lwipopts.h": "b8610dc4b1c40861c42615e1936356151b30ad147f56bdee65f397c8c9b111fb",
+    "artifacts/vitis/arm_ps_p8_idx32/headless_bsp/ps7_cortexa9_0/lib/libxil.a": "fb4e4ce5d8664b362ca540ebc4f7234ab8b917473f0f5a943610ee9f886567e6",
+    "artifacts/vitis/arm_ps_p8_idx32/headless_bsp/ps7_cortexa9_0/lib/liblwip4.a": "a98b7f8308ccfc6da54afa9de7c9d9c00ecc8de45001e0611c6080bb384ec563",
+    "artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa": "ebf96f9774ce00810d1613c4e2f43676bd0b65bbb82e5b69058ed1df4454b1a9",
+    "artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit": "34a382168acaca2b0b1b9a80bb1aa5137049d84724abd2b92a607876839195da",
+    "artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf": "c3baff7e21746af7420eb05c19f65c1aed220470e6fd0ac2b7c18e44749a5ded"
+  },
+  "metadata_normalization": {
+    "scope": "same-length build-path replacement in debug metadata; ELF executable sections verified unchanged",
+    "evidence": "artifacts/reports/system/workspace_normalization.json",
+    "physical_execution": "NOT_RUN"
+  }
+}

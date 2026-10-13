@@ -1,0 +1,264 @@
+BUILD STAGE 4 — code/04_system
+=========================
+
+ROLE
+----
+Act as a senior systems/integration/verification engineer. Integrate the three
+completed implementation domains and produce the final validated project.
+
+PRIMARY SCOPE
+-------------
+Work inside:
+    code/04_system/
+
+You MAY inspect:
+    code/01_host/
+    code/02_arm_ps/
+    code/03_fpga_pl/
+
+Default rule:
+- create integration/config/test logic in code/04_system and write reports to artifacts/reports/system
+- modify code/01_host, code/02_arm_ps, or code/03_fpga_pl only when an actual interface mismatch or
+  verified bug requires the smallest compatibility fix
+- list every cross-folder modification explicitly
+
+Do not redesign working subsystems for style.
+
+FINAL END-TO-END PATH
+---------------------
+Camera
+-> Laptop Vision Front-End
+-> TCP/Ethernet
+-> ARM/PS
+-> AXI DMA
+-> FPGA qnn_accel
+-> ARM temporal/application analysis
+-> TCP
+-> Laptop Dashboard + SQLite history
+
+FINAL TRACEABILITY
+------------------
+Every valid result must be traceable through:
+- session_id
+- frame_id
+- job_id
+- config_version
+- timestamps
+
+Validity:
+- VALID
+- INVALID
+- STALE
+- ERROR
+
+Invalid/stale/error data must never be represented as a valid fatigue result.
+
+FINAL BASELINE TARGETS
+----------------------
+System:
+- >= 15 valid inference/s MUST
+- 30 inference/s TARGET
+- FPGA job latency p95 <= 50 ms MUST
+- FPGA job latency p95 <= 30 ms TARGET
+- E2E latency p95 <= 200 ms MUST
+- E2E latency p95 <= 120 ms TARGET
+- STOP acknowledgment p95 <= 100 ms
+- graceful stop <= 2 s
+
+Hardware:
+- 100 MHz post-route WNS >= 0
+- LUT <= 70%
+- FF <= 70%
+- BRAM36 <= 75%
+- DSP48 <= 80%
+
+Numerical:
+- INT8/INT8/INT32 contract
+- required Golden integer mismatch count = 0
+
+Reliability:
+- bounded runtime queues
+- zero frame/result mismatch
+- zero invalid result display
+- one-hour nominal soak without crash/deadlock
+- controlled nominal drop <= 2% at required 15 FPS path
+
+Application:
+- UTA-RLDD subject-independent evaluation
+- Macro-F1 >= 0.75 MUST for the reference application, or a clearly separated
+  documented application-level deviation if accelerator/system acceptance passes
+- >=0.80 TARGET
+
+POWER / BASELINE
+----------------
+Measure or report the available method for:
+- ARM-only same INT8 workload latency
+- FPGA-path latency
+- speedup
+- board power if measurement is available
+- energy/inference if measurement is credible
+
+Never fabricate unavailable power measurements.
+
+INTEGRATION TASKS
+-----------------
+1. Freeze shared versions and final configuration.
+2. Validate host/ARM header, enum, size, endian and message compatibility.
+3. Validate model manifest vs ARM contract vs HLS contract.
+4. Validate AXI/DMA buffer sizes, alignment and cache policy.
+5. Run synthetic TCP -> ARM -> FPGA -> ARM -> TCP path.
+6. Run live camera path.
+7. Confirm temporal state/warm-up/stale behavior.
+8. Confirm dashboard/history behavior.
+9. Add double buffering only after stable single-buffer baseline.
+10. Profile bottlenecks before any optimization.
+11. Run fault injection.
+12. Run performance tests.
+13. Run release regression.
+14. Run 60-minute soak.
+15. Generate final acceptance/defense evidence.
+
+FAULT INJECTION
+---------------
+At minimum test:
+- camera unavailable
+- malformed visual payload
+- TCP disconnect/reconnect
+- invalid magic/version/length
+- queue full
+- DMA timeout
+- missing/incorrect TLAST path if testable
+- invalid accelerator config
+- result/job mismatch
+- storage failure
+- stop during in-flight job
+
+FINAL TEST LAYERS
+-----------------
+- protocol
+- numeric/Golden
+- HLS/component
+- DMA/PS-PL
+- ARM state machine
+- temporal
+- storage/UI
+- end-to-end
+- performance
+- fault injection
+- soak
+- application accuracy
+
+code/04_system STRUCTURE
+-------------------
+code/04_system/
+├── config/
+├── tests/
+├── reports/
+└── final/
+
+Keep generated logs/reports separate from source.
+
+FINAL DELIVERABLES
+------------------
+Produce or prepare:
+- final shared configuration
+- final model manifest
+- automated integration tests
+- requirements/acceptance trace
+- numerical results
+- application metrics
+- performance summary
+- resource utilization report
+- timing report
+- fault injection results
+- soak summary
+- power/baseline summary
+- demo checklist
+- final run instructions
+
+Suggested report names:
+- requirements_trace.csv
+- numerical_results.json
+- application_metrics.json
+- performance_summary.csv
+- resource_utilization.txt
+- timing_summary.txt
+- fault_injection_results.csv
+- soak_summary.json
+- power_summary.csv
+- acceptance_report.txt
+
+OPTIMIZATION POLICY
+-------------------
+Do not optimize by guesswork.
+
+If performance fails:
+1. separate network, ARM, DMA, accelerator and UI timing
+2. identify the measured bottleneck
+3. apply the smallest change
+4. rerun only affected regression first
+5. then rerun release acceptance
+
+Scatter/Gather, PAR_MAC=32, protocol splitting, Core 1, FreeRTOS or other major
+changes are NOT baseline fixes unless profiling proves they are necessary.
+
+CHANGE CONTROL
+--------------
+If a finalized decision must change, record:
+- old decision
+- measured evidence
+- new decision
+- affected files
+- affected requirements
+- affected tests
+and mark the old decision SUPERSEDED.
+
+ACCEPTANCE
+----------
+Final project acceptance requires:
+
+Accelerator:
+- real FPGA inference
+- bit-exact Golden contract
+- two loadable configs/weight sets
+- 100 MHz timing closure
+- resource budget compliance
+- FPGA p95 job <= 50 ms
+- ARM-only comparison reported
+
+System:
+- full Camera->Laptop->ARM->FPGA->ARM->Laptop path
+- >=15 valid inference/s
+- E2E p95 <=200 ms
+- correct Start/Stop
+- no invalid result propagation/display
+- persistent history
+- one-hour stable run
+
+Research/Defense:
+- architecture rationale
+- traceability
+- comparison/baseline
+- performance/resources/timing
+- fault/soak evidence
+- limitations
+- reproducible run instructions
+
+WORKING STYLE
+-------------
+- Inspect only what is necessary for integration.
+- Avoid broad refactors.
+- Avoid full rebuilds when a targeted test is enough.
+- Do not delete working evidence.
+- Keep the final demo reproducible.
+- Return exact commands, not vague instructions.
+
+RETURN
+------
+At the end return only:
+1. cross-folder compatibility fixes
+2. integration files created
+3. exact final run/test commands
+4. measured acceptance table: PASS / FAIL / BLOCKED
+5. generated report/artifact paths
+6. remaining limitations

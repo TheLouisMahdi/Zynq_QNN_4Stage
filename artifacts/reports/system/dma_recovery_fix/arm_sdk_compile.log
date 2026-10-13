@@ -1,0 +1,24 @@
+In file included from artifacts/fpga/generated/dma_loopback/vitis_ws/zqnn_dma_loopback/ps7_cortexa9_0/standalone_domain/bsp/ps7_cortexa9_0/include/xaxidma_bd.h:93,
+                 from artifacts/fpga/generated/dma_loopback/vitis_ws/zqnn_dma_loopback/ps7_cortexa9_0/standalone_domain/bsp/ps7_cortexa9_0/include/xaxidma_bdring.h:63,
+                 from artifacts/fpga/generated/dma_loopback/vitis_ws/zqnn_dma_loopback/ps7_cortexa9_0/standalone_domain/bsp/ps7_cortexa9_0/include/xaxidma.h:471,
+                 from code/02_arm_ps/src/accelerator_runtime.c:6:
+code/02_arm_ps/src/accelerator_runtime.c: In function 'arm_dma_interrupts':
+code/02_arm_ps/src/accelerator_runtime.c:101:53: error: suggest parentheses around arithmetic in operand of '|' [-Werror=parentheses]
+  101 |     XAxiDma_IntrEnable(&g_dma, XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK,
+      |                                                     ^
+artifacts/fpga/generated/dma_loopback/vitis_ws/zqnn_dma_loopback/ps7_cortexa9_0/standalone_domain/bsp/ps7_cortexa9_0/include/xaxidma_hw.h:314:53: note: in definition of macro 'XAxiDma_WriteReg'
+  314 |         XAxiDma_Out32((BaseAddress) + (RegOffset), (Data))
+      |                                                     ^~~~
+code/02_arm_ps/src/accelerator_runtime.c:101:5: note: in expansion of macro 'XAxiDma_IntrEnable'
+  101 |     XAxiDma_IntrEnable(&g_dma, XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK,
+      |     ^~~~~~~~~~~~~~~~~~
+code/02_arm_ps/src/accelerator_runtime.c:103:53: error: suggest parentheses around arithmetic in operand of '|' [-Werror=parentheses]
+  103 |     XAxiDma_IntrEnable(&g_dma, XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK,
+      |                                                     ^
+artifacts/fpga/generated/dma_loopback/vitis_ws/zqnn_dma_loopback/ps7_cortexa9_0/standalone_domain/bsp/ps7_cortexa9_0/include/xaxidma_hw.h:314:53: note: in definition of macro 'XAxiDma_WriteReg'
+  314 |         XAxiDma_Out32((BaseAddress) + (RegOffset), (Data))
+      |                                                     ^~~~
+code/02_arm_ps/src/accelerator_runtime.c:103:5: note: in expansion of macro 'XAxiDma_IntrEnable'
+  103 |     XAxiDma_IntrEnable(&g_dma, XAXIDMA_IRQ_IOC_MASK | XAXIDMA_IRQ_ERROR_MASK,
+      |     ^~~~~~~~~~~~~~~~~~
+cc1.exe: all warnings being treated as errors

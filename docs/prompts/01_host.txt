@@ -1,0 +1,188 @@
+BUILD STAGE 1 — code/01_host
+=======================
+
+ROLE
+----
+Act as a senior Python/ML/embedded-integration engineer. Implement only the
+Laptop/Host side of the finalized Zynq QNN project.
+
+SCOPE
+-----
+Work inside:
+    code/01_host/
+
+Do not implement or refactor ARM/PS or FPGA/PL code.
+Do not scan the whole repository unless a directly referenced interface file is
+required. Do not run full training, full dataset processing, or expensive
+repository-wide tests unless explicitly asked.
+
+FIXED PROJECT CONTRACT
+----------------------
+- Python baseline: 3.11.6
+- Laptop is TCP client.
+- ARM will be TCP server.
+- One persistent bidirectional TCP connection.
+- High-level input:
+      Visual Payload + Metadata + Control/Configuration
+- Baseline visual payload:
+      64x64x3 RGB Full-Face ROI
+  but the host code must not assume this is the only future shape.
+- Trace fields:
+      session_id, frame_id, request_id, config_version, timestamp
+- Validity:
+      VALID / INVALID / STALE / ERROR
+- FPGA semantics must remain application-independent.
+- Fatigue monitoring is only the reference application.
+
+NETWORK BASELINE
+----------------
+Use a fixed 64-byte binary header compatible with the final protocol contract.
+Control/result/diagnostic payloads use UTF-8 JSON.
+Visual payloads use binary metadata + raw bytes.
+Never Base64 image payloads.
+Parser must handle:
+- partial reads
+- multiple messages in one recv
+- partial writes
+- malformed lengths
+- bounded maximum payload
+- reconnect
+- heartbeat
+- credit-based flow control
+- priority of control over visual data
+- Latest Frame Wins when no credit is available
+
+HOST RESPONSIBILITIES
+---------------------
+Implement:
+
+1. Camera/Vision Front-End
+   - OpenCV camera capture
+   - replaceable ROI backend
+   - MediaPipe baseline for face/ROI extraction
+   - stable ROI output
+   - metadata creation
+   - bounded capture queue
+   - invalid frame rejection
+
+2. Host Protocol Client
+   - connect/handshake
+   - fixed header encode/decode
+   - send/receive framing
+   - START/STOP/config messages
+   - heartbeat/reconnect
+   - flow-control credits
+   - correlation IDs
+   - clean disconnect
+
+3. Dashboard
+   - Tkinter
+   - live video
+   - score
+   - level
+   - confidence
+   - trend
+   - FPS
+   - FPGA latency
+   - E2E latency
+   - connection/error state
+   - never display INVALID/STALE/ERROR as a valid fatigue result
+
+4. Storage
+   - sqlite3
+   - asynchronous/bounded write queue
+   - sessions
+   - samples
+   - events
+   - history query
+   - incomplete-session flag
+   - storage failure must not block the live path
+
+5. Model Pipeline
+   - Tiny-Fatigue-CNN baseline:
+       Input 64x64x3
+       Conv3x3 3->16 + ReLU + MaxPool
+       Conv3x3 16->32 + ReLU + MaxPool
+       Conv3x3 32->64 + ReLU + MaxPool
+       GAP
+       FC 64->3
+   - UTA-RLDD subject-independent data split support
+   - float training/evaluation pipeline
+   - quantization/export pipeline
+   - model manifest generation
+   - weight export
+   - do not perform a long training run unless dataset is actually present and
+     the user explicitly asks to run it
+
+6. Golden INT8
+   - independent NumPy integer reference
+   - INT8 signed weights
+   - INT8 signed activations
+   - INT32 bias/accumulator
+   - explicit rounding/saturation
+   - deterministic layer and end-to-end test vectors
+   - Golden behavior must not depend on hidden PyTorch integer behavior
+
+RECOMMENDED INTERNAL STRUCTURE
+------------------------------
+code/01_host/
+├── app/
+├── model/
+├── golden/
+├── config/
+└── tests/
+
+Keep files minimal. Do not create a file unless it has a distinct responsibility.
+
+CENTRAL CONFIG
+--------------
+Create one host runtime configuration file for:
+- board IP/port
+- camera index
+- ROI/resize
+- heartbeat/timeouts
+- history/UI rates
+- temporal display settings
+- active model manifest path
+
+Model-specific numeric settings belong in a versioned model manifest.
+
+HOST-ONLY TEST MODE
+-------------------
+Provide a lightweight mock/synthetic board server inside tests so Stage 1 can be
+validated without ARM or FPGA hardware.
+
+ACCEPTANCE FOR THIS STAGE
+-------------------------
+Stage 1 is complete when:
+- protocol encode/decode and partial-read tests pass
+- a synthetic board can handshake with the host
+- synthetic 64x64x3 frames can be sent with correct metadata/correlation
+- control remains responsive under data load
+- camera/ROI path can produce a valid sample or a clear error
+- SQLite session/sample/event flow works
+- dashboard distinguishes VALID/STALE/ERROR/DISCONNECTED
+- model export creates a manifest + weights
+- Golden INT8 is deterministic and has unit tests
+- no ARM/FPGA implementation is hidden inside the host folder
+
+WORKING STYLE
+-------------
+- Inspect only files relevant to code/01_host.
+- Make the smallest reliable implementation.
+- Reuse existing correct files if present.
+- Avoid unnecessary dependencies and abstractions.
+- Do not perform full repository builds.
+- Run only fast, targeted host tests.
+- If a dependency is missing, report the exact install command; do not redesign.
+- Keep tunable values centralized.
+- Do not silently change finalized architecture.
+
+RETURN
+------
+At the end return only:
+1. created/changed files
+2. what each file does
+3. exact targeted test/run commands
+4. unresolved blockers, if any
+5. whether Stage 1 acceptance passed

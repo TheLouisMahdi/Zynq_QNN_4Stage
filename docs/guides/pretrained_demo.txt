@@ -1,0 +1,61 @@
+READY-MADE EYE/MOUTH DEMONSTRATION
+
+From PowerShell:
+  Set-Location "D:\Zynq_QNN_Build_4Stage"
+  python code/01_host/run_pretrained_demo.py --camera 0
+
+Models and dependencies have been downloaded/installed on this laptop.
+On another Python installation, first run:
+  python -m pip install -r code/01_host/requirements_pretrained.txt
+Also copy artifacts/models/pretrained_eye_mouth with the project.
+The demo never downloads models automatically during camera operation.
+
+Expect a webcam window with separate left-eye, right-eye and mouth predictions.
+Left/right refer to the person, not the viewer. Images are not mirrored.
+The classifiers display OPEN/CLOSED or UNCERTAIN near the 0.5 decision boundary.
+P(open) is a classifier score; it is not a physical opening measurement.
+
+OPTIONAL RELATIVE OPENING CALIBRATION
+Press C and hold both eyes closed and lips together for 12 valid frames.
+Press O and hold both eyes open and mouth open for 12 valid frames.
+Opening bars/values are not available before both references are captured.
+The demo displays a relative 0-100% geometric opening value for each region.
+This is not an accuracy percentage or a measurement of physical millimeters.
+If the reference range is too small, that region stays not calibrated.
+Press R to reset; recalibrate after changing person, pose, lighting or camera.
+Missing/invalid observations show UNKNOWN. After a gap longer than two seconds,
+calibration is cleared. Press Q or Esc to close and release the webcam.
+
+BACKEND AND FPGA DELIVERY
+This optional application uses pretrained Intel eye and VSDLM-P mouth classifiers
+on the LAPTOP CPU. It needs no board, LAN or JTAG and does not alter the active
+FPGA model, BIT, ELF or board deployment command. Its window explicitly labels
+the backend. Do not present CPU classification or timing as FPGA results/speedup.
+Close this webcam demo before running the board dashboard.
+
+No model training was performed for this addition. Intel model download was
+verified against the publisher's SHA-384; both files have local SHA-256 checks.
+Model licenses, sources and graph summaries are stored alongside the weights.
+The actual graphs differ from the frozen FPGA: Intel has four convolutions,
+while VSDLM-P includes grouped convolutions, sigmoid/multiply activations and
+other operations. Direct QCFG replacement is not supported.
+
+OFFLINE CHECK (NO CAMERA ACCESS)
+  python code/01_host/run_pretrained_demo.py --check-only
+Evidence: artifacts/reports/system/pretrained_models_smoke.json
+This confirms loading and finite model outputs, not classification accuracy.
+
+OPTIONAL EXISTING IMAGE
+  python code/01_host/run_pretrained_demo.py --image "PATH_TO_IMAGE.jpg" --output "artifacts/logs/pretrained_image.jpg"
+
+ERRORS
+Missing model/hash mismatch: restore artifacts/models/pretrained_eye_mouth.
+Missing library: install requirements_pretrained.txt with the same Python.
+Camera unavailable: close other camera applications, enable Windows camera
+permissions, or choose --camera 1 when that is the actual device.
+UNKNOWN: need exactly one face, adequate light and eye/mouth regions inside frame.
+Bad predictions: ROI framing/domain differs from the original model evaluation;
+published accuracy/F1 is not guaranteed for this camera. Do not fix that by
+claiming probabilities are opening percentages.
+
+Source shortlist: docs/references/eye_mouth/pretrained_candidates.md

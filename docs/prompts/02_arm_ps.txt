@@ -1,0 +1,217 @@
+BUILD STAGE 2 — code/02_arm_ps
+=========================
+
+ROLE
+----
+Act as a senior embedded C / Zynq software engineer. Implement only the ARM/PS
+runtime for the finalized Zynq QNN project.
+
+SCOPE
+-----
+Work inside:
+    code/02_arm_ps/
+
+You may inspect the Stage 1 protocol/manifest contract when required, but do not
+refactor code/01_host. Do not implement Vivado/HLS logic here. Avoid repository-wide
+scans, builds, and tests.
+
+FIXED PLATFORM
+--------------
+- Board: ALINX AX7Z020B
+- SoC: XC7Z020-2CLG400I
+- ARM: Cortex-A9 Core 0
+- Runtime: Standalone/Bare-Metal
+- Network: lwIP Raw TCP API
+- Toolchain target: Vitis 2023.2
+- Core 1 unused/reserved
+- Laptop is TCP client
+- ARM is TCP server
+
+FIXED SYSTEM OWNERSHIP
+----------------------
+ARM/PS owns:
+- communication
+- authoritative system state
+- session lifecycle
+- orchestration
+- inference job correlation
+- model-contract preparation
+- accelerator/DMA control
+- temporal application analysis
+- diagnostics/recovery
+
+ARM/PS does NOT own:
+- camera/MediaPipe/dashboard/storage
+- heavy CNN inference
+- HLS datapath
+- application-specific logic inside FPGA
+
+NETWORK CONTRACT
+----------------
+Implement compatibility with the finalized host protocol:
+- persistent bidirectional TCP
+- fixed 64-byte binary header
+- JSON control/result/diagnostic payloads
+- raw binary visual payload
+- partial-read/coalesced-message-safe parser
+- bounded maximum payload
+- heartbeat
+- reconnect policy
+- credit flow control
+- priority control queue
+- one operational client
+- request/session/frame/job/config correlation
+
+AUTHORITATIVE STATE
+-------------------
+Implement a simple explicit state machine such as:
+
+BOOT
+-> INITIALIZING
+-> IDLE
+-> READY
+-> STARTING
+-> RUNNING
+-> STOPPING
+-> IDLE
+
+with controlled:
+DEGRADED / RECOVERING / ERROR
+
+Only ARM supervisor may:
+- accept/reject START
+- assign official session_id
+- select active config_version
+- enable/disable input admission
+- initiate drain/reset/recovery
+- enter ERROR
+
+INFERENCE DATA MANAGER
+----------------------
+Implement:
+- VisualSample structural/semantic validation
+- frame/config/session correlation
+- model input checks
+- input packing/quantization hooks
+- unique job_id
+- bounded in-flight table
+- result correlation
+- rejection of stale/duplicate/mismatched completions
+- no invalid result into temporal logic
+
+ACCELERATOR RUNTIME ABSTRACTION
+-------------------------------
+Create a clean runtime API for:
+- init
+- load_config
+- start_job
+- query_status
+- drain
+- soft_reset
+- completion/error
+
+Baseline transport assumptions:
+- AXI4-Lite control via GP0
+- AXI DMA Simple Mode
+- HP0 bulk data
+- AXI4-Stream 64-bit in PL
+- polling only for bring-up
+- interrupts operationally
+- explicit Xil_DCacheFlushRange / Xil_DCacheInvalidateRange
+- XAxidma
+- XScuGic
+- XTime/global timer
+- bounded DMA timeout
+- explicit buffer ownership
+
+At this stage, if hardware artifacts are not yet available, provide a compile-time
+stub/mock backend behind the same accelerator runtime API. Do not invent fake
+results in production mode.
+
+BUFFER OWNERSHIP
+----------------
+Use an explicit lifecycle equivalent to:
+
+FREE
+-> PS_PREPARING
+-> DMA_OWNED
+-> PL_PROCESSING
+-> DMA_RESULT
+-> PS_RESULT_READY
+-> FREE
+
+A buffer may never be reused before completion and required cache maintenance.
+
+TEMPORAL APPLICATION
+--------------------
+Implement the baseline on ARM:
+- input: valid per-frame class probabilities/scores
+- EWMA-based evidence
+- hysteresis
+- minimum persistence
+- warm-up
+- trend
+- confidence/coverage hook
+- STALE behavior
+- reset on new/incompatible session/config
+
+Keep all thresholds configurable. Never hard-code temporal fatigue semantics into
+FPGA interfaces.
+
+DIAGNOSTICS / RECOVERY
+----------------------
+Track:
+- network health
+- queue depth/high-water
+- dropped/invalid/stale
+- DMA/accelerator timeout
+- job mismatch
+- per-stage latency
+- critical fault state
+
+Critical faults must stop new admission before recovery.
+Recovery must leave every in-flight job/buffer in a known state.
+
+RECOMMENDED INTERNAL STRUCTURE
+------------------------------
+code/02_arm_ps/
+├── src/
+├── include/
+├── config/
+└── tests_or_stubs/
+
+Keep source count small. Prefer cohesive .c/.h pairs.
+
+ACCEPTANCE FOR THIS STAGE
+-------------------------
+Stage 2 is complete when:
+- ARM TCP server can handshake with the Stage 1 client
+- parser handles fragmented/coalesced messages
+- START/STOP state machine works
+- synthetic VisualSample -> synthetic inference completion -> temporal result works
+- session/frame/job/config correlation has zero mismatch in tests
+- invalid/stale/error result cannot enter temporal update
+- graceful stop drains/terminates outstanding work deterministically
+- accelerator backend can be switched between stub and real runtime API
+- cache/DMA/IRQ logic has explicit bounded error paths
+- no FPGA algorithm is implemented in PS code
+
+WORKING STYLE
+-------------
+- Inspect only code/02_arm_ps and directly required protocol/manifest definitions.
+- Do not edit generated BSP/driver files.
+- Keep constants centralized.
+- Avoid FreeRTOS/Linux unless a measured blocker is demonstrated.
+- Do not run a complete FPGA build.
+- Use targeted compile/tests only.
+- Return exact Vitis build/run commands instead of broad instructions.
+- Do not silently redesign the architecture.
+
+RETURN
+------
+At the end return only:
+1. created/changed files
+2. responsibility of each file
+3. exact targeted build/test commands
+4. hardware-dependent items still stubbed
+5. whether Stage 2 acceptance passed

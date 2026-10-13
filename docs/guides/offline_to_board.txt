@@ -1,0 +1,23 @@
+OFFLINE TO BOARD
+
+For today's operator sequence, follow docs/guides/run_today.txt.
+For full build and JTAG details, use docs/guides/board_bringup.txt and
+docs/guides/final_run_instructions.txt. The active model is untrained test-a.
+
+Local rebuild, only when source or artifacts have changed:
+  python code/04_system/final/build_arm.py
+  python code/04_system/tests/run_release.py
+  python code/04_system/final/prepare_first_board_case.py
+
+ARM output:
+  artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
+
+Diagnostic commands after JTAG loading:
+  Test-NetConnection 192.168.1.10 -Port 5000
+  python code/04_system/tests/check_first_board_case.py --host 192.168.1.10
+
+The prepared Golden input is RGB UINT8, not an already quantized wire input.
+Expected current Golden logits are [1, 4, -1]. Regenerate the case after model
+changes. CoSim was approximately 60.36 ms; the 50 ms target was not met.
+Physical board operation, accuracy, performance, and recovery are unverified.
+No ZIP package is required for the current workspace launch.

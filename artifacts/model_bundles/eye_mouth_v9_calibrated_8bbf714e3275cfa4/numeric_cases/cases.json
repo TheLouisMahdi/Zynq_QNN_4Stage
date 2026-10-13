@@ -1,0 +1,82 @@
+[
+  {
+    "name": "neutral_0",
+    "kind": "known_neutral_calibration",
+    "roi_id": "273593cce7f6fcf047ee",
+    "ground_truth_mouth_open": 0,
+    "input": "neutral_0_rgb_u8.bin",
+    "logits": "neutral_0_logits_i32.bin"
+  },
+  {
+    "name": "neutral_1",
+    "kind": "known_neutral_calibration",
+    "roi_id": "d97a01033112be490c24",
+    "ground_truth_mouth_open": 0,
+    "input": "neutral_1_rgb_u8.bin",
+    "logits": "neutral_1_logits_i32.bin"
+  },
+  {
+    "name": "neutral_2",
+    "kind": "known_neutral_calibration",
+    "roi_id": "d0dd14b207d6be2ad597",
+    "ground_truth_mouth_open": 0,
+    "input": "neutral_2_rgb_u8.bin",
+    "logits": "neutral_2_logits_i32.bin"
+  },
+  {
+    "name": "neutral_3",
+    "kind": "known_neutral_calibration",
+    "roi_id": "31c00ab35342ee316897",
+    "ground_truth_mouth_open": 0,
+    "input": "neutral_3_rgb_u8.bin",
+    "logits": "neutral_3_logits_i32.bin"
+  },
+  {
+    "name": "neutral_4",
+    "kind": "known_neutral_calibration",
+    "roi_id": "d40bd86876eb564a029f",
+    "ground_truth_mouth_open": 0,
+    "input": "neutral_4_rgb_u8.bin",
+    "logits": "neutral_4_logits_i32.bin"
+  },
+  {
+    "name": "neutral_5",
+    "kind": "known_neutral_calibration",
+    "roi_id": "79767651d8c2af436fcc",
+    "ground_truth_mouth_open": 0,
+    "input": "neutral_5_rgb_u8.bin",
+    "logits": "neutral_5_logits_i32.bin"
+  },
+  {
+    "name": "eye0_mouth0",
+    "kind": "representative_composition_not_accuracy_benchmark",
+    "ground_truth_eye_closed": 0,
+    "ground_truth_mouth_open": 0,
+    "input": "eye0_mouth0_rgb_u8.bin",
+    "logits": "eye0_mouth0_logits_i32.bin"
+  },
+  {
+    "name": "eye0_mouth1",
+    "kind": "representative_composition_not_accuracy_benchmark",
+    "ground_truth_eye_closed": 0,
+    "ground_truth_mouth_open": 1,
+    "input": "eye0_mouth1_rgb_u8.bin",
+    "logits": "eye0_mouth1_logits_i32.bin"
+  },
+  {
+    "name": "eye1_mouth0",
+    "kind": "representative_composition_not_accuracy_benchmark",
+    "ground_truth_eye_closed": 1,
+    "ground_truth_mouth_open": 0,
+    "input": "eye1_mouth0_rgb_u8.bin",
+    "logits": "eye1_mouth0_logits_i32.bin"
+  },
+  {
+    "name": "eye1_mouth1",
+    "kind": "representative_composition_not_accuracy_benchmark",
+    "ground_truth_eye_closed": 1,
+    "ground_truth_mouth_open": 1,
+    "input": "eye1_mouth1_rgb_u8.bin",
+    "logits": "eye1_mouth1_logits_i32.bin"
+  }
+]

@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+opencv-python>=4.9,<5
+mediapipe>=0.10,<0.11
+Pillow>=10,<13
+PySide6>=6.8,<7
+torch>=2.2,<3

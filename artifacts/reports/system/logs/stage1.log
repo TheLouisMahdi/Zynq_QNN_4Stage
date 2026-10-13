@@ -1,0 +1,134 @@
+wrote C:\Users\poimu\AppData\Local\Temp\tmpvtpl953p\export\config.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmp4br6ybql\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpz1_a4kon\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpfrp5etln\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmp8ol0dze6\export\config.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmp7nddswkv\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpihtqrzxw\expected.qcfg (24284 bytes, config_version=1)
+wrote C:\Users\poimu\AppData\Local\Temp\tmprn11wc0o\expected.qcfg (24284 bytes, config_version=1)
+test_invalid_never_keeps_valid_result (test_dashboard_state.DashboardStateTests.test_invalid_never_keeps_valid_result) ... ok
+test_runtime_rejects_old_or_wrong_session_results (test_dashboard_state.DashboardStateTests.test_runtime_rejects_old_or_wrong_session_results) ... ok
+test_start_is_sent_only_after_config_is_accepted (test_dashboard_state.DashboardStateTests.test_start_is_sent_only_after_config_is_accepted) ... ok
+test_start_uses_already_accepted_config_without_resending_it (test_dashboard_state.DashboardStateTests.test_start_uses_already_accepted_config_without_resending_it) ... ok
+test_valid_result_keeps_raw_inference_fields (test_dashboard_state.DashboardStateTests.test_valid_result_keeps_raw_inference_fields) ... ok
+test_append_index_can_resume_prepare_dataset_index (test_dataset_collection.DatasetCollectionTests.test_append_index_can_resume_prepare_dataset_index) ... ok
+test_camera_discovery_is_bounded_and_releases_every_probe (test_engineering_gui.EngineeringGuiTests.test_camera_discovery_is_bounded_and_releases_every_probe) ... ok
+test_dashboard_constructs_without_starting_live_resources (test_engineering_gui.EngineeringGuiTests.test_dashboard_constructs_without_starting_live_resources) ... ok
+test_dashboard_has_no_floating_labels_or_run_hint (test_engineering_gui.EngineeringGuiTests.test_dashboard_has_no_floating_labels_or_run_hint) ... ok
+test_demo_result_is_deterministic_and_explicitly_simulated (test_engineering_gui.EngineeringGuiTests.test_demo_result_is_deterministic_and_explicitly_simulated) ... ok
+test_demo_stream_error_stops_and_releases_capture (test_engineering_gui.EngineeringGuiTests.test_demo_stream_error_stops_and_releases_capture) ... ok
+test_demo_webcam_never_starts_hostclient_and_releases_capture (test_engineering_gui.EngineeringGuiTests.test_demo_webcam_never_starts_hostclient_and_releases_capture) ... ok
+test_demo_webcam_no_face_does_not_advance_frame_id (test_engineering_gui.EngineeringGuiTests.test_demo_webcam_no_face_does_not_advance_frame_id) ... ok
+test_http_camera_url_validation_and_normalization (test_engineering_gui.EngineeringGuiTests.test_http_camera_url_validation_and_normalization) ... ok
+test_live_and_demo_use_the_same_result_view (test_engineering_gui.EngineeringGuiTests.test_live_and_demo_use_the_same_result_view) ... ok
+test_no_face_produces_no_roi_and_no_result (test_engineering_gui.EngineeringGuiTests.test_no_face_produces_no_roi_and_no_result) ... ok
+test_one_click_live_start_and_ui_error_containment (test_engineering_gui.EngineeringGuiTests.test_one_click_live_start_and_ui_error_containment) ... ok
+test_pyw_launcher_delegates_to_cli_main (test_engineering_gui.EngineeringGuiTests.test_pyw_launcher_delegates_to_cli_main) ... ok
+test_renderer_rejects_unmarked_simulation (test_engineering_gui.EngineeringGuiTests.test_renderer_rejects_unmarked_simulation) ... ok
+test_startup_mode_and_source_fields_are_unambiguous (test_engineering_gui.EngineeringGuiTests.test_startup_mode_and_source_fields_are_unambiguous) ... ok
+test_invalid_or_new_session_does_not_reuse_state (test_eye_mouth_decode.EyeMouthDecodeTests.test_invalid_or_new_session_does_not_reuse_state) ... ok
+test_person_offset_does_not_change_mouth_state_after_neutral_calibration (test_eye_mouth_decode.EyeMouthDecodeTests.test_person_offset_does_not_change_mouth_state_after_neutral_calibration) ... ok
+test_reserved_nonzero_float_or_out_of_range_result_is_rejected (test_eye_mouth_decode.EyeMouthDecodeTests.test_reserved_nonzero_float_or_out_of_range_result_is_rejected) ... ok
+test_saturated_or_unstable_neutral_pose_is_rejected (test_eye_mouth_decode.EyeMouthDecodeTests.test_saturated_or_unstable_neutral_pose_is_rejected) ... ok
+test_unknown_until_six_valid_known_neutral_frames (test_eye_mouth_decode.EyeMouthDecodeTests.test_unknown_until_six_valid_known_neutral_frames) ... ok
+test_augmentation_preserves_zero_third_input_channel (test_eye_mouth_training.EyeMouthTrainingTests.test_augmentation_preserves_zero_third_input_channel) ... ok
+test_bad_roi_or_unknown_layout_is_rejected (test_eye_mouth_training.EyeMouthTrainingTests.test_bad_roi_or_unknown_layout_is_rejected) ... ok
+test_binary_heads_can_both_be_positive (test_eye_mouth_training.EyeMouthTrainingTests.test_binary_heads_can_both_be_positive) ... ok
+test_cloned_source_pixels_cannot_cross_subject_partitions (test_eye_mouth_training.EyeMouthTrainingTests.test_cloned_source_pixels_cannot_cross_subject_partitions) ... ok
+test_earlier_montage_contract_is_explicit_and_preserves_rgb (test_eye_mouth_training.EyeMouthTrainingTests.test_earlier_montage_contract_is_explicit_and_preserves_rgb) ... ok
+test_encoded_channels_keep_independent_eye_and_mouth_signals (test_eye_mouth_training.EyeMouthTrainingTests.test_encoded_channels_keep_independent_eye_and_mouth_signals) ... ok
+test_fixed_weight_scales_prevent_mouth_growth_requantizing_eye_weights (test_eye_mouth_training.EyeMouthTrainingTests.test_fixed_weight_scales_prevent_mouth_growth_requantizing_eye_weights) ... ok
+test_focused_input_preserves_eye_and_removes_uniform_mouth_brightness_offset (test_eye_mouth_training.EyeMouthTrainingTests.test_focused_input_preserves_eye_and_removes_uniform_mouth_brightness_offset) ... ok
+test_lip_color_feature_does_not_alter_eye_and_reaches_mouth_branch_only (test_eye_mouth_training.EyeMouthTrainingTests.test_lip_color_feature_does_not_alter_eye_and_reaches_mouth_branch_only) ... ok
+test_masked_network_heads_do_not_depend_on_the_other_input_channel (test_eye_mouth_training.EyeMouthTrainingTests.test_masked_network_heads_do_not_depend_on_the_other_input_channel) ... ok
+test_mixed_normalization_changes_mouth_without_altering_eye_plane (test_eye_mouth_training.EyeMouthTrainingTests.test_mixed_normalization_changes_mouth_without_altering_eye_plane) ... ok
+test_mouth_optimizer_step_cannot_change_frozen_eye_weights_and_bias (test_eye_mouth_training.EyeMouthTrainingTests.test_mouth_optimizer_step_cannot_change_frozen_eye_weights_and_bias) ... ok
+test_review_cannot_claim_model_predictions_as_independent_ground_truth (test_eye_mouth_training.EyeMouthTrainingTests.test_review_cannot_claim_model_predictions_as_independent_ground_truth) ... ok
+test_review_corrects_semantics_without_modifying_sources_or_split (test_eye_mouth_training.EyeMouthTrainingTests.test_review_corrects_semantics_without_modifying_sources_or_split) ... ok
+test_review_refuses_changed_image_or_missing_review (test_eye_mouth_training.EyeMouthTrainingTests.test_review_refuses_changed_image_or_missing_review) ... ok
+test_subject_groups_and_each_source_stay_in_one_partition (test_eye_mouth_training.EyeMouthTrainingTests.test_subject_groups_and_each_source_stay_in_one_partition) ... ok
+test_teacher_uses_only_confident_agreeing_train_sources (test_eye_mouth_training.EyeMouthTrainingTests.test_teacher_uses_only_confident_agreeing_train_sources) ... ok
+test_validation_threshold_can_calibrate_scores_outside_arbitrary_point_two_to_point_eight (test_eye_mouth_training.EyeMouthTrainingTests.test_validation_threshold_can_calibrate_scores_outside_arbitrary_point_two_to_point_eight) ... ok
+test_input_quantization_endpoints (test_golden.GoldenTests.test_input_quantization_endpoints) ... ok
+test_pool_and_gap (test_golden.GoldenTests.test_pool_and_gap) ... ok
+test_requant_saturation_relu (test_golden.GoldenTests.test_requant_saturation_relu) ... ok
+test_rounding_is_explicit_and_symmetric (test_golden.GoldenTests.test_rounding_is_explicit_and_symmetric) ... ok
+test_live_and_demo_or_setup_autostart_are_rejected (test_live_launch.LiveLaunchTests.test_live_and_demo_or_setup_autostart_are_rejected) ... usage: run_gui.py [-h] [--demo] [--setup] [--live] [--autostart]
+                  [--board-host BOARD_HOST] [--board-port BOARD_PORT]
+                  [--image IMAGE | --camera CAMERA | --http-host HTTP_HOST | --camera-url CAMERA_URL]
+                  [--http-port HTTP_PORT] [--http-path HTTP_PATH]
+                  [--config CONFIG]
+run_gui.py: error: --demo and --live cannot be combined
+usage: run_gui.py [-h] [--demo] [--setup] [--live] [--autostart]
+                  [--board-host BOARD_HOST] [--board-port BOARD_PORT]
+                  [--image IMAGE | --camera CAMERA | --http-host HTTP_HOST | --camera-url CAMERA_URL]
+                  [--http-port HTTP_PORT] [--http-path HTTP_PATH]
+                  [--config CONFIG]
+run_gui.py: error: --autostart requires direct live mode without --demo or --setup
+usage: run_gui.py [-h] [--demo] [--setup] [--live] [--autostart]
+                  [--board-host BOARD_HOST] [--board-port BOARD_PORT]
+                  [--image IMAGE | --camera CAMERA | --http-host HTTP_HOST | --camera-url CAMERA_URL]
+                  [--http-port HTTP_PORT] [--http-path HTTP_PATH]
+                  [--config CONFIG]
+run_gui.py: error: --autostart requires direct live mode without --demo or --setup
+usage: run_gui.py [-h] [--demo] [--setup] [--live] [--autostart]
+                  [--board-host BOARD_HOST] [--board-port BOARD_PORT]
+                  [--image IMAGE | --camera CAMERA | --http-host HTTP_HOST | --camera-url CAMERA_URL]
+                  [--http-port HTTP_PORT] [--http-path HTTP_PATH]
+                  [--config CONFIG]
+run_gui.py: error: --camera-url requires --live and a complete HTTP/HTTPS/RTSP URL
+usage: run_gui.py [-h] [--demo] [--setup] [--live] [--autostart]
+                  [--board-host BOARD_HOST] [--board-port BOARD_PORT]
+                  [--image IMAGE | --camera CAMERA | --http-host HTTP_HOST | --camera-url CAMERA_URL]
+                  [--http-port HTTP_PORT] [--http-path HTTP_PATH]
+                  [--config CONFIG]
+run_gui.py: error: --camera-url requires --live and a complete HTTP/HTTPS/RTSP URL
+ok
+test_live_url_and_autostart_reach_real_session (test_live_launch.LiveLaunchTests.test_live_url_and_autostart_reach_real_session) ... ok
+test_local_webcam_zero_reaches_live_session_and_autostart (test_live_launch.LiveLaunchTests.test_local_webcam_zero_reaches_live_session_and_autostart) ... ok
+test_network_camera_recovers_after_initial_open_failure (test_live_launch.LiveLaunchTests.test_network_camera_recovers_after_initial_open_failure) ... ok
+test_network_capture_uses_open_and_read_deadlines (test_live_launch.LiveLaunchTests.test_network_capture_uses_open_and_read_deadlines) ... ok
+test_multiclass_metrics_and_artifacts (test_metrics.MetricsTests.test_multiclass_metrics_and_artifacts) ... ok
+test_subject_split_has_no_leakage (test_metrics.MetricsTests.test_subject_split_has_no_leakage) ... ok
+test_too_few_subjects_fails_loudly (test_metrics.MetricsTests.test_too_few_subjects_fails_loudly) ... ok
+test_activation_switches_one_pointer_to_verified_bundle (test_model_activation.ModelActivationTests.test_activation_switches_one_pointer_to_verified_bundle) ... ok
+test_demo_activation_is_rejected_before_config_changes (test_model_activation.ModelActivationTests.test_demo_activation_is_rejected_before_config_changes) ... ok
+test_calibration_includes_later_batches (test_model_export.ModelExportTests.test_calibration_includes_later_batches) ... ok
+test_export_accepts_calibrated_scales (test_model_export.ModelExportTests.test_export_accepts_calibrated_scales) ... ok
+test_export_manifest_and_weights (test_model_export.ModelExportTests.test_export_manifest_and_weights) ... ok
+test_export_rejects_output_scale_incompatible_with_arm (test_model_export.ModelExportTests.test_export_rejects_output_scale_incompatible_with_arm) ... ok
+test_all_command_deadlines_force_reconciliation (test_offline_readiness.OfflineReadinessTests.test_all_command_deadlines_force_reconciliation) ... ok
+test_error_and_disconnect_clear_inference_fields (test_offline_readiness.OfflineReadinessTests.test_error_and_disconnect_clear_inference_fields) ... ok
+test_message_overflow_is_visible_and_reconnects (test_offline_readiness.OfflineReadinessTests.test_message_overflow_is_visible_and_reconnects) ... ok
+test_monotonic_stale_and_result_rate (test_offline_readiness.OfflineReadinessTests.test_monotonic_stale_and_result_rate) ... ok
+test_old_capture_cannot_become_fresh_valid (test_offline_readiness.OfflineReadinessTests.test_old_capture_cannot_become_fresh_valid) ... ok
+test_old_stop_does_not_end_new_session (test_offline_readiness.OfflineReadinessTests.test_old_stop_does_not_end_new_session) ... ok
+test_pipeline_runs_without_repaint (test_offline_readiness.OfflineReadinessTests.test_pipeline_runs_without_repaint) ... ok
+test_qcfg_with_valid_crc_must_match_model_descriptors (test_offline_readiness.OfflineReadinessTests.test_qcfg_with_valid_crc_must_match_model_descriptors) ... ok
+test_recovery_state_clears_host_and_client_session (test_offline_readiness.OfflineReadinessTests.test_recovery_state_clears_host_and_client_session) ... ok
+test_slow_roi_does_not_block_freshness_watchdog (test_offline_readiness.OfflineReadinessTests.test_slow_roi_does_not_block_freshness_watchdog) ... ok
+test_sqlite_failure_and_dropped_write_are_not_successful_flush (test_offline_readiness.OfflineReadinessTests.test_sqlite_failure_and_dropped_write_are_not_successful_flush) ... ok
+test_control_priority_and_latest_frame_wins (test_protocol.ProtocolTests.test_control_priority_and_latest_frame_wins) ... ok
+test_disconnect_discards_session_credit_and_stale_queues (test_protocol.ProtocolTests.test_disconnect_discards_session_credit_and_stale_queues) ... ok
+test_header_is_64_bytes (test_protocol.ProtocolTests.test_header_is_64_bytes) ... ok
+test_mock_board_handshake_and_frame (test_protocol.ProtocolTests.test_mock_board_handshake_and_frame) ... ok
+test_parser_partial_and_multiple (test_protocol.ProtocolTests.test_parser_partial_and_multiple) ... ok
+test_rejects_bad_crc_and_length (test_protocol.ProtocolTests.test_rejects_bad_crc_and_length) ... ok
+test_rejects_oversized_outbound_binary (test_protocol.ProtocolTests.test_rejects_oversized_outbound_binary) ... ok
+test_visual_metadata_roundtrip (test_protocol.ProtocolTests.test_visual_metadata_roundtrip) ... ok
+test_creates_missing_parent_directory (test_storage.StorageTests.test_creates_missing_parent_directory) ... ok
+test_session_sample_event_flow (test_storage.StorageTests.test_session_sample_event_flow) ... ok
+test_blank_frame_is_cleanly_rejected (test_vision.VisionTests.test_blank_frame_is_cleanly_rejected) ... 2026-10-13 20:45:59.245283: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-10-13 20:46:03.635448: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ok
+test_camera_backend_exception_is_contained (test_vision.VisionTests.test_camera_backend_exception_is_contained) ... ok
+test_camera_sources_support_index_path_and_stream (test_vision.VisionTests.test_camera_sources_support_index_path_and_stream) ... ok
+test_dashboard_has_disconnected_state (test_vision.VisionTests.test_dashboard_has_disconnected_state) ... ok
+test_quality_gate_rejects_blank_and_accepts_textured_roi (test_vision.VisionTests.test_quality_gate_rejects_blank_and_accepts_textured_roi) ... ok
+test_unavailable_camera_reports_error (test_vision.VisionTests.test_unavailable_camera_reports_error) ... ok
+
+----------------------------------------------------------------------
+Ran 88 tests in 32.231s
+
+OK

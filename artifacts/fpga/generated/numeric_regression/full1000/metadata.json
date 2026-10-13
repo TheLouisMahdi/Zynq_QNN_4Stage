@@ -1,0 +1,12 @@
+{
+  "count": 1000,
+  "conv_count": 100,
+  "seed": 20260928,
+  "input_bytes_per_vector": 12288,
+  "conv1_bytes_per_vector": 16384,
+  "full_outputs_per_vector": 3,
+  "configs": [
+    "a",
+    "b"
+  ]
+}

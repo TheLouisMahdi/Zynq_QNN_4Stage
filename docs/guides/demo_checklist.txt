@@ -1,0 +1,23 @@
+FINAL DEMO CHECKLIST
+====================
+[ ] Vivado system build produced XSA + BIT.
+[ ] WNS >= 0 ns at 100 MHz.
+[ ] LUT <=70%, FF <=70%, BRAM36 <=75%, DSP48 <=80%.
+[ ] DMA 12,288-byte polling loopback bit-exact.
+[ ] DMA interrupt loopback bit-exact.
+[ ] ARM firmware built against final XSA with real accelerator backend.
+[ ] qcfg v1 loaded and active_config_version == 1.
+[ ] Second qcfg loads without FPGA resynthesis.
+[ ] Host HELLO/START receives official ARM session_id.
+[ ] Live camera sends 64x64 RGB samples only while RUNNING.
+[ ] session_id/frame_id/job_id/config_version/timestamps trace correctly.
+[ ] INVALID/STALE/ERROR never display as a valid score/state.
+[ ] >=15 valid inference/s measured.
+[ ] FPGA p95 <=50 ms measured.
+[ ] E2E p95 <=200 ms measured.
+[ ] STOP ack p95 <=100 ms and drain <=2 s.
+[ ] SQLite session/sample history persists after stop/restart.
+[ ] Fault-injection suite reviewed.
+[ ] 60-minute real-board soak completed without crash/deadlock.
+[ ] UTA-RLDD subject-independent metrics attached.
+[ ] ARM-only baseline and available power method/result attached.

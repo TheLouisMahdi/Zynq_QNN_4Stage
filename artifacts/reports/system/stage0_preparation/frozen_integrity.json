@@ -1,0 +1,56 @@
+[
+  {
+    "path": "code/03_fpga_pl/hls/qnn_core.cpp",
+    "sha256_before": "dd65a4e4301ba7ba6ecdaa0ca96c26067c1e066c1214382605cda124904fddd1",
+    "sha256_after": "dd65a4e4301ba7ba6ecdaa0ca96c26067c1e066c1214382605cda124904fddd1",
+    "unchanged": true
+  },
+  {
+    "path": "code/03_fpga_pl/hls/qnn_core.hpp",
+    "sha256_before": "6f81a99b877c858e80a8cbed4b4e9e826128f69db7bafd18629833f11f05c5e9",
+    "sha256_after": "6f81a99b877c858e80a8cbed4b4e9e826128f69db7bafd18629833f11f05c5e9",
+    "unchanged": true
+  },
+  {
+    "path": "code/03_fpga_pl/hls/qnn_accel.cpp",
+    "sha256_before": "ca27ea25a273166c9b3a10bca025b9ffc68ad678bea88a2d5bc2cd93d63acff4",
+    "sha256_after": "ca27ea25a273166c9b3a10bca025b9ffc68ad678bea88a2d5bc2cd93d63acff4",
+    "unchanged": true
+  },
+  {
+    "path": "code/03_fpga_pl/hls/qnn_accel.hpp",
+    "sha256_before": "7852bca52ecfc02895bb63cc24fb13650ba874845cfec5b7c3e7f950c6d7f761",
+    "sha256_after": "7852bca52ecfc02895bb63cc24fb13650ba874845cfec5b7c3e7f950c6d7f761",
+    "unchanged": true
+  },
+  {
+    "path": "artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit",
+    "sha256_before": "34a382168acaca2b0b1b9a80bb1aa5137049d84724abd2b92a607876839195da",
+    "sha256_after": "34a382168acaca2b0b1b9a80bb1aa5137049d84724abd2b92a607876839195da",
+    "unchanged": true
+  },
+  {
+    "path": "artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa",
+    "sha256_before": "ebf96f9774ce00810d1613c4e2f43676bd0b65bbb82e5b69058ed1df4454b1a9",
+    "sha256_after": "ebf96f9774ce00810d1613c4e2f43676bd0b65bbb82e5b69058ed1df4454b1a9",
+    "unchanged": true
+  },
+  {
+    "path": "artifacts/fpga/generated/system_p8_idx32/reports/timing_summary.rpt",
+    "sha256_before": "7bf1fee1fa91ba3b5d9a5c94d477b5b6854d22b6c2e8abba94f0bded4053d3db",
+    "sha256_after": "7bf1fee1fa91ba3b5d9a5c94d477b5b6854d22b6c2e8abba94f0bded4053d3db",
+    "unchanged": true
+  },
+  {
+    "path": "artifacts/fpga/generated/system_p8_idx32/reports/utilization_impl.rpt",
+    "sha256_before": "0486e50c6e8811cc305b16d76337def563f34a4336cf1aba8ffa2eb6fe7cca7e",
+    "sha256_after": "0486e50c6e8811cc305b16d76337def563f34a4336cf1aba8ffa2eb6fe7cca7e",
+    "unchanged": true
+  },
+  {
+    "path": "artifacts/fpga/generated/system_p8_idx32/reports/drc.rpt",
+    "sha256_before": "e520ed9c11afbea8029dc451af048fee6886139b17295520a52a75209e50a398",
+    "sha256_after": "e520ed9c11afbea8029dc451af048fee6886139b17295520a52a75209e50a398",
+    "unchanged": true
+  }
+]

@@ -1,0 +1,203 @@
+ZYNQ QNN PROJECT — STAGE 3 FPGA/PL
+=================================
+
+Target
+------
+Board: ALINX AX7Z020B
+Device: xc7z020clg400-2
+Vivado/Vitis/Vitis HLS: 2023.1 / 2023.1 / 2023.1.1
+PL clock: 100 MHz
+Frozen baseline: QNN_PAR_MAC=8, P8 idx32, WNS=+0.209 ns
+
+What is implemented
+-------------------
+1. Reusable HLS qnn_accel with 64-bit AXI4-Stream input/output and AXI4-Lite control.
+2. Commands: LOOPBACK, LOAD_CONFIG, INFER, SOFT_RESET.
+3. Runtime-loadable QCFG v1 containing four numeric layer descriptors + weights/biases.
+4. INT8 activations/weights, INT32 biases/accumulation contract, deterministic ties-away-from-zero requantization, clamp.
+5. Baseline network: 64x64x3 -> Conv16/Pool -> Conv32/Pool -> Conv64/Pool -> GAP -> FC3.
+6. Output-stationary convolution with compile-time QNN_PAR_MAC and ping-pong feature buffers.
+7. Two independent config/weight test sets without resynthesis.
+8. Portable numeric-core tests against the Stage-1 Golden implementation.
+9. Vitis HLS C-simulation/synthesis/export flow.
+10. Direct AXI DMA loopback Vivado design and final qnn_accel Vivado design.
+11. Bare-metal DMA polling + interrupt loopback test for the exact 12,288-byte input payload.
+
+Directory
+---------
+hls/         synthesizable core, AXI wrapper, HLS testbench and run script
+vivado/      board-preset extraction + DMA-loopback/final-system build scripts
+constraints/ clock-constraint notes
+tests/       portable Golden tests, on-board DMA loopback test and vectors
+tools/       Stage-1 manifest -> QCFG packer and deterministic vector generator
+generated/   HLS/Vivado outputs only
+
+QCFG v1
+-------
+All multi-byte fields are little-endian.
+Header: 32 bytes
+  magic[4]             = "QCFG"
+  format_version u16   = 1
+  descriptor_bytes u16 = 32
+  config_version u32
+  total_bytes u32
+  body_crc32 u32
+  layer_count u32      = 4
+  reserved[2] u32
+
+Then four 32-byte descriptors:
+  op u32
+  in_h, in_w, in_c, out_c u16
+  kernel, flags u16
+  weight_bytes u32
+  bias_count u32
+  multiplier i32
+  shift i32
+
+Payload order is exactly Stage-1 weights.bin order:
+  conv1 weights, conv1 bias,
+  conv2 weights, conv2 bias,
+  conv3 weights, conv3 bias,
+  fc weights, fc bias.
+
+Current fixed QCFG size: 24,284 bytes.
+Loading another valid QCFG replaces the active weights/config without FPGA resynthesis.
+
+AXI transaction contract
+------------------------
+LOOPBACK:
+  AXI-Lite: command=1, input_bytes=N, output_bytes=N
+  DMA: MM2S N bytes -> qnn_accel -> S2MM N bytes
+
+LOAD_CONFIG:
+  AXI-Lite: command=2, config_version=V, input_bytes=24284, output_bytes=0
+  DMA: MM2S QCFG only; no S2MM transfer
+
+INFER:
+  AXI-Lite: command=3, job_id, config_version=active,
+            input_bytes=12288, output_bytes=12
+  DMA order: arm S2MM first, start accelerator, then MM2S input
+  Result: three little-endian int32 values. Each value is the sign-extended final INT8 code.
+
+SOFT_RESET:
+  AXI-Lite: command=4, input_bytes=0, output_bytes=0
+  Invalidates active config without fabricating a result.
+
+TKEEP/TSTRB are checked. TLAST must occur only on the expected final beat.
+
+Recreate deterministic test vectors
+-----------------------------------
+From 03_fpga_pl/tools:
+
+  python generate_test_vectors.py --host-dir ../../01_host --out ../tests/vectors
+
+Portable Golden test
+--------------------
+From 03_fpga_pl/tests:
+
+  make clean
+  make test
+
+Expected current output:
+  config a: PASS, work_cycles=700672, logits=[0,4,-1]
+  config b: PASS, work_cycles=700672, logits=[-4,-1,3]
+  Stage 3 portable numeric core: PASS
+
+The same qnn_core.cpp is compiled by Vitis HLS. The test also compares the first
+Conv/ReLU/Pool output bit-for-bit with Stage-1 Golden vectors.
+
+Vitis HLS 2023.1.1
+------------------
+From 03_fpga_pl:
+
+Frozen PAR_MAC=8 baseline:
+  vitis_hls -f hls/run_hls.tcl -tclargs 8
+
+The HLS script runs C simulation, synthesis and exports a Vivado IP catalog IP.
+Frozen baseline IP repository:
+  generated/hls_project_p8/solution1/impl/ip/
+
+PAR_MAC=16 was evaluated and rejected because the implemented design exceeded
+the XC7Z020 LUT capacity. It is retained only as design-space evidence and must
+not be used for the frozen release.
+
+Board PS7 configuration
+-----------------------
+Do NOT guess AX7Z020B DDR/MIO values.
+Use an official ALINX AX7Z020B Vivado-2023.1 generated design_1.tcl and extract
+only its processing_system7 property dictionary:
+
+  python vivado/prepare_alinx_ps7_preset.py \
+      <ALINX_AX7Z020B_design_1.tcl> \
+      generated/ps7_ax7z020b.tcl
+
+A suitable source is a simple reference design from the official
+alinxalinx/AX7Z020B_2023.1 repository, e.g. the HLS average example's generated
+design_1.tcl. The Stage-3 scripts then override only project-fixed PL interfaces:
+M_AXI_GP0, S_AXI_HP0, FCLK0=100 MHz and fabric IRQ enable.
+
+Vivado DMA-only loopback proof
+------------------------------
+This design is intentionally before qnn_accel: DMA MM2S -> AXIS FIFO -> DMA S2MM.
+
+  vivado -mode batch -source vivado/build_dma_loopback.tcl -tclargs \
+      generated/ps7_ax7z020b.tcl \
+      generated/dma_loopback
+
+Outputs:
+  generated/dma_loopback/zqnn_dma_loopback.xsa
+  generated/dma_loopback/zqnn_dma_loopback_wrapper.bit
+  generated/dma_loopback/reports/
+
+Use tests/dma_loopback_baremetal.c in a Vitis standalone Cortex-A9 application
+built from that XSA. It performs both polling and interrupt loopback and checks
+all 12,288 bytes bit-for-bit with bounded 50 ms timeouts and explicit cache maintenance.
+
+Vivado final system
+-------------------
+The frozen release uses the PAR_MAC=8 IP and the idx32 timing fix:
+
+  vivado -mode batch -source vivado/build_system.tcl -tclargs \
+      generated/ps7_ax7z020b.tcl \
+      generated/hls_project_p8/solution1/impl/ip \
+      generated/system_p8_idx32
+
+Architecture:
+  Cortex-A9 M_AXI_GP0 -> AXI interconnect -> DMA AXI-Lite + qnn_accel AXI-Lite
+  DDR <-> S_AXI_HP0 <-> SmartConnect <-> AXI DMA MM2S/S2MM
+  DMA M_AXIS_MM2S -> qnn_accel s_axis
+  qnn_accel m_axis -> DMA S_AXIS_S2MM
+  DMA MM2S IRQ + DMA S2MM IRQ + qnn_accel IRQ -> xlconcat -> IRQ_F2P
+  Single FCLK0 100 MHz clock domain
+
+Outputs:
+  generated/system_p8_idx32/zqnn_system.xsa
+  generated/system_p8_idx32/zqnn_system_wrapper.bit
+  generated/system_p8_idx32/reports/timing_summary.rpt
+  generated/system_p8_idx32/reports/utilization_impl.rpt
+  generated/system_p8_idx32/reports/drc.rpt
+
+Acceptance status in this package
+---------------------------------
+PASS in the frozen package:
+- Stage-1 manifest -> QCFG packing
+- two independent runtime config/weight sets
+- Conv1 integer-vector mismatch count = 0
+- full-model integer-vector mismatch count = 0
+- config CRC rejection
+- no application/fatigue semantics in production PL code
+- HLS C simulation, synthesis, export and C/RTL co-simulation
+- final synthesis, implementation, routing, bitstream and XSA generation
+- post-route 100 MHz timing closure, WNS = +0.209 ns
+- resource budgets: LUT 41.57%, FF 18.44%, BRAM 27.50%, DSP 35.00%
+
+Requires the physical AX7Z020B to prove:
+- DMA polling loopback on AX7Z020B
+- DMA interrupt loopback on AX7Z020B
+- bit-exact on-board inference against the Golden INT8 result
+- measured FPGA latency and sustained throughput
+- power, temperature and one-hour soak behavior
+
+Do not mark the remaining board-dependent items PASS until their on-board logs
+exist. See Zynq_QNN_Hardware_Freeze_Report_2026-09-28.txt for the frozen hashes
+and complete implementation evidence.

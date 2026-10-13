@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "dataset": "UTA-RLDD",
+  "split": "subject-independent",
+  "macro_f1": null,
+  "must": 0.75,
+  "target": 0.8,
+  "reason": "No final UTA-RLDD evaluation output is present in the release artifacts. System/accelerator acceptance must remain separate from application accuracy."
+}

@@ -1,0 +1,50 @@
+{
+  "retrieved": "2026-10-13",
+  "source_commit": "e666513fdcdb1811dc77bb127108f08c5fc08645",
+  "source": "https://github.com/PINTO0309/VSDLM",
+  "status": "reference_candidate_not_deployed",
+  "files": [
+    {
+      "path": "vsdlm_p.onnx",
+      "bytes": 115097,
+      "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b",
+      "url": "https://github.com/PINTO0309/VSDLM/releases/download/onnx/vsdlm_p.onnx"
+    },
+    {
+      "path": "vsdlm_s.onnx",
+      "bytes": 494914,
+      "sha256": "47e89d9e919ad83def655d7caddfb54e0b9b6031b91528173a5e0be363484eeb",
+      "url": "https://github.com/PINTO0309/VSDLM/releases/download/onnx/vsdlm_s.onnx"
+    },
+    {
+      "path": "vsdlm_l.onnx",
+      "bytes": 6372200,
+      "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75",
+      "url": "https://github.com/PINTO0309/VSDLM/releases/download/onnx/vsdlm_l.onnx"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1070,
+      "sha256": "3aba222bd60f5a646059ba43e5d369910a680bb56dcb50fa0aeefc57f47a5eb8",
+      "url": "https://raw.githubusercontent.com/PINTO0309/VSDLM/e666513fdcdb1811dc77bb127108f08c5fc08645/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14602,
+      "sha256": "7746807c30900253504134ca998f5afc419ce1b2eefeefeecf81a37cce1bea96",
+      "url": "https://raw.githubusercontent.com/PINTO0309/VSDLM/e666513fdcdb1811dc77bb127108f08c5fc08645/README.md"
+    },
+    {
+      "path": "demo_vsdlm.py",
+      "bytes": 74399,
+      "sha256": "68f6faa5ebab5c301284a84c8a13f3fd517829b40fed5d9876f9847e87d9f881",
+      "url": "https://raw.githubusercontent.com/PINTO0309/VSDLM/e666513fdcdb1811dc77bb127108f08c5fc08645/demo_vsdlm.py"
+    },
+    {
+      "path": "vsdlm/model.py",
+      "bytes": 17773,
+      "sha256": "db4c84b0706164b6294931cba663572ba530289864b5c68a533358cb47f74ce9",
+      "url": "https://raw.githubusercontent.com/PINTO0309/VSDLM/e666513fdcdb1811dc77bb127108f08c5fc08645/vsdlm/model.py"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+مرجع ادغام مدل و تشخیص خستگی از پروژه قبلی
+=======================================
+منبع: D:/project/projet/project v1.4/ps
+مدل‌ها و فایل‌های Python این پوشه کپی مرجعِ بدون تغییر هستند.
+هیچ فایل FPGA قبلی، fpga_io.py، runtime.py یا runner قدیمی منتقل نشده است.
+کلیدهای PL قدیمی در config.py فقط به عنوان بخشی از نسخه اصلی نگهداری شده‌اند؛
+برای FPGA/ARM جدید معتبر نیستند و نباید فعال شوند.
+مدل چشم: float32 32x32x1 -> 5 کلاس.
+مدل دهان: float32 96x96x3 -> 6 کلاس.
+نسخه فعلی شتاب‌دهنده TinyCNN سه کلاس این مدل‌ها را اجرا نمی‌کند.
+این پوشه در project_config.json فعال نشده و launcher آن را به برد ارسال نمی‌کند.
+Python قدیمی به ELF ARM پورت نشده است؛ اجرای مستقیم آن روی ARM Standalone ممکن نیست.
+fatigue.py/inference.py/vision.py/calibration.py/core_types.py/config.py مرجع رفتار و API هستند.
+هش کپی‌ها با منبع در provenance.json ثبت شده؛ manifest اصلی مدل هم نگهداری شده است.
+graph/operatorها در artifacts/reports/system/deployment_readiness_2026_10_13/legacy_model_inspection.json ثبت شده‌اند.

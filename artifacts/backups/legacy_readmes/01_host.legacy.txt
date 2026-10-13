@@ -1,0 +1,83 @@
+Zynq QNN — Stage 1 Host
+=======================
+
+Scope: laptop camera/ROI, persistent TCP client, Tkinter dashboard, SQLite,
+Tiny-Fatigue-CNN training/export, independent NumPy Golden INT8, host-only tests.
+
+Source-fixed contracts
+----------------------
+- Python 3.11.6 baseline
+- Laptop TCP client / ARM TCP server
+- persistent bidirectional TCP
+- fixed 64-byte ZQNN header, network byte order
+- JSON control/result/diagnostic payloads
+- binary visual metadata + raw RGB bytes, never Base64
+- baseline image 64x64x3 RGB/HWC/UINT8
+- INT8 weights + INT8 activations + INT32 bias/accumulator
+- Tiny-Fatigue-CNN: Conv16 -> Pool -> Conv32 -> Pool -> Conv64 -> Pool -> GAP -> FC3
+
+Stage-1 freeze candidates not numerically specified by source documents
+-----------------------------------------------------------------------
+1. MessageType numeric IDs are centralized in app/host_protocol.py.
+2. VISUAL_SAMPLE metadata v1 is a fixed 32-byte network-order block centralized
+   in app/host_protocol.py.
+Stage 2 must mirror these exact constants/layouts or explicitly supersede them.
+
+Fast tests
+----------
+From 01_host:
+    python -m unittest discover -s tests -v
+
+Model export smoke test:
+    python -m model.model_pipeline export-demo config
+
+GUI/runtime:
+    python -m app.host_app config/project_config.json
+
+The camera `source` in project_config.json accepts a webcam index, local video
+path, HTTP stream, or RTSP URL. The migrated v1.4 capture layer selects suitable
+OpenCV backends, keeps only the latest frame, reconnects after repeated failures,
+and reports ROI blur/exposure/contrast quality. Invalid current ROIs clear the
+dashboard instead of leaving an old valid result visible.
+
+Dataset index for training
+--------------------------
+CSV columns: path,label,subject
+All images from one subject are assigned to exactly one fold. Default split is
+fold 0 test, fold 1 validation, folds 2..4 train.
+
+To build this index reproducibly from videos, first create videos.csv with the
+same path,label,subject columns, then run:
+
+    python -m model.prepare_dataset videos.csv prepared_dataset --sample-fps 2
+
+By default, sampled frames without a detected face are excluded. The command
+writes dataset_index.csv and extraction_report.json. It never infers labels or
+subject IDs from undocumented folder names.
+
+To collect labelled samples directly from the configured camera using exactly
+the deployed 64x64 face preprocessing and quality gate:
+
+    python -m model.collect_dataset --subject driver01 --label 0 \
+      --output collected_dataset --samples 300
+
+Labels are 0=alert, 1=low_vigilant, 2=drowsy. Use `--source` to override the
+configured webcam/path/stream. Collection is quality-gated by default and can
+resume an existing compatible dataset_index.csv.
+
+See MIGRATION_FROM_V1_4.md for the audited reuse map and the components that were
+intentionally excluded because they conflict with the current AXI-DMA/QCFG design.
+
+Training example (do not run unless dataset is present):
+    python -m model.model_pipeline train dataset_index.csv model_float.pt \
+      --epochs 30 --batch-size 64 --seed 2026 \
+      --report-dir experiment/reports --export-dir experiment/int8 \
+      --config-version 3 \
+      --application-metrics-output ../04_system/reports/application_metrics.json
+
+The training command now selects checkpoints by validation Macro-F1, uses class
+weights, stops early, calibrates INT8 activation scales from the training split,
+and writes float/INT8 accuracy, Macro-F1, per-class precision/recall/F1,
+confusion matrices, prediction agreement, quantization loss, split membership,
+and a reproducibility digest. The held-out test split is evaluated only after
+model selection. Relative image paths are resolved relative to the index CSV.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ASCII"?>
+<systemproject:SystemProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" xmlns:systemproject="http://www.xilinx.com/systemproject" name="zqnn_arm_ps_system" platform="D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/zqnn_system.xpfm" platformUID="xilinx:::0.0(custom)" sysConfig="zqnn_system" runtime="cpp">
+  <configuration name="Debug" id="com.xilinx.sdx.system.managedbuilder.debugConfiguration.555246814">
+    <configBuildOptions xsi:type="systemproject:SystemOptions">
+      <options xsi:type="sdkproject:SdkOptions" generateSdCard="true"/>
+    </configBuildOptions>
+  </configuration>
+  <configuration name="Release" id="com.xilinx.sdx.system.managedbuilder.releaseConfiguration.458218116">
+    <configBuildOptions xsi:type="systemproject:SystemOptions">
+      <options xsi:type="sdkproject:SdkOptions" generateSdCard="true"/>
+    </configBuildOptions>
+  </configuration>
+</systemproject:SystemProject>

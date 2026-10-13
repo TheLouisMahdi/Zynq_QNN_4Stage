@@ -1,0 +1,38 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../numeric_edge_tb.cpp in debug mode
+   Compiling ../../../../numeric_edge_probe.cpp in debug mode
+   Generating csim.exe
+===== NUMERIC EDGE TEST START =====
+PASS round +0.5                   value=1
+PASS round +1.5                   value=2
+PASS round -0.5                   value=-1
+PASS round -1.5                   value=-2
+PASS round +1.5 shift2            value=2
+PASS round -1.5 shift2            value=-2
+PASS shift zero                   value=37
+PASS negative shift               value=74
+PASS requant +127                 value=127
+PASS sat positive                 value=127
+PASS requant -128                 value=-128
+PASS sat negative                 value=-128
+PASS relu negative                value=0
+PASS requant tie +                value=2
+PASS requant tie -                value=-2
+PASS multiplier +                 value=5
+PASS multiplier -                 value=-5
+PASS INT32_MAX saturation         value=127
+PASS INT32_MIN saturation         value=-128
+PASS GAP zero                     value=0
+PASS GAP +127                     value=127
+PASS GAP -128                     value=-128
+PASS GAP +0.5 tie                 value=1
+PASS GAP -0.5 tie                 value=-1
+PASS MAC max-positive products    value=435483
+PASS MAC near INT32_MAX           value=2147483647
+PASS MAC negative products        value=-438912
+PASS MAC near INT32_MIN           value=-2147483648
+===================================
+NUMERIC EDGE TEST: PASS
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

@@ -1,0 +1,15 @@
+===== FINAL HARDWARE-FREE E2E =====
+PASS real camera frame
+PASS FaceROI
+PASS RGB contract: 64x64x3 uint8
+ROI geometry = (357, 91, 280, 280)
+ROI quality = 0.9398053547915289
+PASS Golden INT8 CNN
+logits = [0, 3, -2]
+PASS probability conversion
+probabilities = [0.047123416524664154, 0.9464991225528937, 0.006377460922442298]
+TEMPORAL E2E: PASS level=0
+PASS ARM temporal logic
+
+FINAL HARDWARE-FREE E2E: PASS
+camera -> FaceROI -> INT8 Golden CNN -> probabilities -> ARM temporal decision

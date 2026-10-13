@@ -1,0 +1,24 @@
+{
+  "board": "192.168.1.10",
+  "port": 5000
+}
+{
+  "board": "192.168.1.10",
+  "port": 5000
+}
+{
+  "board": "192.168.1.10",
+  "port": 5000
+}
+{
+  "files": "PASS"
+}
+usage: launch_live.py [-h] [--camera CAMERA | --camera-url CAMERA_URL]
+                      [--config CONFIG] [--vitis VITIS] [--preflight]
+                      [--skip-program] [--allow-untrained]
+launch_live.py: error: --camera must be between 0 and 9
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK

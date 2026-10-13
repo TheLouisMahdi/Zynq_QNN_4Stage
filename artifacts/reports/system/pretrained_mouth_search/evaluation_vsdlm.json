@@ -1,0 +1,2701 @@
+{
+  "date": "2026-10-13",
+  "purpose": "offline external pretrained candidate evaluation",
+  "activated": false,
+  "fpga_compatible_without_kernel_change": false,
+  "backend": "OpenCV DNN CPU",
+  "opencv_version": "4.10.0",
+  "dataset_source": "D:\\project\\projet\\project1.5v\\trainer\\dataset",
+  "label_scope": "Only original CLOSED and NORMAL_OPEN directory labels; labels not independently corrected.",
+  "caveats": [
+    "Directory labels include some visibly contradictory frames.",
+    "Nominal subject folders are not a verified subject identity study.",
+    "Test folder 006 has already been inspected in previous development; this is exploratory evidence.",
+    "No camera or physical FPGA evidence is produced."
+  ],
+  "partition_counts": {
+    "train": 568,
+    "validation": 126,
+    "test": 75
+  },
+  "selection": "model/crop/threshold ranked on validation macro-F1 only; test excluded from ranking",
+  "candidates": [
+    {
+      "model": "vsdlm_l.onnx",
+      "crop": "full",
+      "threshold_selected_on_validation": 0.9600000000000001,
+      "graph": {
+        "layer_types": {
+          "Convolution": 42,
+          "Sigmoid": 35,
+          "NaryEltwise": 41,
+          "Pooling": 8,
+          "ReLU": 9,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            256,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            128,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            512,
+            1,
+            1
+          ],
+          [
+            1024,
+            256,
+            1,
+            1
+          ],
+          [
+            1024,
+            1,
+            3,
+            3
+          ],
+          [
+            128,
+            1024,
+            1,
+            1
+          ],
+          [
+            1024,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            1024,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 6372200,
+        "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 2.7588778000790626,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                62,
+                281
+              ],
+              [
+                8,
+                217
+              ]
+            ],
+            "accuracy": 0.49119718309859156,
+            "balanced_accuracy": 0.572601230968578,
+            "macro_f1": 0.45025937796174803,
+            "open_precision": 0.4357429718875502,
+            "open_recall": 0.9644444444444444
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                175,
+                168
+              ],
+              [
+                45,
+                180
+              ]
+            ],
+            "accuracy": 0.625,
+            "balanced_accuracy": 0.6551020408163266,
+            "macro_f1": 0.6249709391535622,
+            "open_precision": 0.5172413793103449,
+            "open_recall": 0.8
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                17,
+                71
+              ],
+              [
+                13,
+                25
+              ]
+            ],
+            "accuracy": 0.3333333333333333,
+            "balanced_accuracy": 0.4255382775119617,
+            "macro_f1": 0.330634960789274,
+            "open_precision": 0.2604166666666667,
+            "open_recall": 0.6578947368421053
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                58,
+                30
+              ],
+              [
+                27,
+                11
+              ]
+            ],
+            "accuracy": 0.5476190476190477,
+            "balanced_accuracy": 0.4742822966507177,
+            "macro_f1": 0.47450062193605036,
+            "open_precision": 0.2682926829268293,
+            "open_recall": 0.2894736842105263
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                5,
+                35
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.5333333333333333,
+            "balanced_accuracy": 0.5625,
+            "macro_f1": 0.4444444444444444,
+            "open_precision": 0.5,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                8,
+                32
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.5733333333333334,
+            "balanced_accuracy": 0.6,
+            "macro_f1": 0.5098039215686274,
+            "open_precision": 0.5223880597014925,
+            "open_recall": 1.0
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_l.onnx",
+      "crop": "center_90x85",
+      "threshold_selected_on_validation": 0.56,
+      "graph": {
+        "layer_types": {
+          "Convolution": 42,
+          "Sigmoid": 35,
+          "NaryEltwise": 41,
+          "Pooling": 8,
+          "ReLU": 9,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            256,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            128,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            512,
+            1,
+            1
+          ],
+          [
+            1024,
+            256,
+            1,
+            1
+          ],
+          [
+            1024,
+            1,
+            3,
+            3
+          ],
+          [
+            128,
+            1024,
+            1,
+            1
+          ],
+          [
+            1024,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            1024,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 6372200,
+        "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 3.26976359996479,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                104,
+                239
+              ],
+              [
+                14,
+                211
+              ]
+            ],
+            "accuracy": 0.5545774647887324,
+            "balanced_accuracy": 0.620492387431163,
+            "macro_f1": 0.5381891218767574,
+            "open_precision": 0.4688888888888889,
+            "open_recall": 0.9377777777777778
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                109,
+                234
+              ],
+              [
+                15,
+                210
+              ]
+            ],
+            "accuracy": 0.5616197183098591,
+            "balanced_accuracy": 0.6255587949465501,
+            "macro_f1": 0.5473060562122507,
+            "open_precision": 0.47297297297297297,
+            "open_recall": 0.9333333333333333
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                38,
+                50
+              ],
+              [
+                20,
+                18
+              ]
+            ],
+            "accuracy": 0.4444444444444444,
+            "balanced_accuracy": 0.4527511961722488,
+            "macro_f1": 0.4300852933574567,
+            "open_precision": 0.2647058823529412,
+            "open_recall": 0.47368421052631576
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                41,
+                47
+              ],
+              [
+                21,
+                17
+              ]
+            ],
+            "accuracy": 0.4603174603174603,
+            "balanced_accuracy": 0.45663875598086123,
+            "macro_f1": 0.43999999999999995,
+            "open_precision": 0.265625,
+            "open_recall": 0.4473684210526316
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                20,
+                20
+              ],
+              [
+                6,
+                29
+              ]
+            ],
+            "accuracy": 0.6533333333333333,
+            "balanced_accuracy": 0.6642857142857144,
+            "macro_f1": 0.6482683982683983,
+            "open_precision": 0.5918367346938775,
+            "open_recall": 0.8285714285714286
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                21,
+                19
+              ],
+              [
+                6,
+                29
+              ]
+            ],
+            "accuracy": 0.6666666666666666,
+            "balanced_accuracy": 0.6767857142857143,
+            "macro_f1": 0.6628304261823413,
+            "open_precision": 0.6041666666666666,
+            "open_recall": 0.8285714285714286
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_l.onnx",
+      "crop": "center_80x70",
+      "threshold_selected_on_validation": 0.92,
+      "graph": {
+        "layer_types": {
+          "Convolution": 42,
+          "Sigmoid": 35,
+          "NaryEltwise": 41,
+          "Pooling": 8,
+          "ReLU": 9,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            256,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            128,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            128,
+            1,
+            1
+          ],
+          [
+            512,
+            1,
+            3,
+            3
+          ],
+          [
+            64,
+            512,
+            1,
+            1
+          ],
+          [
+            512,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            512,
+            1,
+            1
+          ],
+          [
+            1024,
+            256,
+            1,
+            1
+          ],
+          [
+            1024,
+            1,
+            3,
+            3
+          ],
+          [
+            128,
+            1024,
+            1,
+            1
+          ],
+          [
+            1024,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            1024,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 6372200,
+        "sha256": "595582ebe93080248ebf8d221ff68e08e220e1a1d5f7e2b73cc9e2ac48cc4f75"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 3.2595783000579104,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                244,
+                99
+              ],
+              [
+                40,
+                185
+              ]
+            ],
+            "accuracy": 0.7552816901408451,
+            "balanced_accuracy": 0.7667962423064464,
+            "macro_f1": 0.7526124652585204,
+            "open_precision": 0.6514084507042254,
+            "open_recall": 0.8222222222222222
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                301,
+                42
+              ],
+              [
+                52,
+                173
+              ]
+            ],
+            "accuracy": 0.8345070422535211,
+            "balanced_accuracy": 0.823219954648526,
+            "macro_f1": 0.8256530825496342,
+            "open_precision": 0.8046511627906977,
+            "open_recall": 0.7688888888888888
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                37,
+                51
+              ],
+              [
+                9,
+                29
+              ]
+            ],
+            "accuracy": 0.5238095238095238,
+            "balanced_accuracy": 0.5918062200956938,
+            "macro_f1": 0.5218821148494814,
+            "open_precision": 0.3625,
+            "open_recall": 0.7631578947368421
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                59,
+                29
+              ],
+              [
+                16,
+                22
+              ]
+            ],
+            "accuracy": 0.6428571428571429,
+            "balanced_accuracy": 0.624700956937799,
+            "macro_f1": 0.6091542014200042,
+            "open_precision": 0.43137254901960786,
+            "open_recall": 0.5789473684210527
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                20,
+                20
+              ],
+              [
+                4,
+                31
+              ]
+            ],
+            "accuracy": 0.68,
+            "balanced_accuracy": 0.6928571428571428,
+            "macro_f1": 0.6729651162790697,
+            "open_precision": 0.6078431372549019,
+            "open_recall": 0.8857142857142857
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                30,
+                10
+              ],
+              [
+                6,
+                29
+              ]
+            ],
+            "accuracy": 0.7866666666666666,
+            "balanced_accuracy": 0.7892857142857144,
+            "macro_f1": 0.786628733997155,
+            "open_precision": 0.7435897435897436,
+            "open_recall": 0.8285714285714286
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_p.onnx",
+      "crop": "full",
+      "threshold_selected_on_validation": 0.97,
+      "graph": {
+        "layer_types": {
+          "Convolution": 7,
+          "Sigmoid": 7,
+          "NaryEltwise": 9,
+          "Pooling": 1,
+          "ReLU": 2,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 115097,
+        "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 0.9580914999824017,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                42,
+                301
+              ],
+              [
+                0,
+                225
+              ]
+            ],
+            "accuracy": 0.47007042253521125,
+            "balanced_accuracy": 0.5612244897959183,
+            "macro_f1": 0.4086914417140782,
+            "open_precision": 0.42775665399239543,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                143,
+                200
+              ],
+              [
+                31,
+                194
+              ]
+            ],
+            "accuracy": 0.5933098591549296,
+            "balanced_accuracy": 0.639565921606738,
+            "macro_f1": 0.5900044684288317,
+            "open_precision": 0.49238578680203043,
+            "open_recall": 0.8622222222222222
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                3,
+                85
+              ],
+              [
+                0,
+                38
+              ]
+            ],
+            "accuracy": 0.3253968253968254,
+            "balanced_accuracy": 0.5170454545454546,
+            "macro_f1": 0.26899187768752986,
+            "open_precision": 0.3089430894308943,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                27,
+                61
+              ],
+              [
+                6,
+                32
+              ]
+            ],
+            "accuracy": 0.46825396825396826,
+            "balanced_accuracy": 0.5744617224880383,
+            "macro_f1": 0.46741530502807394,
+            "open_precision": 0.34408602150537637,
+            "open_recall": 0.8421052631578947
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                0,
+                40
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.3181818181818182,
+            "open_precision": 0.4666666666666667,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                8,
+                32
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.5733333333333334,
+            "balanced_accuracy": 0.6,
+            "macro_f1": 0.5098039215686274,
+            "open_precision": 0.5223880597014925,
+            "open_recall": 1.0
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_p.onnx",
+      "crop": "center_90x85",
+      "threshold_selected_on_validation": 0.98,
+      "graph": {
+        "layer_types": {
+          "Convolution": 7,
+          "Sigmoid": 7,
+          "NaryEltwise": 9,
+          "Pooling": 1,
+          "ReLU": 2,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 115097,
+        "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 0.9492155999178067,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                45,
+                298
+              ],
+              [
+                2,
+                223
+              ]
+            ],
+            "accuracy": 0.47183098591549294,
+            "balanced_accuracy": 0.5611532231940395,
+            "macro_f1": 0.41431222932563416,
+            "open_precision": 0.42802303262955854,
+            "open_recall": 0.9911111111111112
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                129,
+                214
+              ],
+              [
+                37,
+                188
+              ]
+            ],
+            "accuracy": 0.5580985915492958,
+            "balanced_accuracy": 0.6058244250080985,
+            "macro_f1": 0.5532786243157456,
+            "open_precision": 0.46766169154228854,
+            "open_recall": 0.8355555555555556
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                2,
+                86
+              ],
+              [
+                1,
+                37
+              ]
+            ],
+            "accuracy": 0.30952380952380953,
+            "balanced_accuracy": 0.49820574162679426,
+            "macro_f1": 0.25179168657429524,
+            "open_precision": 0.3008130081300813,
+            "open_recall": 0.9736842105263158
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                23,
+                65
+              ],
+              [
+                7,
+                31
+              ]
+            ],
+            "accuracy": 0.42857142857142855,
+            "balanced_accuracy": 0.5385765550239234,
+            "macro_f1": 0.4262585378193777,
+            "open_precision": 0.3229166666666667,
+            "open_recall": 0.8157894736842105
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                0,
+                40
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.3181818181818182,
+            "open_precision": 0.4666666666666667,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                13,
+                27
+              ],
+              [
+                8,
+                27
+              ]
+            ],
+            "accuracy": 0.5333333333333333,
+            "balanced_accuracy": 0.5482142857142858,
+            "macro_f1": 0.5164855406152146,
+            "open_precision": 0.5,
+            "open_recall": 0.7714285714285715
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_p.onnx",
+      "crop": "center_80x70",
+      "threshold_selected_on_validation": 0.97,
+      "graph": {
+        "layer_types": {
+          "Convolution": 7,
+          "Sigmoid": 7,
+          "NaryEltwise": 9,
+          "Pooling": 1,
+          "ReLU": 2,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 115097,
+        "sha256": "a73365b7f7a65b886414f681791bb9e19abb86d2d103b35fbf56ad561cce0f2b"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 0.9751075999811292,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                65,
+                278
+              ],
+              [
+                7,
+                218
+              ]
+            ],
+            "accuracy": 0.4982394366197183,
+            "balanced_accuracy": 0.5791966310333657,
+            "macro_f1": 0.45898434236251523,
+            "open_precision": 0.43951612903225806,
+            "open_recall": 0.9688888888888889
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                178,
+                165
+              ],
+              [
+                52,
+                173
+              ]
+            ],
+            "accuracy": 0.6179577464788732,
+            "balanced_accuracy": 0.6439196631033366,
+            "macro_f1": 0.6179281398888403,
+            "open_precision": 0.5118343195266272,
+            "open_recall": 0.7688888888888888
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                3,
+                85
+              ],
+              [
+                0,
+                38
+              ]
+            ],
+            "accuracy": 0.3253968253968254,
+            "balanced_accuracy": 0.5170454545454546,
+            "macro_f1": 0.26899187768752986,
+            "open_precision": 0.3089430894308943,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                70,
+                18
+              ],
+              [
+                25,
+                13
+              ]
+            ],
+            "accuracy": 0.6587301587301587,
+            "balanced_accuracy": 0.56877990430622,
+            "macro_f1": 0.570919458303635,
+            "open_precision": 0.41935483870967744,
+            "open_recall": 0.34210526315789475
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                0,
+                40
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.3181818181818182,
+            "open_precision": 0.4666666666666667,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                22,
+                18
+              ],
+              [
+                16,
+                19
+              ]
+            ],
+            "accuracy": 0.5466666666666666,
+            "balanced_accuracy": 0.5464285714285715,
+            "macro_f1": 0.545940170940171,
+            "open_precision": 0.5135135135135135,
+            "open_recall": 0.5428571428571428
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_s.onnx",
+      "crop": "full",
+      "threshold_selected_on_validation": 0.92,
+      "graph": {
+        "layer_types": {
+          "Convolution": 22,
+          "Sigmoid": 19,
+          "NaryEltwise": 23,
+          "Pooling": 4,
+          "ReLU": 5,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 494914,
+        "sha256": "47e89d9e919ad83def655d7caddfb54e0b9b6031b91528173a5e0be363484eeb"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 2.277421799954027,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                55,
+                288
+              ],
+              [
+                24,
+                201
+              ]
+            ],
+            "accuracy": 0.4507042253521127,
+            "balanced_accuracy": 0.5268415937803693,
+            "macro_f1": 0.4118443585965192,
+            "open_precision": 0.4110429447852761,
+            "open_recall": 0.8933333333333333
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                95,
+                248
+              ],
+              [
+                48,
+                177
+              ]
+            ],
+            "accuracy": 0.4788732394366197,
+            "balanced_accuracy": 0.5318172983479106,
+            "macro_f1": 0.4677809433364989,
+            "open_precision": 0.4164705882352941,
+            "open_recall": 0.7866666666666666
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                20,
+                68
+              ],
+              [
+                21,
+                17
+              ]
+            ],
+            "accuracy": 0.29365079365079366,
+            "balanced_accuracy": 0.3373205741626794,
+            "macro_f1": 0.29325014180374365,
+            "open_precision": 0.2,
+            "open_recall": 0.4473684210526316
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                37,
+                51
+              ],
+              [
+                25,
+                13
+              ]
+            ],
+            "accuracy": 0.3968253968253968,
+            "balanced_accuracy": 0.3812799043062201,
+            "macro_f1": 0.37411764705882355,
+            "open_precision": 0.203125,
+            "open_recall": 0.34210526315789475
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                3,
+                37
+              ],
+              [
+                3,
+                32
+              ]
+            ],
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.4946428571428571,
+            "macro_f1": 0.37290969899665555,
+            "open_precision": 0.463768115942029,
+            "open_recall": 0.9142857142857143
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                10,
+                30
+              ],
+              [
+                8,
+                27
+              ]
+            ],
+            "accuracy": 0.49333333333333335,
+            "balanced_accuracy": 0.5107142857142857,
+            "macro_f1": 0.46589205397301353,
+            "open_precision": 0.47368421052631576,
+            "open_recall": 0.7714285714285715
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_s.onnx",
+      "crop": "center_90x85",
+      "threshold_selected_on_validation": 0.76,
+      "graph": {
+        "layer_types": {
+          "Convolution": 22,
+          "Sigmoid": 19,
+          "NaryEltwise": 23,
+          "Pooling": 4,
+          "ReLU": 5,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 494914,
+        "sha256": "47e89d9e919ad83def655d7caddfb54e0b9b6031b91528173a5e0be363484eeb"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 2.1935689999954775,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                64,
+                279
+              ],
+              [
+                17,
+                208
+              ]
+            ],
+            "accuracy": 0.4788732394366197,
+            "balanced_accuracy": 0.5555166828636217,
+            "macro_f1": 0.44307822768708927,
+            "open_precision": 0.4271047227926078,
+            "open_recall": 0.9244444444444444
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                79,
+                264
+              ],
+              [
+                27,
+                198
+              ]
+            ],
+            "accuracy": 0.4876760563380282,
+            "balanced_accuracy": 0.5551603498542275,
+            "macro_f1": 0.46415615487108663,
+            "open_precision": 0.42857142857142855,
+            "open_recall": 0.88
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                24,
+                64
+              ],
+              [
+                7,
+                31
+              ]
+            ],
+            "accuracy": 0.4365079365079365,
+            "balanced_accuracy": 0.5442583732057416,
+            "macro_f1": 0.43476337903582485,
+            "open_precision": 0.3263157894736842,
+            "open_recall": 0.8157894736842105
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                31,
+                57
+              ],
+              [
+                7,
+                31
+              ]
+            ],
+            "accuracy": 0.49206349206349204,
+            "balanced_accuracy": 0.5840311004784688,
+            "macro_f1": 0.49206349206349204,
+            "open_precision": 0.3522727272727273,
+            "open_recall": 0.8157894736842105
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                3,
+                37
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.5066666666666667,
+            "balanced_accuracy": 0.5375,
+            "macro_f1": 0.39687024559878287,
+            "open_precision": 0.4861111111111111,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                5,
+                35
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.5333333333333333,
+            "balanced_accuracy": 0.5625,
+            "macro_f1": 0.4444444444444444,
+            "open_precision": 0.5,
+            "open_recall": 1.0
+          }
+        }
+      }
+    },
+    {
+      "model": "vsdlm_s.onnx",
+      "crop": "center_80x70",
+      "threshold_selected_on_validation": 0.68,
+      "graph": {
+        "layer_types": {
+          "Convolution": 22,
+          "Sigmoid": 19,
+          "NaryEltwise": 23,
+          "Pooling": 4,
+          "ReLU": 5,
+          "Reduce": 2,
+          "Concat": 1,
+          "Const": 2,
+          "Gemm": 2,
+          "Reshape": 1,
+          "Identity": 1
+        },
+        "conv_weight_shapes": [
+          [
+            32,
+            3,
+            3,
+            3
+          ],
+          [
+            32,
+            32,
+            3,
+            3
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            32,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            3,
+            3
+          ],
+          [
+            16,
+            128,
+            1,
+            1
+          ],
+          [
+            128,
+            16,
+            1,
+            1
+          ],
+          [
+            64,
+            128,
+            1,
+            1
+          ],
+          [
+            256,
+            64,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            3,
+            3
+          ],
+          [
+            32,
+            256,
+            1,
+            1
+          ],
+          [
+            256,
+            32,
+            1,
+            1
+          ],
+          [
+            64,
+            256,
+            1,
+            1
+          ]
+        ],
+        "file_bytes": 494914,
+        "sha256": "47e89d9e919ad83def655d7caddfb54e0b9b6031b91528173a5e0be363484eeb"
+      },
+      "input": "RGB float32 NCHW Nx3x30x48, divide 255; no CLAHE",
+      "elapsed_seconds_all_rois": 2.0904337000101805,
+      "splits": {
+        "train": {
+          "default_0_5": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                76,
+                267
+              ],
+              [
+                24,
+                201
+              ]
+            ],
+            "accuracy": 0.4876760563380282,
+            "balanced_accuracy": 0.5574538386783284,
+            "macro_f1": 0.4616008521200395,
+            "open_precision": 0.42948717948717946,
+            "open_recall": 0.8933333333333333
+          },
+          "tuned": {
+            "n": 568,
+            "confusion_closed_open": [
+              [
+                85,
+                258
+              ],
+              [
+                32,
+                193
+              ]
+            ],
+            "accuracy": 0.4894366197183099,
+            "balanced_accuracy": 0.5527955944282474,
+            "macro_f1": 0.47028556727553383,
+            "open_precision": 0.4279379157427938,
+            "open_recall": 0.8577777777777778
+          }
+        },
+        "validation": {
+          "default_0_5": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                35,
+                53
+              ],
+              [
+                7,
+                31
+              ]
+            ],
+            "accuracy": 0.5238095238095238,
+            "balanced_accuracy": 0.6067583732057416,
+            "macro_f1": 0.5233291298865069,
+            "open_precision": 0.36904761904761907,
+            "open_recall": 0.8157894736842105
+          },
+          "tuned": {
+            "n": 126,
+            "confusion_closed_open": [
+              [
+                38,
+                50
+              ],
+              [
+                7,
+                31
+              ]
+            ],
+            "accuracy": 0.5476190476190477,
+            "balanced_accuracy": 0.6238038277511961,
+            "macro_f1": 0.546218487394958,
+            "open_precision": 0.38271604938271603,
+            "open_recall": 0.8157894736842105
+          }
+        },
+        "test": {
+          "default_0_5": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                1,
+                39
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.48,
+            "balanced_accuracy": 0.5125,
+            "macro_f1": 0.3454911613336317,
+            "open_precision": 0.47297297297297297,
+            "open_recall": 1.0
+          },
+          "tuned": {
+            "n": 75,
+            "confusion_closed_open": [
+              [
+                3,
+                37
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "accuracy": 0.5066666666666667,
+            "balanced_accuracy": 0.5375,
+            "macro_f1": 0.39687024559878287,
+            "open_precision": 0.4861111111111111,
+            "open_recall": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "selected_by_validation": {
+    "model": "vsdlm_l.onnx",
+    "crop": "center_80x70",
+    "threshold_selected_on_validation": 0.92,
+    "splits": {
+      "train": {
+        "default_0_5": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              244,
+              99
+            ],
+            [
+              40,
+              185
+            ]
+          ],
+          "accuracy": 0.7552816901408451,
+          "balanced_accuracy": 0.7667962423064464,
+          "macro_f1": 0.7526124652585204,
+          "open_precision": 0.6514084507042254,
+          "open_recall": 0.8222222222222222
+        },
+        "tuned": {
+          "n": 568,
+          "confusion_closed_open": [
+            [
+              301,
+              42
+            ],
+            [
+              52,
+              173
+            ]
+          ],
+          "accuracy": 0.8345070422535211,
+          "balanced_accuracy": 0.823219954648526,
+          "macro_f1": 0.8256530825496342,
+          "open_precision": 0.8046511627906977,
+          "open_recall": 0.7688888888888888
+        }
+      },
+      "validation": {
+        "default_0_5": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              37,
+              51
+            ],
+            [
+              9,
+              29
+            ]
+          ],
+          "accuracy": 0.5238095238095238,
+          "balanced_accuracy": 0.5918062200956938,
+          "macro_f1": 0.5218821148494814,
+          "open_precision": 0.3625,
+          "open_recall": 0.7631578947368421
+        },
+        "tuned": {
+          "n": 126,
+          "confusion_closed_open": [
+            [
+              59,
+              29
+            ],
+            [
+              16,
+              22
+            ]
+          ],
+          "accuracy": 0.6428571428571429,
+          "balanced_accuracy": 0.624700956937799,
+          "macro_f1": 0.6091542014200042,
+          "open_precision": 0.43137254901960786,
+          "open_recall": 0.5789473684210527
+        }
+      },
+      "test": {
+        "default_0_5": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              20,
+              20
+            ],
+            [
+              4,
+              31
+            ]
+          ],
+          "accuracy": 0.68,
+          "balanced_accuracy": 0.6928571428571428,
+          "macro_f1": 0.6729651162790697,
+          "open_precision": 0.6078431372549019,
+          "open_recall": 0.8857142857142857
+        },
+        "tuned": {
+          "n": 75,
+          "confusion_closed_open": [
+            [
+              30,
+              10
+            ],
+            [
+              6,
+              29
+            ]
+          ],
+          "accuracy": 0.7866666666666666,
+          "balanced_accuracy": 0.7892857142857144,
+          "macro_f1": 0.786628733997155,
+          "open_precision": 0.7435897435897436,
+          "open_recall": 0.8285714285714286
+        }
+      }
+    }
+  }
+}

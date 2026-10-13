@@ -1,0 +1,27 @@
+{
+  "intel_eye.onnx": {
+    "operators": {
+      "Conv": 4,
+      "MaxPool": 3,
+      "Relu": 2,
+      "Exp": 1,
+      "ReduceSum": 1,
+      "Div": 1
+    }
+  },
+  "vsdlm_p.onnx": {
+    "operators": {
+      "Conv": 7,
+      "Sigmoid": 7,
+      "Mul": 7,
+      "GlobalAveragePool": 1,
+      "Relu": 2,
+      "Add": 2,
+      "ReduceMean": 1,
+      "ReduceMax": 1,
+      "Concat": 1,
+      "Gemm": 2,
+      "Squeeze": 1
+    }
+  }
+}

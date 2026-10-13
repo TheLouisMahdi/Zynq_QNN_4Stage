@@ -1,0 +1,25 @@
+{
+  "translated_or_simplified": [
+    "README.md",
+    "docs/guides/run_today.txt",
+    "docs/guides/project_preparation_plan.txt",
+    "design/architecture/offline_system_architecture_2026-10-13.txt",
+    "docs/guides/offline_to_board.txt"
+  ],
+  "removed_obsolete_documents": [
+    "docs/guides/eye_mouth_prepared_model.txt",
+    "docs/guides/eye_mouth_stage1_results.txt",
+    "docs/guides/pretrained_mouth_search_results.txt",
+    "docs/guides/remaining_to_live_eye_mouth.txt",
+    "docs/guides/project_deployment_walkthrough_fa.txt",
+    "design/architecture/legacy_inference_integration.txt",
+    "design/architecture/simple_eye_mouth_accelerator.txt",
+    "design/reports/deployment_readiness_audit_2026-10-13.txt",
+    "design/reports/offline_preparation_completed_2026-10-13.txt",
+    "design/reports/project_audit_2026-10-12.md",
+    "design/reports/stage0_preparation_completed_2026-10-12.txt",
+    "design/reports/stage1_dma_recovery_completed_2026-10-12.txt",
+    "design/reports/stage1_stop_start_completed_2026-10-12.txt"
+  ],
+  "scope": "Important operator documentation only; no binaries, models, or firmware removed."
+}

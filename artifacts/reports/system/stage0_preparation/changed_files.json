@@ -1,0 +1,82 @@
+[
+  {
+    "path": "code/03_fpga_pl/tests/Makefile",
+    "sha256_before": "5bef17c70d56dd62a5a9c225261a88a53882f1b66471004a4ca641d77d1aecc6",
+    "sha256_after": "daf951e136fd830732017f7f9a12c321cafffcd77c3f4ca2ff5028f8c9ce1de0"
+  },
+  {
+    "path": "code/04_system/config/artifact_hashes.json",
+    "sha256_before": "4628f582974ca4a022418907fc292b7242d98dd12fc0cac5680f51bb0c488343",
+    "sha256_after": "dbe4504105f91a27f4ec91b31e1c8e32cc30f440d7ec8f438a69b4317541c452"
+  },
+  {
+    "path": "code/04_system/config/release_config.json",
+    "sha256_before": "23ae3144a15446acda1340992f6794502cb3f7cbb5883bc3e524e25b27d869e5",
+    "sha256_after": "4c53e85dc63063031c429067dc1e09225cfa320ae1e0d0f4bff829b96a1efb75"
+  },
+  {
+    "path": "code/04_system/final/build_arm_vitis_2023_1.tcl",
+    "sha256_before": "18b19e634d18cc08e0fb3c0c7dd222d5f18d3fbc842e1ad9b954eca02659bbb9",
+    "sha256_after": "94fd9d91580e5ff8e11af722cfa002d104c736565a22467bdf3d6e73e62199f6"
+  },
+  {
+    "path": "code/04_system/tests/fault_injection.py",
+    "sha256_before": "fc75dbad6a14179f2333e2b09b1699c496cd6c3ef20d38e587ede17e21957e04",
+    "sha256_after": "3c1add2c5d7a7d433829e17673a8eac7a31e217a1c2bf1eadf7a66ba7772b6a5"
+  },
+  {
+    "path": "code/04_system/tests/run_release.py",
+    "sha256_before": "bd13b5c88eefe6b409e294ea47b0747c2fc7e6b5a7eae3664e1c57f4c346b41e",
+    "sha256_after": "6d5baf027077e5fcd7ada1cafee605fccfee2fe88995d7d3d262b2193554d8b2"
+  },
+  {
+    "path": "design/architecture/paper_implementation_map.txt",
+    "sha256_before": "73bdbaa2323e0645a8ecfe5bc06fab55596db5b67059fd8ae0e6b5b4da82f728",
+    "sha256_after": "e1131ca08a218c46979f46db9ac13ecc1af1f69cab347b3697e643dae1bccf5a"
+  },
+  {
+    "path": "docs/guides/board_bringup.txt",
+    "sha256_before": "cd17284f6995eb895f1081c09a9f72b2f0d8fc2be1081ed72ed786125f857c51",
+    "sha256_after": "94dd127afcfe10ae477b34454ab7d6395c7e3b195e673831e6c96ab3b5b3fe0c"
+  },
+  {
+    "path": "docs/guides/defense_study.txt",
+    "sha256_before": "b131edb7d9bf9821e6f38529b39a2d5c8206cbad8ba361f682a56a3e6fca9b9e",
+    "sha256_after": "03983e40703c5e282767edeb345d586fdba3f6896d70ad2fdd92c55fd0cb0958"
+  },
+  {
+    "path": "docs/guides/final_run_instructions.txt",
+    "sha256_before": "910e78c05660d56536176e2b2e35271404006f6e4902731a1f24987c99cc59f3",
+    "sha256_after": "162f07a388a726a2a980af016836d31aa433b64c646a7d9454b7c2d4fc2f0695"
+  },
+  {
+    "path": "docs/guides/project_master_walkthrough.txt",
+    "sha256_before": "a3e9e510d3cd6b7c9a84a00f0aed18e51d910e1487dad1ecd98e29c807cdeeac",
+    "sha256_after": "677e3c6195b2cd0f504c8c945bd396a51564e128c841243859850c74b3524b06"
+  },
+  {
+    "path": "docs/guides/project_preparation_plan.txt",
+    "sha256_before": "2dd2d352a1f26d58e8dd808b41dd15dacdacde8957a0db32e34853d2808af416",
+    "sha256_after": "362720a61d514e00e2d2c6c879544898f81e6e8545a893dcfbd3c74a0d3f39d1"
+  },
+  {
+    "path": "docs/prompts/02_arm_ps.txt",
+    "sha256_before": "2e67b2a44efa1b1338ff0fcb9c802b809e3caa1afe09d7cea79be62fb775be97",
+    "sha256_after": "ba598a7bb4dbd928f2f2aec195624201bc15f6d867233ab98ba7849d8eb14490"
+  },
+  {
+    "path": "docs/prompts/03_fpga_pl.txt",
+    "sha256_before": "a9c99bed6b4ac11f1fdeb6d954a58bfdb311bbe7bb91e4569b9a77c38577c469",
+    "sha256_after": "1a3a505e728c17f379abe277530abf4b85f702c0e32380e5d63337034dfc91d6"
+  },
+  {
+    "path": "README.md",
+    "sha256_before": "a364bc051e2b020f8576a61d9bce9a850c80fa05891c7f1f89b3c64451f52a13",
+    "sha256_after": "9904fd8d5f13e29307be93b29742b32df56e080b9b792cec2fb04858971c452c"
+  },
+  {
+    "path": "design/reports/stage0_preparation_completed_2026-10-12.txt",
+    "sha256_before": null,
+    "sha256_after": "f91ddbc2d4fa76ed35ba5d4478b4f19d22a2e68b09d0b9951a96f74561185416"
+  }
+]

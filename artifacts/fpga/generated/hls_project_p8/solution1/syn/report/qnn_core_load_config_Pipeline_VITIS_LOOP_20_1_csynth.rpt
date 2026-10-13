@@ -1,0 +1,181 @@
+
+
+================================================================
+== Vitis HLS Report for 'qnn_core_load_config_Pipeline_VITIS_LOOP_20_1'
+================================================================
+* Date:           Mon Sep 28 17:29:47 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        hls_project_p8
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-2
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.759 ns|     1.00 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-------+-------+---------+
+    |  Latency (cycles) |  Latency (absolute) |    Interval   | Pipeline|
+    |   min   |   max   |    min   |    max   |  min  |  max  |   Type  |
+    +---------+---------+----------+----------+-------+-------+---------+
+    |    24255|    24255|  0.243 ms|  0.243 ms|  24255|  24255|       no|
+    +---------+---------+----------+----------+-------+-------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+-------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count | Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+-------+----------+
+        |- VITIS_LOOP_20_1  |    24253|    24253|         3|          1|          1|  24252|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+-------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    574|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       0|     17|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|     45|    -|
+|Register         |        -|    -|      63|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|      63|    636|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|      1|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------+---------------------+---------+----+---+----+-----+
+    |         Instance         |        Module       | BRAM_18K| DSP| FF| LUT| URAM|
+    +--------------------------+---------------------+---------+----+---+----+-----+
+    |sparsemux_9_2_8_1_1_U455  |sparsemux_9_2_8_1_1  |        0|   0|  0|  17|    0|
+    +--------------------------+---------------------+---------+----+---+----+-----+
+    |Total                     |                     |        0|   0|  0|  17|    0|
+    +--------------------------+---------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |add_ln21_fu_180_p2       |         +|   0|  0|  13|          13|           4|
+    |i_6_fu_160_p2            |         +|   0|  0|  15|          15|           1|
+    |icmp_ln20_fu_154_p2      |      icmp|   0|  0|  15|          15|          15|
+    |select_ln23_1_fu_305_p3  |    select|   0|  0|  30|           1|          30|
+    |select_ln23_2_fu_341_p3  |    select|   0|  0|  30|           1|          30|
+    |select_ln23_3_fu_377_p3  |    select|   0|  0|  30|           1|          30|
+    |select_ln23_4_fu_413_p3  |    select|   0|  0|  30|           1|          30|
+    |select_ln23_5_fu_449_p3  |    select|   0|  0|  30|           1|          30|
+    |select_ln23_6_fu_485_p3  |    select|   0|  0|  30|           1|          30|
+    |select_ln23_7_fu_513_p3  |    select|   0|  0|  30|           1|          30|
+    |select_ln23_fu_269_p3    |    select|   0|  0|  30|           1|          30|
+    |ap_enable_pp0            |       xor|   0|  0|   2|           1|           2|
+    |crc_1_fu_235_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_2_fu_277_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_3_fu_313_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_4_fu_349_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_5_fu_385_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_6_fu_421_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_7_fu_457_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_8_fu_493_p2          |       xor|   0|  0|  32|          32|          32|
+    |crc_9_fu_521_p2          |       xor|   0|  0|  32|          32|          32|
+    |xor_ln19_fu_241_p2       |       xor|   0|  0|   1|           1|           1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |Total                    |          |   0|  0| 574|         341|         551|
+    +-------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_i_5     |   9|          2|   15|         30|
+    |crc_fu_78                |   9|          2|   32|         64|
+    |i_fu_74                  |   9|          2|   15|         30|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  45|         10|   64|        128|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |crc_fu_78                         |  32|   0|   32|          0|
+    |i_fu_74                           |  15|   0|   15|          0|
+    |icmp_ln20_reg_551                 |   1|   0|    1|          0|
+    |tmp_reg_580                       |   8|   0|    8|          0|
+    |trunc_ln20_reg_555                |   2|   0|    2|          0|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             |  63|   0|   63|          0|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------------------+-----+-----+------------+-----------------------------------------------+--------------+
+|           RTL Ports           | Dir | Bits|  Protocol  |                 Source Object                 |    C Type    |
++-------------------------------+-----+-----+------------+-----------------------------------------------+--------------+
+|ap_clk                         |   in|    1|  ap_ctrl_hs|  qnn_core_load_config_Pipeline_VITIS_LOOP_20_1|  return value|
+|ap_rst                         |   in|    1|  ap_ctrl_hs|  qnn_core_load_config_Pipeline_VITIS_LOOP_20_1|  return value|
+|ap_start                       |   in|    1|  ap_ctrl_hs|  qnn_core_load_config_Pipeline_VITIS_LOOP_20_1|  return value|
+|ap_done                        |  out|    1|  ap_ctrl_hs|  qnn_core_load_config_Pipeline_VITIS_LOOP_20_1|  return value|
+|ap_idle                        |  out|    1|  ap_ctrl_hs|  qnn_core_load_config_Pipeline_VITIS_LOOP_20_1|  return value|
+|ap_ready                       |  out|    1|  ap_ctrl_hs|  qnn_core_load_config_Pipeline_VITIS_LOOP_20_1|  return value|
+|crc_out                        |  out|   32|      ap_vld|                                        crc_out|       pointer|
+|crc_out_ap_vld                 |  out|    1|      ap_vld|                                        crc_out|       pointer|
+|p_ZL12g_config_buf_0_address0  |  out|   13|   ap_memory|                           p_ZL12g_config_buf_0|         array|
+|p_ZL12g_config_buf_0_ce0       |  out|    1|   ap_memory|                           p_ZL12g_config_buf_0|         array|
+|p_ZL12g_config_buf_0_q0        |   in|    8|   ap_memory|                           p_ZL12g_config_buf_0|         array|
+|p_ZL12g_config_buf_1_address0  |  out|   13|   ap_memory|                           p_ZL12g_config_buf_1|         array|
+|p_ZL12g_config_buf_1_ce0       |  out|    1|   ap_memory|                           p_ZL12g_config_buf_1|         array|
+|p_ZL12g_config_buf_1_q0        |   in|    8|   ap_memory|                           p_ZL12g_config_buf_1|         array|
+|p_ZL12g_config_buf_2_address0  |  out|   13|   ap_memory|                           p_ZL12g_config_buf_2|         array|
+|p_ZL12g_config_buf_2_ce0       |  out|    1|   ap_memory|                           p_ZL12g_config_buf_2|         array|
+|p_ZL12g_config_buf_2_q0        |   in|    8|   ap_memory|                           p_ZL12g_config_buf_2|         array|
+|p_ZL12g_config_buf_3_address0  |  out|   13|   ap_memory|                           p_ZL12g_config_buf_3|         array|
+|p_ZL12g_config_buf_3_ce0       |  out|    1|   ap_memory|                           p_ZL12g_config_buf_3|         array|
+|p_ZL12g_config_buf_3_q0        |   in|    8|   ap_memory|                           p_ZL12g_config_buf_3|         array|
++-------------------------------+-----+-----+------------+-----------------------------------------------+--------------+
+

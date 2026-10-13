@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "Cortex-A9 runtime object compilation; not linked firmware or physical execution",
+  "compiler": "C:/Xilinx/Vitis/2023.2/gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-gcc.exe",
+  "warnings_as_errors": true,
+  "elf_class": "ELF32",
+  "elf_type": "relocatable",
+  "machine": "ARM",
+  "headers": "Existing DMA-loopback BSP plus frozen P8 generated xqnn_accel driver",
+  "temporary_accelerator_binding_overrides": {
+    "ZQNN_ACCEL_DEVICE_ID": 0,
+    "ZQNN_ACCEL_IRQ_ID": 63
+  },
+  "binding_note": "Loopback BSP has no accelerator instance; final XSA bindings still require verification."
+}

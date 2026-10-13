@@ -1,0 +1,1 @@
+Assertion failed: zqnn_test_inflight() == 1, file code/02_arm_ps/tests_or_stubs/test_stage2.c, line 282
