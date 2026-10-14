@@ -2,6 +2,17 @@
 
 **[شروع و مسیرهای اصلی پروژه](START_HERE_FA.md)**
 
+**Program with power + JTAG:** double-click [PROGRAM_BOARD.cmd](PROGRAM_BOARD.cmd).
+This loads the frozen AX7Z020B FPGA image and ARM firmware into volatile memory.
+No Ethernet, camera or administrator access is needed for programming.
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File tools/program_board.ps1 -CheckOnly`
+for offline checks, or use `-Probe` for read-only JTAG discovery.
+See [the Persian programming/error guide](docs/guides/program_board_FA.md).
+CPU resume does not certify a working TCP application or inference.
+Offline coverage: 16 programming-tool tests, 16 mocked target/failure scenarios
+in the installed XSCT interpreter, and the real frozen PS7 script with mock
+registers. Physical programming and inference remain unverified.
+
 | Area | Entry |
 | --- | --- |
 | Vivado projects | [vivado](vivado/README_FA.md) |
@@ -96,7 +107,7 @@ the board at `192.168.1.10:5000`, and starts webcam 0 and the dashboard.
 
 The laptop Ethernet adapter uses `192.168.1.20/24`. Repeat the launcher after
 
-board power loss. Runtime logs are in `artifacts/logs/live_deployment`.
+board power loss. Programming logs are in `artifacts/logs/program_board`.
 
 
 

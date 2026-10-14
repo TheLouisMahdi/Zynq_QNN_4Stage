@@ -1,0 +1,44 @@
+{
+  "profile": "ALINX AX7Z020B",
+  "bit_part": "7z020clg400",
+  "artifact_hashes": {
+    "fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit": "97ff35ad1e3c3e74beaa35147a8e20f3801f1337998c2b0df698810be1619827",
+    "fpga/builds/system_p8_idx32/zqnn_system.xsa": "2394f8b8ad01eb788edc28b25f308c588ef81324efea410020e66a0b8b649a88",
+    "fpga/builds/system_p8_idx32/ps7_init.tcl": "94e280faab50cbad9412c9001e9d6fd693ae5e1f5a7164d50216fe4d575e7b39",
+    "artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf": "ed21e4fff211d1756a269a47fb4a0cd89624a59f5922e6610f98a4a81529fa9d"
+  },
+  "status": "FILES_TOOLS_OK",
+  "board_execution": "NOT_RUN"
+}
+Programming report: C:\Users\poimu\AppData\Local\Temp\tmpkfpx72ob\artifacts\logs\program_board\20261014T065043_777833Z\result.json
+Programming report: C:\Users\poimu\AppData\Local\Temp\tmpen4gtrr1\artifacts\logs\program_board\20261014T065043_805485Z\result.json
+{
+  "board": "192.168.1.10",
+  "port": 5000
+}
+Programming report: C:\Users\poimu\AppData\Local\Temp\tmpts0ulxwp\artifacts\logs\program_board\20261014T065043_834618Z\result.json
+Programming report: C:\Users\poimu\AppData\Local\Temp\tmpksf__ieq\artifacts\logs\program_board\20261014T065043_865072Z\result.json
+Programming report: C:\Users\poimu\AppData\Local\Temp\tmpl0fsow0r\artifacts\logs\program_board\20261014T065043_892429Z\result.json
+Programming report: C:\Users\poimu\AppData\Local\Temp\tmpf097a4im\artifacts\logs\program_board\20261014T065043_920807Z\result.json
+Programming report: C:\Users\poimu\AppData\Local\Temp\tmpg7qaaa7o\artifacts\logs\program_board\20261014T065043_950423Z\result.json
+test_changed_firmware_and_ps7_are_rejected (__main__.ArtifactsTests.test_changed_firmware_and_ps7_are_rejected) ... ok
+test_check_only_has_no_jtag_or_network_access (__main__.ArtifactsTests.test_check_only_has_no_jtag_or_network_access) ... ok
+test_extracted_package_and_fpga_only (__main__.ArtifactsTests.test_extracted_package_and_fpga_only) ... ok
+test_lock_prevents_concurrent_programming_and_releases_after_failure (__main__.ArtifactsTests.test_lock_prevents_concurrent_programming_and_releases_after_failure) ... ok
+test_real_frozen_artifacts_pass_without_board (__main__.ArtifactsTests.test_real_frozen_artifacts_pass_without_board) ... ok
+test_truncated_bitstream_rejected (__main__.ArtifactsTests.test_truncated_bitstream_rejected) ... ok
+test_wrong_chip_rejected_even_with_matching_hashes (__main__.ArtifactsTests.test_wrong_chip_rejected_even_with_matching_hashes) ... ok
+test_borrowed_server_is_not_killed (__main__.ProcessTests.test_borrowed_server_is_not_killed) ... ok
+test_exit_zero_without_success_marker_is_rejected (__main__.ProcessTests.test_exit_zero_without_success_marker_is_rejected) ... ok
+test_full_launcher_uses_shared_programmer (__main__.ProcessTests.test_full_launcher_uses_shared_programmer) ... ok
+test_interrupt_stops_xsct_but_leaves_borrowed_server (__main__.ProcessTests.test_interrupt_stops_xsct_but_leaves_borrowed_server) ... ok
+test_owned_server_failure_never_launches_programmer (__main__.ProcessTests.test_owned_server_failure_never_launches_programmer) ... ok
+test_owned_server_is_closed_on_success (__main__.ProcessTests.test_owned_server_is_closed_on_success) ... ok
+test_stage_fault_is_reported_and_server_closed (__main__.ProcessTests.test_stage_fault_is_reported_and_server_closed) ... ok
+test_timeout_stops_xsct_tree_and_owned_server (__main__.ProcessTests.test_timeout_stops_xsct_tree_and_owned_server) ... ok
+test_real_xsct_with_mocked_hardware_commands (__main__.TclPipelineTests.test_real_xsct_with_mocked_hardware_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.698s
+
+OK

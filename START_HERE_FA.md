@@ -6,6 +6,7 @@
 | پیدا کردن کد FPGA | [fpga](fpga/README_FA.md) |
 | اجرای تست‌ها | [tests](tests/README_FA.md) |
 | شناخت مدل‌ها و آموزش | [models](models/README_FA.md) |
+| پروگرام فقط با پاور و JTAG | [PROGRAM_BOARD.cmd](PROGRAM_BOARD.cmd) و [راهنما و خطاها](docs/guides/program_board_FA.md) |
 | اجرای برد | [راهنمای دیپلوی](docs/guides/board_deployment_safe.txt) |
 | فهم جریان کل سیستم | [نقشهٔ پروژه](PROJECT_MAP_FA.md) |
 

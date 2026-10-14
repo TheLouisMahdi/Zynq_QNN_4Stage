@@ -1,144 +1,150 @@
 {
-  "run_id": "ecde7a58-0e5a-4187-aee2-32a201faaf7e",
-  "source_sha256": "da9b6da3493abb3b00eb7ddff01436b5e2c4977c41197ee094a7d51dbd600ebc",
+  "run_id": "a751ac54-7dbd-4516-8347-0498bdbc3a0e",
+  "source_sha256": "92394eea8c1abf67fe80c4f665fc0e1c7956b869ec1d6ae610e6979f17f44e9d",
   "steps": {
     "stage1": {
       "returncode": 0,
-      "seconds": 20.14435719999892,
+      "seconds": 21.719423400005326,
       "log": "artifacts/reports/system/logs/stage1.log",
-      "log_sha256": "abcfefecee85a23e4147111fa1ddaeae6cfc4cccbbefb816fd4c8a9cb0c1a6ff"
+      "log_sha256": "c8a2a62de3a59a718584d55592ab471d497b74c3bc0576ffaee4433f6f2c07bf"
     },
     "stage2_build": {
       "returncode": 0,
-      "seconds": 1.5675051999933203,
+      "seconds": 1.4090196000033757,
       "log": "artifacts/reports/system/logs/stage2_build.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "stage2_test": {
       "returncode": 0,
-      "seconds": 0.05182369999965886,
+      "seconds": 0.16920640000898857,
       "log": "artifacts/reports/system/logs/stage2_test.log",
       "log_sha256": "8fb40b2409aa31d79813c4280d86f6f486cf4b08470c5202c53d1510e9730690"
     },
     "runtime_hardware_build": {
       "returncode": 0,
-      "seconds": 0.6114899000021978,
+      "seconds": 0.573734700010391,
       "log": "artifacts/reports/system/logs/runtime_hardware_build.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "runtime_hardware_test": {
       "returncode": 0,
-      "seconds": 0.01767190000100527,
+      "seconds": 0.016308599995682016,
       "log": "artifacts/reports/system/logs/runtime_hardware_test.log",
       "log_sha256": "5e0016391ee58eb4017d704c8a4a93aafb1e096ccf9747346103266462200251"
     },
     "board_phy_build": {
       "returncode": 0,
-      "seconds": 0.3458416000066791,
+      "seconds": 0.3340408999938518,
       "log": "artifacts/reports/system/logs/board_phy_build.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "board_phy_test": {
       "returncode": 0,
-      "seconds": 0.01475159999972675,
+      "seconds": 0.01413959999626968,
       "log": "artifacts/reports/system/logs/board_phy_test.log",
       "log_sha256": "e3694f1648fe4150cac8e4119e37db01acddb0c78194034805d188b98601b29b"
     },
     "stage2_server_build": {
       "returncode": 0,
-      "seconds": 2.0377215999978944,
+      "seconds": 2.2830652999982703,
       "log": "artifacts/reports/system/logs/stage2_server_build.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "stage2_interop": {
       "returncode": 0,
-      "seconds": 1.71753219999664,
+      "seconds": 1.4847487999941222,
       "log": "artifacts/reports/system/logs/stage2_interop.log",
       "log_sha256": "3c28ec182bccf32ee4f092eff3349d86d7422eb99396e7653c4f35fa44cd5187"
     },
     "benchmark_tools": {
       "returncode": 0,
-      "seconds": 2.831660900003044,
+      "seconds": 2.224217499999213,
       "log": "artifacts/reports/system/logs/benchmark_tools.log",
-      "log_sha256": "952938660fcd96a0571ec2032ea61461c6d4d3a38cd9a0e3ba5fbcbb682dbe4a"
+      "log_sha256": "7205a249f9ef142af16433026b8238263385e7d8398c0e0a4bc7d48079d801dd"
     },
     "deployment_tools": {
       "returncode": 0,
-      "seconds": 0.43903729999874486,
+      "seconds": 0.2438789000007091,
       "log": "artifacts/reports/system/logs/deployment_tools.log",
-      "log_sha256": "9223146ca05a9488788aa6cb765f62b8f717534e3ed79529be992ed1dafeb95f"
+      "log_sha256": "cb6c3c2845f1e42102320dfa952a95af340ddacb8314b69df3d9d11fc2ca4476"
+    },
+    "programming_tools": {
+      "returncode": 0,
+      "seconds": 2.9016244999947958,
+      "log": "artifacts/reports/system/logs/programming_tools.log",
+      "log_sha256": "0c31286f7894eab768484325277b420c3814a0d6462068b779054afc2d287206"
     },
     "stage3_build": {
       "returncode": 0,
-      "seconds": 0.7979274000026635,
+      "seconds": 0.5741811000043526,
       "log": "artifacts/reports/system/logs/stage3_build.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "stage3_test": {
       "returncode": 0,
-      "seconds": 0.04437980000511743,
+      "seconds": 0.13450680000823922,
       "log": "artifacts/reports/system/logs/stage3_test.log",
       "log_sha256": "fc9c3ce692a2d29c6167c9a598d77ccaff67d37beb9c255317760ee400dc9687"
     },
     "contracts": {
       "returncode": 0,
-      "seconds": 0.23649529999966035,
+      "seconds": 0.15947529999539256,
       "log": "artifacts/reports/system/logs/contracts.log",
-      "log_sha256": "f6d3aa6be037b08f54ea793de74d754f7081caffc340448f7762de4dab490d8b"
+      "log_sha256": "beb40270f27bd2f6c741659ddbd8143324905ee4fe24a666586c3d9e0ca7184c"
     },
     "traceability": {
       "returncode": 0,
-      "seconds": 0.761093000000983,
+      "seconds": 0.49705530000210274,
       "log": "artifacts/reports/system/logs/traceability.log",
-      "log_sha256": "23075b57b94faaad29a9231fff33f5e7e9c3245ccf6a76e88b44326c55a0a0fb"
+      "log_sha256": "b17872001177e37c5d8a8da8dd8965fc2989803df09be8606009b079d0350a25"
     },
     "reporting": {
       "returncode": 0,
-      "seconds": 0.337893099997018,
+      "seconds": 0.2268024999939371,
       "log": "artifacts/reports/system/logs/reporting.log",
-      "log_sha256": "3759cee2e417c50fca65da9d571a97787f0a6a330557a226d9780e64bfa4d80d"
+      "log_sha256": "ccdeed50397d60467aa49189c1602a123cebda7c5779e234842581ae9a8410b7"
     },
     "faults": {
       "returncode": 0,
-      "seconds": 0.7151641000018572,
+      "seconds": 0.560367000012775,
       "log": "artifacts/reports/system/logs/faults.log",
       "log_sha256": "75ca1206928ff09580131cc1427430425186cd3d14145b8c73fd4c0432637f1c"
     },
     "performance_stub": {
       "returncode": 0,
-      "seconds": 3.6058033000008436,
+      "seconds": 2.570147000005818,
       "log": "artifacts/reports/system/logs/performance_stub.log",
-      "log_sha256": "503bf5c6cf459fca663aef8197f7dde6b0c8af49ce76a2229cb1a1712eafc42a"
+      "log_sha256": "2f2d7ebd249e75b1e6d74bc2d38fe18b19272c5ce77061afcd5ccf91cc2f48d3"
     },
     "soak_smoke": {
       "returncode": 0,
-      "seconds": 7.754341100000602,
+      "seconds": 7.265714499997557,
       "log": "artifacts/reports/system/logs/soak_smoke.log",
-      "log_sha256": "8778f8526316ca74a0ccb1bcc58aaa2a668b1dc0d21c9ffac655662796f204f3"
+      "log_sha256": "d5226b81555cb107ac9433a09ac44b7abf3d03eda66b010ec4b7c0d94477ef53"
     },
     "hardware_evidence": {
       "returncode": 0,
-      "seconds": 0.07024669999373145,
+      "seconds": 0.11454600001161452,
       "log": "artifacts/reports/system/logs/hardware_evidence.log",
       "log_sha256": "aabe2c5da3790e18ced5a51b53eb2ac2d91df6bec8dcdbc017de5614baf0bfef"
     },
     "rtl_watchdog": {
       "returncode": 0,
-      "seconds": 18.18772789999639,
+      "seconds": 18.775696100012283,
       "log": "artifacts/reports/system/logs/rtl_watchdog.log",
       "log_sha256": "c21d53b0f285bf31eed54b201457dfc7e1854008066bb07fa4152393a947368f"
     },
     "finalize": {
       "returncode": 0,
-      "seconds": 0.31214900000486523,
+      "seconds": 0.30909880000399426,
       "log": "artifacts/reports/system/logs/finalize.log",
       "log_sha256": "e95406db57938f2e7e9967af1139e51ba7eb81e4876fa822b94603d887a81bac"
     }
   },
   "report_hashes": {
-    "numerical_results.json": "9299b545593b293007c840a4e58f4da8ede280ae7e577d4d4d3f1a2659e8080a",
+    "numerical_results.json": "2179f7c4a696215c0de4b4f730e9007563e37b431a5084c63abc52bd8cefc734",
     "fault_injection_results.csv": "88ad454c556114e6eced820f5f32f1e88fdd4b9e91893df4ce49482e8f08e0a7",
-    "soak_summary.json": "8778f8526316ca74a0ccb1bcc58aaa2a668b1dc0d21c9ffac655662796f204f3",
+    "soak_summary.json": "d5226b81555cb107ac9433a09ac44b7abf3d03eda66b010ec4b7c0d94477ef53",
     "timing_summary.txt": "5bd0ca40b744e91c6cb62dc30f6e086de0bd1c788b5c9250c178387454e6e03f",
     "resource_utilization.txt": "6e531f8e509b4dd7b21573b85331aea5b8d1403edaaadaa5ebdd744070c80f86"
   },

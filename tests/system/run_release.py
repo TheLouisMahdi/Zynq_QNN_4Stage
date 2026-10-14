@@ -63,6 +63,7 @@ STEPS = [
     ("stage2_interop", [sys.executable, str(_PROJECT_ROOT / 'tests/arm/test_stage1_interop.py')], ROOT),
     ("benchmark_tools", [sys.executable, str(HERE/"test_benchmark_tools.py")], ROOT/"04_system"),
     ("deployment_tools", [sys.executable, str(HERE/"test_deployment_tools.py")], ROOT/"04_system"),
+    ("programming_tools", [sys.executable, str(HERE/"test_program_board.py")], ROOT/"04_system"),
     ("stage3_build", [CXX, "-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror",
                       "-Wno-unknown-pragmas", "-DQNN_PAR_MAC=8", f"-I{PL/'hls'}", str(_PROJECT_ROOT / 'tests/fpga/test_core.cpp'),
                       str(PL/"hls/qnn_core.cpp"), "-o", str(PL_TEST)], ROOT),

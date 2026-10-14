@@ -1,1 +1,1 @@
-c5634a6d2b8775d909ee7c511a372ec72727c6ef0933bb15dc57935183c6206d  zynq_qnn_offline_release.zip
+37c05650fd5e2564a6589c28bf76db0705ba453cd370b6dcbc98ec89ea4308bf  zynq_qnn_offline_release.zip

@@ -28,7 +28,8 @@ def main():
         selected.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and
                         '__pycache__' not in p.parts and p.suffix not in {'.pyc', '.o', '.exe', '.sqlite3'}
                         and 'datasets' not in p.parts)
-    selected.append(ROOT/'README.md')
+    selected.extend(ROOT/path for path in ('README.md', 'START_HERE_FA.md', 'PROJECT_MAP_FA.md',
+                    'PROGRAM_BOARD.cmd', 'tools/program_board.ps1', 'tools/deploy_board.ps1'))
     selected.extend(p for p in (ROOT/'fpga/builds/hls_project_p8/solution1/impl/ip').rglob('*') if p.is_file())
     selected.extend(p for p in (ROOT/'fpga/builds/dma_loopback').glob('*.bit') if p.is_file())
     selected.extend(ROOT/record['path'] for record in frozen if record['path'].startswith(('artifacts/', 'fpga/builds/')))

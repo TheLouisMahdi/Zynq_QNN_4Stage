@@ -3,9 +3,9 @@
   "scope": "synthetic_stage2_stub_tcp",
   "required_seconds": 3600,
   "requested_seconds": 5.0,
-  "measured_seconds": 5.061989400004677,
-  "frames": 1686,
-  "valid": 1686,
+  "measured_seconds": 5.053367000000435,
+  "frames": 2193,
+  "valid": 2193,
   "correlation_mismatch": 0,
   "errors": [],
   "physical_board_status": "BLOCKED"

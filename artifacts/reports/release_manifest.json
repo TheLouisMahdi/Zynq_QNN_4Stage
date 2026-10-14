@@ -219,13 +219,13 @@
     },
     {
       "path": "code/04_system/final/launch_live.py",
-      "sha256": "05196468e34177b879094d539f42a84d696617c52ea58e56fbaa7d4a737ab084",
-      "bytes": 8439
+      "sha256": "6122db16cafbcdf1708180d4df697ab07a56174abf5ceb2bc3fb428f4e3116c9",
+      "bytes": 7130
     },
     {
       "path": "code/04_system/final/package_offline.py",
-      "sha256": "dbc0757c8575e597d1596f37e6e1f32487b7ff659a2fc071c4972ff9d8bffddc",
-      "bytes": 4393
+      "sha256": "c655cbee46c8d1506d502b30c5c8b39a721bea6dd7477aba0fbf68d95665464b",
+      "bytes": 4548
     },
     {
       "path": "code/04_system/final/patch_board_bsp.py",
@@ -236,6 +236,16 @@
       "path": "code/04_system/final/prepare_first_board_case.py",
       "sha256": "e4d5719c70a5164585025a3b7a9b651f7931ab86c491e37a1c63fefe75a5a4d2",
       "bytes": 2364
+    },
+    {
+      "path": "code/04_system/final/program_board.py",
+      "sha256": "10f06b01a94daab8a78cbd50404c98feddb36fded4a173c5b2dbc46dbda11091",
+      "bytes": 14325
+    },
+    {
+      "path": "code/04_system/final/program_board_jtag.tcl",
+      "sha256": "1a46c3a6008aae11af765fba6d5d516d3f922dce7521579e9ef136739303208c",
+      "bytes": 5384
     },
     {
       "path": "code/04_system/final/record_power_measurement.py",
@@ -249,8 +259,8 @@
     },
     {
       "path": "code/04_system/final/run_final_system_jtag.tcl",
-      "sha256": "2d983fae10d1b039f1bc6e0a5b2cf342e906d1be98404d062ade5ec33d145bfe",
-      "bytes": 878
+      "sha256": "d71b3b3bc8c5fe058e24f60f08abe174c44de698a99bcb4f6c7807d67dae0f73",
+      "bytes": 173
     },
     {
       "path": "code/04_system/final/write_project_guide.py",

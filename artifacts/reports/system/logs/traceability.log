@@ -3,6 +3,6 @@ test_invalid_never_remains_valid_in_dashboard (__main__.TraceabilityTests.test_i
 test_storage_keys_by_official_session_and_frame (__main__.TraceabilityTests.test_storage_keys_by_official_session_and_frame) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.163s
+Ran 3 tests in 0.148s
 
 OK

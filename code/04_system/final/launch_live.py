@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 from evidence import sha
+from program_board import run_programmer, ProgramError, HINTS
 
 ROOT = Path(__file__).resolve().parents[3]
 HOST = ROOT/'code/01_host'
@@ -109,28 +110,8 @@ def main():
         readiness = preflight(args.config, args.allow_untrained)
         print(json.dumps(readiness, indent=2))
         if args.preflight: return 0
-        logdir = ROOT/'artifacts/logs/live_deployment'; logdir.mkdir(parents=True, exist_ok=True)
         if not args.skip_program:
-            xsct = args.vitis/'bin/xsct.bat'
-            server = args.vitis/'bin/hw_server.bat'
-            if not xsct.is_file() or not server.is_file(): raise ValueError('Vitis XSCT/hw_server is unavailable')
-            owned_server = None
-            with (logdir/'hw_server.log').open('w', encoding='utf-8') as server_log:
-                try:
-                    try: wait_port('127.0.0.1', 3121, 0.6)
-                    except RuntimeError:
-                        owned_server = subprocess.Popen([str(server)], stdout=server_log, stderr=subprocess.STDOUT,
-                            creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
-                        wait_port('127.0.0.1', 3121, 15)
-                    with (logdir/'jtag.log').open('w', encoding='utf-8') as log:
-                        subprocess.run([str(xsct), str(Path(__file__).with_name('run_final_system_jtag.tcl'))],
-                                       cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, timeout=120, check=True)
-                finally:
-                    if owned_server is not None:
-                        if os.name == 'nt':
-                            subprocess.run(['taskkill', '/PID', str(owned_server.pid), '/T', '/F'],
-                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                        else: owned_server.terminate()
+            run_programmer(args.vitis)
         wait_port(readiness['board'], readiness['port'], 20)
         # Camera source is passed directly to Python, never interpolated into a shell.
         return subprocess.call([sys.executable, str(HOST/'run_gui.py'), '--live', '--autostart',
@@ -138,6 +119,7 @@ def main():
                                 '--board-host', readiness['board'], '--board-port', str(readiness['port'])], cwd=ROOT)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f'Deployment stopped: {exc}', file=sys.stderr)
+        if isinstance(exc, ProgramError): print(HINTS.get(exc.code, HINTS['XSCT']), file=sys.stderr)
         return 2
 
 

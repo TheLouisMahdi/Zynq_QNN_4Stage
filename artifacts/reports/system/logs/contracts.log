@@ -8,6 +8,6 @@ test_qcfg_v1_crc_and_size (__main__.ContractTests.test_qcfg_v1_crc_and_size) ...
 test_traceability_fields_exist (__main__.ContractTests.test_traceability_fields_exist) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.011s
+Ran 8 tests in 0.006s
 
 OK

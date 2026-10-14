@@ -85,11 +85,14 @@ DMA/CONFIG/ERROR state: stop the session and save logs. Redeploy after diagnosin
   the cause; do not present an old frame/result as successful fresh inference.
 
 LOGS AND SAFE-FAIL LIMITS
-  artifacts/logs/live_deployment/jtag.log
-  artifacts/logs/live_deployment/hw_server.log
+  artifacts/logs/program_board/<UTC_timestamp>/jtag.log
+  artifacts/logs/program_board/<UTC_timestamp>/hw_server.log
+  artifacts/logs/program_board/latest.json
   artifacts/logs/live_deployment/deployment_TIMESTAMP.log
   artifacts/logs/live_deployment/network_before_TIMESTAMP.json
-The script performs no automatic retry. A programming failure can leave the
+For power/JTAG-only loading (no LAN/camera/admin), use PROGRAM_BOARD.cmd or
+tools/program_board.ps1; see docs/guides/program_board_FA.md.
+Only read-only target discovery retries; reset/program/download never retry automatically. A programming failure can leave the
 board partly initialized; power-cycle and redeploy after fixing the cause.
 The selected Ethernet IP remains static after a failure. The original settings
 are recorded before mutation. If it previously used DHCP, restore it with:
