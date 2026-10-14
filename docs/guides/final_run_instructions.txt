@@ -1,115 +1,115 @@
-ZYNQ QNN FINAL RUN INSTRUCTIONS
-===============================
-
-For the exact first-board JTAG upload/build/run sequence, use:
-  docs/guides/board_bringup.txt
-
-Active tools: Vivado/Vitis/Vitis HLS 2023.2. The ALINX 2023.1 preset source
-is board-reference provenance, not the active build-tool version.
-
-A. Software release regression (no FPGA required)
--------------------------------------------------
-From D:/Zynq_QNN_Build_4Stage/code/04_system:
-
-  python tests/run_release.py
-
-This runs Stage1 unit tests, Stage2 C/stub + real TCP interop, Stage3 portable
-Golden tests, Stage4 contract/traceability/fault tests, and a short synthetic
-TCP->ARM-stub->temporal->TCP performance/soak check. Synthetic measurements do
-NOT satisfy hardware performance acceptance.
-
-B. HLS
-------
-From D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl:
-
-The frozen release is QNN_PAR_MAC=8 with the idx32 timing fix. Its exported IP
-already exists under ../../artifacts/fpga/generated/hls_project_p8/solution1/impl/ip. Rebuild only
-when reproducing or intentionally revising the frozen hardware:
-
-  vitis_hls -f hls/run_hls.tcl -tclargs 8
-
-QNN_PAR_MAC=16 is a rejected design-space point because implementation exceeded
-the XC7Z020 LUT capacity; do not use it for the release build.
-
-C. Vivado DMA-only bring-up
----------------------------
-First create the AX7Z020B PS preset from the ALINX Vivado-2023.1 reference Tcl:
-
-  python vivado/prepare_alinx_ps7_preset.py <ALINX_design_1.tcl> ../../artifacts/fpga/generated/alinx_ax7z020b_ps7_preset.tcl
-
-Then:
-
-  vivado -mode batch -source vivado/build_dma_loopback.tcl -tclargs ../../artifacts/fpga/generated/alinx_ax7z020b_ps7_preset.tcl ../../artifacts/fpga/generated/dma_loopback
-
-Use tests/dma_loopback_baremetal.c in Vitis and verify both polling and IRQ modes.
-
-D. Full Vivado system
----------------------
-
-The frozen P8 idx32 BIT/XSA already exist. To reproduce that baseline:
-
-  vivado -mode batch -source vivado/build_system.tcl -tclargs ../../artifacts/fpga/generated/alinx_ax7z020b_ps7_preset.tcl ../../artifacts/fpga/generated/hls_project_p8/solution1/impl/ip ../../artifacts/fpga/generated/system_p8_idx32
-
-Expected artifacts:
-  artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa
-  artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit
-  artifacts/fpga/generated/system_p8_idx32/reports/timing_summary.rpt
-  artifacts/fpga/generated/system_p8_idx32/reports/utilization_impl.rpt
-  artifacts/fpga/generated/system_p8_idx32/reports/drc.rpt
-
-E. ARM firmware
----------------
-Build code/02_arm_ps against
-artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa in Vitis 2023.2.
-Production builds must use:
-  ZQNN_PLATFORM_VITIS
-  ZQNN_ACCEL_STUB=0
-
-The production backend already binds XAxidma, XQnn_accel and XScuGic. If the
-generated instance macros differ from config/HARDWARE_BINDINGS.txt, pass the
-listed ZQNN_* macro overrides in the Vitis build. Do not claim real-FPGA
-acceptance until the on-board checks complete.
-
-F. Host
--------
-
-  cd code/01_host
-  python -m pip install -r requirements.txt
-  python run_gui.py
-
-Press START only after ARM reports READY. The Host now adopts ARM's official session_id.
-
-G. Evidence collection
-----------------------
-After HLS/Vivado/board runs:
-
-  cd code/04_system
-  python final/collect_hardware_evidence.py
-  python final/finalize_reports.py
-
-For a software 60-minute soak:
-  python tests/soak_stub.py --seconds 3600
-
-For final acceptance, repeat the 60-minute test on the physical AX7Z020B with the
-real accelerator and live camera, then attach the measured logs under
-artifacts/reports/system/logs/.
-
-Headless physical-board benchmark (no GUI):
-
-  python tests/benchmark_board.py --host 192.168.1.10 --mode synthetic --frames 300
-  python tests/benchmark_board.py --host 192.168.1.10 --mode camera --frames 1800
-  python tests/benchmark_board.py --host 192.168.1.10 --mode camera --soak-seconds 3600
-
-Synthetic or dataset mode records real FPGA job latency, but only camera mode can
-clear the full live-path throughput/E2E/STOP requirements. Raw measurements are
-saved in artifacts/reports/system/logs/board_benchmark.json and summarized in
-artifacts/reports/system/performance_summary.csv.
-
-After measuring latency and average board/rail power with an external meter or a
-validated on-board method, record each path with its raw evidence file:
-
-  python final/record_power_measurement.py ARM-only --latency-ms N --power-w N --evidence ../../artifacts/reports/system/logs/arm_power.log
-  python final/record_power_measurement.py FPGA --latency-ms N --power-w N --evidence ../../artifacts/reports/system/logs/fpga_power.log
-
-The recorder calculates energy per inference. finalize_reports.py now derives
-hardware statuses from these measured rows instead of leaving them hard-coded.
+ZYNQ QNN FINAL RUN INSTRUCTIONS
+===============================
+
+For the exact first-board JTAG upload/build/run sequence, use:
+  docs/guides/board_bringup.txt
+
+Active tools: Vivado/Vitis/Vitis HLS 2023.2. The ALINX 2023.1 preset source
+is board-reference provenance, not the active build-tool version.
+
+A. Software release regression (no FPGA required)
+-------------------------------------------------
+From D:/Zynq_QNN_Build_4Stage/code/04_system:
+
+  python tests/run_release.py
+
+This runs Stage1 unit tests, Stage2 C/stub + real TCP interop, Stage3 portable
+Golden tests, Stage4 contract/traceability/fault tests, and a short synthetic
+TCP->ARM-stub->temporal->TCP performance/soak check. Synthetic measurements do
+NOT satisfy hardware performance acceptance.
+
+B. HLS
+------
+From D:/Zynq_QNN_Build_4Stage/fpga/source:
+
+The frozen release is QNN_PAR_MAC=8 with the idx32 timing fix. Its exported IP
+already exists under ../../fpga/builds/hls_project_p8/solution1/impl/ip. Rebuild only
+when reproducing or intentionally revising the frozen hardware:
+
+  vitis_hls -f hls/run_hls.tcl -tclargs 8
+
+QNN_PAR_MAC=16 is a rejected design-space point because implementation exceeded
+the XC7Z020 LUT capacity; do not use it for the release build.
+
+C. Vivado DMA-only bring-up
+---------------------------
+First create the AX7Z020B PS preset from the ALINX Vivado-2023.1 reference Tcl:
+
+  python vivado/prepare_alinx_ps7_preset.py <ALINX_design_1.tcl> ../../fpga/builds/alinx_ax7z020b_ps7_preset.tcl
+
+Then:
+
+  vivado -mode batch -source vivado/build_dma_loopback.tcl -tclargs ../../fpga/builds/alinx_ax7z020b_ps7_preset.tcl ../../fpga/builds/dma_loopback
+
+Use tests/dma_loopback_baremetal.c in Vitis and verify both polling and IRQ modes.
+
+D. Full Vivado system
+---------------------
+
+The frozen P8 idx32 BIT/XSA already exist. To reproduce that baseline:
+
+  vivado -mode batch -source vivado/build_system.tcl -tclargs ../../fpga/builds/alinx_ax7z020b_ps7_preset.tcl ../../fpga/builds/hls_project_p8/solution1/impl/ip ../../fpga/builds/system_p8_idx32
+
+Expected artifacts:
+  fpga/builds/system_p8_idx32/zqnn_system.xsa
+  fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit
+  fpga/builds/system_p8_idx32/reports/timing_summary.rpt
+  fpga/builds/system_p8_idx32/reports/utilization_impl.rpt
+  fpga/builds/system_p8_idx32/reports/drc.rpt
+
+E. ARM firmware
+---------------
+Build code/02_arm_ps against
+fpga/builds/system_p8_idx32/zqnn_system.xsa in Vitis 2023.2.
+Production builds must use:
+  ZQNN_PLATFORM_VITIS
+  ZQNN_ACCEL_STUB=0
+
+The production backend already binds XAxidma, XQnn_accel and XScuGic. If the
+generated instance macros differ from config/HARDWARE_BINDINGS.txt, pass the
+listed ZQNN_* macro overrides in the Vitis build. Do not claim real-FPGA
+acceptance until the on-board checks complete.
+
+F. Host
+-------
+
+  cd code/01_host
+  python -m pip install -r requirements.txt
+  python run_gui.py
+
+Press START only after ARM reports READY. The Host now adopts ARM's official session_id.
+
+G. Evidence collection
+----------------------
+After HLS/Vivado/board runs:
+
+  cd code/04_system
+  python final/collect_hardware_evidence.py
+  python final/finalize_reports.py
+
+For a software 60-minute soak:
+  python tests/soak_stub.py --seconds 3600
+
+For final acceptance, repeat the 60-minute test on the physical AX7Z020B with the
+real accelerator and live camera, then attach the measured logs under
+artifacts/reports/system/logs/.
+
+Headless physical-board benchmark (no GUI):
+
+  python tests/benchmark_board.py --host 192.168.1.10 --mode synthetic --frames 300
+  python tests/benchmark_board.py --host 192.168.1.10 --mode camera --frames 1800
+  python tests/benchmark_board.py --host 192.168.1.10 --mode camera --soak-seconds 3600
+
+Synthetic or dataset mode records real FPGA job latency, but only camera mode can
+clear the full live-path throughput/E2E/STOP requirements. Raw measurements are
+saved in artifacts/reports/system/logs/board_benchmark.json and summarized in
+artifacts/reports/system/performance_summary.csv.
+
+After measuring latency and average board/rail power with an external meter or a
+validated on-board method, record each path with its raw evidence file:
+
+  python final/record_power_measurement.py ARM-only --latency-ms N --power-w N --evidence ../../artifacts/reports/system/logs/arm_power.log
+  python final/record_power_measurement.py FPGA --latency-ms N --power-w N --evidence ../../artifacts/reports/system/logs/fpga_power.log
+
+The recorder calculates energy per inference. finalize_reports.py now derives
+hardware statuses from these measured rows instead of leaving them hard-coded.

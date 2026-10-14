@@ -8,7 +8,7 @@ import numpy as np
 
 def main():
     cv2.setNumThreads(4)
-    manifest=json.loads((ROOT/'artifacts/model_candidates/eye_mouth_state_v4_mixed/split_manifest.json').read_text())
+    manifest=json.loads((ROOT/'models/candidates/eye_mouth_state_v4_mixed/split_manifest.json').read_text())
     records=[r for r in manifest['source_files'] if r['task']=='mouth']
     for r in records:
         assert hashlib.sha256(Path(r['path']).read_bytes()).hexdigest()==r['file_sha256']
@@ -16,7 +16,7 @@ def main():
     vsdlm=json.loads((OUT/'evaluation_vsdlm.json').read_text())
     report={k:v for k,v in vsdlm.items() if k not in ['candidates','selected_by_validation']}
     report['candidates']=[]; rows=[]
-    for model in sorted((ROOT/'artifacts/model_reference/pretrained_mouth_hippoyd').rglob('*.onnx')):
+    for model in sorted((ROOT/'models/reference/pretrained_mouth_hippoyd').rglob('*.onnx')):
         name=model.parent.name; net=cv2.dnn.readNetFromONNX(str(model))
         layers=[net.getLayer(n) for n in net.getLayerNames()]
         graph={'layer_types':dict(Counter(l.type for l in layers)),

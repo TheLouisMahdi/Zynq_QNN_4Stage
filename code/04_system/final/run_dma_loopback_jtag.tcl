@@ -1,7 +1,7 @@
 set project_root [file normalize [file join [file dirname [info script]] .. .. ..]]
-set bit "$project_root/artifacts/fpga/generated/dma_loopback/zqnn_dma_loopback_wrapper.bit"
-set elf "$project_root/artifacts/fpga/generated/dma_loopback/vitis_ws/dma_loopback/Debug/dma_loopback.elf"
-set ps_init "$project_root/artifacts/fpga/generated/dma_loopback/ps7_init.tcl"
+set bit "$project_root/fpga/builds/dma_loopback/zqnn_dma_loopback_wrapper.bit"
+set elf "$project_root/fpga/builds/dma_loopback/vitis_ws/dma_loopback/Debug/dma_loopback.elf"
+set ps_init "$project_root/fpga/builds/dma_loopback/ps7_init.tcl"
 
 foreach required [list $bit $elf $ps_init] {
     if {![file exists $required]} {

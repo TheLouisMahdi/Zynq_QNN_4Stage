@@ -1,8 +1,8 @@
 set project_root [file normalize [file join [file dirname [info script]] .. .. ..]]
 set workspace "$project_root/artifacts/vitis/arm_ps_p8_idx32"
-set bit "$project_root/artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit"
+set bit "$project_root/fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit"
 set elf "$workspace/zqnn_arm_ps/Debug/zqnn_arm_ps.elf"
-set ps_init "$project_root/artifacts/fpga/generated/system_p8_idx32/ps7_init.tcl"
+set ps_init "$project_root/fpga/builds/system_p8_idx32/ps7_init.tcl"
 
 foreach required [list $bit $elf $ps_init] {
     if {![file exists $required]} {

@@ -1,4 +1,9 @@
 """Apply a reproducible JL2121 dispatch overlay to the generated BSP, not the SDK."""
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 from pathlib import Path
 
 MARKER = '/* ZQNN_JL2121_BOARD_DISPATCH */'

@@ -1,0 +1,107 @@
+{
+  "native_cases": 10,
+  "native_integer_mismatch": 0,
+  "numpy_golden_cases": 4,
+  "numpy_integer_mismatch": 0,
+  "decoded_examples_not_accuracy_benchmark": [
+    {
+      "case": "eye0_mouth0",
+      "ground_truth_eye_closed": 0,
+      "ground_truth_mouth_open": 0,
+      "decoded": {
+        "eye": "OPEN",
+        "eye_closed_probability": 0.43014734858584286,
+        "mouth": "CLOSED",
+        "valid": true,
+        "mouth_calibrated": true,
+        "mouth_logit_delta": -20.5,
+        "mouth_relative_score": 0.34510527095787247,
+        "mouth_relative_threshold": 0.5926665999540697
+      }
+    },
+    {
+      "case": "eye0_mouth1",
+      "ground_truth_eye_closed": 0,
+      "ground_truth_mouth_open": 1,
+      "decoded": {
+        "eye": "OPEN",
+        "eye_closed_probability": 0.40733340004593027,
+        "mouth": "OPEN",
+        "valid": true,
+        "mouth_calibrated": true,
+        "mouth_logit_delta": 121.5,
+        "mouth_relative_score": 0.9780517462851323,
+        "mouth_relative_threshold": 0.5926665999540697
+      }
+    },
+    {
+      "case": "eye1_mouth0",
+      "ground_truth_eye_closed": 1,
+      "ground_truth_mouth_open": 0,
+      "decoded": {
+        "eye": "CLOSED",
+        "eye_closed_probability": 0.9149009549929797,
+        "mouth": "CLOSED",
+        "valid": true,
+        "mouth_calibrated": true,
+        "mouth_logit_delta": -1.5,
+        "mouth_relative_score": 0.48828339529583464,
+        "mouth_relative_threshold": 0.5926665999540697
+      }
+    },
+    {
+      "case": "eye1_mouth1",
+      "ground_truth_eye_closed": 1,
+      "ground_truth_mouth_open": 1,
+      "decoded": {
+        "eye": "CLOSED",
+        "eye_closed_probability": 0.9579122720843811,
+        "mouth": "OPEN",
+        "valid": true,
+        "mouth_calibrated": true,
+        "mouth_logit_delta": 121.5,
+        "mouth_relative_score": 0.9780517462851323,
+        "mouth_relative_threshold": 0.5926665999540697
+      }
+    }
+  ],
+  "frozen_hardware_artifacts": [
+    {
+      "path": "fpga/source/hls/qnn_core.cpp",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/source/hls/qnn_core.hpp",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/source/hls/qnn_accel.cpp",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/source/hls/qnn_accel.hpp",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/zqnn_system.xsa",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/reports/timing_summary.rpt",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/reports/utilization_impl.rpt",
+      "unchanged": true
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/reports/drc.rpt",
+      "unchanged": true
+    }
+  ],
+  "source_mouth_images_unchanged": true
+}

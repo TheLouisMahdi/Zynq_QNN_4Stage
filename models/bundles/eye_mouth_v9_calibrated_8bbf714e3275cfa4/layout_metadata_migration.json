@@ -1,0 +1,12 @@
+{
+  "scope": "paths in metadata and saved training source references; model tensors/QCFG retained",
+  "updated_metadata_hashes": [
+    "evaluation_report.json",
+    "model_manifest.json",
+    "README_FA.txt",
+    "split_manifest.json",
+    "verification.json",
+    "training_recipe_sources/REPRODUCTION.txt",
+    "training_recipe_sources/model/eye_mouth_pipeline.py"
+  ]
+}

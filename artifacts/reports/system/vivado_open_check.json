@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "tool": "Vivado 2023.2",
-  "project": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\fpga\\generated\\system_p8_idx32\\vivado_project\\zqnn_pl.xpr",
+  "project": "D:\\Zynq_QNN_Build_4Stage\\vivado\\main\\zqnn_pl.xpr",
   "block_design": "zqnn_system",
-  "validation": "validate_bd_design -force completed successfully",
-  "project_sha256": "31a465e39339f12f0ed205767836cd718d76d34d773ef8d241b6507d2539f09b",
+  "validation": "Forced BD validation and regenerated IP output products completed successfully",
+  "project_sha256": "e59d5a8dbc58b5f9fef1ab978c2c0fa12e732b901510a5e76fae5dd3d501fc61",
   "hardware_programming": "NOT_RUN"
 }

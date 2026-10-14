@@ -1,4 +1,9 @@
 """Package a verified off-board release; physical/model acceptance stays separate."""
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 import hashlib
 import json
 import zipfile
@@ -19,24 +24,24 @@ def main():
                   'unchanged': sha(ROOT/record['path']) == record['sha256_before']} for record in frozen]
     if not all(row['unchanged'] for row in integrity): raise SystemExit('Frozen baseline changed')
     selected = []
-    for directory in ('code', 'docs', 'design'):
+    for directory in ('code', 'docs', 'design', 'fpga/source', 'tests', 'models/training'):
         selected.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and
                         '__pycache__' not in p.parts and p.suffix not in {'.pyc', '.o', '.exe', '.sqlite3'}
                         and 'datasets' not in p.parts)
     selected.append(ROOT/'README.md')
-    selected.extend(p for p in (ROOT/'artifacts/fpga/generated/hls_project_p8/solution1/impl/ip').rglob('*') if p.is_file())
-    selected.extend(p for p in (ROOT/'artifacts/fpga/generated/dma_loopback').glob('*.bit') if p.is_file())
-    selected.extend(ROOT/record['path'] for record in frozen if record['path'].startswith('artifacts/'))
+    selected.extend(p for p in (ROOT/'fpga/builds/hls_project_p8/solution1/impl/ip').rglob('*') if p.is_file())
+    selected.extend(p for p in (ROOT/'fpga/builds/dma_loopback').glob('*.bit') if p.is_file())
+    selected.extend(ROOT/record['path'] for record in frozen if record['path'].startswith(('artifacts/', 'fpga/builds/')))
     selected.extend(ROOT/path for path in (
-        'artifacts/fpga/generated/dma_loopback/ps7_init.tcl',
-        'artifacts/fpga/generated/dma_loopback/vitis_ws/dma_loopback/Debug/dma_loopback.elf',
-        'artifacts/fpga/generated/system_p8_idx32/ps7_init.tcl',
+        'fpga/builds/dma_loopback/ps7_init.tcl',
+        'fpga/builds/dma_loopback/vitis_ws/dma_loopback/Debug/dma_loopback.elf',
+        'fpga/builds/system_p8_idx32/ps7_init.tcl',
         'artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf',
         'artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/build_manifest.json',
         'artifacts/reports/system/run_manifest.json', 'artifacts/reports/system/requirements_trace.csv',
         'artifacts/reports/system/acceptance_report.txt', 'artifacts/reports/system/rtl_stream_watchdog/result.json'))
     selected.extend((ROOT/'artifacts/deployment/first_board_case').glob('*'))
-    selected.extend(p for p in (ROOT/'artifacts/model_reference/v1_4').rglob('*') if p.is_file())
+    selected.extend(p for p in (ROOT/'models/reference/v1_4').rglob('*') if p.is_file())
     inventory = ROOT/'artifacts/reports/system/deployment_readiness_2026_10_13'
     selected.extend(inventory/name for name in ('legacy_model_inspection.json', 'file_inventory.csv',
                     'file_inventory.txt', 'folder_inventory.txt', 'inventory_summary.json'))

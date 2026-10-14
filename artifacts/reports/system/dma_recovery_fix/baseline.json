@@ -1,29 +1,29 @@
-{
-  "archive": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\backups\\dma_recovery_20261012_230203\\before.zip",
-  "files": [
-    {
-      "path": "code/02_arm_ps/src/accelerator_runtime.c",
-      "sha256": "95fba2484c5923136bfbfd28ceb81472421d8a16a1e80e58d0666b6d099c7da6"
-    },
-    {
-      "path": "code/02_arm_ps/src/main.c",
-      "sha256": "f468b72948e43cd3a990b88cc81095bdd106891e0f4eb31725c73d31f07bf297"
-    },
-    {
-      "path": "code/02_arm_ps/include/accelerator_runtime.h",
-      "sha256": "a5152f0f7b526a175b1d0ba0b3e61b8819862e2cd668e68f645a27eed2c8219a"
-    },
-    {
-      "path": "code/02_arm_ps/tests_or_stubs/test_stage2.c",
-      "sha256": "45b2d26b72bfd2f7c936d54d9fafdfa3d030c40b4c5c5dd1db4aa0e95ac85f17"
-    },
-    {
-      "path": "code/04_system/tests/run_release.py",
-      "sha256": "6d5baf027077e5fcd7ada1cafee605fccfee2fe88995d7d3d262b2193554d8b2"
-    },
-    {
-      "path": "docs/guides/project_preparation_plan.txt",
-      "sha256": "36f2e69b80261a239d73cb59871bbeeba98c6f3431999dad30217546f30133e4"
-    }
-  ]
+{
+  "archive": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\backups\\dma_recovery_20261012_230203\\before.zip",
+  "files": [
+    {
+      "path": "code/02_arm_ps/src/accelerator_runtime.c",
+      "sha256": "95fba2484c5923136bfbfd28ceb81472421d8a16a1e80e58d0666b6d099c7da6"
+    },
+    {
+      "path": "code/02_arm_ps/src/main.c",
+      "sha256": "f468b72948e43cd3a990b88cc81095bdd106891e0f4eb31725c73d31f07bf297"
+    },
+    {
+      "path": "code/02_arm_ps/include/accelerator_runtime.h",
+      "sha256": "a5152f0f7b526a175b1d0ba0b3e61b8819862e2cd668e68f645a27eed2c8219a"
+    },
+    {
+      "path": "tests/arm/test_stage2.c",
+      "sha256": "45b2d26b72bfd2f7c936d54d9fafdfa3d030c40b4c5c5dd1db4aa0e95ac85f17"
+    },
+    {
+      "path": "tests/system/run_release.py",
+      "sha256": "6d5baf027077e5fcd7ada1cafee605fccfee2fe88995d7d3d262b2193554d8b2"
+    },
+    {
+      "path": "docs/guides/project_preparation_plan.txt",
+      "sha256": "36f2e69b80261a239d73cb59871bbeeba98c6f3431999dad30217546f30133e4"
+    }
+  ]
 }

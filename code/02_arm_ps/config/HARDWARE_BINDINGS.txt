@@ -4,7 +4,7 @@ ZYNQ QNN STAGE 2 — HARDWARE BINDINGS
 Resolved binding
 ----------------
 The production backend in src/accelerator_runtime.c uses the drivers generated
-from artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa:
+from fpga/builds/system_p8_idx32/zqnn_system.xsa:
 - XPAR_AXIDMA_0_DEVICE_ID
 - XPAR_QNN_ACCEL_0_DEVICE_ID
 - XPAR_SCUGIC_SINGLE_DEVICE_ID (or XPAR_SCUGIC_0_DEVICE_ID)

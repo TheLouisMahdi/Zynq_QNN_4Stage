@@ -1,152 +1,152 @@
-ZYNQ QNN PHYSICAL BOARD BRING-UP — P8 IDX32
-============================================
-
-Use Xilinx Vitis/Vivado/Vitis HLS 2023.2. Do not rebuild the frozen PL before first
-bring-up. The existing BIT/XSA hashes are the approved hardware baseline.
-
-The ARM build script keeps its legacy _2023_1 filename; the toolchain is 2023.2.
-Complete preparation-plan stage 4 before using its build/run commands.
-
-UPLOAD MAP
-----------
-FPGA via JTAG:
-  artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit
-
-ARM application via JTAG:
-  artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
-
-Model config via Host TCP CONFIG_SET (not JTAG):
-  code/04_system/config/config_v1.qcfg
-
-Runtime frames:
-  Host TCP -> ARM -> AXI DMA -> qnn_accel
-
-BOARD AND PC SETUP — LAN + JTAG, NO UART REQUIRED
---------------------------------------------------
-1. Power the board off before changing boot-mode switches.
-2. Select JTAG boot using the AX7Z020B board manual/silkscreen. Do not guess the
-   switch positions.
-3. Connect JTAG and Ethernet, then power the board on. UART is optional and is
-   not required by this procedure.
-4. Give the PC Ethernet adapter a static address such as 192.168.1.20/24.
-   Do not assign 192.168.1.10; that address belongs to the board.
-
-Optional Windows PowerShell network setup (run as Administrator and replace the
-adapter alias):
-
-  Get-NetAdapter -Physical
-  New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.1.20 -PrefixLength 24 -AddressFamily IPv4
-
-STEP 1 — DMA-ONLY PHYSICAL PROOF
---------------------------------
-The DMA loopback BIT and ELF are already built. From PowerShell:
-
-  & 'C:\Xilinx\Vitis\2023.2\bin\xsct.bat' 'D:\Zynq_QNN_Build_4Stage\code\04_system\final\run_dma_loopback_jtag.tcl'
-
-Required XSCT result:
-
-  DMA_LOOPBACK_RESULT: PASS (polling and interrupt checks passed)
-
-The script uses a hardware breakpoint at the frozen ELF main() epilogue and
-reads its return value through JTAG. Return 0 means both polling and interrupt
-checks passed. Do not continue if the script reports FAIL or times out; save the
-complete XSCT output first.
-
-STEP 2 — BUILD THE PRODUCTION ARM APPLICATION
----------------------------------------------
-Run once in a new workspace:
-
-  & 'C:\Xilinx\Vitis\2023.2\bin\xsct.bat' 'D:\Zynq_QNN_Build_4Stage\code\04_system\final\build_arm_vitis_2023_1.tcl'
-
-The build uses:
-  - frozen system_p8_idx32 XSA
-  - ps7_cortexa9_0 / standalone
-  - lwip213
-  - ZQNN_PLATFORM_VITIS
-  - ZQNN_ACCEL_STUB=0
-
-Expected output:
-  artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
-
-If the build reports an undefined XPAR_* instance macro, compare the generated
-xparameters.h with code/02_arm_ps/config/HARDWARE_BINDINGS.txt and add only the
-corresponding ZQNN_* compiler override. Do not edit generated driver files.
-
-STEP 3 — PROGRAM THE FINAL FPGA AND RUN ARM
--------------------------------------------
-From PowerShell:
-
-  & 'C:\Xilinx\Vitis\2023.2\bin\xsct.bat' 'D:\Zynq_QNN_Build_4Stage\code\04_system\final\run_final_system_jtag.tcl'
-
-No UART output is required. The ARM application runs continuously after XSCT
-downloads the ELF. Its bring-up health check is the TCP server in the next step.
-
-STEP 4 — VERIFY ETHERNET
-------------------------
-Allow a few seconds after the JTAG run script, then execute:
-
-  Test-NetConnection 192.168.1.10 -Port 5000
-
-TcpTestSucceeded must be True. ICMP ping is optional and is not the acceptance
-criterion; the TCP port is.
-
-If the port stays closed, reconnect with XSCT and inspect the stopped/running
-state and program counter before changing source or hardware:
-
-  connect
-  targets -set -nocase -filter {name =~ "ARM*#0"}
-  stop
-  rrd pc
-  bt
-
-Then distinguish LAN/PHY failure from an ARM initialization failure. Preserve
-the XSCT output.
-
-STEP 5 — HOST CONFIG UPLOAD AND FIRST INFERENCE
------------------------------------------------
-From PowerShell:
-
-  cd D:\Zynq_QNN_Build_4Stage\code\01_host
-  python -m pip install -r requirements.txt
-  python run_gui.py
-
-In the startup window select LIVE, board 192.168.1.10, port 5000 and the desired
-camera. In the dashboard use this exact order:
-
-  Connect
-  Load Config
-  Start Camera
-  Start Inference
-
-Load Config validates and sends this file over TCP:
-  D:/Zynq_QNN_Build_4Stage/code/04_system/config/config_v1.qcfg
-
-Confirm CONFIG_SET acceptance before starting inference. For the first numeric
-proof, use a fixed known ROI and compare all three FPGA logits with the Golden
-INT8 result before moving to a live-camera run.
-
-STEP 6 — HEADLESS BOARD BENCHMARK
----------------------------------
-After basic live operation passes:
-
-  cd D:\Zynq_QNN_Build_4Stage\code\04_system
-  python tests\benchmark_board.py --host 192.168.1.10 --mode synthetic --frames 300
-  python tests\benchmark_board.py --host 192.168.1.10 --mode camera --frames 1800
-
-Only after short runs pass:
-
-  python tests\benchmark_board.py --host 192.168.1.10 --mode camera --soak-seconds 3600
-
-Evidence is written under:
-  artifacts/reports/system/logs/
-
-FIRST-DAY STOP CONDITIONS
--------------------------
-- DMA polling or IRQ loopback FAIL
-- TCP port 5000 unavailable after link-up
-- CONFIG_SET rejection or QCFG version mismatch
-- FPGA logits differ from Golden INT8 for the same fixed ROI
-- timeout, stale correlation, or invalid-result propagation
-
-Do not change the frozen HLS/Vivado sources to bypass a board failure. Preserve
-UART/benchmark logs and diagnose the first failing boundary.
+ZYNQ QNN PHYSICAL BOARD BRING-UP — P8 IDX32
+============================================
+
+Use Xilinx Vitis/Vivado/Vitis HLS 2023.2. Do not rebuild the frozen PL before first
+bring-up. The existing BIT/XSA hashes are the approved hardware baseline.
+
+The ARM build script keeps its legacy _2023_1 filename; the toolchain is 2023.2.
+Complete preparation-plan stage 4 before using its build/run commands.
+
+UPLOAD MAP
+----------
+FPGA via JTAG:
+  fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit
+
+ARM application via JTAG:
+  artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
+
+Model config via Host TCP CONFIG_SET (not JTAG):
+  code/04_system/config/config_v1.qcfg
+
+Runtime frames:
+  Host TCP -> ARM -> AXI DMA -> qnn_accel
+
+BOARD AND PC SETUP — LAN + JTAG, NO UART REQUIRED
+--------------------------------------------------
+1. Power the board off before changing boot-mode switches.
+2. Select JTAG boot using the AX7Z020B board manual/silkscreen. Do not guess the
+   switch positions.
+3. Connect JTAG and Ethernet, then power the board on. UART is optional and is
+   not required by this procedure.
+4. Give the PC Ethernet adapter a static address such as 192.168.1.20/24.
+   Do not assign 192.168.1.10; that address belongs to the board.
+
+Optional Windows PowerShell network setup (run as Administrator and replace the
+adapter alias):
+
+  Get-NetAdapter -Physical
+  New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.1.20 -PrefixLength 24 -AddressFamily IPv4
+
+STEP 1 — DMA-ONLY PHYSICAL PROOF
+--------------------------------
+The DMA loopback BIT and ELF are already built. From PowerShell:
+
+  & 'C:\Xilinx\Vitis\2023.2\bin\xsct.bat' 'D:\Zynq_QNN_Build_4Stage\code\04_system\final\run_dma_loopback_jtag.tcl'
+
+Required XSCT result:
+
+  DMA_LOOPBACK_RESULT: PASS (polling and interrupt checks passed)
+
+The script uses a hardware breakpoint at the frozen ELF main() epilogue and
+reads its return value through JTAG. Return 0 means both polling and interrupt
+checks passed. Do not continue if the script reports FAIL or times out; save the
+complete XSCT output first.
+
+STEP 2 — BUILD THE PRODUCTION ARM APPLICATION
+---------------------------------------------
+Run once in a new workspace:
+
+  & 'C:\Xilinx\Vitis\2023.2\bin\xsct.bat' 'D:\Zynq_QNN_Build_4Stage\code\04_system\final\build_arm_vitis_2023_1.tcl'
+
+The build uses:
+  - frozen system_p8_idx32 XSA
+  - ps7_cortexa9_0 / standalone
+  - lwip213
+  - ZQNN_PLATFORM_VITIS
+  - ZQNN_ACCEL_STUB=0
+
+Expected output:
+  artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
+
+If the build reports an undefined XPAR_* instance macro, compare the generated
+xparameters.h with code/02_arm_ps/config/HARDWARE_BINDINGS.txt and add only the
+corresponding ZQNN_* compiler override. Do not edit generated driver files.
+
+STEP 3 — PROGRAM THE FINAL FPGA AND RUN ARM
+-------------------------------------------
+From PowerShell:
+
+  & 'C:\Xilinx\Vitis\2023.2\bin\xsct.bat' 'D:\Zynq_QNN_Build_4Stage\code\04_system\final\run_final_system_jtag.tcl'
+
+No UART output is required. The ARM application runs continuously after XSCT
+downloads the ELF. Its bring-up health check is the TCP server in the next step.
+
+STEP 4 — VERIFY ETHERNET
+------------------------
+Allow a few seconds after the JTAG run script, then execute:
+
+  Test-NetConnection 192.168.1.10 -Port 5000
+
+TcpTestSucceeded must be True. ICMP ping is optional and is not the acceptance
+criterion; the TCP port is.
+
+If the port stays closed, reconnect with XSCT and inspect the stopped/running
+state and program counter before changing source or hardware:
+
+  connect
+  targets -set -nocase -filter {name =~ "ARM*#0"}
+  stop
+  rrd pc
+  bt
+
+Then distinguish LAN/PHY failure from an ARM initialization failure. Preserve
+the XSCT output.
+
+STEP 5 — HOST CONFIG UPLOAD AND FIRST INFERENCE
+-----------------------------------------------
+From PowerShell:
+
+  cd D:\Zynq_QNN_Build_4Stage\code\01_host
+  python -m pip install -r requirements.txt
+  python run_gui.py
+
+In the startup window select LIVE, board 192.168.1.10, port 5000 and the desired
+camera. In the dashboard use this exact order:
+
+  Connect
+  Load Config
+  Start Camera
+  Start Inference
+
+Load Config validates and sends this file over TCP:
+  D:/Zynq_QNN_Build_4Stage/code/04_system/config/config_v1.qcfg
+
+Confirm CONFIG_SET acceptance before starting inference. For the first numeric
+proof, use a fixed known ROI and compare all three FPGA logits with the Golden
+INT8 result before moving to a live-camera run.
+
+STEP 6 — HEADLESS BOARD BENCHMARK
+---------------------------------
+After basic live operation passes:
+
+  cd D:\Zynq_QNN_Build_4Stage\code\04_system
+  python tests\benchmark_board.py --host 192.168.1.10 --mode synthetic --frames 300
+  python tests\benchmark_board.py --host 192.168.1.10 --mode camera --frames 1800
+
+Only after short runs pass:
+
+  python tests\benchmark_board.py --host 192.168.1.10 --mode camera --soak-seconds 3600
+
+Evidence is written under:
+  artifacts/reports/system/logs/
+
+FIRST-DAY STOP CONDITIONS
+-------------------------
+- DMA polling or IRQ loopback FAIL
+- TCP port 5000 unavailable after link-up
+- CONFIG_SET rejection or QCFG version mismatch
+- FPGA logits differ from Golden INT8 for the same fixed ROI
+- timeout, stale correlation, or invalid-result propagation
+
+Do not change the frozen HLS/Vivado sources to bypass a board failure. Preserve
+UART/benchmark logs and diagnose the first failing boundary.

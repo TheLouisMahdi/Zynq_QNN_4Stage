@@ -1,0 +1,288 @@
+{
+  "model_id": "tiny-eye-mouth-state",
+  "model_version": "eye-mouth-trained-v8",
+  "classes": [
+    "eye_closed",
+    "mouth_open",
+    "reserved"
+  ],
+  "input": {
+    "shape": [
+      64,
+      64,
+      3
+    ],
+    "dtype": "uint8",
+    "pixel_format": "RGB",
+    "layout": "HWC",
+    "quantized_dtype": "int8",
+    "mapping": "round(((u8/255)*2-1)*127)"
+  },
+  "numeric_contract": {
+    "weights": "int8_symmetric",
+    "activations": "int8_symmetric",
+    "bias": "int32",
+    "accumulator": "int32",
+    "zero_point": 0,
+    "rounding": "nearest_ties_away_from_zero"
+  },
+  "layers": [
+    {
+      "name": "conv1",
+      "op": "conv2d",
+      "weight_shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "weight": {
+        "offset": 0,
+        "size": 432
+      },
+      "bias": {
+        "offset": 432,
+        "size": 64
+      },
+      "quant": {
+        "input_scale": 0.007874015748031496,
+        "weight_scale": 0.009774356376467726,
+        "output_scale": 0.03114519344540093,
+        "multiplier": 41458,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "conv2",
+      "op": "conv2d",
+      "weight_shape": [
+        32,
+        3,
+        3,
+        16
+      ],
+      "weight": {
+        "offset": 496,
+        "size": 4608
+      },
+      "bias": {
+        "offset": 5104,
+        "size": 128
+      },
+      "quant": {
+        "input_scale": 0.03114519344540093,
+        "weight_scale": 0.012316087099510854,
+        "output_scale": 0.20490002934012835,
+        "multiplier": 31408,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "conv3",
+      "op": "conv2d",
+      "weight_shape": [
+        64,
+        3,
+        3,
+        32
+      ],
+      "weight": {
+        "offset": 5232,
+        "size": 18432
+      },
+      "bias": {
+        "offset": 23664,
+        "size": 256
+      },
+      "quant": {
+        "input_scale": 0.20490002934012835,
+        "weight_scale": 0.011396531983623354,
+        "output_scale": 0.260410561959588,
+        "multiplier": 150444,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OHWI",
+      "padding": "same"
+    },
+    {
+      "name": "gap",
+      "op": "gap"
+    },
+    {
+      "name": "fc",
+      "op": "fc",
+      "weight_shape": [
+        3,
+        64
+      ],
+      "weight": {
+        "offset": 23920,
+        "size": 192
+      },
+      "bias": {
+        "offset": 24112,
+        "size": 12
+      },
+      "quant": {
+        "input_scale": 0.260410561959588,
+        "weight_scale": 0.008167429233160545,
+        "output_scale": 0.03125,
+        "multiplier": 1141863,
+        "shift": 24,
+        "zero_point": 0,
+        "rounding": "nearest_ties_away_from_zero",
+        "clamp": [
+          -128,
+          127
+        ]
+      },
+      "layout": "OC",
+      "padding": "none"
+    }
+  ],
+  "weights_file": "weights.bin",
+  "weights_sha256": "1ef02809f5f706e1bcdfeea5a0073df39fe7cd748add0fe11b8d6f5c2c9ff407",
+  "accelerator_compatibility": {
+    "protocol": 1,
+    "model_family": "tiny_cnn_v1"
+  },
+  "calibration": {
+    "method": "train-percentile-with-qat",
+    "percentile": 99.9,
+    "dataset_calibrated": true,
+    "source_partition": "train",
+    "batches": 32,
+    "samples": 4096,
+    "activation_values_retained": [
+      249984,
+      249984,
+      249984,
+      12288
+    ],
+    "sampling": "seeded per-batch random subsets with bounded priority reservoir",
+    "sampling_seed": 0
+  },
+  "task": "eye_mouth_state_v1",
+  "output_interpretation": "independent_sigmoid_logit_scale_1_over_32",
+  "heads": [
+    {
+      "name": "eye_closed",
+      "logit_index": 0,
+      "positive_state": "closed",
+      "threshold": 0.5888838770786504
+    },
+    {
+      "name": "mouth_open",
+      "logit_index": 1,
+      "positive_state": "open",
+      "threshold": 0.21479709382059847
+    }
+  ],
+  "reserved_output": {
+    "index": 2,
+    "weights_and_bias_zero": true
+  },
+  "runtime_preprocessing": {
+    "layout": "independent_eye_raw_mouth_center_contrast_planes_v5",
+    "eye_crop_resize": [
+      32,
+      32
+    ],
+    "mouth_output_size": [
+      64,
+      64
+    ],
+    "channel_order": "RGB",
+    "channel_meaning": {
+      "R": "eye_pair_gray",
+      "G": "mouth_gray",
+      "B": "zero"
+    },
+    "normalization": "raw eyes; mouth central crop x15:85%, y30:75%; mean128 and std48, std floor8, clip uint8",
+    "full_face_input_compatible": false
+  },
+  "deployment": {
+    "activated": false,
+    "requires_stage2_arm_host_changes": true
+  },
+  "training": {
+    "checkpoint": "qat_best.pt",
+    "split_manifest_sha256": "93d1e7dcd50908a9790d880524116c9306e9e006e7cfa7c4ec9cb764492b42ae",
+    "label_source": "Eye: original OPEN/CLOSED labels. Mouth: frozen AI visual review; not independently human-adjudicated.",
+    "evaluation_scope": "compositions of held-out source ROIs; not live-video/full-face evaluation",
+    "seed": 20261013,
+    "independent_subnetwork_weight_masks": true,
+    "mouth_review": {
+      "path": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\reports\\system\\mouth_semantic_review\\reviewed_labels.json",
+      "sha256": "456015d60a9139f9def5fae70e131ff31c8caf7d4d889cf2296118e1be03aca1",
+      "reviewer": "Build AI visual inspection of every original ROI in randomized blind contact sheets; no independent human adjudication",
+      "protocol": "VISIBLE_OPEN = visible gap/dark oral cavity or visible teeth between separated lips. CLOSED = touching lips with no visible opening. UNCERTAIN = insufficient clarity, pose, occlusion, or extremely small ambiguous gap. Review from image only; original labels/split and model scores hidden in contact sheets. Review is by AI visual inspection, not independently human-adjudicated.",
+      "summary": {
+        "count": 769,
+        "counts": {
+          "CLOSED": 409,
+          "OPEN": 294,
+          "UNCERTAIN": 66
+        },
+        "corrected_binary_labels": 56,
+        "retained_coverage": 0.9141742522756827,
+        "partitions": {
+          "train": {
+            "CLOSED": 308,
+            "OPEN": 195,
+            "UNCERTAIN": 65
+          },
+          "validation": {
+            "CLOSED": 62,
+            "OPEN": 64
+          },
+          "test": {
+            "CLOSED": 39,
+            "OPEN": 35,
+            "UNCERTAIN": 1
+          }
+        }
+      }
+    },
+    "teacher": {
+      "model": "vsdlm_l.onnx",
+      "crop": "center_80x70",
+      "predictions_sha256": "27b98d00fd22cfc4de1158d089b348e0468af04fb6493c50bd9e5bedf5fef03b",
+      "threshold": 0.916335254907608,
+      "blend": 0.15,
+      "source_partition": "train",
+      "policy": "Only calibrated confidence >=0.8 agreeing with visual ground truth; other samples use visual labels.",
+      "used_training_rois": 406,
+      "training_rois": 503,
+      "validation_and_test_teacher_targets": false
+    },
+    "warm_start": {
+      "path": "D:\\Zynq_QNN_Build_4Stage\\models\\candidates\\eye_mouth_state_v4_mixed\\qat_best.pt",
+      "sha256": "4e476d2bd1ae7e4918e2d84d24148e80b1b811e5d40d7254bab3905f081f3b2a"
+    },
+    "unique_roi_evaluation": "unique_roi_evaluation.json",
+    "threshold_calibration": "native C P8, unique validation ROIs"
+  }
+}

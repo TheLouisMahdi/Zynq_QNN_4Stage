@@ -1,1 +1,1 @@
-Assertion failed: (mask & 3u) == mask && (mask & ~hw.accel_irq) == 0, file code/02_arm_ps/tests_or_stubs/test_runtime_hardware.c, line 94
+Assertion failed: (mask & 3u) == mask && (mask & ~hw.accel_irq) == 0, file tests/arm/test_runtime_hardware.c, line 94

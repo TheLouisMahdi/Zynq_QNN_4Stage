@@ -1,589 +1,589 @@
-{
-  "stage": 0,
-  "created_at": "2026-10-12T19:18:40.649215+03:30",
-  "scope": "source/config/docs/tools and frozen BIT/XSA/reports; excludes archives/caches/executables/runtime data",
-  "files": [
-    {
-      "path": ".gitignore",
-      "sha256": "bcb5e3740e6b639ee087dedd4cb2da9308770661d49a18dca7fc1df5d1d76c93",
-      "bytes": 150
-    },
-    {
-      "path": "artifacts/fpga/generated/system_p8_idx32/reports/drc.rpt",
-      "sha256": "e520ed9c11afbea8029dc451af048fee6886139b17295520a52a75209e50a398",
-      "bytes": 114139
-    },
-    {
-      "path": "artifacts/fpga/generated/system_p8_idx32/reports/timing_summary.rpt",
-      "sha256": "7bf1fee1fa91ba3b5d9a5c94d477b5b6854d22b6c2e8abba94f0bded4053d3db",
-      "bytes": 398346
-    },
-    {
-      "path": "artifacts/fpga/generated/system_p8_idx32/reports/utilization_impl.rpt",
-      "sha256": "0486e50c6e8811cc305b16d76337def563f34a4336cf1aba8ffa2eb6fe7cca7e",
-      "bytes": 11972
-    },
-    {
-      "path": "artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa",
-      "sha256": "ebf96f9774ce00810d1613c4e2f43676bd0b65bbb82e5b69058ed1df4454b1a9",
-      "bytes": 1120505
-    },
-    {
-      "path": "artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit",
-      "sha256": "34a382168acaca2b0b1b9a80bb1aa5137049d84724abd2b92a607876839195da",
-      "bytes": 4045679
-    },
-    {
-      "path": "code/01_host/app/demo_backend.py",
-      "sha256": "bf5d22d604d1a42b405b8911d6e273ba52458f8712cf38272713d914811fe3a6",
-      "bytes": 4107
-    },
-    {
-      "path": "code/01_host/app/engineering_dashboard.py",
-      "sha256": "dd5978235a880509ffaaa5fe7e61d412d0af42719a411efaefa341190ac82338",
-      "bytes": 60365
-    },
-    {
-      "path": "code/01_host/app/host_app.py",
-      "sha256": "5b4f87dea17bc5951acb869f5e112fdb3d50e17b6eab0a5fdfb0c637613c5ea0",
-      "bytes": 25660
-    },
-    {
-      "path": "code/01_host/app/host_protocol.py",
-      "sha256": "745a5eb102912a42341e75b26c56515eb3d2d889833d0779c0bd196aac46ff5a",
-      "bytes": 19603
-    },
-    {
-      "path": "code/01_host/app/host_storage.py",
-      "sha256": "d14b08429676cfafbf76103fa3a5c57b46d447d10c60b0104252cdd858aafe7e",
-      "bytes": 7682
-    },
-    {
-      "path": "code/01_host/app/vision_pipeline.py",
-      "sha256": "235c3a1e1ba1906a63f5d87b5c6506a9aa33f23a43fb17e55e99e90d85d0a573",
-      "bytes": 11842
-    },
-    {
-      "path": "code/01_host/config/project_config.json",
-      "sha256": "e00ab921c6693553f1912c993ee73550622db7c5b23c8d18a5ff861221e286f4",
-      "bytes": 1367
-    },
-    {
-      "path": "code/01_host/golden/golden_int8.py",
-      "sha256": "8bb3e970b752de004a3a7d9b969edaae5427c2d4c17abfce958db09d83553e9f",
-      "bytes": 4070
-    },
-    {
-      "path": "code/01_host/model/collect_dataset.py",
-      "sha256": "5e44a081c07fb0a639ba003918aa8742e0fd47213004925643be436be3de7c6f",
-      "bytes": 6111
-    },
-    {
-      "path": "code/01_host/model/metrics.py",
-      "sha256": "e215d54582ff656d608eefa5d0c624f8c0fb3c6cb54ec6b3780d511889271f27",
-      "bytes": 3378
-    },
-    {
-      "path": "code/01_host/model/model_pipeline.py",
-      "sha256": "573bf6572bf07f74d0944f383498d75e8728213d7803ec34f6f66edb4a76ca77",
-      "bytes": 24145
-    },
-    {
-      "path": "code/01_host/model/prepare_dataset.py",
-      "sha256": "096493472f1e0f00aba85b389f8b71441cb3269247c2ab71083d11bc1b060028",
-      "bytes": 6910
-    },
-    {
-      "path": "code/01_host/requirements.txt",
-      "sha256": "c55ec0db979107a9c4e9fb4f9b984efb12015459afb007e277ad3b2f4a694450",
-      "bytes": 104
-    },
-    {
-      "path": "code/01_host/run_gui.py",
-      "sha256": "be838e061fc783c07b442a20bde39ece5c9c425e08f30d0c4c4584a4b36c806f",
-      "bytes": 2401
-    },
-    {
-      "path": "code/01_host/run_gui.pyw",
-      "sha256": "294c4345400201f4aef45ef29e7ae250e3a8e9a67b4ae2136f611cfe25e31e99",
-      "bytes": 691
-    },
-    {
-      "path": "code/01_host/tests/test_dashboard_state.py",
-      "sha256": "a7e08b0ec525ef6af70314787d1d1ae23211a6f67f8998dffbf6d9fa237acf77",
-      "bytes": 4223
-    },
-    {
-      "path": "code/01_host/tests/test_dataset_collection.py",
-      "sha256": "cc978a77ecfae22f1e88b62a496770e1845cec050936d44919dd7b7b875696c6",
-      "bytes": 1243
-    },
-    {
-      "path": "code/01_host/tests/test_engineering_gui.py",
-      "sha256": "0119ef241fdaf1dd4695179fb35ba1fa548a2749bc510e91470a93b88bf7a458",
-      "bytes": 12230
-    },
-    {
-      "path": "code/01_host/tests/test_golden.py",
-      "sha256": "fa3696c72f1d373bc1658b56c0d01d1b360e8fa65b7fc2088ae5f663eecb2a62",
-      "bytes": 1021
-    },
-    {
-      "path": "code/01_host/tests/test_metrics.py",
-      "sha256": "6a5bdec7a2cd66e9b85954b354fdc0b129b9a3693b207a9e155de14dbb9b2aa2",
-      "bytes": 1766
-    },
-    {
-      "path": "code/01_host/tests/test_model_export.py",
-      "sha256": "522b8d0b60514da9f2bf3e11c60da8864e9fb0be1051ba1cc72b9673acda0a00",
-      "bytes": 2345
-    },
-    {
-      "path": "code/01_host/tests/test_protocol.py",
-      "sha256": "7da0b806f347bd459d62b68754f898e8621cdcaf489efaee1dee7cbb04ed5f6c",
-      "bytes": 8247
-    },
-    {
-      "path": "code/01_host/tests/test_storage.py",
-      "sha256": "d0742934b468d22262257b06663e628c601d48aef89e6f16fc0d5fbf2b1e91f7",
-      "bytes": 1546
-    },
-    {
-      "path": "code/01_host/tests/test_vision.py",
-      "sha256": "67aa2902726369882878510554833dc8bcec7e8b68d5a8952ed5f32429f6ff06",
-      "bytes": 2311
-    },
-    {
-      "path": "code/02_arm_ps/config/HARDWARE_BINDINGS.txt",
-      "sha256": "5571fb7db26e80ad5fdca913d887966a0588e77f86a9cf8de7c28dbd30569ee3",
-      "bytes": 1272
-    },
-    {
-      "path": "code/02_arm_ps/include/accelerator_runtime.h",
-      "sha256": "e7c2734224412cb2ef1a5f9f088d5096354badda7078dba166d0c6f2c0a6129a",
-      "bytes": 2746
-    },
-    {
-      "path": "code/02_arm_ps/include/app_config.h",
-      "sha256": "d09521ef05380b901372d3501f418c01fb28e6038075c88518c7aabe398fdcbd",
-      "bytes": 2768
-    },
-    {
-      "path": "code/02_arm_ps/include/network_protocol.h",
-      "sha256": "e70a102c00f6a5937d5f98f0dad7d28b59f01b138a87041cd0a8a2f93d0b5610",
-      "bytes": 3959
-    },
-    {
-      "path": "code/02_arm_ps/include/temporal.h",
-      "sha256": "283d77354e45ab09d524672cc8f362908833554595247c77db59d66d9ad78613",
-      "bytes": 2338
-    },
-    {
-      "path": "code/02_arm_ps/src/accelerator_runtime.c",
-      "sha256": "4097a3b18240cc183800945a75fdc778029637a6ed0871475c6360ff1b97adc5",
-      "bytes": 15355
-    },
-    {
-      "path": "code/02_arm_ps/src/main.c",
-      "sha256": "f9fb011b0a1400a0ca57d17bc880c5ef0f35e045750d1dc1802d17ff400e8677",
-      "bytes": 28289
-    },
-    {
-      "path": "code/02_arm_ps/src/network_protocol.c",
-      "sha256": "383875c7c0721a415048cc31428033336b5468df908b907d9a91d6ef122d2224",
-      "bytes": 12877
-    },
-    {
-      "path": "code/02_arm_ps/src/temporal.c",
-      "sha256": "d626834c1af3dc73acf912a8cebfb0c07c67f8579a387eaa7c64328663e4079d",
-      "bytes": 6677
-    },
-    {
-      "path": "code/02_arm_ps/tests_or_stubs/Makefile",
-      "sha256": "68254cc40ae72bed59d1918579e6b0d0d237524808f3b7d31d2400c35c92d665",
-      "bytes": 915
-    },
-    {
-      "path": "code/02_arm_ps/tests_or_stubs/stage2_server.c",
-      "sha256": "4dc1436d0a85ac848ece92482e3356c97580680bdbfb4ef79c5a9f6a9cfb6a9e",
-      "bytes": 3479
-    },
-    {
-      "path": "code/02_arm_ps/tests_or_stubs/test_stage1_interop.py",
-      "sha256": "78d0dce3ed7fe113151ce4fa9880da687437c5dcda39ed2813c3bceacdb84bd0",
-      "bytes": 3951
-    },
-    {
-      "path": "code/02_arm_ps/tests_or_stubs/test_stage2.c",
-      "sha256": "fba3255ac5899f0c6a6af3da2b280fd7cdda5e1dec1fa392d055ea6fd81cfa4a",
-      "bytes": 11073
-    },
-    {
-      "path": "code/03_fpga_pl/hls/qnn_accel.cpp",
-      "sha256": "ca27ea25a273166c9b3a10bca025b9ffc68ad678bea88a2d5bc2cd93d63acff4",
-      "bytes": 5827
-    },
-    {
-      "path": "code/03_fpga_pl/hls/qnn_accel.hpp",
-      "sha256": "7852bca52ecfc02895bb63cc24fb13650ba874845cfec5b7c3e7f950c6d7f761",
-      "bytes": 698
-    },
-    {
-      "path": "code/03_fpga_pl/hls/qnn_accel_tb.cpp",
-      "sha256": "a3225d859e4bb937c0fcfe58a79dbdb39222e15f6f07a49ee92a171f9c9bd51b",
-      "bytes": 6774
-    },
-    {
-      "path": "code/03_fpga_pl/hls/qnn_core.cpp",
-      "sha256": "dd65a4e4301ba7ba6ecdaa0ca96c26067c1e066c1214382605cda124904fddd1",
-      "bytes": 10786
-    },
-    {
-      "path": "code/03_fpga_pl/hls/qnn_core.hpp",
-      "sha256": "6f81a99b877c858e80a8cbed4b4e9e826128f69db7bafd18629833f11f05c5e9",
-      "bytes": 2772
-    },
-    {
-      "path": "code/03_fpga_pl/hls/run_cosim_p8.tcl",
-      "sha256": "89576742bbec503bad5a84d6d63ed39361b41769773cdfa733eac5f5faceea3d",
-      "bytes": 771
-    },
-    {
-      "path": "code/03_fpga_pl/hls/run_fault_csim_p8.tcl",
-      "sha256": "adfe39b44405edd962155cd4e7510ff241128aa2323b9ce9f428f28b313720e8",
-      "bytes": 1130
-    },
-    {
-      "path": "code/03_fpga_pl/hls/run_hls.tcl",
-      "sha256": "4e987975575fa9ea54e3592e4a49c69b7cc72bfcd2ada9a0a12b4ccb66bd593f",
-      "bytes": 1439
-    },
-    {
-      "path": "code/03_fpga_pl/tests/dma_loopback_baremetal.c",
-      "sha256": "46a0159669abf18397ca6c1cdb34efc2bad4d51a7654f620786f09f3081ae228",
-      "bytes": 5767
-    },
-    {
-      "path": "code/03_fpga_pl/tests/Makefile",
-      "sha256": "5bef17c70d56dd62a5a9c225261a88a53882f1b66471004a4ca641d77d1aecc6",
-      "bytes": 493
-    },
-    {
-      "path": "code/03_fpga_pl/tests/test_core.cpp",
-      "sha256": "7a6a7fa0b733882cbbe07d2ce6bf1b66032e0bf8da8602524052d052a89b6816",
-      "bytes": 3459
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/config_a.qcfg",
-      "sha256": "353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999",
-      "bytes": 24284
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/config_b.qcfg",
-      "sha256": "0098911e3f7a9856bb050a6892e70d269653924abee4647fd0682153335afb02",
-      "bytes": 24284
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/conv1_expected_a.bin",
-      "sha256": "4ef949b95fd33ec95e52ddeed95f3753e1288c093a1d88fea2209234f39dff76",
-      "bytes": 16384
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/conv1_expected_b.bin",
-      "sha256": "d5ffbaf8f6251469a32656758e56ce67ac06af44b14e16553d12ae4e195da350",
-      "bytes": 16384
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/expected_a.bin",
-      "sha256": "56f88dc506a3b3119e0494d85789c9fea965c9f106a86641fe7d8b252e0f6c6e",
-      "bytes": 12
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/expected_b.bin",
-      "sha256": "cfbd1ddda34cd712bb6554074ce99111bb52595417a540d75e4063081e1288a3",
-      "bytes": 12
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/input.bin",
-      "sha256": "e2fe7ab7e06a49f5f093c182023610b08ac55525e9ae444a4b497db1ec6784af",
-      "bytes": 12288
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/model_a/model_manifest.json",
-      "sha256": "cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869",
-      "bytes": 3411
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/model_a/weights.bin",
-      "sha256": "5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6",
-      "bytes": 24124
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/model_b/model_manifest.json",
-      "sha256": "1b7543b97405859f69e0e27911ebe2c7ac130c6cce512d38a9c9026578c64e66",
-      "bytes": 3412
-    },
-    {
-      "path": "code/03_fpga_pl/tests/vectors/model_b/weights.bin",
-      "sha256": "68c593892cbab8484fae9d6e3277fe5e1206df2ef7c888480e19c002c347cbe8",
-      "bytes": 24124
-    },
-    {
-      "path": "code/03_fpga_pl/tools/generate_test_vectors.py",
-      "sha256": "4b9d65d319fa0602eef5d0348e8f9f37ebe9d5c0e0f0c70afafa9ba4e89d8355",
-      "bytes": 2610
-    },
-    {
-      "path": "code/03_fpga_pl/tools/pack_model.py",
-      "sha256": "7a3fcb083885be8400e482e9dae0ccd3b2369b8e8419020d0382263f07d3cbf3",
-      "bytes": 3877
-    },
-    {
-      "path": "code/03_fpga_pl/vivado/build_dma_loopback.tcl",
-      "sha256": "bd1ff45f8a5f54567929d900a229f290c6a6d13e6d0798796b907cdad1d6f08e",
-      "bytes": 1677
-    },
-    {
-      "path": "code/03_fpga_pl/vivado/build_system.tcl",
-      "sha256": "ba60d6541d5378120c921eaf317ec67666ab359424ec372b048479f19916d449",
-      "bytes": 1837
-    },
-    {
-      "path": "code/03_fpga_pl/vivado/common.tcl",
-      "sha256": "a61e371e6527a325ab1a28e097016398232ab5f34135c80118ee4402b181256e",
-      "bytes": 6502
-    },
-    {
-      "path": "code/03_fpga_pl/vivado/prepare_alinx_ps7_preset.py",
-      "sha256": "1d7193efc84b151127dae1eb2cbf1c3ff3f6a6a424b380dc378d3eca18ad8e9c",
-      "bytes": 2114
-    },
-    {
-      "path": "code/04_system/config/artifact_hashes.json",
-      "sha256": "4628f582974ca4a022418907fc292b7242d98dd12fc0cac5680f51bb0c488343",
-      "bytes": 455
-    },
-    {
-      "path": "code/04_system/config/config_v1.qcfg",
-      "sha256": "353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999",
-      "bytes": 24284
-    },
-    {
-      "path": "code/04_system/config/config_v2_test.qcfg",
-      "sha256": "0098911e3f7a9856bb050a6892e70d269653924abee4647fd0682153335afb02",
-      "bytes": 24284
-    },
-    {
-      "path": "code/04_system/config/model_manifest.json",
-      "sha256": "cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869",
-      "bytes": 3411
-    },
-    {
-      "path": "code/04_system/config/release_config.json",
-      "sha256": "23ae3144a15446acda1340992f6794502cb3f7cbb5883bc3e524e25b27d869e5",
-      "bytes": 1747
-    },
-    {
-      "path": "code/04_system/config/weights.bin",
-      "sha256": "5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6",
-      "bytes": 24124
-    },
-    {
-      "path": "code/04_system/final/build_arm_vitis_2023_1.tcl",
-      "sha256": "18b19e634d18cc08e0fb3c0c7dd222d5f18d3fbc842e1ad9b954eca02659bbb9",
-      "bytes": 1179
-    },
-    {
-      "path": "code/04_system/final/collect_hardware_evidence.py",
-      "sha256": "f41d5de9a23b31c4c429145ee7c4a0f1bfaa416345a32e865f0122ea220d9337",
-      "bytes": 3507
-    },
-    {
-      "path": "code/04_system/final/finalize_reports.py",
-      "sha256": "f58cea5e80d51d1143a304c44981d6effdffd1c173a8dfe956c63a6709d7beb0",
-      "bytes": 7640
-    },
-    {
-      "path": "code/04_system/final/record_power_measurement.py",
-      "sha256": "a3fcbb9f3f80c29bfae5d143295dbde67906828d51966a23217b993864e5e747",
-      "bytes": 2038
-    },
-    {
-      "path": "code/04_system/final/run_dma_loopback_jtag.tcl",
-      "sha256": "284d9cb3512353bffa2840fcb819900fa82387ce4a68a3b4df41ac2cbbc19d93",
-      "bytes": 1518
-    },
-    {
-      "path": "code/04_system/final/run_final_system_jtag.tcl",
-      "sha256": "af4330c2236346b5bcadb094e4de760058b7363eb9b6bdacd7cedc64d16e9dff",
-      "bytes": 848
-    },
-    {
-      "path": "code/04_system/tests/benchmark_board.py",
-      "sha256": "303fa5995e10a4f9d1471e0725b1ab2f510b7fb9ca73196d72dc59e63797cadf",
-      "bytes": 12354
-    },
-    {
-      "path": "code/04_system/tests/fault_injection.py",
-      "sha256": "fc75dbad6a14179f2333e2b09b1699c496cd6c3ef20d38e587ede17e21957e04",
-      "bytes": 4622
-    },
-    {
-      "path": "code/04_system/tests/performance_stub.py",
-      "sha256": "fa9e44d9f32f18fd890e8e6887eb9c2f0a5f3ab78c00912feffc53f8cf29e9d1",
-      "bytes": 6373
-    },
-    {
-      "path": "code/04_system/tests/run_release.py",
-      "sha256": "bd13b5c88eefe6b409e294ea47b0747c2fc7e6b5a7eae3664e1c57f4c346b41e",
-      "bytes": 3563
-    },
-    {
-      "path": "code/04_system/tests/soak_stub.py",
-      "sha256": "bd42c86ccdc89f59b2590808e3dd398a510d18f5e67ea11a80d0771ad73f0866",
-      "bytes": 3433
-    },
-    {
-      "path": "code/04_system/tests/test_contracts.py",
-      "sha256": "ce02972af7d3bd5687932d685dc7229ccfba1f3c2f548befe6f8c9894071ad53",
-      "bytes": 6818
-    },
-    {
-      "path": "code/04_system/tests/test_reporting.py",
-      "sha256": "aa2026fe84c4cf917aa579fcbc15386a0a0e3ff6e4b375e7753ee94bd23c5da2",
-      "bytes": 971
-    },
-    {
-      "path": "code/04_system/tests/test_traceability.py",
-      "sha256": "b63970c6c7a615ee5197bc3720881d4ca9c9d8c34a8ca8a9787714429ed6fb68",
-      "bytes": 2519
-    },
-    {
-      "path": "design/architecture/final_architecture.txt",
-      "sha256": "17ba424a3b09bd5952532f93aef7f2166b54a449ada882529672329d4e9a57e0",
-      "bytes": 1674
-    },
-    {
-      "path": "design/architecture/paper_gap_plan.md",
-      "sha256": "3c76f73f2bd9519265db3d6031003ba8efd9fafa5dec483cb934fa4b046152b8",
-      "bytes": 3471
-    },
-    {
-      "path": "design/architecture/paper_implementation_map.txt",
-      "sha256": "73bdbaa2323e0645a8ecfe5bc06fab55596db5b67059fd8ae0e6b5b4da82f728",
-      "bytes": 10681
-    },
-    {
-      "path": "design/architecture/system_architecture_summary.txt",
-      "sha256": "4e84f085708f7f235f26093b28abf1b93404526b6937cefbcf664c873a845240",
-      "bytes": 832
-    },
-    {
-      "path": "design/constraints/pl_clock.txt",
-      "sha256": "c32304e7bafe3afdba3cf069fe975c9a757d1ddefa9469893b6d310899a1060c",
-      "bytes": 272
-    },
-    {
-      "path": "design/reports/final_board_implementation_audit.txt",
-      "sha256": "b45b21a020799ad9b1c3a65efa44b059395fe484ef92a90140c78cfb8caaa612",
-      "bytes": 3885
-    },
-    {
-      "path": "design/reports/final_software_model_readiness.txt",
-      "sha256": "15658f2709547f0cf7a0c4e423c979d238088018ba7fb7aea21f2bb8c5984330",
-      "bytes": 9859
-    },
-    {
-      "path": "design/reports/hardware_freeze_2026-09-28.txt",
-      "sha256": "a15f6187f3942d077897a2d642f8fad4d0c88341a232a1174c8ee97fa736b3bd",
-      "bytes": 48489
-    },
-    {
-      "path": "design/reports/project_audit_2026-10-12.md",
-      "sha256": "3f00a39463073d54209f94bea446e9036116217fa6f75066bffa71ee2302453c",
-      "bytes": 24995
-    },
-    {
-      "path": "design/reports/related_work_comparison_2026-09-28.txt",
-      "sha256": "e129c2b3dae6c34260690971572100242e1c67170bc4b2004537e7fa0bf6a970",
-      "bytes": 35966
-    },
-    {
-      "path": "design/reports/software_model_readiness_2026-09-28.txt",
-      "sha256": "2186d4e1eb5d5b0a91a77c69d6ff5463f5c559791ce3240cfd719b82f3de1036",
-      "bytes": 12114
-    },
-    {
-      "path": "docs/guides/board_bringup.txt",
-      "sha256": "cd17284f6995eb895f1081c09a9f72b2f0d8fc2be1081ed72ed786125f857c51",
-      "bytes": 5291
-    },
-    {
-      "path": "docs/guides/defense_study.txt",
-      "sha256": "b131edb7d9bf9821e6f38529b39a2d5c8206cbad8ba361f682a56a3e6fca9b9e",
-      "bytes": 13059
-    },
-    {
-      "path": "docs/guides/demo_checklist.txt",
-      "sha256": "b21b16aa3a5daa7ab42cbdd1a207e30340aae92fe0342f7855c34a5309c24383",
-      "bytes": 1096
-    },
-    {
-      "path": "docs/guides/final_run_instructions.txt",
-      "sha256": "910e78c05660d56536176e2b2e35271404006f6e4902731a1f24987c99cc59f3",
-      "bytes": 4606
-    },
-    {
-      "path": "docs/guides/limitations.txt",
-      "sha256": "646ca254d1a64df068342f209f5c4cff714ddb58701d5db907be71d389249013",
-      "bytes": 807
-    },
-    {
-      "path": "docs/guides/project_master_walkthrough.txt",
-      "sha256": "a3e9e510d3cd6b7c9a84a00f0aed18e51d910e1487dad1ecd98e29c807cdeeac",
-      "bytes": 60271
-    },
-    {
-      "path": "docs/guides/project_preparation_plan.txt",
-      "sha256": "2dd2d352a1f26d58e8dd808b41dd15dacdacde8957a0db32e34853d2808af416",
-      "bytes": 19405
-    },
-    {
-      "path": "docs/migration/from_v1_4.md",
-      "sha256": "70b09d435026200a27d2e3def17f57d1e47f76e354cd658f7d4e3606469ee4a6",
-      "bytes": 3300
-    },
-    {
-      "path": "docs/prompts/01_host.txt",
-      "sha256": "2808f89cb821a7ed7b38eba59284403b9f6f2dd82a54836cfb9d3f72fc2f2d1b",
-      "bytes": 5342
-    },
-    {
-      "path": "docs/prompts/02_arm_ps.txt",
-      "sha256": "2e67b2a44efa1b1338ff0fcb9c802b809e3caa1afe09d7cea79be62fb775be97",
-      "bytes": 5515
-    },
-    {
-      "path": "docs/prompts/03_fpga_pl.txt",
-      "sha256": "a9c99bed6b4ac11f1fdeb6d954a58bfdb311bbe7bb91e4569b9a77c38577c469",
-      "bytes": 5849
-    },
-    {
-      "path": "docs/prompts/04_system.txt",
-      "sha256": "8b5a8263d7022a3ab7a6ee92d78341128b1c412b05ece7ae8385016869ae9443",
-      "bytes": 6378
-    },
-    {
-      "path": "README.md",
-      "sha256": "a364bc051e2b020f8576a61d9bce9a850c80fa05891c7f1f89b3c64451f52a13",
-      "bytes": 7752
-    },
-    {
-      "path": "tools/build_data_provider_dll.bat",
-      "sha256": "c88037aa172e0dfb1537a90dec08836c07a6e6deee58bebf031c48f8015fdc15",
-      "bytes": 4066
-    }
-  ],
-  "archive_sha256": "0705962ef07165089ff0f69ea1847ce4b30aece778266ac96931d9bada77a156",
-  "verified": true
+{
+  "stage": 0,
+  "created_at": "2026-10-12T19:18:40.649215+03:30",
+  "scope": "source/config/docs/tools and frozen BIT/XSA/reports; excludes archives/caches/executables/runtime data",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "bcb5e3740e6b639ee087dedd4cb2da9308770661d49a18dca7fc1df5d1d76c93",
+      "bytes": 150
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/reports/drc.rpt",
+      "sha256": "e520ed9c11afbea8029dc451af048fee6886139b17295520a52a75209e50a398",
+      "bytes": 114139
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/reports/timing_summary.rpt",
+      "sha256": "7bf1fee1fa91ba3b5d9a5c94d477b5b6854d22b6c2e8abba94f0bded4053d3db",
+      "bytes": 398346
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/reports/utilization_impl.rpt",
+      "sha256": "0486e50c6e8811cc305b16d76337def563f34a4336cf1aba8ffa2eb6fe7cca7e",
+      "bytes": 11972
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/zqnn_system.xsa",
+      "sha256": "ebf96f9774ce00810d1613c4e2f43676bd0b65bbb82e5b69058ed1df4454b1a9",
+      "bytes": 1120505
+    },
+    {
+      "path": "fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit",
+      "sha256": "34a382168acaca2b0b1b9a80bb1aa5137049d84724abd2b92a607876839195da",
+      "bytes": 4045679
+    },
+    {
+      "path": "code/01_host/app/demo_backend.py",
+      "sha256": "bf5d22d604d1a42b405b8911d6e273ba52458f8712cf38272713d914811fe3a6",
+      "bytes": 4107
+    },
+    {
+      "path": "code/01_host/app/engineering_dashboard.py",
+      "sha256": "dd5978235a880509ffaaa5fe7e61d412d0af42719a411efaefa341190ac82338",
+      "bytes": 60365
+    },
+    {
+      "path": "code/01_host/app/host_app.py",
+      "sha256": "5b4f87dea17bc5951acb869f5e112fdb3d50e17b6eab0a5fdfb0c637613c5ea0",
+      "bytes": 25660
+    },
+    {
+      "path": "code/01_host/app/host_protocol.py",
+      "sha256": "745a5eb102912a42341e75b26c56515eb3d2d889833d0779c0bd196aac46ff5a",
+      "bytes": 19603
+    },
+    {
+      "path": "code/01_host/app/host_storage.py",
+      "sha256": "d14b08429676cfafbf76103fa3a5c57b46d447d10c60b0104252cdd858aafe7e",
+      "bytes": 7682
+    },
+    {
+      "path": "code/01_host/app/vision_pipeline.py",
+      "sha256": "235c3a1e1ba1906a63f5d87b5c6506a9aa33f23a43fb17e55e99e90d85d0a573",
+      "bytes": 11842
+    },
+    {
+      "path": "code/01_host/config/project_config.json",
+      "sha256": "e00ab921c6693553f1912c993ee73550622db7c5b23c8d18a5ff861221e286f4",
+      "bytes": 1367
+    },
+    {
+      "path": "models/training/golden/golden_int8.py",
+      "sha256": "8bb3e970b752de004a3a7d9b969edaae5427c2d4c17abfce958db09d83553e9f",
+      "bytes": 4070
+    },
+    {
+      "path": "models/training/model/collect_dataset.py",
+      "sha256": "5e44a081c07fb0a639ba003918aa8742e0fd47213004925643be436be3de7c6f",
+      "bytes": 6111
+    },
+    {
+      "path": "models/training/model/metrics.py",
+      "sha256": "e215d54582ff656d608eefa5d0c624f8c0fb3c6cb54ec6b3780d511889271f27",
+      "bytes": 3378
+    },
+    {
+      "path": "models/training/model/model_pipeline.py",
+      "sha256": "573bf6572bf07f74d0944f383498d75e8728213d7803ec34f6f66edb4a76ca77",
+      "bytes": 24145
+    },
+    {
+      "path": "models/training/model/prepare_dataset.py",
+      "sha256": "096493472f1e0f00aba85b389f8b71441cb3269247c2ab71083d11bc1b060028",
+      "bytes": 6910
+    },
+    {
+      "path": "code/01_host/requirements.txt",
+      "sha256": "c55ec0db979107a9c4e9fb4f9b984efb12015459afb007e277ad3b2f4a694450",
+      "bytes": 104
+    },
+    {
+      "path": "code/01_host/run_gui.py",
+      "sha256": "be838e061fc783c07b442a20bde39ece5c9c425e08f30d0c4c4584a4b36c806f",
+      "bytes": 2401
+    },
+    {
+      "path": "code/01_host/run_gui.pyw",
+      "sha256": "294c4345400201f4aef45ef29e7ae250e3a8e9a67b4ae2136f611cfe25e31e99",
+      "bytes": 691
+    },
+    {
+      "path": "tests/host/test_dashboard_state.py",
+      "sha256": "a7e08b0ec525ef6af70314787d1d1ae23211a6f67f8998dffbf6d9fa237acf77",
+      "bytes": 4223
+    },
+    {
+      "path": "tests/host/test_dataset_collection.py",
+      "sha256": "cc978a77ecfae22f1e88b62a496770e1845cec050936d44919dd7b7b875696c6",
+      "bytes": 1243
+    },
+    {
+      "path": "tests/host/test_engineering_gui.py",
+      "sha256": "0119ef241fdaf1dd4695179fb35ba1fa548a2749bc510e91470a93b88bf7a458",
+      "bytes": 12230
+    },
+    {
+      "path": "tests/host/test_golden.py",
+      "sha256": "fa3696c72f1d373bc1658b56c0d01d1b360e8fa65b7fc2088ae5f663eecb2a62",
+      "bytes": 1021
+    },
+    {
+      "path": "tests/host/test_metrics.py",
+      "sha256": "6a5bdec7a2cd66e9b85954b354fdc0b129b9a3693b207a9e155de14dbb9b2aa2",
+      "bytes": 1766
+    },
+    {
+      "path": "tests/host/test_model_export.py",
+      "sha256": "522b8d0b60514da9f2bf3e11c60da8864e9fb0be1051ba1cc72b9673acda0a00",
+      "bytes": 2345
+    },
+    {
+      "path": "tests/host/test_protocol.py",
+      "sha256": "7da0b806f347bd459d62b68754f898e8621cdcaf489efaee1dee7cbb04ed5f6c",
+      "bytes": 8247
+    },
+    {
+      "path": "tests/host/test_storage.py",
+      "sha256": "d0742934b468d22262257b06663e628c601d48aef89e6f16fc0d5fbf2b1e91f7",
+      "bytes": 1546
+    },
+    {
+      "path": "tests/host/test_vision.py",
+      "sha256": "67aa2902726369882878510554833dc8bcec7e8b68d5a8952ed5f32429f6ff06",
+      "bytes": 2311
+    },
+    {
+      "path": "code/02_arm_ps/config/HARDWARE_BINDINGS.txt",
+      "sha256": "5571fb7db26e80ad5fdca913d887966a0588e77f86a9cf8de7c28dbd30569ee3",
+      "bytes": 1272
+    },
+    {
+      "path": "code/02_arm_ps/include/accelerator_runtime.h",
+      "sha256": "e7c2734224412cb2ef1a5f9f088d5096354badda7078dba166d0c6f2c0a6129a",
+      "bytes": 2746
+    },
+    {
+      "path": "code/02_arm_ps/include/app_config.h",
+      "sha256": "d09521ef05380b901372d3501f418c01fb28e6038075c88518c7aabe398fdcbd",
+      "bytes": 2768
+    },
+    {
+      "path": "code/02_arm_ps/include/network_protocol.h",
+      "sha256": "e70a102c00f6a5937d5f98f0dad7d28b59f01b138a87041cd0a8a2f93d0b5610",
+      "bytes": 3959
+    },
+    {
+      "path": "code/02_arm_ps/include/temporal.h",
+      "sha256": "283d77354e45ab09d524672cc8f362908833554595247c77db59d66d9ad78613",
+      "bytes": 2338
+    },
+    {
+      "path": "code/02_arm_ps/src/accelerator_runtime.c",
+      "sha256": "4097a3b18240cc183800945a75fdc778029637a6ed0871475c6360ff1b97adc5",
+      "bytes": 15355
+    },
+    {
+      "path": "code/02_arm_ps/src/main.c",
+      "sha256": "f9fb011b0a1400a0ca57d17bc880c5ef0f35e045750d1dc1802d17ff400e8677",
+      "bytes": 28289
+    },
+    {
+      "path": "code/02_arm_ps/src/network_protocol.c",
+      "sha256": "383875c7c0721a415048cc31428033336b5468df908b907d9a91d6ef122d2224",
+      "bytes": 12877
+    },
+    {
+      "path": "code/02_arm_ps/src/temporal.c",
+      "sha256": "d626834c1af3dc73acf912a8cebfb0c07c67f8579a387eaa7c64328663e4079d",
+      "bytes": 6677
+    },
+    {
+      "path": "tests/arm/Makefile",
+      "sha256": "68254cc40ae72bed59d1918579e6b0d0d237524808f3b7d31d2400c35c92d665",
+      "bytes": 915
+    },
+    {
+      "path": "tests/arm/stage2_server.c",
+      "sha256": "4dc1436d0a85ac848ece92482e3356c97580680bdbfb4ef79c5a9f6a9cfb6a9e",
+      "bytes": 3479
+    },
+    {
+      "path": "tests/arm/test_stage1_interop.py",
+      "sha256": "78d0dce3ed7fe113151ce4fa9880da687437c5dcda39ed2813c3bceacdb84bd0",
+      "bytes": 3951
+    },
+    {
+      "path": "tests/arm/test_stage2.c",
+      "sha256": "fba3255ac5899f0c6a6af3da2b280fd7cdda5e1dec1fa392d055ea6fd81cfa4a",
+      "bytes": 11073
+    },
+    {
+      "path": "fpga/source/hls/qnn_accel.cpp",
+      "sha256": "ca27ea25a273166c9b3a10bca025b9ffc68ad678bea88a2d5bc2cd93d63acff4",
+      "bytes": 5827
+    },
+    {
+      "path": "fpga/source/hls/qnn_accel.hpp",
+      "sha256": "7852bca52ecfc02895bb63cc24fb13650ba874845cfec5b7c3e7f950c6d7f761",
+      "bytes": 698
+    },
+    {
+      "path": "fpga/source/hls/qnn_accel_tb.cpp",
+      "sha256": "a3225d859e4bb937c0fcfe58a79dbdb39222e15f6f07a49ee92a171f9c9bd51b",
+      "bytes": 6774
+    },
+    {
+      "path": "fpga/source/hls/qnn_core.cpp",
+      "sha256": "dd65a4e4301ba7ba6ecdaa0ca96c26067c1e066c1214382605cda124904fddd1",
+      "bytes": 10786
+    },
+    {
+      "path": "fpga/source/hls/qnn_core.hpp",
+      "sha256": "6f81a99b877c858e80a8cbed4b4e9e826128f69db7bafd18629833f11f05c5e9",
+      "bytes": 2772
+    },
+    {
+      "path": "fpga/source/hls/run_cosim_p8.tcl",
+      "sha256": "89576742bbec503bad5a84d6d63ed39361b41769773cdfa733eac5f5faceea3d",
+      "bytes": 771
+    },
+    {
+      "path": "fpga/source/hls/run_fault_csim_p8.tcl",
+      "sha256": "adfe39b44405edd962155cd4e7510ff241128aa2323b9ce9f428f28b313720e8",
+      "bytes": 1130
+    },
+    {
+      "path": "fpga/source/hls/run_hls.tcl",
+      "sha256": "4e987975575fa9ea54e3592e4a49c69b7cc72bfcd2ada9a0a12b4ccb66bd593f",
+      "bytes": 1439
+    },
+    {
+      "path": "tests/fpga/dma_loopback_baremetal.c",
+      "sha256": "46a0159669abf18397ca6c1cdb34efc2bad4d51a7654f620786f09f3081ae228",
+      "bytes": 5767
+    },
+    {
+      "path": "tests/fpga/Makefile",
+      "sha256": "5bef17c70d56dd62a5a9c225261a88a53882f1b66471004a4ca641d77d1aecc6",
+      "bytes": 493
+    },
+    {
+      "path": "tests/fpga/test_core.cpp",
+      "sha256": "7a6a7fa0b733882cbbe07d2ce6bf1b66032e0bf8da8602524052d052a89b6816",
+      "bytes": 3459
+    },
+    {
+      "path": "tests/fpga/vectors/config_a.qcfg",
+      "sha256": "353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999",
+      "bytes": 24284
+    },
+    {
+      "path": "tests/fpga/vectors/config_b.qcfg",
+      "sha256": "0098911e3f7a9856bb050a6892e70d269653924abee4647fd0682153335afb02",
+      "bytes": 24284
+    },
+    {
+      "path": "tests/fpga/vectors/conv1_expected_a.bin",
+      "sha256": "4ef949b95fd33ec95e52ddeed95f3753e1288c093a1d88fea2209234f39dff76",
+      "bytes": 16384
+    },
+    {
+      "path": "tests/fpga/vectors/conv1_expected_b.bin",
+      "sha256": "d5ffbaf8f6251469a32656758e56ce67ac06af44b14e16553d12ae4e195da350",
+      "bytes": 16384
+    },
+    {
+      "path": "tests/fpga/vectors/expected_a.bin",
+      "sha256": "56f88dc506a3b3119e0494d85789c9fea965c9f106a86641fe7d8b252e0f6c6e",
+      "bytes": 12
+    },
+    {
+      "path": "tests/fpga/vectors/expected_b.bin",
+      "sha256": "cfbd1ddda34cd712bb6554074ce99111bb52595417a540d75e4063081e1288a3",
+      "bytes": 12
+    },
+    {
+      "path": "tests/fpga/vectors/input.bin",
+      "sha256": "e2fe7ab7e06a49f5f093c182023610b08ac55525e9ae444a4b497db1ec6784af",
+      "bytes": 12288
+    },
+    {
+      "path": "tests/fpga/vectors/model_a/model_manifest.json",
+      "sha256": "cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869",
+      "bytes": 3411
+    },
+    {
+      "path": "tests/fpga/vectors/model_a/weights.bin",
+      "sha256": "5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6",
+      "bytes": 24124
+    },
+    {
+      "path": "tests/fpga/vectors/model_b/model_manifest.json",
+      "sha256": "1b7543b97405859f69e0e27911ebe2c7ac130c6cce512d38a9c9026578c64e66",
+      "bytes": 3412
+    },
+    {
+      "path": "tests/fpga/vectors/model_b/weights.bin",
+      "sha256": "68c593892cbab8484fae9d6e3277fe5e1206df2ef7c888480e19c002c347cbe8",
+      "bytes": 24124
+    },
+    {
+      "path": "fpga/source/tools/generate_test_vectors.py",
+      "sha256": "4b9d65d319fa0602eef5d0348e8f9f37ebe9d5c0e0f0c70afafa9ba4e89d8355",
+      "bytes": 2610
+    },
+    {
+      "path": "fpga/source/tools/pack_model.py",
+      "sha256": "7a3fcb083885be8400e482e9dae0ccd3b2369b8e8419020d0382263f07d3cbf3",
+      "bytes": 3877
+    },
+    {
+      "path": "fpga/source/vivado/build_dma_loopback.tcl",
+      "sha256": "bd1ff45f8a5f54567929d900a229f290c6a6d13e6d0798796b907cdad1d6f08e",
+      "bytes": 1677
+    },
+    {
+      "path": "fpga/source/vivado/build_system.tcl",
+      "sha256": "ba60d6541d5378120c921eaf317ec67666ab359424ec372b048479f19916d449",
+      "bytes": 1837
+    },
+    {
+      "path": "fpga/source/vivado/common.tcl",
+      "sha256": "a61e371e6527a325ab1a28e097016398232ab5f34135c80118ee4402b181256e",
+      "bytes": 6502
+    },
+    {
+      "path": "fpga/source/vivado/prepare_alinx_ps7_preset.py",
+      "sha256": "1d7193efc84b151127dae1eb2cbf1c3ff3f6a6a424b380dc378d3eca18ad8e9c",
+      "bytes": 2114
+    },
+    {
+      "path": "code/04_system/config/artifact_hashes.json",
+      "sha256": "4628f582974ca4a022418907fc292b7242d98dd12fc0cac5680f51bb0c488343",
+      "bytes": 455
+    },
+    {
+      "path": "code/04_system/config/config_v1.qcfg",
+      "sha256": "353abb94c5ce61def3e3258a8a60877a97a363b2f5f7ac3510ab83cba4eaf999",
+      "bytes": 24284
+    },
+    {
+      "path": "code/04_system/config/config_v2_test.qcfg",
+      "sha256": "0098911e3f7a9856bb050a6892e70d269653924abee4647fd0682153335afb02",
+      "bytes": 24284
+    },
+    {
+      "path": "code/04_system/config/model_manifest.json",
+      "sha256": "cde613cbef8fa7789e31e9f0948a83be35730197c81b0d8d97e4988eda1ad869",
+      "bytes": 3411
+    },
+    {
+      "path": "code/04_system/config/release_config.json",
+      "sha256": "23ae3144a15446acda1340992f6794502cb3f7cbb5883bc3e524e25b27d869e5",
+      "bytes": 1747
+    },
+    {
+      "path": "code/04_system/config/weights.bin",
+      "sha256": "5c7e76f4a393fcc2f937b579834a8d712974edb60528d54d37ed6e48aed103e6",
+      "bytes": 24124
+    },
+    {
+      "path": "code/04_system/final/build_arm_vitis_2023_1.tcl",
+      "sha256": "18b19e634d18cc08e0fb3c0c7dd222d5f18d3fbc842e1ad9b954eca02659bbb9",
+      "bytes": 1179
+    },
+    {
+      "path": "code/04_system/final/collect_hardware_evidence.py",
+      "sha256": "f41d5de9a23b31c4c429145ee7c4a0f1bfaa416345a32e865f0122ea220d9337",
+      "bytes": 3507
+    },
+    {
+      "path": "code/04_system/final/finalize_reports.py",
+      "sha256": "f58cea5e80d51d1143a304c44981d6effdffd1c173a8dfe956c63a6709d7beb0",
+      "bytes": 7640
+    },
+    {
+      "path": "code/04_system/final/record_power_measurement.py",
+      "sha256": "a3fcbb9f3f80c29bfae5d143295dbde67906828d51966a23217b993864e5e747",
+      "bytes": 2038
+    },
+    {
+      "path": "code/04_system/final/run_dma_loopback_jtag.tcl",
+      "sha256": "284d9cb3512353bffa2840fcb819900fa82387ce4a68a3b4df41ac2cbbc19d93",
+      "bytes": 1518
+    },
+    {
+      "path": "code/04_system/final/run_final_system_jtag.tcl",
+      "sha256": "af4330c2236346b5bcadb094e4de760058b7363eb9b6bdacd7cedc64d16e9dff",
+      "bytes": 848
+    },
+    {
+      "path": "tests/system/benchmark_board.py",
+      "sha256": "303fa5995e10a4f9d1471e0725b1ab2f510b7fb9ca73196d72dc59e63797cadf",
+      "bytes": 12354
+    },
+    {
+      "path": "tests/system/fault_injection.py",
+      "sha256": "fc75dbad6a14179f2333e2b09b1699c496cd6c3ef20d38e587ede17e21957e04",
+      "bytes": 4622
+    },
+    {
+      "path": "tests/system/performance_stub.py",
+      "sha256": "fa9e44d9f32f18fd890e8e6887eb9c2f0a5f3ab78c00912feffc53f8cf29e9d1",
+      "bytes": 6373
+    },
+    {
+      "path": "tests/system/run_release.py",
+      "sha256": "bd13b5c88eefe6b409e294ea47b0747c2fc7e6b5a7eae3664e1c57f4c346b41e",
+      "bytes": 3563
+    },
+    {
+      "path": "tests/system/soak_stub.py",
+      "sha256": "bd42c86ccdc89f59b2590808e3dd398a510d18f5e67ea11a80d0771ad73f0866",
+      "bytes": 3433
+    },
+    {
+      "path": "tests/system/test_contracts.py",
+      "sha256": "ce02972af7d3bd5687932d685dc7229ccfba1f3c2f548befe6f8c9894071ad53",
+      "bytes": 6818
+    },
+    {
+      "path": "tests/system/test_reporting.py",
+      "sha256": "aa2026fe84c4cf917aa579fcbc15386a0a0e3ff6e4b375e7753ee94bd23c5da2",
+      "bytes": 971
+    },
+    {
+      "path": "tests/system/test_traceability.py",
+      "sha256": "b63970c6c7a615ee5197bc3720881d4ca9c9d8c34a8ca8a9787714429ed6fb68",
+      "bytes": 2519
+    },
+    {
+      "path": "design/architecture/final_architecture.txt",
+      "sha256": "17ba424a3b09bd5952532f93aef7f2166b54a449ada882529672329d4e9a57e0",
+      "bytes": 1674
+    },
+    {
+      "path": "design/architecture/paper_gap_plan.md",
+      "sha256": "3c76f73f2bd9519265db3d6031003ba8efd9fafa5dec483cb934fa4b046152b8",
+      "bytes": 3471
+    },
+    {
+      "path": "design/architecture/paper_implementation_map.txt",
+      "sha256": "73bdbaa2323e0645a8ecfe5bc06fab55596db5b67059fd8ae0e6b5b4da82f728",
+      "bytes": 10681
+    },
+    {
+      "path": "design/architecture/system_architecture_summary.txt",
+      "sha256": "4e84f085708f7f235f26093b28abf1b93404526b6937cefbcf664c873a845240",
+      "bytes": 832
+    },
+    {
+      "path": "design/constraints/pl_clock.txt",
+      "sha256": "c32304e7bafe3afdba3cf069fe975c9a757d1ddefa9469893b6d310899a1060c",
+      "bytes": 272
+    },
+    {
+      "path": "design/reports/final_board_implementation_audit.txt",
+      "sha256": "b45b21a020799ad9b1c3a65efa44b059395fe484ef92a90140c78cfb8caaa612",
+      "bytes": 3885
+    },
+    {
+      "path": "design/reports/final_software_model_readiness.txt",
+      "sha256": "15658f2709547f0cf7a0c4e423c979d238088018ba7fb7aea21f2bb8c5984330",
+      "bytes": 9859
+    },
+    {
+      "path": "design/reports/hardware_freeze_2026-09-28.txt",
+      "sha256": "a15f6187f3942d077897a2d642f8fad4d0c88341a232a1174c8ee97fa736b3bd",
+      "bytes": 48489
+    },
+    {
+      "path": "design/reports/project_audit_2026-10-12.md",
+      "sha256": "3f00a39463073d54209f94bea446e9036116217fa6f75066bffa71ee2302453c",
+      "bytes": 24995
+    },
+    {
+      "path": "design/reports/related_work_comparison_2026-09-28.txt",
+      "sha256": "e129c2b3dae6c34260690971572100242e1c67170bc4b2004537e7fa0bf6a970",
+      "bytes": 35966
+    },
+    {
+      "path": "design/reports/software_model_readiness_2026-09-28.txt",
+      "sha256": "2186d4e1eb5d5b0a91a77c69d6ff5463f5c559791ce3240cfd719b82f3de1036",
+      "bytes": 12114
+    },
+    {
+      "path": "docs/guides/board_bringup.txt",
+      "sha256": "cd17284f6995eb895f1081c09a9f72b2f0d8fc2be1081ed72ed786125f857c51",
+      "bytes": 5291
+    },
+    {
+      "path": "docs/guides/defense_study.txt",
+      "sha256": "b131edb7d9bf9821e6f38529b39a2d5c8206cbad8ba361f682a56a3e6fca9b9e",
+      "bytes": 13059
+    },
+    {
+      "path": "docs/guides/demo_checklist.txt",
+      "sha256": "b21b16aa3a5daa7ab42cbdd1a207e30340aae92fe0342f7855c34a5309c24383",
+      "bytes": 1096
+    },
+    {
+      "path": "docs/guides/final_run_instructions.txt",
+      "sha256": "910e78c05660d56536176e2b2e35271404006f6e4902731a1f24987c99cc59f3",
+      "bytes": 4606
+    },
+    {
+      "path": "docs/guides/limitations.txt",
+      "sha256": "646ca254d1a64df068342f209f5c4cff714ddb58701d5db907be71d389249013",
+      "bytes": 807
+    },
+    {
+      "path": "docs/guides/project_master_walkthrough.txt",
+      "sha256": "a3e9e510d3cd6b7c9a84a00f0aed18e51d910e1487dad1ecd98e29c807cdeeac",
+      "bytes": 60271
+    },
+    {
+      "path": "docs/guides/project_preparation_plan.txt",
+      "sha256": "2dd2d352a1f26d58e8dd808b41dd15dacdacde8957a0db32e34853d2808af416",
+      "bytes": 19405
+    },
+    {
+      "path": "docs/migration/from_v1_4.md",
+      "sha256": "70b09d435026200a27d2e3def17f57d1e47f76e354cd658f7d4e3606469ee4a6",
+      "bytes": 3300
+    },
+    {
+      "path": "docs/prompts/01_host.txt",
+      "sha256": "2808f89cb821a7ed7b38eba59284403b9f6f2dd82a54836cfb9d3f72fc2f2d1b",
+      "bytes": 5342
+    },
+    {
+      "path": "docs/prompts/02_arm_ps.txt",
+      "sha256": "2e67b2a44efa1b1338ff0fcb9c802b809e3caa1afe09d7cea79be62fb775be97",
+      "bytes": 5515
+    },
+    {
+      "path": "docs/prompts/03_fpga_pl.txt",
+      "sha256": "a9c99bed6b4ac11f1fdeb6d954a58bfdb311bbe7bb91e4569b9a77c38577c469",
+      "bytes": 5849
+    },
+    {
+      "path": "docs/prompts/04_system.txt",
+      "sha256": "8b5a8263d7022a3ab7a6ee92d78341128b1c412b05ece7ae8385016869ae9443",
+      "bytes": 6378
+    },
+    {
+      "path": "README.md",
+      "sha256": "a364bc051e2b020f8576a61d9bce9a850c80fa05891c7f1f89b3c64451f52a13",
+      "bytes": 7752
+    },
+    {
+      "path": "tools/build_data_provider_dll.bat",
+      "sha256": "c88037aa172e0dfb1537a90dec08836c07a6e6deee58bebf031c48f8015fdc15",
+      "bytes": 4066
+    }
+  ],
+  "archive_sha256": "0705962ef07165089ff0f69ea1847ce4b30aece778266ac96931d9bada77a156",
+  "verified": true
 }

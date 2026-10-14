@@ -18,6 +18,6 @@ run -all
 NO_INPUT: watchdog observes stalled core
 SHORT_INPUT: watchdog observes stalled core
 RTL_STREAM_WATCHDOG_PASS: starvation requires external reset; fresh loopback succeeds
-$finish called at time : 31645 ns : File "D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/tests/rtl_stream_watchdog.sv" Line 71
+$finish called at time : 31645 ns : File "D:/Zynq_QNN_Build_4Stage/tests/fpga/rtl_stream_watchdog.sv" Line 71
 exit
 INFO: [Common 17-206] Exiting xsim at Tue Oct 13 10:19:03 2026...

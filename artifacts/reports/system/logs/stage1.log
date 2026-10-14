@@ -1,11 +1,11 @@
-wrote C:\Users\poimu\AppData\Local\Temp\tmpvtpl953p\export\config.qcfg (24284 bytes, config_version=3)
-wrote C:\Users\poimu\AppData\Local\Temp\tmp4br6ybql\expected.qcfg (24284 bytes, config_version=3)
-wrote C:\Users\poimu\AppData\Local\Temp\tmpz1_a4kon\expected.qcfg (24284 bytes, config_version=3)
-wrote C:\Users\poimu\AppData\Local\Temp\tmpfrp5etln\expected.qcfg (24284 bytes, config_version=3)
-wrote C:\Users\poimu\AppData\Local\Temp\tmp8ol0dze6\export\config.qcfg (24284 bytes, config_version=3)
-wrote C:\Users\poimu\AppData\Local\Temp\tmp7nddswkv\expected.qcfg (24284 bytes, config_version=3)
-wrote C:\Users\poimu\AppData\Local\Temp\tmpihtqrzxw\expected.qcfg (24284 bytes, config_version=1)
-wrote C:\Users\poimu\AppData\Local\Temp\tmprn11wc0o\expected.qcfg (24284 bytes, config_version=1)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpp0jfrsyy\export\config.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpyddeh3jy\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmp84gf2hv5\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpygzlsh5z\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpf08qfmtv\export\config.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpuevzoi4k\expected.qcfg (24284 bytes, config_version=3)
+wrote C:\Users\poimu\AppData\Local\Temp\tmpzbb1q4mc\expected.qcfg (24284 bytes, config_version=1)
+wrote C:\Users\poimu\AppData\Local\Temp\tmp4qjlzny9\expected.qcfg (24284 bytes, config_version=1)
 test_invalid_never_keeps_valid_result (test_dashboard_state.DashboardStateTests.test_invalid_never_keeps_valid_result) ... ok
 test_runtime_rejects_old_or_wrong_session_results (test_dashboard_state.DashboardStateTests.test_runtime_rejects_old_or_wrong_session_results) ... ok
 test_start_is_sent_only_after_config_is_accepted (test_dashboard_state.DashboardStateTests.test_start_is_sent_only_after_config_is_accepted) ... ok
@@ -118,8 +118,8 @@ test_rejects_oversized_outbound_binary (test_protocol.ProtocolTests.test_rejects
 test_visual_metadata_roundtrip (test_protocol.ProtocolTests.test_visual_metadata_roundtrip) ... ok
 test_creates_missing_parent_directory (test_storage.StorageTests.test_creates_missing_parent_directory) ... ok
 test_session_sample_event_flow (test_storage.StorageTests.test_session_sample_event_flow) ... ok
-test_blank_frame_is_cleanly_rejected (test_vision.VisionTests.test_blank_frame_is_cleanly_rejected) ... 2026-10-13 20:45:59.245283: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-2026-10-13 20:46:03.635448: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+test_blank_frame_is_cleanly_rejected (test_vision.VisionTests.test_blank_frame_is_cleanly_rejected) ... 2026-10-14 09:37:55.706373: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-10-14 09:37:57.335299: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 ok
 test_camera_backend_exception_is_contained (test_vision.VisionTests.test_camera_backend_exception_is_contained) ... ok
@@ -129,6 +129,6 @@ test_quality_gate_rejects_blank_and_accepts_textured_roi (test_vision.VisionTest
 test_unavailable_camera_reports_error (test_vision.VisionTests.test_unavailable_camera_reports_error) ... ok
 
 ----------------------------------------------------------------------
-Ran 88 tests in 32.231s
+Ran 88 tests in 15.191s
 
 OK

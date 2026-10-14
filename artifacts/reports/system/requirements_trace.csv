@@ -4,7 +4,7 @@ REQ-TRACE,session/frame/job/config/timestamp traceability,PASS,logs/traceability
 REQ-NUM,Required Golden integer mismatch count = 0,PASS,logs/stage3_test.log
 REQ-TWO-CFG,Two weight/config sets without resynthesis,PASS,logs/stage3_test.log
 REQ-HLS,HLS component C-sim incl. TLAST fault,BLOCKED,fault_injection_results.csv
-REQ-XSA,Final bitstream/XSA generated,PASS,artifacts/fpga/generated/system_p8_idx32
+REQ-XSA,Final bitstream/XSA generated,PASS,fpga/builds/system_p8_idx32
 REQ-ARM-ELF,Production REAL ARM executable matches current source/XSA,PASS,artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/build_manifest.json
 REQ-TIMING,100 MHz post-route WNS >= 0,PASS,reports/timing_summary.txt
 REQ-RESOURCE,LUT/FF/BRAM/DSP within budgets,PASS,reports/resource_utilization.txt

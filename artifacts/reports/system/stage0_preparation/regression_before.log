@@ -1,142 +1,142 @@
-
-== stage1 ==
-tricsTests.test_too_few_subjects_fails_loudly) ... ok
-test_export_accepts_calibrated_scales (test_model_export.ModelExportTests.test_export_accepts_calibrated_scales) ... ok
-test_export_manifest_and_weights (test_model_export.ModelExportTests.test_export_manifest_and_weights) ... ok
-test_export_rejects_output_scale_incompatible_with_arm (test_model_export.ModelExportTests.test_export_rejects_output_scale_incompatible_with_arm) ... ok
-test_control_priority_and_latest_frame_wins (test_protocol.ProtocolTests.test_control_priority_and_latest_frame_wins) ... ok
-test_disconnect_discards_session_credit_and_stale_queues (test_protocol.ProtocolTests.test_disconnect_discards_session_credit_and_stale_queues) ... ok
-test_header_is_64_bytes (test_protocol.ProtocolTests.test_header_is_64_bytes) ... ok
-test_mock_board_handshake_and_frame (test_protocol.ProtocolTests.test_mock_board_handshake_and_frame) ... ok
-test_parser_partial_and_multiple (test_protocol.ProtocolTests.test_parser_partial_and_multiple) ... ok
-test_rejects_bad_crc_and_length (test_protocol.ProtocolTests.test_rejects_bad_crc_and_length) ... ok
-test_rejects_oversized_outbound_binary (test_protocol.ProtocolTests.test_rejects_oversized_outbound_binary) ... ok
-test_visual_metadata_roundtrip (test_protocol.ProtocolTests.test_visual_metadata_roundtrip) ... ok
-test_creates_missing_parent_directory (test_storage.StorageTests.test_creates_missing_parent_directory) ... ok
-test_session_sample_event_flow (test_storage.StorageTests.test_session_sample_event_flow) ... ok
-test_blank_frame_is_cleanly_rejected (test_vision.VisionTests.test_blank_frame_is_cleanly_rejected) ... 2026-10-12 19:19:18.562862: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-2026-10-12 19:19:20.238562: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
-ok
-test_camera_backend_exception_is_contained (test_vision.VisionTests.test_camera_backend_exception_is_contained) ... ok
-test_camera_sources_support_index_path_and_stream (test_vision.VisionTests.test_camera_sources_support_index_path_and_stream) ... ok
-test_dashboard_has_disconnected_state (test_vision.VisionTests.test_dashboard_has_disconnected_state) ... ok
-test_quality_gate_rejects_blank_and_accepts_textured_roi (test_vision.VisionTests.test_quality_gate_rejects_blank_and_accepts_textured_roi) ... ok
-test_unavailable_camera_reports_error (test_vision.VisionTests.test_unavailable_camera_reports_error) ... ok
-
-----------------------------------------------------------------------
-Ran 46 tests in 9.716s
-
-OK
-[stage1] rc=0 14.47s
-
-== stage2_build ==
-
-[stage2_build] rc=0 1.14s
-
-== stage2_test ==
-Stage 2 host tests: PASS
-[stage2_test] rc=0 0.02s
-
-== stage2_server_build ==
-
-[stage2_server_build] rc=0 1.93s
-
-== stage2_interop ==
-Stage1 HostClient <-> Stage2 C TCP: PASS
-[stage2_interop] rc=0 0.38s
-
-== stage3_build ==
-
-[stage3_build] rc=0 0.56s
-
-== stage3_test ==
-config a: PASS, work_cycles=700672, logits=[0,4,-1]
-config b: PASS, work_cycles=700672, logits=[-4,-1,3]
-Stage 3 portable numeric core: PASS
-[stage3_test] rc=0 0.04s
-
-== contracts ==
-test_dma_and_cache_contract (__main__.ContractTests.test_dma_and_cache_contract) ... ok
-test_hls_interface_and_application_agnostic_pl (__main__.ContractTests.test_hls_interface_and_application_agnostic_pl) ... ok
-test_manifest_weight_hash (__main__.ContractTests.test_manifest_weight_hash) ... ok
-test_model_shape_numeric_contract (__main__.ContractTests.test_model_shape_numeric_contract) ... ok
-test_payload_and_visual_contract (__main__.ContractTests.test_payload_and_visual_contract) ... ok
-test_protocol_header_and_enum_match (__main__.ContractTests.test_protocol_header_and_enum_match) ... ok
-test_qcfg_v1_crc_and_size (__main__.ContractTests.test_qcfg_v1_crc_and_size) ... ok
-test_traceability_fields_exist (__main__.ContractTests.test_traceability_fields_exist) ... ok
-
-----------------------------------------------------------------------
-Ran 8 tests in 0.005s
-
-OK
-[contracts] rc=0 0.15s
-
-== traceability ==
-test_host_adopts_arm_session_and_clears_on_stop (__main__.TraceabilityTests.test_host_adopts_arm_session_and_clears_on_stop) ... ok
-test_invalid_never_remains_valid_in_dashboard (__main__.TraceabilityTests.test_invalid_never_remains_valid_in_dashboard) ... ok
-test_storage_keys_by_official_session_and_frame (__main__.TraceabilityTests.test_storage_keys_by_official_session_and_frame) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.154s
-
-OK
-[traceability] rc=0 0.46s
-
-== reporting ==
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-OK
-[reporting] rc=0 0.13s
-
-== faults ==
-camera unavailable | PASS | camera unavailable
-malformed visual payload | PASS | Host visual structural validation
-invalid magic | PASS | Host parser rejects bad magic
-invalid version | PASS | Host parser rejects non-1.0 protocol
-invalid length | PASS | Host parser enforces 32768 max payload
-payload CRC | PASS | Host parser rejects CRC mismatch
-invalid result display | PASS | Dashboard clears valid fields on ERROR
-storage failure | PASS | SQLite initialization failure detected
-queue full | PASS | Stage2 test_queue_full
-DMA timeout | PASS | Stage2 accelerator timeout path
-result/job mismatch | PASS | Stage2 unknown completion injection
-stop during in-flight job | PASS | Stage2 stop/drain regression
-TCP disconnect/reconnect | PASS | Stage2 connection state regression
-invalid accelerator config | PASS | Stage3 CRC/atomic config replacement regression
-incorrect TLAST | BLOCKED | Fault test is implemented in qnn_accel_tb.cpp; Vitis HLS unavailable in this environment
-[faults] rc=0 0.43s
-
-== performance_stub ==
-synthetic stub performance: {'frames': 120, 'valid': 120, 'throughput': 363.10875561076386, 'p50_ms': 2.9489999869838357, 'p95_ms': 3.7492000265046954, 'max_ms': 4.722499987110496, 'stop_ms': 3.0571999959647655, 'mean_ms': 2.753132497309707}
-[performance_stub] rc=0 2.52s
-
-== soak_smoke ==
-{
-  "status": "PASS_SMOKE",
-  "scope": "synthetic_stage2_stub_tcp",
-  "required_seconds": 3600,
-  "requested_seconds": 5.0,
-  "measured_seconds": 5.056947899982333,
-  "frames": 1754,
-  "valid": 1754,
-  "correlation_mismatch": 0,
-  "errors": [],
-  "physical_board_status": "BLOCKED"
-}
-[soak_smoke] rc=0 7.19s
-
-== hardware_evidence ==
-XSA: PRESENT D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\zqnn_system.xsa
-BIT: PRESENT D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\zqnn_system_wrapper.bit
-STATUS: PASS
-STATUS: PASS
-[hardware_evidence] rc=0 0.07s
-
-== finalize ==
-acceptance=BLOCKED; blocked=10; fail=0
-[finalize] rc=0 0.10s
-
-RELEASE REGRESSION: SOFTWARE/STUB PASS; PHYSICAL HARDWARE ITEMS MAY REMAIN BLOCKED
+
+== stage1 ==
+tricsTests.test_too_few_subjects_fails_loudly) ... ok
+test_export_accepts_calibrated_scales (test_model_export.ModelExportTests.test_export_accepts_calibrated_scales) ... ok
+test_export_manifest_and_weights (test_model_export.ModelExportTests.test_export_manifest_and_weights) ... ok
+test_export_rejects_output_scale_incompatible_with_arm (test_model_export.ModelExportTests.test_export_rejects_output_scale_incompatible_with_arm) ... ok
+test_control_priority_and_latest_frame_wins (test_protocol.ProtocolTests.test_control_priority_and_latest_frame_wins) ... ok
+test_disconnect_discards_session_credit_and_stale_queues (test_protocol.ProtocolTests.test_disconnect_discards_session_credit_and_stale_queues) ... ok
+test_header_is_64_bytes (test_protocol.ProtocolTests.test_header_is_64_bytes) ... ok
+test_mock_board_handshake_and_frame (test_protocol.ProtocolTests.test_mock_board_handshake_and_frame) ... ok
+test_parser_partial_and_multiple (test_protocol.ProtocolTests.test_parser_partial_and_multiple) ... ok
+test_rejects_bad_crc_and_length (test_protocol.ProtocolTests.test_rejects_bad_crc_and_length) ... ok
+test_rejects_oversized_outbound_binary (test_protocol.ProtocolTests.test_rejects_oversized_outbound_binary) ... ok
+test_visual_metadata_roundtrip (test_protocol.ProtocolTests.test_visual_metadata_roundtrip) ... ok
+test_creates_missing_parent_directory (test_storage.StorageTests.test_creates_missing_parent_directory) ... ok
+test_session_sample_event_flow (test_storage.StorageTests.test_session_sample_event_flow) ... ok
+test_blank_frame_is_cleanly_rejected (test_vision.VisionTests.test_blank_frame_is_cleanly_rejected) ... 2026-10-12 19:19:18.562862: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-10-12 19:19:20.238562: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ok
+test_camera_backend_exception_is_contained (test_vision.VisionTests.test_camera_backend_exception_is_contained) ... ok
+test_camera_sources_support_index_path_and_stream (test_vision.VisionTests.test_camera_sources_support_index_path_and_stream) ... ok
+test_dashboard_has_disconnected_state (test_vision.VisionTests.test_dashboard_has_disconnected_state) ... ok
+test_quality_gate_rejects_blank_and_accepts_textured_roi (test_vision.VisionTests.test_quality_gate_rejects_blank_and_accepts_textured_roi) ... ok
+test_unavailable_camera_reports_error (test_vision.VisionTests.test_unavailable_camera_reports_error) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 9.716s
+
+OK
+[stage1] rc=0 14.47s
+
+== stage2_build ==
+
+[stage2_build] rc=0 1.14s
+
+== stage2_test ==
+Stage 2 host tests: PASS
+[stage2_test] rc=0 0.02s
+
+== stage2_server_build ==
+
+[stage2_server_build] rc=0 1.93s
+
+== stage2_interop ==
+Stage1 HostClient <-> Stage2 C TCP: PASS
+[stage2_interop] rc=0 0.38s
+
+== stage3_build ==
+
+[stage3_build] rc=0 0.56s
+
+== stage3_test ==
+config a: PASS, work_cycles=700672, logits=[0,4,-1]
+config b: PASS, work_cycles=700672, logits=[-4,-1,3]
+Stage 3 portable numeric core: PASS
+[stage3_test] rc=0 0.04s
+
+== contracts ==
+test_dma_and_cache_contract (__main__.ContractTests.test_dma_and_cache_contract) ... ok
+test_hls_interface_and_application_agnostic_pl (__main__.ContractTests.test_hls_interface_and_application_agnostic_pl) ... ok
+test_manifest_weight_hash (__main__.ContractTests.test_manifest_weight_hash) ... ok
+test_model_shape_numeric_contract (__main__.ContractTests.test_model_shape_numeric_contract) ... ok
+test_payload_and_visual_contract (__main__.ContractTests.test_payload_and_visual_contract) ... ok
+test_protocol_header_and_enum_match (__main__.ContractTests.test_protocol_header_and_enum_match) ... ok
+test_qcfg_v1_crc_and_size (__main__.ContractTests.test_qcfg_v1_crc_and_size) ... ok
+test_traceability_fields_exist (__main__.ContractTests.test_traceability_fields_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+OK
+[contracts] rc=0 0.15s
+
+== traceability ==
+test_host_adopts_arm_session_and_clears_on_stop (__main__.TraceabilityTests.test_host_adopts_arm_session_and_clears_on_stop) ... ok
+test_invalid_never_remains_valid_in_dashboard (__main__.TraceabilityTests.test_invalid_never_remains_valid_in_dashboard) ... ok
+test_storage_keys_by_official_session_and_frame (__main__.TraceabilityTests.test_storage_keys_by_official_session_and_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.154s
+
+OK
+[traceability] rc=0 0.46s
+
+== reporting ==
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+[reporting] rc=0 0.13s
+
+== faults ==
+camera unavailable | PASS | camera unavailable
+malformed visual payload | PASS | Host visual structural validation
+invalid magic | PASS | Host parser rejects bad magic
+invalid version | PASS | Host parser rejects non-1.0 protocol
+invalid length | PASS | Host parser enforces 32768 max payload
+payload CRC | PASS | Host parser rejects CRC mismatch
+invalid result display | PASS | Dashboard clears valid fields on ERROR
+storage failure | PASS | SQLite initialization failure detected
+queue full | PASS | Stage2 test_queue_full
+DMA timeout | PASS | Stage2 accelerator timeout path
+result/job mismatch | PASS | Stage2 unknown completion injection
+stop during in-flight job | PASS | Stage2 stop/drain regression
+TCP disconnect/reconnect | PASS | Stage2 connection state regression
+invalid accelerator config | PASS | Stage3 CRC/atomic config replacement regression
+incorrect TLAST | BLOCKED | Fault test is implemented in qnn_accel_tb.cpp; Vitis HLS unavailable in this environment
+[faults] rc=0 0.43s
+
+== performance_stub ==
+synthetic stub performance: {'frames': 120, 'valid': 120, 'throughput': 363.10875561076386, 'p50_ms': 2.9489999869838357, 'p95_ms': 3.7492000265046954, 'max_ms': 4.722499987110496, 'stop_ms': 3.0571999959647655, 'mean_ms': 2.753132497309707}
+[performance_stub] rc=0 2.52s
+
+== soak_smoke ==
+{
+  "status": "PASS_SMOKE",
+  "scope": "synthetic_stage2_stub_tcp",
+  "required_seconds": 3600,
+  "requested_seconds": 5.0,
+  "measured_seconds": 5.056947899982333,
+  "frames": 1754,
+  "valid": 1754,
+  "correlation_mismatch": 0,
+  "errors": [],
+  "physical_board_status": "BLOCKED"
+}
+[soak_smoke] rc=0 7.19s
+
+== hardware_evidence ==
+XSA: PRESENT D:\Zynq_QNN_Build_4Stage\fpga\builds\system_p8_idx32\zqnn_system.xsa
+BIT: PRESENT D:\Zynq_QNN_Build_4Stage\fpga\builds\system_p8_idx32\zqnn_system_wrapper.bit
+STATUS: PASS
+STATUS: PASS
+[hardware_evidence] rc=0 0.07s
+
+== finalize ==
+acceptance=BLOCKED; blocked=10; fail=0
+[finalize] rc=0 0.10s
+
+RELEASE REGRESSION: SOFTWARE/STUB PASS; PHYSICAL HARDWARE ITEMS MAY REMAIN BLOCKED

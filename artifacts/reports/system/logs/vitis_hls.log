@@ -1,49 +1,49 @@
-ECHO is off.
-ECHO is off.
-
-****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
-  **** SW Build 4023990 on Oct 11 2023
-  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
-  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
-    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
-
-source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
-INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
-INFO: [HLS 200-10] For user 'poimu' on host 'desktop-op2cloh' (Windows NT_amd64 version 6.2) on Tue Oct 13 09:21:00 +0330 2026
-INFO: [HLS 200-10] In directory 'D:/Zynq_QNN_Build_4Stage/artifacts/reports/system/logs'
-INFO: [HLS 200-2053] The vitis_hls executable is being deprecated. Consider using vitis-run --mode hls --tcl
-Sourcing Tcl script 'D:\Zynq_QNN_Build_4Stage\code\03_fpga_pl\hls\run_fault_csim_p8.tcl'
-INFO: [HLS 200-1510] Running: open_project -reset D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/hls_project_p8_fault_csim 
-INFO: [HLS 200-10] Opening and resetting project 'D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/hls_project_p8_fault_csim'.
-INFO: [HLS 200-1510] Running: set_top qnn_accel 
-INFO: [HLS 200-1510] Running: add_files D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/hls/qnn_core.cpp -cflags -std=c++14 -DQNN_PAR_MAC=8 
-INFO: [HLS 200-10] Adding design file 'D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/hls/qnn_core.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/hls/qnn_accel.cpp -cflags -std=c++14 -DQNN_PAR_MAC=8 
-INFO: [HLS 200-10] Adding design file 'D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/hls/qnn_accel.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files -tb D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/hls/qnn_accel_tb.cpp -cflags -std=c++14 -DQNN_PAR_MAC=8 
-INFO: [HLS 200-10] Adding test bench file 'D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/hls/qnn_accel_tb.cpp' to the project
-INFO: [HLS 200-1510] Running: open_solution -reset solution1 -flow_target vivado 
-INFO: [HLS 200-10] Creating and opening solution 'D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/hls_project_p8_fault_csim/solution1'.
-INFO: [HLS 200-10] Cleaning up the solution database.
-INFO: [HLS 200-1505] Using flow_target 'vivado'
-Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
-INFO: [HLS 200-1510] Running: set_part xc7z020clg400-2 
-INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-2'
-INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
-INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
-INFO: [HLS 200-1510] Running: set_clock_uncertainty 1.0 
-INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 1ns.
-========================================
-P8 FAULT / ILLEGAL-SEQUENCE CSIM START
-========================================
-INFO: [HLS 200-1510] Running: csim_design -argv D:/Zynq_QNN_Build_4Stage/code/03_fpga_pl/tests/vectors 
-INFO: [SIM 211-2] *************** CSIM start ***************
-INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
-INFO: [HLS 200-2036] Building debug C Simulation binaries
-   Compiling ../../../../../../../code/03_fpga_pl/hls/qnn_accel_tb.cpp in debug mode
-   Compiling ../../../../../../../code/03_fpga_pl/hls/qnn_accel.cpp in debug mode
-   Compiling ../../../../../../../code/03_fpga_pl/hls/qnn_core.cpp in debug mode
+ECHO is off.
+ECHO is off.
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'poimu' on host 'desktop-op2cloh' (Windows NT_amd64 version 6.2) on Tue Oct 13 09:21:00 +0330 2026
+INFO: [HLS 200-10] In directory 'D:/Zynq_QNN_Build_4Stage/artifacts/reports/system/logs'
+INFO: [HLS 200-2053] The vitis_hls executable is being deprecated. Consider using vitis-run --mode hls --tcl
+Sourcing Tcl script 'D:\Zynq_QNN_Build_4Stage\fpga\source\hls\run_fault_csim_p8.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset D:/Zynq_QNN_Build_4Stage/fpga/builds/hls_project_p8_fault_csim 
+INFO: [HLS 200-10] Opening and resetting project 'D:/Zynq_QNN_Build_4Stage/fpga/builds/hls_project_p8_fault_csim'.
+INFO: [HLS 200-1510] Running: set_top qnn_accel 
+INFO: [HLS 200-1510] Running: add_files D:/Zynq_QNN_Build_4Stage/fpga/source/hls/qnn_core.cpp -cflags -std=c++14 -DQNN_PAR_MAC=8 
+INFO: [HLS 200-10] Adding design file 'D:/Zynq_QNN_Build_4Stage/fpga/source/hls/qnn_core.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files D:/Zynq_QNN_Build_4Stage/fpga/source/hls/qnn_accel.cpp -cflags -std=c++14 -DQNN_PAR_MAC=8 
+INFO: [HLS 200-10] Adding design file 'D:/Zynq_QNN_Build_4Stage/fpga/source/hls/qnn_accel.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb D:/Zynq_QNN_Build_4Stage/fpga/source/hls/qnn_accel_tb.cpp -cflags -std=c++14 -DQNN_PAR_MAC=8 
+INFO: [HLS 200-10] Adding test bench file 'D:/Zynq_QNN_Build_4Stage/fpga/source/hls/qnn_accel_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset solution1 -flow_target vivado 
+INFO: [HLS 200-10] Creating and opening solution 'D:/Zynq_QNN_Build_4Stage/fpga/builds/hls_project_p8_fault_csim/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xc7z020clg400-2 
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-2'
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: set_clock_uncertainty 1.0 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 1ns.
+========================================
+P8 FAULT / ILLEGAL-SEQUENCE CSIM START
+========================================
+INFO: [HLS 200-1510] Running: csim_design -argv D:/Zynq_QNN_Build_4Stage/tests/fpga/vectors 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../../fpga/source/hls/qnn_accel_tb.cpp in debug mode
+   Compiling ../../../../../../../fpga/source/hls/qnn_accel.cpp in debug mode
+   Compiling ../../../../../../../fpga/source/hls/qnn_core.cpp in debug mode
    Generating csim.exe
 In file included from C:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bitacc_cmodel.h:150:0,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/hls_fpo.h:140,
@@ -53,8 +53,8 @@ In file included from C:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bit
                  from C:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_axi_sdata.h:15,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel.hpp:4,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel_tb.cpp:1:
+                 from ../../../../../../../fpga/source/hls/qnn_accel.hpp:4,
+                 from ../../../../../../../fpga/source/hls/qnn_accel_tb.cpp:1:
 C:/Xilinx/Vitis_HLS/2023.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
@@ -65,8 +65,8 @@ In file included from C:/Xilinx/Vitis_HLS/2023.2/include/hls_fpo.h:140:0,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_axi_sdata.h:15,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel.hpp:4,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel_tb.cpp:1:
+                 from ../../../../../../../fpga/source/hls/qnn_accel.hpp:4,
+                 from ../../../../../../../fpga/source/hls/qnn_accel_tb.cpp:1:
 C:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bitacc_cmodel.h:142:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
@@ -78,8 +78,8 @@ In file included from C:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bit
                  from C:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_axi_sdata.h:15,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel.hpp:4,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel.cpp:1:
+                 from ../../../../../../../fpga/source/hls/qnn_accel.hpp:4,
+                 from ../../../../../../../fpga/source/hls/qnn_accel.cpp:1:
 C:/Xilinx/Vitis_HLS/2023.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
@@ -90,18 +90,18 @@ In file included from C:/Xilinx/Vitis_HLS/2023.2/include/hls_fpo.h:140:0,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
                  from C:/Xilinx/Vitis_HLS/2023.2/include/ap_axi_sdata.h:15,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel.hpp:4,
-                 from ../../../../../../../code/03_fpga_pl/hls/qnn_accel.cpp:1:
+                 from ../../../../../../../fpga/source/hls/qnn_accel.hpp:4,
+                 from ../../../../../../../fpga/source/hls/qnn_accel.cpp:1:
 C:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bitacc_cmodel.h:142:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
-Vitis HLS C simulation: PASS
-INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 3036
-INFO: [SIM 211-1] CSim done with 0 errors.
-INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 10.612 seconds; current allocated memory: 0.762 MB.
-========================================
-P8 FAULT / ILLEGAL-SEQUENCE CSIM FINISHED
-========================================
-INFO: [HLS 200-112] Total CPU user time: 1 seconds. Total CPU system time: 1 seconds. Total elapsed time: 27.285 seconds; peak allocated memory: 94.359 MB.
-INFO: [Common 17-206] Exiting vitis_hls at Tue Oct 13 09:21:27 2026...
+Vitis HLS C simulation: PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 3036
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 10.612 seconds; current allocated memory: 0.762 MB.
+========================================
+P8 FAULT / ILLEGAL-SEQUENCE CSIM FINISHED
+========================================
+INFO: [HLS 200-112] Total CPU user time: 1 seconds. Total CPU system time: 1 seconds. Total elapsed time: 27.285 seconds; peak allocated memory: 94.359 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Tue Oct 13 09:21:27 2026...

@@ -1,7 +1,7 @@
 # Open the existing implementation and its block diagram from any working directory.
 set root [file normalize [file join [file dirname [info script]] ..]]
-set project [file join $root artifacts fpga generated system_p8_idx32 vivado_project zqnn_pl.xpr]
-set ip_repo [file join $root artifacts fpga generated hls_project_p8 solution1 impl ip]
+set project [file join $root vivado main zqnn_pl.xpr]
+set ip_repo [file join $root fpga builds hls_project_p8 solution1 impl ip]
 if {![file exists $project]} {error "Project missing: $project; restore repository files with git lfs pull"}
 if {![file exists [file join $ip_repo component.xml]]} {error "HLS IP repository missing: $ip_repo"}
 open_project $project

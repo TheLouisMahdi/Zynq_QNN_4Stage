@@ -1,247 +1,247 @@
-[
-  {
-    "path": "code/01_host/app/engineering_dashboard.py",
-    "sha256_before": "dd5978235a880509ffaaa5fe7e61d412d0af42719a411efaefa341190ac82338",
-    "sha256_after": "17d57c3f216334546ddd596dc6d389869fc2d577c88458fcc1660bf5e367effa"
-  },
-  {
-    "path": "code/01_host/app/host_app.py",
-    "sha256_before": "5b4f87dea17bc5951acb869f5e112fdb3d50e17b6eab0a5fdfb0c637613c5ea0",
-    "sha256_after": "0f3d693526bba0eb9e19fe064cb66b80a8da9ee94cd9463dff75cf95beb189fd"
-  },
-  {
-    "path": "code/01_host/app/host_protocol.py",
-    "sha256_before": "745a5eb102912a42341e75b26c56515eb3d2d889833d0779c0bd196aac46ff5a",
-    "sha256_after": "30aa0bc439b648a70f98f386a1380b58c111728c650533e4ff608dcd4882984a"
-  },
-  {
-    "path": "code/01_host/app/host_storage.py",
-    "sha256_before": "d14b08429676cfafbf76103fa3a5c57b46d447d10c60b0104252cdd858aafe7e",
-    "sha256_after": "ab6b2fb75e5a223a737d27c5dcf4ea6ffebadecd505a423811492c6f3d9af7bb"
-  },
-  {
-    "path": "code/01_host/app/model_bundle.py",
-    "sha256_before": null,
-    "sha256_after": "19c6af63cfcc56162d8c9ec75bb1dd3bbd0fcccf6bcbc14859457e1337b3e568"
-  },
-  {
-    "path": "code/01_host/app/vision_pipeline.py",
-    "sha256_before": "235c3a1e1ba1906a63f5d87b5c6506a9aa33f23a43fb17e55e99e90d85d0a573",
-    "sha256_after": "2b24a4b37b30c41f5fe1388249c5aa047010cad2f40f65640053daf65ddfee01"
-  },
-  {
-    "path": "code/01_host/model/model_pipeline.py",
-    "sha256_before": "573bf6572bf07f74d0944f383498d75e8728213d7803ec34f6f66edb4a76ca77",
-    "sha256_after": "06b1959cf9e7cb629a4e0c5f55c3f8d9dea103d152bf6fc9696e9205c4333bc4"
-  },
-  {
-    "path": "code/01_host/tests/test_dashboard_state.py",
-    "sha256_before": "a7e08b0ec525ef6af70314787d1d1ae23211a6f67f8998dffbf6d9fa237acf77",
-    "sha256_after": "1119474fcb1845c931835d54aca5e44a5beababedd862b2a2993193d407771d5"
-  },
-  {
-    "path": "code/01_host/tests/test_model_activation.py",
-    "sha256_before": null,
-    "sha256_after": "41d1975d8ffc3046b0a408a9e75499101a955335c8025aa0296194690f799630"
-  },
-  {
-    "path": "code/01_host/tests/test_model_export.py",
-    "sha256_before": "522b8d0b60514da9f2bf3e11c60da8864e9fb0be1051ba1cc72b9673acda0a00",
-    "sha256_after": "3b6e577612030fd0991a00d265ffe711508ea165a9faa49bfd9aba4283fb993c"
-  },
-  {
-    "path": "code/01_host/tests/test_offline_readiness.py",
-    "sha256_before": null,
-    "sha256_after": "ca5c0eb888aa369ab24c6edf1e553fd6117251b05fc0804e65cc1e0b78a6429c"
-  },
-  {
-    "path": "code/02_arm_ps/lscript.ld",
-    "sha256_before": null,
-    "sha256_after": "7b5f5ccfdbdb47e8d931f3bbe9e15414cab763904473f29a1786a8069563ac8a"
-  },
-  {
-    "path": "code/02_arm_ps/include/accelerator_runtime.h",
-    "sha256_before": "18bd7e67163146761c00aec194e556947beb9b4b69c37b8b512c750a3399dbdd",
-    "sha256_after": "9d6686a9e5c541c626c8a168c0dc0382032306502a348b3921f14d27c613d025"
-  },
-  {
-    "path": "code/02_arm_ps/include/app_config.h",
-    "sha256_before": "d09521ef05380b901372d3501f418c01fb28e6038075c88518c7aabe398fdcbd",
-    "sha256_after": "6f9ca4f2c75e038e4c2249a8d2770d9c6a2767ea5b90d863ff58304a2e483705"
-  },
-  {
-    "path": "code/02_arm_ps/include/network_protocol.h",
-    "sha256_before": "e70a102c00f6a5937d5f98f0dad7d28b59f01b138a87041cd0a8a2f93d0b5610",
-    "sha256_after": "422d6ff8383c4acfab16eb1a1092857c4769fc222648033dd6546597b3468265"
-  },
-  {
-    "path": "code/02_arm_ps/include/platform.h",
-    "sha256_before": null,
-    "sha256_after": "b87ecbbcf23835802f0689e0dc6dfb1790d2749a14e0f6df8c7ef500174db3fe"
-  },
-  {
-    "path": "code/02_arm_ps/src/accelerator_runtime.c",
-    "sha256_before": "ad3d3a99a0aa8bb8f6538a0b17db5cc95308952be5910665e69094c26d45f29c",
-    "sha256_after": "c61c48c3a31827fad8d75feeb657b776d924ed66f146a795ddf88a0dfa7894de"
-  },
-  {
-    "path": "code/02_arm_ps/src/main.c",
-    "sha256_before": "fa904ebf2e78a7600f7de23fffe42a3b9cfc2d5bd30d46b59501892e6c7a500c",
-    "sha256_after": "e38f0197cd8739acd04c07ab554e2221327e4a16c8ac77e86500b530c7520ac6"
-  },
-  {
-    "path": "code/02_arm_ps/src/network_protocol.c",
-    "sha256_before": "383875c7c0721a415048cc31428033336b5468df908b907d9a91d6ef122d2224",
-    "sha256_after": "3361a6b7f869bf61f361d3bc30cb10e48073f7ae17dfbc85629597142faeb1a7"
-  },
-  {
-    "path": "code/02_arm_ps/src/platform.c",
-    "sha256_before": null,
-    "sha256_after": "baa17ccfee38c12bbd289b071490e9e8f63d6e2bfeb8a7777d5fb85998df6584"
-  },
-  {
-    "path": "code/02_arm_ps/tests_or_stubs/test_runtime_hardware.c",
-    "sha256_before": "2d1b477899430dda9738cfae7c542e02beb3ffc9ad63cf1a54a486c1dc7a44b2",
-    "sha256_after": "24c445c60c7b91ae02303eaa880467081fb60bba5a36a6ad87a1d03ad1ee4439"
-  },
-  {
-    "path": "code/02_arm_ps/tests_or_stubs/test_stage2.c",
-    "sha256_before": "eb5e4f3f8aee2dd7d7ba92e03cdd6b24fb069bb0ea85fc9dcc2b089f25e69ea0",
-    "sha256_after": "d69eeb8e433a4f5ca0609a0bca9d69556f8e8b85d1211e1941eac2c59c5df3af"
-  },
-  {
-    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/mock_drivers.h",
-    "sha256_before": "929301df9d96e56c3e51f64ffeafee473a67b3764d3b01d4e0ef915358e27f3c",
-    "sha256_after": "c57aff71621fd902b4b005d68b7822d657537f81af0bdd36901130bfe97ee3ee"
-  },
-  {
-    "path": "code/02_arm_ps/tests_or_stubs/hardware_mock/xil_io.h",
-    "sha256_before": null,
-    "sha256_after": "982e91265ab8b595a396f844b463ed2f0b95f19309e79afe1b1aa4106d1e6c54"
-  },
-  {
-    "path": "code/03_fpga_pl/tests/rtl_stream_watchdog.sv",
-    "sha256_before": null,
-    "sha256_after": "ca8aed8492e9c3eb346820f082377a6fe0634feed59df75c642aab7d9e7a445e"
-  },
-  {
-    "path": "code/03_fpga_pl/tools/pack_model.py",
-    "sha256_before": "7a3fcb083885be8400e482e9dae0ccd3b2369b8e8419020d0382263f07d3cbf3",
-    "sha256_after": "70278d83b3aad1e37d8a10cea71398407736ad2cbd13ce8a6a66a418d9d678a4"
-  },
-  {
-    "path": "code/04_system/config/artifact_hashes.json",
-    "sha256_before": "dbe4504105f91a27f4ec91b31e1c8e32cc30f440d7ec8f438a69b4317541c452",
-    "sha256_after": "014d7a116b832a952d6088ec980129bcecae50c723f210adfc92f09a261a27d5"
-  },
-  {
-    "path": "code/04_system/config/release_config.json",
-    "sha256_before": "4c53e85dc63063031c429067dc1e09225cfa320ae1e0d0f4bff829b96a1efb75",
-    "sha256_after": "323797c1784a63cc0e2e7c259f6af94ee623ae0f8b4002cfe1cd76137c0ffafe"
-  },
-  {
-    "path": "code/04_system/final/activate_model_bundle.py",
-    "sha256_before": null,
-    "sha256_after": "6147ad63370e95c76a5389bd105ae8e188442892313cc8f829773d2b87431de4"
-  },
-  {
-    "path": "code/04_system/final/build_arm.py",
-    "sha256_before": null,
-    "sha256_after": "4ef0314ec4ac8a9f386cd902caa43736fab55232178aaa03c4340dc5b316e86c"
-  },
-  {
-    "path": "code/04_system/final/build_arm_vitis_2023_1.tcl",
-    "sha256_before": "94fd9d91580e5ff8e11af722cfa002d104c736565a22467bdf3d6e73e62199f6",
-    "sha256_after": "b173ac3ddfb99d567fe35701ad761cfec8443f70bf783948322061a39ec9bc35"
-  },
-  {
-    "path": "code/04_system/final/collect_hardware_evidence.py",
-    "sha256_before": "f41d5de9a23b31c4c429145ee7c4a0f1bfaa416345a32e865f0122ea220d9337",
-    "sha256_after": "63f2c17eb9b599325e39609c44771160d0bbb5f03bf1f244f80e9e3f64d452e6"
-  },
-  {
-    "path": "code/04_system/final/evidence.py",
-    "sha256_before": null,
-    "sha256_after": "a8c02e9caf78aaa245dc737eab9e97caa8418b25844b9d5806e50d231654d2c6"
-  },
-  {
-    "path": "code/04_system/final/finalize_reports.py",
-    "sha256_before": "f58cea5e80d51d1143a304c44981d6effdffd1c173a8dfe956c63a6709d7beb0",
-    "sha256_after": "190552f36883eeab813d2e56dcccc6ba15ff1a6aa70fbe5c8d64b96baa0e9d7d"
-  },
-  {
-    "path": "code/04_system/final/generate_arm_bsp.tcl",
-    "sha256_before": null,
-    "sha256_after": "c98532f807060f47b2fb159dea9903e3ee0b6215944d562e5fe847a7f7878de1"
-  },
-  {
-    "path": "code/04_system/final/package_offline.py",
-    "sha256_before": null,
-    "sha256_after": "021f2bce3ab5ca4d4cace178af3258e87b5b755925e41a4f29853e3ba039faec"
-  },
-  {
-    "path": "code/04_system/final/prepare_first_board_case.py",
-    "sha256_before": null,
-    "sha256_after": "075674038593e27a5b4a595cf021675b166c42f62cb02e762386a3e34180858d"
-  },
-  {
-    "path": "code/04_system/final/run_final_system_jtag.tcl",
-    "sha256_before": "af4330c2236346b5bcadb094e4de760058b7363eb9b6bdacd7cedc64d16e9dff",
-    "sha256_after": "d35d2c4ecbf25b8557a0eb4856abeaf20b65c70594c4de8bcc63e9efca74173e"
-  },
-  {
-    "path": "code/04_system/tests/benchmark_board.py",
-    "sha256_before": "303fa5995e10a4f9d1471e0725b1ab2f510b7fb9ca73196d72dc59e63797cadf",
-    "sha256_after": "30bd70187699520407ad2382f3399a139723d9499a28a85e87835e59ed9bfdf8"
-  },
-  {
-    "path": "code/04_system/tests/check_first_board_case.py",
-    "sha256_before": null,
-    "sha256_after": "5e3eaa4a0454c3429cf89de3b54256110b943cbc03be703c8fbfc4f0a75633e4"
-  },
-  {
-    "path": "code/04_system/tests/rtl_stream_watchdog.py",
-    "sha256_before": null,
-    "sha256_after": "80de0f5effe49db2398caf1804e58b4dbad1aa765271c5134fef35430d530551"
-  },
-  {
-    "path": "code/04_system/tests/run_release.py",
-    "sha256_before": "d64a4478e82ec3c7ea114ad3792dc35ea5345add2b1796e6e1953d92f476bcbb",
-    "sha256_after": "f0ccbf3ef96085c5e04e35d52726dc2b6c4e58b071bfc2f592288184c157b0e7"
-  },
-  {
-    "path": "code/04_system/tests/test_benchmark_tools.py",
-    "sha256_before": null,
-    "sha256_after": "59a7aedb5d6c656f79f2646b55ada74728434517af81823337359aa12e543adf"
-  },
-  {
-    "path": "code/04_system/tests/test_reporting.py",
-    "sha256_before": "aa2026fe84c4cf917aa579fcbc15386a0a0e3ff6e4b375e7753ee94bd23c5da2",
-    "sha256_after": "a74d6e5db2a9f3ee0fa058a76a3be3deb313dd1e9e920a50ca122d110ebdb891"
-  },
-  {
-    "path": "docs/guides/offline_to_board.txt",
-    "sha256_before": null,
-    "sha256_after": "365b5f8412c17f6d2ed5223a2c3561dd0942f99ff4d0d27ff07729659fc3b2d8"
-  },
-  {
-    "path": "docs/guides/project_preparation_plan.txt",
-    "sha256_before": "702760cdd8f3781e2f55fcc069c22a0cbaa8f66f26f2342c250157a1ff809986",
-    "sha256_after": "c025e58ea788b4d3a6dae6655d65ff162a4739fe150b1daecb3a67347a2962e4"
-  },
-  {
-    "path": "design/architecture/offline_system_architecture_2026-10-13.txt",
-    "sha256_before": null,
-    "sha256_after": "7bb1e788eb8d5ebff805ca17f0e5f2410c2acb0b9dacef654038d931cae624ed"
-  },
-  {
-    "path": "design/reports/offline_preparation_completed_2026-10-13.txt",
-    "sha256_before": null,
-    "sha256_after": "f5ee34a6ce106d22fe66ff8ff9c260c0d594296329c87bd8a983c98b2bf6e0c9"
-  },
-  {
-    "path": "README.md",
-    "sha256_before": "834178a5913e303a73162557a851c015e19218f7a50c97a6e0306134b8abf0b1",
-    "sha256_after": "98bcbf0d7ca22bc081da1a6c59bd8801e8b3d8793e3bad3c34ef006d1fc6b776"
-  }
-]
+[
+  {
+    "path": "code/01_host/app/engineering_dashboard.py",
+    "sha256_before": "dd5978235a880509ffaaa5fe7e61d412d0af42719a411efaefa341190ac82338",
+    "sha256_after": "17d57c3f216334546ddd596dc6d389869fc2d577c88458fcc1660bf5e367effa"
+  },
+  {
+    "path": "code/01_host/app/host_app.py",
+    "sha256_before": "5b4f87dea17bc5951acb869f5e112fdb3d50e17b6eab0a5fdfb0c637613c5ea0",
+    "sha256_after": "0f3d693526bba0eb9e19fe064cb66b80a8da9ee94cd9463dff75cf95beb189fd"
+  },
+  {
+    "path": "code/01_host/app/host_protocol.py",
+    "sha256_before": "745a5eb102912a42341e75b26c56515eb3d2d889833d0779c0bd196aac46ff5a",
+    "sha256_after": "30aa0bc439b648a70f98f386a1380b58c111728c650533e4ff608dcd4882984a"
+  },
+  {
+    "path": "code/01_host/app/host_storage.py",
+    "sha256_before": "d14b08429676cfafbf76103fa3a5c57b46d447d10c60b0104252cdd858aafe7e",
+    "sha256_after": "ab6b2fb75e5a223a737d27c5dcf4ea6ffebadecd505a423811492c6f3d9af7bb"
+  },
+  {
+    "path": "code/01_host/app/model_bundle.py",
+    "sha256_before": null,
+    "sha256_after": "19c6af63cfcc56162d8c9ec75bb1dd3bbd0fcccf6bcbc14859457e1337b3e568"
+  },
+  {
+    "path": "code/01_host/app/vision_pipeline.py",
+    "sha256_before": "235c3a1e1ba1906a63f5d87b5c6506a9aa33f23a43fb17e55e99e90d85d0a573",
+    "sha256_after": "2b24a4b37b30c41f5fe1388249c5aa047010cad2f40f65640053daf65ddfee01"
+  },
+  {
+    "path": "models/training/model/model_pipeline.py",
+    "sha256_before": "573bf6572bf07f74d0944f383498d75e8728213d7803ec34f6f66edb4a76ca77",
+    "sha256_after": "06b1959cf9e7cb629a4e0c5f55c3f8d9dea103d152bf6fc9696e9205c4333bc4"
+  },
+  {
+    "path": "tests/host/test_dashboard_state.py",
+    "sha256_before": "a7e08b0ec525ef6af70314787d1d1ae23211a6f67f8998dffbf6d9fa237acf77",
+    "sha256_after": "1119474fcb1845c931835d54aca5e44a5beababedd862b2a2993193d407771d5"
+  },
+  {
+    "path": "tests/host/test_model_activation.py",
+    "sha256_before": null,
+    "sha256_after": "41d1975d8ffc3046b0a408a9e75499101a955335c8025aa0296194690f799630"
+  },
+  {
+    "path": "tests/host/test_model_export.py",
+    "sha256_before": "522b8d0b60514da9f2bf3e11c60da8864e9fb0be1051ba1cc72b9673acda0a00",
+    "sha256_after": "3b6e577612030fd0991a00d265ffe711508ea165a9faa49bfd9aba4283fb993c"
+  },
+  {
+    "path": "tests/host/test_offline_readiness.py",
+    "sha256_before": null,
+    "sha256_after": "ca5c0eb888aa369ab24c6edf1e553fd6117251b05fc0804e65cc1e0b78a6429c"
+  },
+  {
+    "path": "code/02_arm_ps/lscript.ld",
+    "sha256_before": null,
+    "sha256_after": "7b5f5ccfdbdb47e8d931f3bbe9e15414cab763904473f29a1786a8069563ac8a"
+  },
+  {
+    "path": "code/02_arm_ps/include/accelerator_runtime.h",
+    "sha256_before": "18bd7e67163146761c00aec194e556947beb9b4b69c37b8b512c750a3399dbdd",
+    "sha256_after": "9d6686a9e5c541c626c8a168c0dc0382032306502a348b3921f14d27c613d025"
+  },
+  {
+    "path": "code/02_arm_ps/include/app_config.h",
+    "sha256_before": "d09521ef05380b901372d3501f418c01fb28e6038075c88518c7aabe398fdcbd",
+    "sha256_after": "6f9ca4f2c75e038e4c2249a8d2770d9c6a2767ea5b90d863ff58304a2e483705"
+  },
+  {
+    "path": "code/02_arm_ps/include/network_protocol.h",
+    "sha256_before": "e70a102c00f6a5937d5f98f0dad7d28b59f01b138a87041cd0a8a2f93d0b5610",
+    "sha256_after": "422d6ff8383c4acfab16eb1a1092857c4769fc222648033dd6546597b3468265"
+  },
+  {
+    "path": "code/02_arm_ps/include/platform.h",
+    "sha256_before": null,
+    "sha256_after": "b87ecbbcf23835802f0689e0dc6dfb1790d2749a14e0f6df8c7ef500174db3fe"
+  },
+  {
+    "path": "code/02_arm_ps/src/accelerator_runtime.c",
+    "sha256_before": "ad3d3a99a0aa8bb8f6538a0b17db5cc95308952be5910665e69094c26d45f29c",
+    "sha256_after": "c61c48c3a31827fad8d75feeb657b776d924ed66f146a795ddf88a0dfa7894de"
+  },
+  {
+    "path": "code/02_arm_ps/src/main.c",
+    "sha256_before": "fa904ebf2e78a7600f7de23fffe42a3b9cfc2d5bd30d46b59501892e6c7a500c",
+    "sha256_after": "e38f0197cd8739acd04c07ab554e2221327e4a16c8ac77e86500b530c7520ac6"
+  },
+  {
+    "path": "code/02_arm_ps/src/network_protocol.c",
+    "sha256_before": "383875c7c0721a415048cc31428033336b5468df908b907d9a91d6ef122d2224",
+    "sha256_after": "3361a6b7f869bf61f361d3bc30cb10e48073f7ae17dfbc85629597142faeb1a7"
+  },
+  {
+    "path": "code/02_arm_ps/src/platform.c",
+    "sha256_before": null,
+    "sha256_after": "baa17ccfee38c12bbd289b071490e9e8f63d6e2bfeb8a7777d5fb85998df6584"
+  },
+  {
+    "path": "tests/arm/test_runtime_hardware.c",
+    "sha256_before": "2d1b477899430dda9738cfae7c542e02beb3ffc9ad63cf1a54a486c1dc7a44b2",
+    "sha256_after": "24c445c60c7b91ae02303eaa880467081fb60bba5a36a6ad87a1d03ad1ee4439"
+  },
+  {
+    "path": "tests/arm/test_stage2.c",
+    "sha256_before": "eb5e4f3f8aee2dd7d7ba92e03cdd6b24fb069bb0ea85fc9dcc2b089f25e69ea0",
+    "sha256_after": "d69eeb8e433a4f5ca0609a0bca9d69556f8e8b85d1211e1941eac2c59c5df3af"
+  },
+  {
+    "path": "tests/arm/hardware_mock/mock_drivers.h",
+    "sha256_before": "929301df9d96e56c3e51f64ffeafee473a67b3764d3b01d4e0ef915358e27f3c",
+    "sha256_after": "c57aff71621fd902b4b005d68b7822d657537f81af0bdd36901130bfe97ee3ee"
+  },
+  {
+    "path": "tests/arm/hardware_mock/xil_io.h",
+    "sha256_before": null,
+    "sha256_after": "982e91265ab8b595a396f844b463ed2f0b95f19309e79afe1b1aa4106d1e6c54"
+  },
+  {
+    "path": "tests/fpga/rtl_stream_watchdog.sv",
+    "sha256_before": null,
+    "sha256_after": "ca8aed8492e9c3eb346820f082377a6fe0634feed59df75c642aab7d9e7a445e"
+  },
+  {
+    "path": "fpga/source/tools/pack_model.py",
+    "sha256_before": "7a3fcb083885be8400e482e9dae0ccd3b2369b8e8419020d0382263f07d3cbf3",
+    "sha256_after": "70278d83b3aad1e37d8a10cea71398407736ad2cbd13ce8a6a66a418d9d678a4"
+  },
+  {
+    "path": "code/04_system/config/artifact_hashes.json",
+    "sha256_before": "dbe4504105f91a27f4ec91b31e1c8e32cc30f440d7ec8f438a69b4317541c452",
+    "sha256_after": "014d7a116b832a952d6088ec980129bcecae50c723f210adfc92f09a261a27d5"
+  },
+  {
+    "path": "code/04_system/config/release_config.json",
+    "sha256_before": "4c53e85dc63063031c429067dc1e09225cfa320ae1e0d0f4bff829b96a1efb75",
+    "sha256_after": "323797c1784a63cc0e2e7c259f6af94ee623ae0f8b4002cfe1cd76137c0ffafe"
+  },
+  {
+    "path": "code/04_system/final/activate_model_bundle.py",
+    "sha256_before": null,
+    "sha256_after": "6147ad63370e95c76a5389bd105ae8e188442892313cc8f829773d2b87431de4"
+  },
+  {
+    "path": "code/04_system/final/build_arm.py",
+    "sha256_before": null,
+    "sha256_after": "4ef0314ec4ac8a9f386cd902caa43736fab55232178aaa03c4340dc5b316e86c"
+  },
+  {
+    "path": "code/04_system/final/build_arm_vitis_2023_1.tcl",
+    "sha256_before": "94fd9d91580e5ff8e11af722cfa002d104c736565a22467bdf3d6e73e62199f6",
+    "sha256_after": "b173ac3ddfb99d567fe35701ad761cfec8443f70bf783948322061a39ec9bc35"
+  },
+  {
+    "path": "code/04_system/final/collect_hardware_evidence.py",
+    "sha256_before": "f41d5de9a23b31c4c429145ee7c4a0f1bfaa416345a32e865f0122ea220d9337",
+    "sha256_after": "63f2c17eb9b599325e39609c44771160d0bbb5f03bf1f244f80e9e3f64d452e6"
+  },
+  {
+    "path": "code/04_system/final/evidence.py",
+    "sha256_before": null,
+    "sha256_after": "a8c02e9caf78aaa245dc737eab9e97caa8418b25844b9d5806e50d231654d2c6"
+  },
+  {
+    "path": "code/04_system/final/finalize_reports.py",
+    "sha256_before": "f58cea5e80d51d1143a304c44981d6effdffd1c173a8dfe956c63a6709d7beb0",
+    "sha256_after": "190552f36883eeab813d2e56dcccc6ba15ff1a6aa70fbe5c8d64b96baa0e9d7d"
+  },
+  {
+    "path": "code/04_system/final/generate_arm_bsp.tcl",
+    "sha256_before": null,
+    "sha256_after": "c98532f807060f47b2fb159dea9903e3ee0b6215944d562e5fe847a7f7878de1"
+  },
+  {
+    "path": "code/04_system/final/package_offline.py",
+    "sha256_before": null,
+    "sha256_after": "021f2bce3ab5ca4d4cace178af3258e87b5b755925e41a4f29853e3ba039faec"
+  },
+  {
+    "path": "code/04_system/final/prepare_first_board_case.py",
+    "sha256_before": null,
+    "sha256_after": "075674038593e27a5b4a595cf021675b166c42f62cb02e762386a3e34180858d"
+  },
+  {
+    "path": "code/04_system/final/run_final_system_jtag.tcl",
+    "sha256_before": "af4330c2236346b5bcadb094e4de760058b7363eb9b6bdacd7cedc64d16e9dff",
+    "sha256_after": "d35d2c4ecbf25b8557a0eb4856abeaf20b65c70594c4de8bcc63e9efca74173e"
+  },
+  {
+    "path": "tests/system/benchmark_board.py",
+    "sha256_before": "303fa5995e10a4f9d1471e0725b1ab2f510b7fb9ca73196d72dc59e63797cadf",
+    "sha256_after": "30bd70187699520407ad2382f3399a139723d9499a28a85e87835e59ed9bfdf8"
+  },
+  {
+    "path": "tests/system/check_first_board_case.py",
+    "sha256_before": null,
+    "sha256_after": "5e3eaa4a0454c3429cf89de3b54256110b943cbc03be703c8fbfc4f0a75633e4"
+  },
+  {
+    "path": "tests/system/rtl_stream_watchdog.py",
+    "sha256_before": null,
+    "sha256_after": "80de0f5effe49db2398caf1804e58b4dbad1aa765271c5134fef35430d530551"
+  },
+  {
+    "path": "tests/system/run_release.py",
+    "sha256_before": "d64a4478e82ec3c7ea114ad3792dc35ea5345add2b1796e6e1953d92f476bcbb",
+    "sha256_after": "f0ccbf3ef96085c5e04e35d52726dc2b6c4e58b071bfc2f592288184c157b0e7"
+  },
+  {
+    "path": "tests/system/test_benchmark_tools.py",
+    "sha256_before": null,
+    "sha256_after": "59a7aedb5d6c656f79f2646b55ada74728434517af81823337359aa12e543adf"
+  },
+  {
+    "path": "tests/system/test_reporting.py",
+    "sha256_before": "aa2026fe84c4cf917aa579fcbc15386a0a0e3ff6e4b375e7753ee94bd23c5da2",
+    "sha256_after": "a74d6e5db2a9f3ee0fa058a76a3be3deb313dd1e9e920a50ca122d110ebdb891"
+  },
+  {
+    "path": "docs/guides/offline_to_board.txt",
+    "sha256_before": null,
+    "sha256_after": "365b5f8412c17f6d2ed5223a2c3561dd0942f99ff4d0d27ff07729659fc3b2d8"
+  },
+  {
+    "path": "docs/guides/project_preparation_plan.txt",
+    "sha256_before": "702760cdd8f3781e2f55fcc069c22a0cbaa8f66f26f2342c250157a1ff809986",
+    "sha256_after": "c025e58ea788b4d3a6dae6655d65ff162a4739fe150b1daecb3a67347a2962e4"
+  },
+  {
+    "path": "design/architecture/offline_system_architecture_2026-10-13.txt",
+    "sha256_before": null,
+    "sha256_after": "7bb1e788eb8d5ebff805ca17f0e5f2410c2acb0b9dacef654038d931cae624ed"
+  },
+  {
+    "path": "design/reports/offline_preparation_completed_2026-10-13.txt",
+    "sha256_before": null,
+    "sha256_after": "f5ee34a6ce106d22fe66ff8ff9c260c0d594296329c87bd8a983c98b2bf6e0c9"
+  },
+  {
+    "path": "README.md",
+    "sha256_before": "834178a5913e303a73162557a851c015e19218f7a50c97a6e0306134b8abf0b1",
+    "sha256_after": "98bcbf0d7ca22bc081da1a6c59bd8801e8b3d8793e3bad3c34ef006d1fc6b776"
+  }
+]

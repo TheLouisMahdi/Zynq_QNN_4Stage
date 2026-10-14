@@ -1,72 +1,72 @@
-RUN TODAY - LAPTOP WEBCAM + JTAG + LAN
-
-RECOMMENDED SAFE ENTRY POINT
-Full instructions and error recovery: docs/guides/board_deployment_safe.txt
-Without the board:
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy_board.ps1 -CheckOnly
-With power/JTAG/Ethernet connected, from Administrator PowerShell:
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy_board.ps1
-Run these commands from D:\Zynq_QNN_Build_4Stage.
-
-WITHOUT THE BOARD
-Run only this offline file check. It does not program hardware or open the camera:
-
-Set-Location "D:\Zynq_QNN_Build_4Stage"
-python code/04_system/final/launch_live.py --camera 0 --allow-untrained --preflight
-
-Expected: files PASS and board_execution NOT_RUN. This is not a board run.
-Running the deployment command without a connected board will fail at JTAG
-or while waiting for the board's TCP server.
-
-FULL DEPLOYMENT WHEN THE BOARD IS AVAILABLE
-1. Connect the board's power supply.
-2. Connect the laptop to the board through the JTAG programmer. The programmer
-   must be connected to the board's JTAG header, not only a UART connector.
-3. Connect Ethernet directly between the board and laptop.
-4. Power on the board. Set its boot switches to JTAG according to the actual
-   board revision's manual; do not guess switch positions.
-5. Close other Host sessions or applications using the laptop webcam.
-6. Open PowerShell as administrator and run these commands in order:
-
-Set-Location "D:\Zynq_QNN_Build_4Stage"
-netsh interface ipv4 set address name="Ethernet" source=static address=192.168.1.20 mask=255.255.255.0 gateway=none
-python code/04_system/final/launch_live.py --camera 0 --allow-untrained
-
-The Ethernet adapter name was checked on this laptop. The second command changes
-that adapter's IP address. After firmware loading, the board uses 192.168.1.10,
-subnet mask 255.255.255.0, TCP port 5000.
-
-The last command performs ALL of the following automatically:
-  a. Check the local deployment files and Python dependencies.
-  b. Start the Vitis hardware server when needed and connect through JTAG.
-  c. Reset the Zynq system.
-  d. Program FPGA with:
-     artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit
-  e. Initialize PS clocks, MIO, and DDR using:
-     artifacts/fpga/generated/system_p8_idx32/ps7_init.tcl
-  f. Download and start the Cortex-A9 Core 0 ARM program:
-     artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
-  g. Wait for the ARM TCP server at 192.168.1.10:5000.
-  h. Open the dashboard, start webcam 0, send the active model configuration,
-     start the session, and transmit face crops for FPGA inference.
-
-No previous FPGA programming, manual file transfer, SD card image, or separate
-Vivado programming step is required for this JTAG run. Existing BIT and ELF
-files are used; the launcher does not rebuild hardware or firmware.
-
-Prerequisites: Vitis 2023.2 including XSCT/hw_server, working JTAG cable drivers,
-and the Host Python dependencies. If Python reports missing dependencies, run:
-python -m pip install -r code/01_host/requirements.txt
-Then repeat the deployment command. If the Ethernet adapter has a different
-name on another laptop, replace "Ethernet" with that adapter's actual name.
-
-Face the webcam. Expect a live image, face crop, connection status, classifier
-outputs, and charts. Inference runs on the FPGA; ARM handles data and results.
-
-The active test-a model is untrained. This is a visual engineering demonstration
-of the FPGA path, not reliable eye, mouth, or fatigue detection. Software files
-were checked; physical board operation has not yet been verified.
-
-After board power loss, repeat the launcher command; JTAG loading is volatile.
-For errors, check the last PowerShell message and artifacts/logs/live_deployment.
-Do not start a second Host application while the launcher session is running.
+RUN TODAY - LAPTOP WEBCAM + JTAG + LAN
+
+RECOMMENDED SAFE ENTRY POINT
+Full instructions and error recovery: docs/guides/board_deployment_safe.txt
+Without the board:
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy_board.ps1 -CheckOnly
+With power/JTAG/Ethernet connected, from Administrator PowerShell:
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\deploy_board.ps1
+Run these commands from D:\Zynq_QNN_Build_4Stage.
+
+WITHOUT THE BOARD
+Run only this offline file check. It does not program hardware or open the camera:
+
+Set-Location "D:\Zynq_QNN_Build_4Stage"
+python code/04_system/final/launch_live.py --camera 0 --allow-untrained --preflight
+
+Expected: files PASS and board_execution NOT_RUN. This is not a board run.
+Running the deployment command without a connected board will fail at JTAG
+or while waiting for the board's TCP server.
+
+FULL DEPLOYMENT WHEN THE BOARD IS AVAILABLE
+1. Connect the board's power supply.
+2. Connect the laptop to the board through the JTAG programmer. The programmer
+   must be connected to the board's JTAG header, not only a UART connector.
+3. Connect Ethernet directly between the board and laptop.
+4. Power on the board. Set its boot switches to JTAG according to the actual
+   board revision's manual; do not guess switch positions.
+5. Close other Host sessions or applications using the laptop webcam.
+6. Open PowerShell as administrator and run these commands in order:
+
+Set-Location "D:\Zynq_QNN_Build_4Stage"
+netsh interface ipv4 set address name="Ethernet" source=static address=192.168.1.20 mask=255.255.255.0 gateway=none
+python code/04_system/final/launch_live.py --camera 0 --allow-untrained
+
+The Ethernet adapter name was checked on this laptop. The second command changes
+that adapter's IP address. After firmware loading, the board uses 192.168.1.10,
+subnet mask 255.255.255.0, TCP port 5000.
+
+The last command performs ALL of the following automatically:
+  a. Check the local deployment files and Python dependencies.
+  b. Start the Vitis hardware server when needed and connect through JTAG.
+  c. Reset the Zynq system.
+  d. Program FPGA with:
+     fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit
+  e. Initialize PS clocks, MIO, and DDR using:
+     fpga/builds/system_p8_idx32/ps7_init.tcl
+  f. Download and start the Cortex-A9 Core 0 ARM program:
+     artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
+  g. Wait for the ARM TCP server at 192.168.1.10:5000.
+  h. Open the dashboard, start webcam 0, send the active model configuration,
+     start the session, and transmit face crops for FPGA inference.
+
+No previous FPGA programming, manual file transfer, SD card image, or separate
+Vivado programming step is required for this JTAG run. Existing BIT and ELF
+files are used; the launcher does not rebuild hardware or firmware.
+
+Prerequisites: Vitis 2023.2 including XSCT/hw_server, working JTAG cable drivers,
+and the Host Python dependencies. If Python reports missing dependencies, run:
+python -m pip install -r code/01_host/requirements.txt
+Then repeat the deployment command. If the Ethernet adapter has a different
+name on another laptop, replace "Ethernet" with that adapter's actual name.
+
+Face the webcam. Expect a live image, face crop, connection status, classifier
+outputs, and charts. Inference runs on the FPGA; ARM handles data and results.
+
+The active test-a model is untrained. This is a visual engineering demonstration
+of the FPGA path, not reliable eye, mouth, or fatigue detection. Software files
+were checked; physical board operation has not yet been verified.
+
+After board power loss, repeat the launcher command; JTAG loading is volatile.
+For errors, check the last PowerShell message and artifacts/logs/live_deployment.
+Do not start a second Host application while the launcher session is running.

@@ -1,47 +1,47 @@
-[
-  {
-    "path": "code\\03_fpga_pl\\hls\\qnn_core.cpp",
-    "match": true,
-    "sha256": "DD65A4E4301BA7BA6ECDAA0CA96C26067C1E066C1214382605CDA124904FDDD1"
-  },
-  {
-    "path": "code\\03_fpga_pl\\hls\\qnn_core.hpp",
-    "match": true,
-    "sha256": "6F81A99B877C858E80A8CBED4B4E9E826128F69DB7BAFD18629833F11F05C5E9"
-  },
-  {
-    "path": "code\\03_fpga_pl\\hls\\qnn_accel.cpp",
-    "match": true,
-    "sha256": "CA27EA25A273166C9B3A10BCA025B9FFC68AD678BEA88A2D5BC2CD93D63ACFF4"
-  },
-  {
-    "path": "code\\03_fpga_pl\\hls\\qnn_accel.hpp",
-    "match": true,
-    "sha256": "7852BCA52ECFC02895BB63CC24FB13650BA874845CFEC5B7C3E7F950C6D7F761"
-  },
-  {
-    "path": "artifacts\\fpga\\generated\\system_p8_idx32\\zqnn_system_wrapper.bit",
-    "match": true,
-    "sha256": "34A382168ACACA2B0B1B9A80BB1AA5137049D84724ABD2B92A607876839195DA"
-  },
-  {
-    "path": "artifacts\\fpga\\generated\\system_p8_idx32\\zqnn_system.xsa",
-    "match": true,
-    "sha256": "EBF96F9774CE00810D1613C4E2F43676BD0B65BBB82E5B69058ED1DF4454B1A9"
-  },
-  {
-    "path": "artifacts\\fpga\\generated\\system_p8_idx32\\reports\\timing_summary.rpt",
-    "match": true,
-    "sha256": "1A1988EC6AA07FE11469EA3E866A34CCBBDFAA6C0B170E4CDD6CF415DB1A12E2"
-  },
-  {
-    "path": "artifacts\\fpga\\generated\\system_p8_idx32\\reports\\utilization_impl.rpt",
-    "match": true,
-    "sha256": "2D2C040E50D91C9F972DFB0441ABA089F42AC96E4649886C6F00B71CEFAD0984"
-  },
-  {
-    "path": "artifacts\\fpga\\generated\\system_p8_idx32\\reports\\drc.rpt",
-    "match": true,
-    "sha256": "56738E45C4937F4DE4CEBD3106EDE98533E9F9E9BC8474309BC3CF398B7ACEE6"
-  }
-]
+[
+  {
+    "path": "fpga\\source\\hls\\qnn_core.cpp",
+    "match": true,
+    "sha256": "DD65A4E4301BA7BA6ECDAA0CA96C26067C1E066C1214382605CDA124904FDDD1"
+  },
+  {
+    "path": "fpga\\source\\hls\\qnn_core.hpp",
+    "match": true,
+    "sha256": "6F81A99B877C858E80A8CBED4B4E9E826128F69DB7BAFD18629833F11F05C5E9"
+  },
+  {
+    "path": "fpga\\source\\hls\\qnn_accel.cpp",
+    "match": true,
+    "sha256": "CA27EA25A273166C9B3A10BCA025B9FFC68AD678BEA88A2D5BC2CD93D63ACFF4"
+  },
+  {
+    "path": "fpga\\source\\hls\\qnn_accel.hpp",
+    "match": true,
+    "sha256": "7852BCA52ECFC02895BB63CC24FB13650BA874845CFEC5B7C3E7F950C6D7F761"
+  },
+  {
+    "path": "fpga\\builds\\system_p8_idx32\\zqnn_system_wrapper.bit",
+    "match": true,
+    "sha256": "34A382168ACACA2B0B1B9A80BB1AA5137049D84724ABD2B92A607876839195DA"
+  },
+  {
+    "path": "fpga\\builds\\system_p8_idx32\\zqnn_system.xsa",
+    "match": true,
+    "sha256": "EBF96F9774CE00810D1613C4E2F43676BD0B65BBB82E5B69058ED1DF4454B1A9"
+  },
+  {
+    "path": "fpga\\builds\\system_p8_idx32\\reports\\timing_summary.rpt",
+    "match": true,
+    "sha256": "1A1988EC6AA07FE11469EA3E866A34CCBBDFAA6C0B170E4CDD6CF415DB1A12E2"
+  },
+  {
+    "path": "fpga\\builds\\system_p8_idx32\\reports\\utilization_impl.rpt",
+    "match": true,
+    "sha256": "2D2C040E50D91C9F972DFB0441ABA089F42AC96E4649886C6F00B71CEFAD0984"
+  },
+  {
+    "path": "fpga\\builds\\system_p8_idx32\\reports\\drc.rpt",
+    "match": true,
+    "sha256": "56738E45C4937F4DE4CEBD3106EDE98533E9F9E9BC8474309BC3CF398B7ACEE6"
+  }
+]

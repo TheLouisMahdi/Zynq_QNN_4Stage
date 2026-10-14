@@ -1,4 +1,4 @@
-XSA: PRESENT D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\zqnn_system.xsa
-BIT: PRESENT D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\zqnn_system_wrapper.bit
+XSA: PRESENT D:\Zynq_QNN_Build_4Stage\fpga\builds\system_p8_idx32\zqnn_system.xsa
+BIT: PRESENT D:\Zynq_QNN_Build_4Stage\fpga\builds\system_p8_idx32\zqnn_system_wrapper.bit
 STATUS: PASS
 STATUS: PASS

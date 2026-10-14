@@ -1,108 +1,108 @@
-{
-  "status": "PASS_DMA_RECOVERY_ITEM",
-  "stage_1_complete": false,
-  "supervisor_recovery_cases": 7,
-  "terminal_failure_cases": 2,
-  "hardware_mock_case_groups": 13,
-  "hardware_mock_models": [
-    "DMA reset disables IRQ",
-    "HLS ISR toggle-on-write",
-    "delayed old IRQ status",
-    "stuck DMA/core deadline"
-  ],
-  "arm_sdk_runtime_object_compile": "PASS; compile only, temporary accelerator bindings",
-  "regression_steps": [
-    {
-      "step": "stage1",
-      "exit_code": 0
-    },
-    {
-      "step": "stage2_build",
-      "exit_code": 0
-    },
-    {
-      "step": "stage2_test",
-      "exit_code": 0
-    },
-    {
-      "step": "runtime_hardware_build",
-      "exit_code": 0
-    },
-    {
-      "step": "runtime_hardware_test",
-      "exit_code": 0
-    },
-    {
-      "step": "stage2_server_build",
-      "exit_code": 0
-    },
-    {
-      "step": "stage2_interop",
-      "exit_code": 0
-    },
-    {
-      "step": "stage3_build",
-      "exit_code": 0
-    },
-    {
-      "step": "stage3_test",
-      "exit_code": 0
-    },
-    {
-      "step": "contracts",
-      "exit_code": 0
-    },
-    {
-      "step": "traceability",
-      "exit_code": 0
-    },
-    {
-      "step": "reporting",
-      "exit_code": 0
-    },
-    {
-      "step": "faults",
-      "exit_code": 0
-    },
-    {
-      "step": "performance_stub",
-      "exit_code": 0
-    },
-    {
-      "step": "soak_smoke",
-      "exit_code": 0
-    },
-    {
-      "step": "hardware_evidence",
-      "exit_code": 0
-    },
-    {
-      "step": "finalize",
-      "exit_code": 0
-    }
-  ],
-  "latest_tow_change_validation": "REAL driver-mock test and real ARM SDK object compilation PASS after final interrupt-clearing changes",
-  "frozen_files_unchanged": 9,
-  "config_hashes_valid": 5,
-  "physical_board_execution": false,
-  "full_firmware_linked": false,
-  "full_project_acceptance": "BLOCKED",
-  "remaining_blocked_requirements": 8,
-  "next_plan_item": "ARM control-response queue overload handling",
-  "source_hashes": {
-    "code/02_arm_ps/src/accelerator_runtime.c": "ad3d3a99a0aa8bb8f6538a0b17db5cc95308952be5910665e69094c26d45f29c",
-    "code/02_arm_ps/src/main.c": "fa904ebf2e78a7600f7de23fffe42a3b9cfc2d5bd30d46b59501892e6c7a500c",
-    "code/02_arm_ps/include/accelerator_runtime.h": "18bd7e67163146761c00aec194e556947beb9b4b69c37b8b512c750a3399dbdd",
-    "code/02_arm_ps/tests_or_stubs/test_stage2.c": "eb5e4f3f8aee2dd7d7ba92e03cdd6b24fb069bb0ea85fc9dcc2b089f25e69ea0",
-    "code/04_system/tests/run_release.py": "d64a4478e82ec3c7ea114ad3792dc35ea5345add2b1796e6e1953d92f476bcbb",
-    "code/02_arm_ps/tests_or_stubs/test_runtime_hardware.c": "2d1b477899430dda9738cfae7c542e02beb3ffc9ad63cf1a54a486c1dc7a44b2",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/mock_drivers.h": "929301df9d96e56c3e51f64ffeafee473a67b3764d3b01d4e0ef915358e27f3c",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/xaxidma.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/xil_cache.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/xil_exception.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/xparameters.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/xqnn_accel.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/xscugic.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
-    "code/02_arm_ps/tests_or_stubs/hardware_mock/xtime_l.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
-  }
+{
+  "status": "PASS_DMA_RECOVERY_ITEM",
+  "stage_1_complete": false,
+  "supervisor_recovery_cases": 7,
+  "terminal_failure_cases": 2,
+  "hardware_mock_case_groups": 13,
+  "hardware_mock_models": [
+    "DMA reset disables IRQ",
+    "HLS ISR toggle-on-write",
+    "delayed old IRQ status",
+    "stuck DMA/core deadline"
+  ],
+  "arm_sdk_runtime_object_compile": "PASS; compile only, temporary accelerator bindings",
+  "regression_steps": [
+    {
+      "step": "stage1",
+      "exit_code": 0
+    },
+    {
+      "step": "stage2_build",
+      "exit_code": 0
+    },
+    {
+      "step": "stage2_test",
+      "exit_code": 0
+    },
+    {
+      "step": "runtime_hardware_build",
+      "exit_code": 0
+    },
+    {
+      "step": "runtime_hardware_test",
+      "exit_code": 0
+    },
+    {
+      "step": "stage2_server_build",
+      "exit_code": 0
+    },
+    {
+      "step": "stage2_interop",
+      "exit_code": 0
+    },
+    {
+      "step": "stage3_build",
+      "exit_code": 0
+    },
+    {
+      "step": "stage3_test",
+      "exit_code": 0
+    },
+    {
+      "step": "contracts",
+      "exit_code": 0
+    },
+    {
+      "step": "traceability",
+      "exit_code": 0
+    },
+    {
+      "step": "reporting",
+      "exit_code": 0
+    },
+    {
+      "step": "faults",
+      "exit_code": 0
+    },
+    {
+      "step": "performance_stub",
+      "exit_code": 0
+    },
+    {
+      "step": "soak_smoke",
+      "exit_code": 0
+    },
+    {
+      "step": "hardware_evidence",
+      "exit_code": 0
+    },
+    {
+      "step": "finalize",
+      "exit_code": 0
+    }
+  ],
+  "latest_tow_change_validation": "REAL driver-mock test and real ARM SDK object compilation PASS after final interrupt-clearing changes",
+  "frozen_files_unchanged": 9,
+  "config_hashes_valid": 5,
+  "physical_board_execution": false,
+  "full_firmware_linked": false,
+  "full_project_acceptance": "BLOCKED",
+  "remaining_blocked_requirements": 8,
+  "next_plan_item": "ARM control-response queue overload handling",
+  "source_hashes": {
+    "code/02_arm_ps/src/accelerator_runtime.c": "ad3d3a99a0aa8bb8f6538a0b17db5cc95308952be5910665e69094c26d45f29c",
+    "code/02_arm_ps/src/main.c": "fa904ebf2e78a7600f7de23fffe42a3b9cfc2d5bd30d46b59501892e6c7a500c",
+    "code/02_arm_ps/include/accelerator_runtime.h": "18bd7e67163146761c00aec194e556947beb9b4b69c37b8b512c750a3399dbdd",
+    "tests/arm/test_stage2.c": "eb5e4f3f8aee2dd7d7ba92e03cdd6b24fb069bb0ea85fc9dcc2b089f25e69ea0",
+    "tests/system/run_release.py": "d64a4478e82ec3c7ea114ad3792dc35ea5345add2b1796e6e1953d92f476bcbb",
+    "tests/arm/test_runtime_hardware.c": "2d1b477899430dda9738cfae7c542e02beb3ffc9ad63cf1a54a486c1dc7a44b2",
+    "tests/arm/hardware_mock/mock_drivers.h": "929301df9d96e56c3e51f64ffeafee473a67b3764d3b01d4e0ef915358e27f3c",
+    "tests/arm/hardware_mock/xaxidma.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
+    "tests/arm/hardware_mock/xil_cache.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
+    "tests/arm/hardware_mock/xil_exception.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
+    "tests/arm/hardware_mock/xparameters.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
+    "tests/arm/hardware_mock/xqnn_accel.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
+    "tests/arm/hardware_mock/xscugic.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9",
+    "tests/arm/hardware_mock/xtime_l.h": "b40504c44fc2dcf36ed522d8ee2cec3da4e8086c144bd6c604232307519bc8f9"
+  }
 }

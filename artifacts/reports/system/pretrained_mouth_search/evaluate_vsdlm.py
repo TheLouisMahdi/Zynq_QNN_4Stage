@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[4]
 OUT = Path(__file__).resolve().parent
-MODELS = ROOT / 'artifacts/model_reference/pretrained_mouth_vsdlm'
+MODELS = ROOT / 'models/reference/pretrained_mouth_vsdlm'
 
 
 def metrics(y, p, threshold):
@@ -28,7 +28,7 @@ def metrics(y, p, threshold):
 
 def main():
     cv2.setNumThreads(4)
-    manifest = json.loads((ROOT/'artifacts/model_candidates/eye_mouth_state_v4_mixed/split_manifest.json').read_text())
+    manifest = json.loads((ROOT/'models/candidates/eye_mouth_state_v4_mixed/split_manifest.json').read_text())
     records = [r for r in manifest['source_files'] if r['task'] == 'mouth']
     rows = []
     for r in records:

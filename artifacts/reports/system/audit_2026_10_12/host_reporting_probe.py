@@ -47,7 +47,7 @@ results["unanswered_start_after_time_advance"] = {"request_id": runtime._start_r
 spec = importlib.util.spec_from_file_location("evidence", ROOT / "code/04_system/final/collect_hardware_evidence.py")
 evidence = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evidence)
-timing = (ROOT / "artifacts/fpga/generated/system_p8_idx32/reports/timing_summary.rpt").read_text()
+timing = (ROOT / "fpga/builds/system_p8_idx32/reports/timing_summary.rpt").read_text()
 results["timing_parser"] = {"actual_wns_ns": 0.209, "parsed_wns_ns": evidence.parse_wns(timing),
                             "parsed_after_negative_wns_injection": evidence.parse_wns(timing.replace("0.209", "-0.209"))}
 cfg = json.loads((ROOT / "code/01_host/config/project_config.json").read_text())

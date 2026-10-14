@@ -1,5 +1,10 @@
 """Verify files, load the system through JTAG, then start local/network-camera LIVE."""
 from __future__ import annotations
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 import argparse
 import importlib.util
 import json
@@ -21,8 +26,8 @@ def verify_deployed_arm(build: dict, package: dict, root: Path):
     if build.get('status') != 'PASS' or build.get('backend') != 'REAL':
         raise ValueError('A successful REAL ARM build is required')
     required = {'artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf',
-                'artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit',
-                'artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa'}
+                'fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit',
+                'fpga/builds/system_p8_idx32/zqnn_system.xsa'}
     if not required.issubset(build['files']) or not required.issubset(package['files']):
         raise ValueError('Production ELF/BIT/XSA provenance is incomplete')
     # SDK headers/libraries are build inputs, not deployment dependencies.

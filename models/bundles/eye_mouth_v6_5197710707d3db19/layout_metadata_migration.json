@@ -1,0 +1,7 @@
+{
+  "scope": "paths in metadata and saved training source references; model tensors/QCFG retained",
+  "updated_metadata_hashes": [
+    "README_FA.txt",
+    "selection_report.json"
+  ]
+}

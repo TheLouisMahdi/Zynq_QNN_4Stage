@@ -1,246 +1,246 @@
-BUILD STAGE 3 — code/03_fpga_pl
-==========================
-
-ROLE
-----
-Act as a senior FPGA/Zynq/Vitis-HLS engineer. Implement the finalized PL hardware
-and reproducible Vivado/HLS flow.
-
-SCOPE
------
-Work inside:
-    code/03_fpga_pl/
-
-You may inspect the ARM accelerator API and model manifest/Golden vectors only
-when required for interface compatibility. Do not refactor host or ARM code.
-Avoid full repository scans.
-
-FIXED TARGET
-------------
-- Board: ALINX AX7Z020B
-- Part: xc7z020clg400-2
-- Vivado: 2023.2
-- Vitis: 2023.2
-- Vitis HLS: 2023.2
-- Baseline PL clock: 100 MHz
-- Post-route WNS must be >= 0
-
-RESOURCE LIMITS
----------------
-Final total PL targets:
-- LUT <= 70%
-- FF <= 70%
-- BRAM36 <= 75%
-- DSP48 <= 80%
-
-Do not optimize for 150 MHz before 100 MHz is stable.
-
-FIXED PS/PL ARCHITECTURE
-------------------------
-Control:
-    ARM -> M_AXI_GP0 -> AXI4-Lite
-
-Bulk data:
-    PS DDR
-    -> AXI DMA MM2S
-    -> AXI4-Stream 64-bit
-    -> qnn_accel
-    -> AXI4-Stream 64-bit
-    -> AXI DMA S2MM
-    -> S_AXI_HP0
-    -> PS DDR
-
-Baseline:
-- AXI DMA Simple Mode
-- MM2S + S2MM
-- Scatter/Gather disabled
-- TDATA 64-bit
-- TKEEP present
-- TLAST required
-- TVALID/TREADY backpressure
-- polling bring-up
-- interrupts operationally
-- single clock domain where practical
-
-IMPLEMENTATION ORDER INSIDE THIS STAGE
---------------------------------------
-Do not jump directly to the full CNN.
-
-A. DMA loopback proof
-B. AXI-Lite register proof
-C. HLS stream pass-through
-D. one known arithmetic/layer block
-E. full Golden-compatible quantized engine
-F. LOAD_CONFIG + multiple config/weight sets
-G. on-board timing/resource-ready integration
-
-ACCELERATOR
------------
-Logical IP name:
-    qnn_accel
-
-Method:
-    Vitis HLS reusable quantized layer engine
-
-Baseline dataflow:
-    tiled output-stationary
-
-Compile-time parallelism:
-    PAR_MAC = 16 baseline
-    PAR_MAC = 8 fallback
-    PAR_MAC = 32 only as optional DSE after baseline success
-
-Numeric contract:
-- signed INT8 weights
-- signed INT8 activations
-- INT32 bias
-- signed INT32 accumulator
-- explicit deterministic requantization
-- explicit rounding
-- explicit saturation/clamp
-- zero-point/scale/shift/multiplier from versioned model contract
-
-Reference model:
-- 64x64x3 input
-- Conv3x3 3->16 + ReLU + MaxPool
-- Conv3x3 16->32 + ReLU + MaxPool
-- Conv3x3 32->64 + ReLU + MaxPool
-- Global Average Pool
-- FC 64->3
-
-The accelerator must NOT know that the application is fatigue detection.
-It sees only tensors, descriptors, weights, numeric parameters, job/config IDs.
-
-CONFIGURABILITY
----------------
-Support:
-C0 build-time:
-- parallelism
-- buffer depth
-- implementation choices
-
-C1 load-time:
-- weights
-- numeric parameters
-- supported layer descriptors
-
-C2 runtime job:
-- job_id
-- config_version
-- input/output lengths and descriptors within the supported envelope
-
-Minimum acceptance:
-at least two valid weight/config sets run without FPGA resynthesis.
-
-ON-CHIP MEMORY
---------------
-Baseline:
-- weights loaded once into BRAM
-- intermediate feature ping-pong buffers
-- input/output through DMA stream
-
-Do not stream all weights every inference unless BRAM/resource evidence forces a
-documented redesign.
-
-HLS DEVELOPMENT RULE
---------------------
-Correctness first:
-1. C simulation
-2. Golden comparison
-3. PIPELINE
-4. selective UNROLL/PARTITION
-5. resource/timing check
-6. only then optional DATAFLOW/extra tuning
-
-Do not add aggressive pragmas everywhere from the start.
-
-ERROR / STATUS
---------------
-Expose enough status to detect:
-- not configured
-- busy/idle/ready/done
-- illegal command
-- size mismatch
-- unsupported config/op
-- stream/TLAST errors where observable
-- accelerator fault
-- cycle count
-- hardware version/config version
-
-VIVADO BUILD
-------------
-Create reproducible scripts for:
-- project creation
-- Zynq PS configuration/preset application
-- GP0
-- HP0
-- AXI DMA
-- interconnect/SmartConnect
-- processor reset
-- interrupt concat/GIC wiring
-- HLS IP insertion
-- address assignment
-- synthesis
-- implementation
-- bitstream
-- XSA export
-
-Generated outputs go under:
-    artifacts/fpga/generated/
-
-Do not hand-edit generated AMD/HLS driver files.
-
-RECOMMENDED INTERNAL STRUCTURE
-------------------------------
-code/03_fpga_pl/
-├── hls/
-├── vivado/
-├── constraints/
-├── tests/
-└── generated/
-
-ACCEPTANCE FOR THIS STAGE
--------------------------
-Stage 3 is complete when:
-- DMA polling loopback is reproducible
-- DMA interrupt loopback is reproducible
-- 12,288-byte baseline payload loopbacks bit-exact
-- AXI-Lite registers are readable/writable
-- HLS one-layer test matches Golden
-- full quantized reference model matches Golden
-- required integer vector mismatch count = 0
-- at least two weight/config sets execute without resynthesis
-- design meets 100 MHz post-route timing
-- resources are within defined budgets
-- generated bitstream/XSA and reports are produced
-- no fatigue-specific behavior exists in PL
-
-FALLBACK ORDER
---------------
-If resource/timing fails:
-1. reduce PAR_MAC 16 -> 8
-2. reduce unnecessary unrolling/partitioning
-3. improve tiling/buffering
-4. only after evidence, reconsider model envelope
-
-Do not jump directly to Scatter/Gather, custom DMA, ACP, full RTL, or a different
-architecture without measured proof that the baseline cannot satisfy MUST goals.
-
-WORKING STYLE
--------------
-- Inspect only code/03_fpga_pl plus directly required interface/golden files.
-- Avoid repository-wide builds.
-- Prefer exact HLS/Vivado TCL commands.
-- Run only targeted simulations/synthesis needed for the current block.
-- Keep generated artifacts isolated.
-- Do not silently change finalized interfaces.
-
-RETURN
-------
-At the end return only:
-1. created/changed files
-2. HLS/Vivado architecture summary
-3. exact targeted HLS/Vivado commands
-4. timing/resource/Golden status
-5. generated artifact locations
-6. whether Stage 3 acceptance passed
+BUILD STAGE 3 — fpga/source
+==========================
+
+ROLE
+----
+Act as a senior FPGA/Zynq/Vitis-HLS engineer. Implement the finalized PL hardware
+and reproducible Vivado/HLS flow.
+
+SCOPE
+-----
+Work inside:
+    fpga/source/
+
+You may inspect the ARM accelerator API and model manifest/Golden vectors only
+when required for interface compatibility. Do not refactor host or ARM code.
+Avoid full repository scans.
+
+FIXED TARGET
+------------
+- Board: ALINX AX7Z020B
+- Part: xc7z020clg400-2
+- Vivado: 2023.2
+- Vitis: 2023.2
+- Vitis HLS: 2023.2
+- Baseline PL clock: 100 MHz
+- Post-route WNS must be >= 0
+
+RESOURCE LIMITS
+---------------
+Final total PL targets:
+- LUT <= 70%
+- FF <= 70%
+- BRAM36 <= 75%
+- DSP48 <= 80%
+
+Do not optimize for 150 MHz before 100 MHz is stable.
+
+FIXED PS/PL ARCHITECTURE
+------------------------
+Control:
+    ARM -> M_AXI_GP0 -> AXI4-Lite
+
+Bulk data:
+    PS DDR
+    -> AXI DMA MM2S
+    -> AXI4-Stream 64-bit
+    -> qnn_accel
+    -> AXI4-Stream 64-bit
+    -> AXI DMA S2MM
+    -> S_AXI_HP0
+    -> PS DDR
+
+Baseline:
+- AXI DMA Simple Mode
+- MM2S + S2MM
+- Scatter/Gather disabled
+- TDATA 64-bit
+- TKEEP present
+- TLAST required
+- TVALID/TREADY backpressure
+- polling bring-up
+- interrupts operationally
+- single clock domain where practical
+
+IMPLEMENTATION ORDER INSIDE THIS STAGE
+--------------------------------------
+Do not jump directly to the full CNN.
+
+A. DMA loopback proof
+B. AXI-Lite register proof
+C. HLS stream pass-through
+D. one known arithmetic/layer block
+E. full Golden-compatible quantized engine
+F. LOAD_CONFIG + multiple config/weight sets
+G. on-board timing/resource-ready integration
+
+ACCELERATOR
+-----------
+Logical IP name:
+    qnn_accel
+
+Method:
+    Vitis HLS reusable quantized layer engine
+
+Baseline dataflow:
+    tiled output-stationary
+
+Compile-time parallelism:
+    PAR_MAC = 16 baseline
+    PAR_MAC = 8 fallback
+    PAR_MAC = 32 only as optional DSE after baseline success
+
+Numeric contract:
+- signed INT8 weights
+- signed INT8 activations
+- INT32 bias
+- signed INT32 accumulator
+- explicit deterministic requantization
+- explicit rounding
+- explicit saturation/clamp
+- zero-point/scale/shift/multiplier from versioned model contract
+
+Reference model:
+- 64x64x3 input
+- Conv3x3 3->16 + ReLU + MaxPool
+- Conv3x3 16->32 + ReLU + MaxPool
+- Conv3x3 32->64 + ReLU + MaxPool
+- Global Average Pool
+- FC 64->3
+
+The accelerator must NOT know that the application is fatigue detection.
+It sees only tensors, descriptors, weights, numeric parameters, job/config IDs.
+
+CONFIGURABILITY
+---------------
+Support:
+C0 build-time:
+- parallelism
+- buffer depth
+- implementation choices
+
+C1 load-time:
+- weights
+- numeric parameters
+- supported layer descriptors
+
+C2 runtime job:
+- job_id
+- config_version
+- input/output lengths and descriptors within the supported envelope
+
+Minimum acceptance:
+at least two valid weight/config sets run without FPGA resynthesis.
+
+ON-CHIP MEMORY
+--------------
+Baseline:
+- weights loaded once into BRAM
+- intermediate feature ping-pong buffers
+- input/output through DMA stream
+
+Do not stream all weights every inference unless BRAM/resource evidence forces a
+documented redesign.
+
+HLS DEVELOPMENT RULE
+--------------------
+Correctness first:
+1. C simulation
+2. Golden comparison
+3. PIPELINE
+4. selective UNROLL/PARTITION
+5. resource/timing check
+6. only then optional DATAFLOW/extra tuning
+
+Do not add aggressive pragmas everywhere from the start.
+
+ERROR / STATUS
+--------------
+Expose enough status to detect:
+- not configured
+- busy/idle/ready/done
+- illegal command
+- size mismatch
+- unsupported config/op
+- stream/TLAST errors where observable
+- accelerator fault
+- cycle count
+- hardware version/config version
+
+VIVADO BUILD
+------------
+Create reproducible scripts for:
+- project creation
+- Zynq PS configuration/preset application
+- GP0
+- HP0
+- AXI DMA
+- interconnect/SmartConnect
+- processor reset
+- interrupt concat/GIC wiring
+- HLS IP insertion
+- address assignment
+- synthesis
+- implementation
+- bitstream
+- XSA export
+
+Generated outputs go under:
+    fpga/builds/
+
+Do not hand-edit generated AMD/HLS driver files.
+
+RECOMMENDED INTERNAL STRUCTURE
+------------------------------
+fpga/source/
+├── hls/
+├── vivado/
+├── constraints/
+├── tests/
+└── generated/
+
+ACCEPTANCE FOR THIS STAGE
+-------------------------
+Stage 3 is complete when:
+- DMA polling loopback is reproducible
+- DMA interrupt loopback is reproducible
+- 12,288-byte baseline payload loopbacks bit-exact
+- AXI-Lite registers are readable/writable
+- HLS one-layer test matches Golden
+- full quantized reference model matches Golden
+- required integer vector mismatch count = 0
+- at least two weight/config sets execute without resynthesis
+- design meets 100 MHz post-route timing
+- resources are within defined budgets
+- generated bitstream/XSA and reports are produced
+- no fatigue-specific behavior exists in PL
+
+FALLBACK ORDER
+--------------
+If resource/timing fails:
+1. reduce PAR_MAC 16 -> 8
+2. reduce unnecessary unrolling/partitioning
+3. improve tiling/buffering
+4. only after evidence, reconsider model envelope
+
+Do not jump directly to Scatter/Gather, custom DMA, ACP, full RTL, or a different
+architecture without measured proof that the baseline cannot satisfy MUST goals.
+
+WORKING STYLE
+-------------
+- Inspect only fpga/source plus directly required interface/golden files.
+- Avoid repository-wide builds.
+- Prefer exact HLS/Vivado TCL commands.
+- Run only targeted simulations/synthesis needed for the current block.
+- Keep generated artifacts isolated.
+- Do not silently change finalized interfaces.
+
+RETURN
+------
+At the end return only:
+1. created/changed files
+2. HLS/Vivado architecture summary
+3. exact targeted HLS/Vivado commands
+4. timing/resource/Golden status
+5. generated artifact locations
+6. whether Stage 3 acceptance passed

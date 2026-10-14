@@ -1,4 +1,9 @@
 """Ready-made classifiers for the laptop demo; no FPGA inference in this module."""
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 from pathlib import Path
 import hashlib
 import json
@@ -7,7 +12,7 @@ import cv2
 import onnxruntime as ort
 
 ROOT = Path(__file__).resolve().parents[3]
-MODEL_DIR = ROOT / 'artifacts/models/pretrained_eye_mouth'
+MODEL_DIR = ROOT / 'models/pretrained/pretrained_eye_mouth'
 
 
 class PretrainedModels:

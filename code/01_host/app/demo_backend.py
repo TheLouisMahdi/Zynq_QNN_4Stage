@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
+
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Protocol

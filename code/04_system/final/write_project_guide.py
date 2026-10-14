@@ -1,5 +1,10 @@
 """Generate Persian deployment guidance and a path-by-path workspace inventory."""
 from __future__ import annotations
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 import ast
 import csv
 import json
@@ -125,7 +130,7 @@ def classify(path: Path):
         return desc, 'کامپیوتر توسعه/راه‌اندازی', 'فقط ابزار مربوط را اجرا کن؛ launcher مسیر اصلی است', 'ساخت/بسته/بارگذاری/گزارش طبق شرح'
     if rel.startswith('artifacts/vitis/production_fsbl/'):
         return 'منبع FSBL تولیدشده برای بررسی مسیر SD؛ در مسیر JTAG انتخاب‌شده استفاده نمی‌شود', 'کامپیوتر توسعه', 'deploy نشود؛ BOOT.bin آماده نیست', 'نمونه تولیدی غیرفعال'
-    if rel.startswith('artifacts/model_reference/v1_4/'):
+    if rel.startswith('models/reference/v1_4/'):
         legacy_roles = {'eye_model.tflite':'وزن/graph اصلی چشم، float32 32×32×1 به پنج کلاس',
                         'mouth_model.tflite':'وزن/graph اصلی دهان، float32 96×96×3 به شش کلاس',
                         'fatigue.py':'منطق کامل مرجع blink/PERCLOS/yawn/calibration و ترکیب سیگنال‌ها',
@@ -145,14 +150,14 @@ def classify(path: Path):
         return 'محصول GCC/linker ARM '+name, 'کامپیوتر توسعه', 'فقط ELF نهایی بارگذاری می‌شود', 'object/map/log برای build و بررسی حافظه'
     if rel.startswith('artifacts/vitis/'):
         return 'خروجی تولیدی Vitis/BSP یا پروژه تاریخی؛ '+name, 'کامپیوتر توسعه', 'BSP/include/lib برای بازساخت؛ پروژه‌های قدیمی جداگانه deploy نشوند', 'درایور/کتابخانه/metadata ساخت، نه برنامه مستقل جدید'
-    if rel.startswith('artifacts/fpga/generated/system_p8_idx32/'):
+    if rel.startswith('fpga/builds/system_p8_idx32/'):
         if name == 'zqnn_system_wrapper.bit': return 'BIT اصلی PS/DMA/QNN P8 idx32 @100MHz', 'PL روی برد', 'XSCT fpga -file؛ launcher انجام می‌دهد', 'مدار CNN فعلی با AXI Stream/DMA؛ فاقد اجرای مدل TFLite قبلی'
         if name == 'zqnn_system.xsa': return 'شرح سخت‌افزار فریز‌شده و BIT برای ساخت درایور/BSP', 'Vitis روی کامپیوتر', 'ورودی build، مستقیم اجرا نمی‌شود', 'BSP مطابق register/IRQ/memory map همین طراحی'
         if name == 'ps7_init.tcl': return 'تنظیم clocks/MIO/DDR PS مطابق همین XSA', 'XSCT -> PS registers', 'source سپس ps7_init و ps7_post_config؛ launcher انجام می‌دهد', 'DDR/MIO/clock آماده قبل از download ELF'
         active = 'خروجی ساخت Vivado طراحی اصلی P8 idx32'
-    elif rel.startswith('artifacts/fpga/generated/hls_project_p8/'):
+    elif rel.startswith('fpga/builds/hls_project_p8/'):
         active = 'خروجی HLS اصلی P8؛ impl/ip ورودی ساخت Vivado/BSP است'
-    elif rel.startswith('artifacts/fpga/generated/dma_loopback/'):
+    elif rel.startswith('fpga/builds/dma_loopback/'):
         active = 'طرح loopback مستقل عیب‌یابی؛ برنامه اصلی دوربین نیست'
     elif rel.startswith('artifacts/fpga/'):
         active = 'خروجی/variant تاریخی یا بررسی FPGA؛ مسیر اصلی system_p8_idx32/hls_project_p8 است'
@@ -211,15 +216,15 @@ code/01_host/: Python روی کامپیوتر؛ app شامل رابط، شبکه
 config تنظیم اجرا؛ model آموزش/دیتاست؛ golden مرجع عددی؛ tests بررسی‌های توسعه.
 code/02_arm_ps/: C روی Cortex-A9 Core0؛ src پیاده‌سازی، include قرارداد API،
 config سند binding، lscript.ld حافظه، tests_or_stubs مدل‌سازی محلی درایورها.
-code/03_fpga_pl/: hls هسته ثابت فعلی و wrapper؛ vivado ساخت PS/DMA/QNN؛
+fpga/source/: hls هسته ثابت فعلی و wrapper؛ vivado ساخت PS/DMA/QNN؛
 tools packing/بردارها؛ tests بررسی عددی/RTL و برنامه DMA loopback مستقل.
 code/04_system/: config مدل/قرارداد فعال؛ final ساخت، JTAG، package و گزارش؛
 tests یکپارچگی/سنجش. نام final به معنی تأیید مدل نهایی نیست.
 docs/: guides راهنماها، prompts متن مراحل، migration تطبیق پروژه قبلی.
 design/: architecture تصمیم‌ها، constraints کلاک، reports گزارش‌های تاریخ‌دار.
-artifacts/fpga/generated/system_p8_idx32/: طراحی اصلی و BIT/XSA/PS init معتبر.
-artifacts/fpga/generated/hls_project_p8/: IP اصلی؛ شامل driver و RTL تولیدی.
-artifacts/fpga/generated/system، system_p8، hls_project_p16/: variantهای قبلی؛
+fpga/builds/system_p8_idx32/: طراحی اصلی و BIT/XSA/PS init معتبر.
+fpga/builds/hls_project_p8/: IP اصلی؛ شامل driver و RTL تولیدی.
+fpga/builds/system، system_p8، hls_project_p16/: variantهای قبلی؛
 در اجرای اصلی انتخاب نشوند. dma_loopback فقط طرح عیب‌یابی مجزاست.
 artifacts/vitis/arm_ps_p8_idx32/: BSP و برنامه ARM اصلی؛ فقط ELF نهایی بارگذاری می‌شود.
 artifacts/vitis/production_fsbl/: منابع تولیدشده بررسی مسیر SD؛ در JTAG استفاده نمی‌شود.
@@ -228,7 +233,7 @@ artifacts/reports/ و artifacts/logs/: شواهد و لاگ‌ها؛ scope و ha
 artifacts/deployment/: ZIP release آفلاین و case عددی مهندسی.
 artifacts/runtime/: تاریخچه SQLite Host که هنگام اجرا تولید می‌شود.
 artifacts/backups/: پشتیبان قبل از تغییر؛ code.zip/design.zip/01_host.zip آرشیو قدیمی‌اند.
-artifacts/model_reference/v1_4/: کپی دقیق مدل‌ها و منطق Python قبلی همراه provenance؛
+models/reference/v1_4/: کپی دقیق مدل‌ها و منطق Python قبلی همراه provenance؛
   مرجع ادغام، بدون کد FPGA قبلی و در runtime فعلی غیرفعال.
 artifacts/cache/، __pycache__/ و .Xil/: cache قابل تولید؛ پیش‌نیاز deploy نیستند.
 tools/: ابزار مستقل DATA PROVIDER؛ بخشی از زنجیره اجرایی این سیستم نیست.
@@ -236,13 +241,13 @@ tools/: ابزار مستقل DATA PROVIDER؛ بخشی از زنجیره اجر�
 
 ۲. فایل‌های اصلی اجرا و شیوه deploy
 =================================
-PL: artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit
+PL: fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit
   از JTAG با fpga -file بارگذاری می‌شود؛ مدار QNN/DMA فعلی را می‌سازد.
 PS: artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
   از JTAG با dow و con روی ARM Core0 اجرا می‌شود؛ سرور TCP و مدیریت inference.
-PS init: artifacts/fpga/generated/system_p8_idx32/ps7_init.tcl
+PS init: fpga/builds/system_p8_idx32/ps7_init.tcl
   قبل از download ELF تنظیم clocks/MIO/DDR را اعمال می‌کند.
-XSA: artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa
+XSA: fpga/builds/system_p8_idx32/zqnn_system.xsa
   ورودی ساخت BSP/ELF است؛ لازم نیست اپراتور آن را مثل برنامه اجرا کند.
 Host: code/01_host/run_gui.py و app/ و config/
   روی کامپیوتر اجرا می‌شوند؛ رابط و تصویر روی کامپیوتر نمایش داده می‌شود.
@@ -331,7 +336,7 @@ Host نتیجه را با session/frame/age تطبیق می‌دهد؛ رابط 
 ۵. مدل قبلی و فاصله با هدف نهایی
 ==============================
 مسیر مرجع: D:/project/projet/project v1.4/ps (بدون تغییر روی پروژه قبلی).
-کپی مرجع مستقل داخل پروژه: artifacts/model_reference/v1_4/؛ manifest و وزن‌ها و
+کپی مرجع مستقل داخل پروژه: models/reference/v1_4/؛ manifest و وزن‌ها و
 fatigue/inference/vision/calibration/core_types/config اصلی همراه هش حفظ شده‌اند.
 وجود این کپی به معنی پورت C یا اجرای مدل‌ها روی PL فعلی نیست.
 eye_model.tflite: 74,484 bytes؛ ورودی float32 [1,32,32,1] خاکستری و normalize0..1؛

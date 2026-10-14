@@ -1,0 +1,21 @@
+{
+  "path_mapping": {
+    "artifacts/fpga/generated/system_p8_idx32/vivado_project": "vivado/main",
+    "artifacts/fpga/generated/dma_loopback/vivado_project": "vivado/dma_loopback",
+    "artifacts/fpga/generated/system_p8/vivado_project": "vivado/legacy/system_p8",
+    "artifacts/fpga/generated/system/vivado_project": "vivado/legacy/system",
+    "code/01_host/tests": "tests/host",
+    "code/02_arm_ps/tests_or_stubs": "tests/arm",
+    "code/03_fpga_pl/tests": "tests/fpga",
+    "code/04_system/tests": "tests/system",
+    "code/01_host/model": "models/training/model",
+    "code/01_host/golden": "models/training/golden",
+    "code/03_fpga_pl": "fpga/source",
+    "artifacts/fpga/generated": "fpga/builds",
+    "artifacts/model_bundles": "models/bundles",
+    "artifacts/model_candidates": "models/candidates",
+    "artifacts/model_reference": "models/reference",
+    "artifacts/models": "models/pretrained"
+  },
+  "historical_archives": "Retained as dated snapshots of their original layouts; active release is repackaged."
+}

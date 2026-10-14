@@ -6,9 +6,9 @@ license is applied to this private project or its third-party components.
 - Intel eye model: official model metadata links Apache-2.0 at
   https://raw.githubusercontent.com/opencv/openvino_training_extensions/develop/LICENSE.
   Full license saved as docs/licenses/Intel-OpenVINO-Apache-2.0.txt. Model download
-  URL and hash are in artifacts/models/pretrained_eye_mouth/model_sources.json.
+  URL and hash are in models/pretrained/pretrained_eye_mouth/model_sources.json.
 - VSDLM: MIT, Copyright (c) 2025 Katsuya Hyodo; full original license retained in
-  artifacts/model_reference/pretrained_mouth_vsdlm/LICENSE. Adjacent provenance
+  models/reference/pretrained_mouth_vsdlm/LICENSE. Adjacent provenance
   records downloaded files and pinned source. Datasets mentioned by upstream are
   upstream references, not proof that this project imported them.
 - HippoYD: imported README declares Apache-2.0 and retains attribution. No separate
@@ -23,4 +23,4 @@ license is applied to this private project or its third-party components.
 - lwIP: bundled COPYING and source notices govern this stack.
 - Research PDFs: retained private reference documents, not relicensed code.
 
-License source checks: 2026-10-13. Upstream URLs and concrete uses appear in README.
+License source checks: 2026-10-13. Upstream URLs and concrete uses appear in README.

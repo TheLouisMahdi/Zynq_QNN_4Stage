@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
+
 import csv
 import hashlib
 import json
@@ -106,8 +111,8 @@ def main():
     perf=load_perf()
     if not current_physical_evidence():
         perf = {key: row for key, row in perf.items() if not key[1].startswith('physical')}
-    xsa=(WORKSPACE/"artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa").exists()
-    bit=(WORKSPACE/"artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit").exists()
+    xsa=(WORKSPACE/"fpga/builds/system_p8_idx32/zqnn_system.xsa").exists()
+    bit=(WORKSPACE/"fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit").exists()
 
     fault_rows=[]
     fp=R/"fault_injection_results.csv"
@@ -131,7 +136,7 @@ def main():
         ("REQ-NUM","Required Golden integer mismatch count = 0",step_status('stage3_test'),"logs/stage3_test.log"),
         ("REQ-TWO-CFG","Two weight/config sets without resynthesis",step_status('stage3_test'),"logs/stage3_test.log"),
         ("REQ-HLS","HLS component C-sim incl. TLAST fault",fault_status,"fault_injection_results.csv"),
-        ("REQ-XSA","Final bitstream/XSA generated","PASS" if xsa and bit else "BLOCKED","artifacts/fpga/generated/system_p8_idx32"),
+        ("REQ-XSA","Final bitstream/XSA generated","PASS" if xsa and bit else "BLOCKED","fpga/builds/system_p8_idx32"),
         ('REQ-ARM-ELF', 'Production REAL ARM executable matches current source/XSA', arm_build_status(), 'artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/build_manifest.json'),
         ("REQ-TIMING","100 MHz post-route WNS >= 0",timing,"reports/timing_summary.txt"),
         ("REQ-RESOURCE","LUT/FF/BRAM/DSP within budgets",resource,"reports/resource_utilization.txt"),
@@ -177,10 +182,10 @@ def main():
 
     # Reproducibility manifest: hash relevant source/config/report files, excluding transient logs/binaries/cache.
     files=[]
-    for base in [ROOT/"01_host", ROOT/"02_arm_ps", ROOT/"03_fpga_pl", ROOT/"04_system"]:
+    for base in [ROOT/"01_host", ROOT/"02_arm_ps", _PROJECT_ROOT / 'fpga/source', ROOT/"04_system"]:
         for p in base.rglob("*"):
             if not p.is_file(): continue
-            rel=p.relative_to(ROOT)
+            rel=p.relative_to(WORKSPACE)
             parts=set(rel.parts)
             if "__pycache__" in parts or "logs" in parts or p.suffix in {".pyc",".o",".exe"} or p.name in {"test_stage2","test_core","stage2_server","stub_server"}: continue
             files.append((str(rel).replace('\\','/'), hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_size))

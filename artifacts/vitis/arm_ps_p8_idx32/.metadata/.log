@@ -1,22 +1,22 @@
-!SESSION 2026-10-12 18:37:29.833 -----------------------------------------------
-eclipse.buildId=2023.2
-java.version=11.0.16.1
-java.vendor=Eclipse Adoptium
-BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_GB
-Framework arguments:  -application com.xilinx.sdx.cmdline.service 21773
-Command-line arguments:  -os win32 -ws win32 -arch x86_64 -application com.xilinx.sdx.cmdline.service 21773 -data D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.486
-!MESSAGE XSCT Command: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.537
-!MESSAGE XSCT command with result: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.548
-!MESSAGE XSCT Command: [::hsi::utils::get_all_periphs -json D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.564
-!MESSAGE XSCT command with result: [::hsi::utils::get_all_periphs -json D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa], Result: [null, {"axi_dma_0": {"hier_name": "axi_dma_0",
+!SESSION 2026-10-12 18:37:29.833 -----------------------------------------------
+eclipse.buildId=2023.2
+java.version=11.0.16.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_GB
+Framework arguments:  -application com.xilinx.sdx.cmdline.service 21773
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -application com.xilinx.sdx.cmdline.service 21773 -data D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.486
+!MESSAGE XSCT Command: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.537
+!MESSAGE XSCT command with result: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.548
+!MESSAGE XSCT Command: [::hsi::utils::get_all_periphs -json D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.564
+!MESSAGE XSCT command with result: [::hsi::utils::get_all_periphs -json D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa], Result: [null, {"axi_dma_0": {"hier_name": "axi_dma_0",
 "type": "axi_dma",
 "version": "7.1",
 "ip_type": "PERIPHERAL",
@@ -246,25 +246,25 @@ Command-line arguments:  -os win32 -ws win32 -arch x86_64 -application com.xilin
 "version": "1.00.a",
 "ip_type": "PERIPHERAL",
 },
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.564
-!MESSAGE XSCT Command: [::hsi::utils::init_repo], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.628
-!MESSAGE XSCT command with result: [::hsi::utils::init_repo], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.628
-!MESSAGE XSCT Command: [set query_var1 $::env(RDI_DATADIR)], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.628
-!MESSAGE XSCT command with result: [set query_var1 $::env(RDI_DATADIR)], Result: [null, C:/Xilinx/Vitis/2023.2/data]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.649
-!MESSAGE XSCT Command: [hsi::utils::get_supported_os -json D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.688
-!MESSAGE XSCT command with result: [hsi::utils::get_supported_os -json D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa], Result: [null, {"ps7_cortexa9_0": {"freertos10_xilinx_v1_14": {"name": "freertos10_xilinx",
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.564
+!MESSAGE XSCT Command: [::hsi::utils::init_repo], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.628
+!MESSAGE XSCT command with result: [::hsi::utils::init_repo], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.628
+!MESSAGE XSCT Command: [set query_var1 $::env(RDI_DATADIR)], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.628
+!MESSAGE XSCT command with result: [set query_var1 $::env(RDI_DATADIR)], Result: [null, C:/Xilinx/Vitis/2023.2/data]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.649
+!MESSAGE XSCT Command: [hsi::utils::get_supported_os -json D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.688
+!MESSAGE XSCT command with result: [hsi::utils::get_supported_os -json D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa], Result: [null, {"ps7_cortexa9_0": {"freertos10_xilinx_v1_14": {"name": "freertos10_xilinx",
 "version": "1.14",
 "desc": "This Xilinx FreeRTOS port is based on FreeRTOS kernel version 10.5.1",
 "compilerflags": "",
@@ -294,12 +294,12 @@ Command-line arguments:  -os win32 -ws win32 -arch x86_64 -application com.xilin
 "repo": "C:/Xilinx/Vitis/2023.2/data/embeddedsw/lib/bsp/standalone_v9_0",
 },
 },
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.720
-!MESSAGE XSCT Command: [::hsi::utils::get_all_app_details -json], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.743
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.720
+!MESSAGE XSCT Command: [::hsi::utils::get_all_app_details -json], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.743
 !MESSAGE XSCT command with result: [::hsi::utils::get_all_app_details -json], Result: [null, {"ddr_self_refresh": {"userdefname": "DDR self refresh",
 "description": "This DDR self refresh application provides a simple demonstration of how to enter to/exit from DDR self refresh mode. This application runs on R5 out of TCM.",
 "supp_proc": "psu_cortexr5",
@@ -628,78 +628,78 @@ Don't forget to modify blconfig.h to reflect the offset where your SREC image re
 "platform_required": NO,
 "bsp_constraints": "false",
 },
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.955
-!MESSAGE XSCT Command: [::hsi::utils::is_app_supported_on_hw_sw  -hw D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa -os standalone -processor ps7_cortexa9_0 -app empty_application -sw {} -arch {}], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.048
-!MESSAGE XSCT command with result: [::hsi::utils::is_app_supported_on_hw_sw  -hw D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa -os standalone -processor ps7_cortexa9_0 -app empty_application -sw {} -arch {}], Result: [null, 1]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.110
-!MESSAGE XSCT Command: [plnx-install-path  ; ::scw::scw_mode batch], Thread: Thread-20
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.110
-!MESSAGE XSCT command with result: [plnx-install-path  ; ::scw::scw_mode batch], Result: [null, ]. Thread: Thread-20
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.784
-!MESSAGE XSCT Command: [platform create -name {zqnn_system} -hw {D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa} -out {D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32};platform write], Thread: Thread-11
-
-!ENTRY org.eclipse.cdt.core 1 0 2026-10-12 18:37:43.532
-!MESSAGE Indexed 'zqnn_system' (0 sources, 0 headers) in 0 sec: 0 declarations; 0 references; 0 unresolved inclusions; 0 syntax errors; 0 unresolved names (0%)
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:02.297
-!MESSAGE XSCT command with result: [platform create -name {zqnn_system} -hw {D:/Zynq_QNN_Build_4Stage/artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa} -out {D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32};platform write], Result: [null, Successfully saved  the platform at "D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/platform.spr"]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:02.361
-!MESSAGE XSCT Command: [domain create -name {standalone_domain} -display-name {standalone on ps7_cortexa9_0} -os {standalone} -proc {ps7_cortexa9_0} -runtime {cpp} -arch {32-bit} -support-app {empty_application}], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.658
-!MESSAGE XSCT command with result: [domain create -name {standalone_domain} -display-name {standalone on ps7_cortexa9_0} -os {standalone} -proc {ps7_cortexa9_0} -runtime {cpp} -arch {32-bit} -support-app {empty_application}], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.658
-!MESSAGE XSCT Command: [platform write], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.684
-!MESSAGE XSCT command with result: [platform write], Result: [null, Successfully saved  the platform at "D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/platform.spr"]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
-!MESSAGE XSCT Command: [platform active {zqnn_system}], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
-!MESSAGE XSCT command with result: [platform active {zqnn_system}], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
-!MESSAGE XSCT Command: [domain active {zynq_fsbl}], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
-!MESSAGE XSCT command with result: [domain active {zynq_fsbl}], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.735
-!MESSAGE XSCT Command: [domain active {standalone_domain}], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.735
-!MESSAGE XSCT command with result: [domain active {standalone_domain}], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.735
-!MESSAGE XSCT Command: [platform generate -quick], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.767
-!MESSAGE XSCT command with result: [platform generate -quick], Result: [null, Successfully generated platform at "D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32"]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:09.055
-!MESSAGE XSCT Command: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY org.eclipse.cdt.core 1 0 2026-10-12 18:38:09.172
-!MESSAGE Indexed 'zqnn_arm_ps_system' (0 sources, 0 headers) in 0.093 sec: 0 declarations; 0 references; 0 unresolved inclusions; 0 syntax errors; 0 unresolved names (0%)
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.172
-!MESSAGE XSCT command with result: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.172
-!MESSAGE XSCT Command: [::hsi::utils::get_all_periphs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.172
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:41.955
+!MESSAGE XSCT Command: [::hsi::utils::is_app_supported_on_hw_sw  -hw D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa -os standalone -processor ps7_cortexa9_0 -app empty_application -sw {} -arch {}], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.048
+!MESSAGE XSCT command with result: [::hsi::utils::is_app_supported_on_hw_sw  -hw D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa -os standalone -processor ps7_cortexa9_0 -app empty_application -sw {} -arch {}], Result: [null, 1]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.110
+!MESSAGE XSCT Command: [plnx-install-path  ; ::scw::scw_mode batch], Thread: Thread-20
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.110
+!MESSAGE XSCT command with result: [plnx-install-path  ; ::scw::scw_mode batch], Result: [null, ]. Thread: Thread-20
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:37:42.784
+!MESSAGE XSCT Command: [platform create -name {zqnn_system} -hw {D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa} -out {D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32};platform write], Thread: Thread-11
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-10-12 18:37:43.532
+!MESSAGE Indexed 'zqnn_system' (0 sources, 0 headers) in 0 sec: 0 declarations; 0 references; 0 unresolved inclusions; 0 syntax errors; 0 unresolved names (0%)
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:02.297
+!MESSAGE XSCT command with result: [platform create -name {zqnn_system} -hw {D:/Zynq_QNN_Build_4Stage/fpga/builds/system_p8_idx32/zqnn_system.xsa} -out {D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32};platform write], Result: [null, Successfully saved  the platform at "D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/platform.spr"]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:02.361
+!MESSAGE XSCT Command: [domain create -name {standalone_domain} -display-name {standalone on ps7_cortexa9_0} -os {standalone} -proc {ps7_cortexa9_0} -runtime {cpp} -arch {32-bit} -support-app {empty_application}], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.658
+!MESSAGE XSCT command with result: [domain create -name {standalone_domain} -display-name {standalone on ps7_cortexa9_0} -os {standalone} -proc {ps7_cortexa9_0} -runtime {cpp} -arch {32-bit} -support-app {empty_application}], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.658
+!MESSAGE XSCT Command: [platform write], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.684
+!MESSAGE XSCT command with result: [platform write], Result: [null, Successfully saved  the platform at "D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/platform.spr"]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
+!MESSAGE XSCT Command: [platform active {zqnn_system}], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
+!MESSAGE XSCT command with result: [platform active {zqnn_system}], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
+!MESSAGE XSCT Command: [domain active {zynq_fsbl}], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.719
+!MESSAGE XSCT command with result: [domain active {zynq_fsbl}], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.735
+!MESSAGE XSCT Command: [domain active {standalone_domain}], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.735
+!MESSAGE XSCT command with result: [domain active {standalone_domain}], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.735
+!MESSAGE XSCT Command: [platform generate -quick], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:03.767
+!MESSAGE XSCT command with result: [platform generate -quick], Result: [null, Successfully generated platform at "D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32"]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:09.055
+!MESSAGE XSCT Command: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-10-12 18:38:09.172
+!MESSAGE Indexed 'zqnn_arm_ps_system' (0 sources, 0 headers) in 0.093 sec: 0 declarations; 0 references; 0 unresolved inclusions; 0 syntax errors; 0 unresolved names (0%)
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.172
+!MESSAGE XSCT command with result: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.172
+!MESSAGE XSCT Command: [::hsi::utils::get_all_periphs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.172
 !MESSAGE XSCT command with result: [::hsi::utils::get_all_periphs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Result: [null, {"axi_dma_0": {"hier_name": "axi_dma_0",
 "type": "axi_dma",
 "version": "7.1",
@@ -930,27 +930,27 @@ Don't forget to modify blconfig.h to reflect the offset where your SREC image re
 "version": "1.00.a",
 "ip_type": "PERIPHERAL",
 },
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.258
-!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss ], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.272
-!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss ], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.273
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.276
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.258
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss ], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.272
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss ], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.273
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:11.276
 !MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
 "osname": "standalone",
 "osver": "9.0",
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.726
-!MESSAGE XSCT Command: [hsi::utils::get_supported_os -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.726
+!MESSAGE XSCT Command: [hsi::utils::get_supported_os -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
 !MESSAGE XSCT command with result: [hsi::utils::get_supported_os -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Result: [null, {"ps7_cortexa9_0": {"freertos10_xilinx_v1_14": {"name": "freertos10_xilinx",
 "version": "1.14",
 "desc": "This Xilinx FreeRTOS port is based on FreeRTOS kernel version 10.5.1",
@@ -981,30 +981,30 @@ Don't forget to modify blconfig.h to reflect the offset where your SREC image re
 "repo": "C:/Xilinx/Vitis/2023.2/data/embeddedsw/lib/bsp/standalone_v9_0",
 },
 },
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
-!MESSAGE XSCT Command: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
-!MESSAGE XSCT command with result: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
-!MESSAGE XSCT Command: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.767
-!MESSAGE XSCT command with result: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, {}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.768
-!MESSAGE XSCT Command: [::hsi::utils::get_connected_periphs D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa ps7_cortexa9_0], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.771
-!MESSAGE XSCT command with result: [::hsi::utils::get_connected_periphs D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa ps7_cortexa9_0], Result: [null, axi_dma_0 ps7_afi_0 ps7_afi_1 ps7_afi_2 ps7_afi_3 ps7_coresight_comp_0 ps7_ddr_0 ps7_ddrc_0 ps7_dev_cfg_0 ps7_dma_ns ps7_dma_s ps7_ethernet_0 ps7_globaltimer_0 ps7_gpio_0 ps7_gpv_0 ps7_i2c_0 ps7_intc_dist_0 ps7_iop_bus_config_0 ps7_l2cachec_0 ps7_ocmc_0 ps7_pl310_0 ps7_pmu_0 ps7_qspi_0 ps7_qspi_linear_0 ps7_ram_0 ps7_ram_1 ps7_scuc_0 ps7_scugic_0 ps7_scutimer_0 ps7_scuwdt_0 ps7_sd_0 ps7_slcr_0 ps7_uart_1 ps7_usb_0 ps7_xadc_0 qnn_accel_0]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.771
-!MESSAGE XSCT Command: [::hsi::utils::get_drivers_for_sw -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.776
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
+!MESSAGE XSCT Command: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
+!MESSAGE XSCT command with result: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.741
+!MESSAGE XSCT Command: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.767
+!MESSAGE XSCT command with result: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, {}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.768
+!MESSAGE XSCT Command: [::hsi::utils::get_connected_periphs D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa ps7_cortexa9_0], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.771
+!MESSAGE XSCT command with result: [::hsi::utils::get_connected_periphs D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa ps7_cortexa9_0], Result: [null, axi_dma_0 ps7_afi_0 ps7_afi_1 ps7_afi_2 ps7_afi_3 ps7_coresight_comp_0 ps7_ddr_0 ps7_ddrc_0 ps7_dev_cfg_0 ps7_dma_ns ps7_dma_s ps7_ethernet_0 ps7_globaltimer_0 ps7_gpio_0 ps7_gpv_0 ps7_i2c_0 ps7_intc_dist_0 ps7_iop_bus_config_0 ps7_l2cachec_0 ps7_ocmc_0 ps7_pl310_0 ps7_pmu_0 ps7_qspi_0 ps7_qspi_linear_0 ps7_ram_0 ps7_ram_1 ps7_scuc_0 ps7_scugic_0 ps7_scutimer_0 ps7_scuwdt_0 ps7_sd_0 ps7_slcr_0 ps7_uart_1 ps7_usb_0 ps7_xadc_0 qnn_accel_0]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.771
+!MESSAGE XSCT Command: [::hsi::utils::get_drivers_for_sw -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.776
 !MESSAGE XSCT command with result: [::hsi::utils::get_drivers_for_sw -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, {"axi_dma_0": {"name": "axidma",
 "ver": "9.17",
 },
@@ -1116,12 +1116,12 @@ Don't forget to modify blconfig.h to reflect the offset where your SREC image re
 "ps7_cortexa9_0": {"name": "cpu_cortexa9",
 "ver": "2.12",
 },
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.778
-!MESSAGE XSCT Command: [hsi::utils::get_drivers_for_hw -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.986
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.778
+!MESSAGE XSCT Command: [hsi::utils::get_drivers_for_hw -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:12.986
 !MESSAGE XSCT command with result: [hsi::utils::get_drivers_for_hw -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Result: [null, {"axi_dma_0": {"version": "7.1",
 "driver_info": {"generic": {"name": "generic",
 "version": "3.1",
@@ -1564,34 +1564,34 @@ Don't forget to modify blconfig.h to reflect the offset where your SREC image re
 },
 },
 },
-}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.008
-!MESSAGE XSCT Command: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.008
-!MESSAGE XSCT command with result: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.008
-!MESSAGE XSCT Command: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.033
-!MESSAGE XSCT command with result: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, {}]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
-!MESSAGE XSCT Command: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
-!MESSAGE XSCT command with result: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
-!MESSAGE XSCT Command: [::hsi::utils::opensw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
-!MESSAGE XSCT command with result: [::hsi::utils::opensw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, ]. Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
-!MESSAGE XSCT Command: [::hsi::utils::generate_app_template -hw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa -sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss -app empty_application -processor ps7_cortexa9_0 -os standalone -dir D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/src], Thread: Thread-11
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.235
-!MESSAGE XSCT command with result: [::hsi::utils::generate_app_template -hw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa -sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss -app empty_application -processor ps7_cortexa9_0 -os standalone -dir D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/src], Result: [null, ]. Thread: Thread-11
+}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.008
+!MESSAGE XSCT Command: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.008
+!MESSAGE XSCT command with result: [::hsi::utils::get_libs_from_sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.008
+!MESSAGE XSCT Command: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.033
+!MESSAGE XSCT command with result: [::hsi::utils::get_sw_libs -json D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, {}]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
+!MESSAGE XSCT Command: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
+!MESSAGE XSCT command with result: [::hsi::utils::openhw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
+!MESSAGE XSCT Command: [::hsi::utils::opensw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
+!MESSAGE XSCT command with result: [::hsi::utils::opensw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.065
+!MESSAGE XSCT Command: [::hsi::utils::generate_app_template -hw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa -sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss -app empty_application -processor ps7_cortexa9_0 -os standalone -dir D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/src], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-12 18:38:13.235
+!MESSAGE XSCT command with result: [::hsi::utils::generate_app_template -hw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_system/export/zqnn_system/hw/zqnn_system.xsa -sw D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/system.mss -app empty_application -processor ps7_cortexa9_0 -os standalone -dir D:/Zynq_QNN_Build_4Stage/artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/src], Result: [null, ]. Thread: Thread-11

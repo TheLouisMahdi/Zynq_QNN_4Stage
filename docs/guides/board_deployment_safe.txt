@@ -36,8 +36,8 @@ initializes PS/DDR, downloads and runs the existing REAL ARM ELF, waits for
 Do not open a separate Host GUI in parallel.
 
 FILES LOADED
-  FPGA: artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit
-  PS init: artifacts/fpga/generated/system_p8_idx32/ps7_init.tcl
+  FPGA: fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit
+  PS init: fpga/builds/system_p8_idx32/ps7_init.tcl
   ARM: artifacts/vitis/arm_ps_p8_idx32/zqnn_arm_ps/Debug/zqnn_arm_ps.elf
   Model: current Host configuration via TCP, after ARM starts.
 

@@ -1,4 +1,9 @@
 """One-command optional webcam demo using downloaded pretrained CPU models."""
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 import os
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
 import argparse

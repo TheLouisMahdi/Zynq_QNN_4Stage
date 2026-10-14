@@ -4,6 +4,11 @@ Mouth calibration requires six known closed-lip frames of the current person.
 Scores can drift across people/crop/lighting. Reset calibration when that
 context changes; failed or missing calibration produces UNKNOWN, not CLOSED.
 """
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 from dataclasses import dataclass, field
 import math
 import numbers

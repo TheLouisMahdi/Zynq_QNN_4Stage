@@ -118,7 +118,7 @@ is not delivered by this model. Physical board operation remains unverified.
   SQLite storage, model tools, and software Golden reference.
 - `code/02_arm_ps/`: bare-metal Cortex-A9 firmware, TCP protocol, DMA, cache
   handling, accelerator control, and result processing.
-- `code/03_fpga_pl/`: HLS accelerator, Vivado design, constraints, and PL tools.
+- `fpga/source/`: HLS accelerator, Vivado design, constraints, and PL tools.
 - `code/04_system/`: build, JTAG launcher, integration checks, and release tools.
 - `docs/guides/`: operator and technical deployment instructions.
 - `design/`: architecture, constraints, and engineering evidence.
@@ -164,7 +164,7 @@ docs/guides/final_run_instructions.txt. The active model is untrained test-a.
 
 Local rebuild, only when source or artifacts have changed:
   python code/04_system/final/build_arm.py
-  python code/04_system/tests/run_release.py
+  python tests/system/run_release.py
   python code/04_system/final/prepare_first_board_case.py
 
 ARM output:
@@ -172,7 +172,7 @@ ARM output:
 
 Diagnostic commands after JTAG loading:
   Test-NetConnection 192.168.1.10 -Port 5000
-  python code/04_system/tests/check_first_board_case.py --host 192.168.1.10
+  python tests/system/check_first_board_case.py --host 192.168.1.10
 
 The prepared Golden input is RGB UINT8, not an already quantized wire input.
 Expected current Golden logits are [1, 4, -1]. Regenerate the case after model

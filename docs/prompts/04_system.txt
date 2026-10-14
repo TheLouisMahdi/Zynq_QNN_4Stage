@@ -14,11 +14,11 @@ Work inside:
 You MAY inspect:
     code/01_host/
     code/02_arm_ps/
-    code/03_fpga_pl/
+    fpga/source/
 
 Default rule:
 - create integration/config/test logic in code/04_system and write reports to artifacts/reports/system
-- modify code/01_host, code/02_arm_ps, or code/03_fpga_pl only when an actual interface mismatch or
+- modify code/01_host, code/02_arm_ps, or fpga/source only when an actual interface mismatch or
   verified bug requires the smallest compatibility fix
 - list every cross-folder modification explicitly
 

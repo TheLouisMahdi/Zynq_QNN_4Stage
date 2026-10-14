@@ -1,5 +1,10 @@
 """Build the production Cortex-A9 ELF from the frozen XSA with Vitis 2023.2."""
 from __future__ import annotations
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 import argparse
 import hashlib
 import json
@@ -65,8 +70,8 @@ def main():
                and 'tests_or_stubs' not in p.parts]
     tracked += [Path(__file__), Path(__file__).with_name('generate_arm_bsp.tcl'), Path(__file__).with_name('patch_board_bsp.py'), phy_source,
                 includes / 'xparameters.h', includes / 'lwipopts.h', libraries / 'libxil.a', libraries / 'liblwip4.a',
-                ROOT / 'artifacts/fpga/generated/system_p8_idx32/zqnn_system.xsa',
-                ROOT / 'artifacts/fpga/generated/system_p8_idx32/zqnn_system_wrapper.bit', elf]
+                ROOT / 'fpga/builds/system_p8_idx32/zqnn_system.xsa',
+                ROOT / 'fpga/builds/system_p8_idx32/zqnn_system_wrapper.bit', elf]
     manifest = {'status': 'PASS', 'backend': 'REAL', 'target': 'ELF32 ARM Cortex-A9 executable',
                 'physical_execution': 'NOT_RUN', 'files': {str(p.relative_to(ROOT)).replace('\\', '/'): sha(p) for p in tracked}}
     (output / 'build_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

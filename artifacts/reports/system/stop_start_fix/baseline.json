@@ -1,29 +1,29 @@
-{
-  "archive": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\backups\\stop_start_20261012_224721\\before.zip",
-  "files": [
-    {
-      "path": "code/02_arm_ps/src/main.c",
-      "sha256": "f9fb011b0a1400a0ca57d17bc880c5ef0f35e045750d1dc1802d17ff400e8677"
-    },
-    {
-      "path": "code/02_arm_ps/src/accelerator_runtime.c",
-      "sha256": "4097a3b18240cc183800945a75fdc778029637a6ed0871475c6360ff1b97adc5"
-    },
-    {
-      "path": "code/02_arm_ps/include/accelerator_runtime.h",
-      "sha256": "e7c2734224412cb2ef1a5f9f088d5096354badda7078dba166d0c6f2c0a6129a"
-    },
-    {
-      "path": "code/02_arm_ps/tests_or_stubs/test_stage2.c",
-      "sha256": "fba3255ac5899f0c6a6af3da2b280fd7cdda5e1dec1fa392d055ea6fd81cfa4a"
-    },
-    {
-      "path": "code/02_arm_ps/tests_or_stubs/test_stage1_interop.py",
-      "sha256": "78d0dce3ed7fe113151ce4fa9880da687437c5dcda39ed2813c3bceacdb84bd0"
-    },
-    {
-      "path": "docs/guides/project_preparation_plan.txt",
-      "sha256": "362720a61d514e00e2d2c6c879544898f81e6e8545a893dcfbd3c74a0d3f39d1"
-    }
-  ]
+{
+  "archive": "D:\\Zynq_QNN_Build_4Stage\\artifacts\\backups\\stop_start_20261012_224721\\before.zip",
+  "files": [
+    {
+      "path": "code/02_arm_ps/src/main.c",
+      "sha256": "f9fb011b0a1400a0ca57d17bc880c5ef0f35e045750d1dc1802d17ff400e8677"
+    },
+    {
+      "path": "code/02_arm_ps/src/accelerator_runtime.c",
+      "sha256": "4097a3b18240cc183800945a75fdc778029637a6ed0871475c6360ff1b97adc5"
+    },
+    {
+      "path": "code/02_arm_ps/include/accelerator_runtime.h",
+      "sha256": "e7c2734224412cb2ef1a5f9f088d5096354badda7078dba166d0c6f2c0a6129a"
+    },
+    {
+      "path": "tests/arm/test_stage2.c",
+      "sha256": "fba3255ac5899f0c6a6af3da2b280fd7cdda5e1dec1fa392d055ea6fd81cfa4a"
+    },
+    {
+      "path": "tests/arm/test_stage1_interop.py",
+      "sha256": "78d0dce3ed7fe113151ce4fa9880da687437c5dcda39ed2813c3bceacdb84bd0"
+    },
+    {
+      "path": "docs/guides/project_preparation_plan.txt",
+      "sha256": "362720a61d514e00e2d2c6c879544898f81e6e8545a893dcfbd3c74a0d3f39d1"
+    }
+  ]
 }

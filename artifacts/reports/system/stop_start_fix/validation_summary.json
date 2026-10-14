@@ -1,157 +1,157 @@
-{
-  "status": "PASS_FIRST_ITEM",
-  "stage_1_complete": false,
-  "stop_start_cycles": 100,
-  "stop_while_inflight_cycles": 50,
-  "disconnect_during_job_cases": 10,
-  "tcp_sessions_one_config": 10,
-  "unready_start_cases": 6,
-  "c_build_warnings_as_errors": true,
-  "regression_steps": [
-    {
-      "name": "stage1",
-      "exit_code": 0
-    },
-    {
-      "name": "stage2_build",
-      "exit_code": 0
-    },
-    {
-      "name": "stage2_test",
-      "exit_code": 0
-    },
-    {
-      "name": "stage2_server_build",
-      "exit_code": 0
-    },
-    {
-      "name": "stage2_interop",
-      "exit_code": 0
-    },
-    {
-      "name": "stage3_build",
-      "exit_code": 0
-    },
-    {
-      "name": "stage3_test",
-      "exit_code": 0
-    },
-    {
-      "name": "contracts",
-      "exit_code": 0
-    },
-    {
-      "name": "traceability",
-      "exit_code": 0
-    },
-    {
-      "name": "reporting",
-      "exit_code": 0
-    },
-    {
-      "name": "faults",
-      "exit_code": 0
-    },
-    {
-      "name": "performance_stub",
-      "exit_code": 0
-    },
-    {
-      "name": "soak_smoke",
-      "exit_code": 0
-    },
-    {
-      "name": "hardware_evidence",
-      "exit_code": 0
-    },
-    {
-      "name": "finalize",
-      "exit_code": 0
-    }
-  ],
-  "final_targeted_tests": [
-    {
-      "step": "final_test_build",
-      "exit_code": 0,
-      "command": [
-        "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.EXE",
-        "-std=c11",
-        "-O2",
-        "-Wall",
-        "-Wextra",
-        "-Werror",
-        "-DZQNN_ACCEL_STUB=1",
-        "-DZQNN_HOST_TEST=1",
-        "-Icode/02_arm_ps/include",
-        "code/02_arm_ps/src/network_protocol.c",
-        "code/02_arm_ps/src/accelerator_runtime.c",
-        "code/02_arm_ps/src/temporal.c",
-        "code/02_arm_ps/src/main.c",
-        "code/02_arm_ps/tests_or_stubs/test_stage2.c",
-        "-lm",
-        "-o",
-        "artifacts/bin/stage2_test.exe"
-      ]
-    },
-    {
-      "step": "final_test",
-      "exit_code": 0,
-      "command": [
-        "D:\\Zynq_QNN_Build_4Stage\\artifacts\\bin\\stage2_test.exe"
-      ]
-    },
-    {
-      "step": "final_server_build",
-      "exit_code": 0,
-      "command": [
-        "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.EXE",
-        "-std=c11",
-        "-O2",
-        "-Wall",
-        "-Wextra",
-        "-Werror",
-        "-DZQNN_ACCEL_STUB=1",
-        "-DZQNN_HOST_TEST=1",
-        "-Icode/02_arm_ps/include",
-        "code/02_arm_ps/src/network_protocol.c",
-        "code/02_arm_ps/src/accelerator_runtime.c",
-        "code/02_arm_ps/src/temporal.c",
-        "code/02_arm_ps/src/main.c",
-        "code/02_arm_ps/tests_or_stubs/stage2_server.c",
-        "-lm",
-        "-lws2_32",
-        "-o",
-        "artifacts/bin/stage2_server.exe"
-      ]
-    },
-    {
-      "step": "final_interop",
-      "exit_code": 0,
-      "command": [
-        "C:\\Users\\poimu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
-        "code/02_arm_ps/tests_or_stubs/test_stage1_interop.py"
-      ]
-    },
-    {
-      "step": "final_manifest",
-      "exit_code": 0,
-      "command": [
-        "C:\\Users\\poimu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
-        "code/04_system/final/finalize_reports.py"
-      ]
-    }
-  ],
-  "frozen_files_unchanged": 9,
-  "physical_board_test": false,
-  "backend_tested": "STUB",
-  "full_acceptance": "BLOCKED",
-  "remaining_blocked_requirements": 8,
-  "next_item": "DMA FAULT/recovery/reset/re-arm IRQ/reload QCFG",
-  "source_hashes": {
-    "code/02_arm_ps/src/main.c": "f468b72948e43cd3a990b88cc81095bdd106891e0f4eb31725c73d31f07bf297",
-    "code/02_arm_ps/src/accelerator_runtime.c": "95fba2484c5923136bfbfd28ceb81472421d8a16a1e80e58d0666b6d099c7da6",
-    "code/02_arm_ps/include/accelerator_runtime.h": "a5152f0f7b526a175b1d0ba0b3e61b8819862e2cd668e68f645a27eed2c8219a",
-    "code/02_arm_ps/tests_or_stubs/test_stage2.c": "45b2d26b72bfd2f7c936d54d9fafdfa3d030c40b4c5c5dd1db4aa0e95ac85f17",
-    "code/02_arm_ps/tests_or_stubs/test_stage1_interop.py": "3f82fb0ac63b2c9c46a96c3b909e02016f7d33130ac494db260fdc73c2547541"
-  }
+{
+  "status": "PASS_FIRST_ITEM",
+  "stage_1_complete": false,
+  "stop_start_cycles": 100,
+  "stop_while_inflight_cycles": 50,
+  "disconnect_during_job_cases": 10,
+  "tcp_sessions_one_config": 10,
+  "unready_start_cases": 6,
+  "c_build_warnings_as_errors": true,
+  "regression_steps": [
+    {
+      "name": "stage1",
+      "exit_code": 0
+    },
+    {
+      "name": "stage2_build",
+      "exit_code": 0
+    },
+    {
+      "name": "stage2_test",
+      "exit_code": 0
+    },
+    {
+      "name": "stage2_server_build",
+      "exit_code": 0
+    },
+    {
+      "name": "stage2_interop",
+      "exit_code": 0
+    },
+    {
+      "name": "stage3_build",
+      "exit_code": 0
+    },
+    {
+      "name": "stage3_test",
+      "exit_code": 0
+    },
+    {
+      "name": "contracts",
+      "exit_code": 0
+    },
+    {
+      "name": "traceability",
+      "exit_code": 0
+    },
+    {
+      "name": "reporting",
+      "exit_code": 0
+    },
+    {
+      "name": "faults",
+      "exit_code": 0
+    },
+    {
+      "name": "performance_stub",
+      "exit_code": 0
+    },
+    {
+      "name": "soak_smoke",
+      "exit_code": 0
+    },
+    {
+      "name": "hardware_evidence",
+      "exit_code": 0
+    },
+    {
+      "name": "finalize",
+      "exit_code": 0
+    }
+  ],
+  "final_targeted_tests": [
+    {
+      "step": "final_test_build",
+      "exit_code": 0,
+      "command": [
+        "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DZQNN_ACCEL_STUB=1",
+        "-DZQNN_HOST_TEST=1",
+        "-Icode/02_arm_ps/include",
+        "code/02_arm_ps/src/network_protocol.c",
+        "code/02_arm_ps/src/accelerator_runtime.c",
+        "code/02_arm_ps/src/temporal.c",
+        "code/02_arm_ps/src/main.c",
+        "tests/arm/test_stage2.c",
+        "-lm",
+        "-o",
+        "artifacts/bin/stage2_test.exe"
+      ]
+    },
+    {
+      "step": "final_test",
+      "exit_code": 0,
+      "command": [
+        "D:\\Zynq_QNN_Build_4Stage\\artifacts\\bin\\stage2_test.exe"
+      ]
+    },
+    {
+      "step": "final_server_build",
+      "exit_code": 0,
+      "command": [
+        "C:\\Users\\poimu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.MCF.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DZQNN_ACCEL_STUB=1",
+        "-DZQNN_HOST_TEST=1",
+        "-Icode/02_arm_ps/include",
+        "code/02_arm_ps/src/network_protocol.c",
+        "code/02_arm_ps/src/accelerator_runtime.c",
+        "code/02_arm_ps/src/temporal.c",
+        "code/02_arm_ps/src/main.c",
+        "tests/arm/stage2_server.c",
+        "-lm",
+        "-lws2_32",
+        "-o",
+        "artifacts/bin/stage2_server.exe"
+      ]
+    },
+    {
+      "step": "final_interop",
+      "exit_code": 0,
+      "command": [
+        "C:\\Users\\poimu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "tests/arm/test_stage1_interop.py"
+      ]
+    },
+    {
+      "step": "final_manifest",
+      "exit_code": 0,
+      "command": [
+        "C:\\Users\\poimu\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "code/04_system/final/finalize_reports.py"
+      ]
+    }
+  ],
+  "frozen_files_unchanged": 9,
+  "physical_board_test": false,
+  "backend_tested": "STUB",
+  "full_acceptance": "BLOCKED",
+  "remaining_blocked_requirements": 8,
+  "next_item": "DMA FAULT/recovery/reset/re-arm IRQ/reload QCFG",
+  "source_hashes": {
+    "code/02_arm_ps/src/main.c": "f468b72948e43cd3a990b88cc81095bdd106891e0f4eb31725c73d31f07bf297",
+    "code/02_arm_ps/src/accelerator_runtime.c": "95fba2484c5923136bfbfd28ceb81472421d8a16a1e80e58d0666b6d099c7da6",
+    "code/02_arm_ps/include/accelerator_runtime.h": "a5152f0f7b526a175b1d0ba0b3e61b8819862e2cd668e68f645a27eed2c8219a",
+    "tests/arm/test_stage2.c": "45b2d26b72bfd2f7c936d54d9fafdfa3d030c40b4c5c5dd1db4aa0e95ac85f17",
+    "tests/arm/test_stage1_interop.py": "3f82fb0ac63b2c9c46a96c3b909e02016f7d33130ac494db260fdc73c2547541"
+  }
 }

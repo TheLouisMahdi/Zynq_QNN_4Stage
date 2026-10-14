@@ -1,4 +1,9 @@
 """Publish an immutable model bundle and atomically switch one Host config pointer."""
+
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
 import argparse
 import hashlib
 import json
@@ -33,7 +38,7 @@ def activate(manifest_path, qcfg_path, host_config):
     release = json.loads((release_path if release_path.is_absolute() else base/release_path).read_text())
     release['model']['config_version'] = version
     digest = hashlib.sha256(qcfg).hexdigest()
-    bundle = ROOT / f'artifacts/model_bundles/v{version}_{digest[:16]}'
+    bundle = ROOT / f'models/bundles/v{version}_{digest[:16]}'
     if bundle.exists(): raise ValueError(f'Bundle already exists; review/reuse explicitly: {bundle}')
     bundle.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=bundle.parent) as directory:

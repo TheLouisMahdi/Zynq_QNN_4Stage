@@ -19,6 +19,6 @@ usage: launch_live.py [-h] [--camera CAMERA | --camera-url CAMERA_URL]
 launch_live.py: error: --camera must be between 0 and 9
 ......
 ----------------------------------------------------------------------
-Ran 6 tests in 0.036s
+Ran 6 tests in 0.060s
 
 OK

@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+from pathlib import Path as _LayoutPath
+import sys as _LayoutSys
+_PROJECT_ROOT = next(p for p in _LayoutPath(__file__).resolve().parents if (p / "code/01_host").is_dir())
+_LayoutSys.path[:0] = [str(_PROJECT_ROOT / "code/01_host"), str(_PROJECT_ROOT / "models/training")]
+
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE = ROOT.parent
-GEN = WORKSPACE / "artifacts/fpga/generated/system_p8_idx32"
+GEN = WORKSPACE / "fpga/builds/system_p8_idx32"
 REPORTS = WORKSPACE / "artifacts/reports/system"
 
 

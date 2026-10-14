@@ -1,5 +1,5 @@
 STATUS: PASS
-SOURCE: D:\Zynq_QNN_Build_4Stage\artifacts\fpga\generated\system_p8_idx32\reports\utilization_impl.rpt
+SOURCE: D:\Zynq_QNN_Build_4Stage\fpga\builds\system_p8_idx32\reports\utilization_impl.rpt
 LUT_PCT: 41.57 (limit 70%)
 FF_PCT: 18.44 (limit 70%)
 BRAM36_PCT: 27.5 (limit 75%)
